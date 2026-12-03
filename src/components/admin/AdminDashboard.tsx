@@ -74,6 +74,12 @@ const IconExternal = () => (
   </svg>
 );
 
+const IconBuchhaltung = () => (
+  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+    <path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>
+  </svg>
+);
+
 const tabs: { id: Tab; label: string; Icon: React.FC }[] = [
   { id: 'bookings', label: 'Buchungen', Icon: IconBookings },
   { id: 'calendar', label: 'Kalender',  Icon: IconCalendar },
@@ -142,6 +148,15 @@ export default function AdminDashboard() {
 
           {/* Right side */}
           <div style={{ display: 'flex', alignItems: 'center', gap: '6px', flexShrink: 0 }}>
+            <a
+              href="/admin/buchhaltung"
+              style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '11px', color: 'var(--cyan)', letterSpacing: '.08em', textTransform: 'uppercase', textDecoration: 'none', padding: '7px 14px', borderRadius: '8px', border: '1px solid rgba(0,212,255,.3)', background: 'rgba(0,212,255,.06)', fontWeight: 600, whiteSpace: 'nowrap', transition: 'background .15s' }}
+              onMouseEnter={e => e.currentTarget.style.background = 'rgba(0,212,255,.14)'}
+              onMouseLeave={e => e.currentTarget.style.background = 'rgba(0,212,255,.06)'}
+            >
+              <IconBuchhaltung />
+              Buchhaltung
+            </a>
             <a
               href="/"
               target="_blank"
