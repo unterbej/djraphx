@@ -33,6 +33,15 @@ export function ensureBuchhaltungTables(): Promise<void> {
         data BLOB NOT NULL,
         erstellt TEXT DEFAULT (datetime('now'))
       )`);
+      await db.execute(`CREATE TABLE IF NOT EXISTS buchhaltung_fragebogen (
+        token TEXT PRIMARY KEY,
+        gig_id TEXT NOT NULL UNIQUE,
+        vorlage TEXT NOT NULL,
+        antwort TEXT,
+        eingereicht TEXT,
+        anzahl INTEGER NOT NULL DEFAULT 0,
+        erstellt TEXT DEFAULT (datetime('now'))
+      )`);
       await db.execute(`CREATE TABLE IF NOT EXISTS buchhaltung_kalender (
         id INTEGER PRIMARY KEY CHECK (id = 1),
         token TEXT NOT NULL,

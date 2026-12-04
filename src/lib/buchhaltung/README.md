@@ -18,6 +18,10 @@ Buchungsjournal, E/A-Rechnung und Jahresabschluss – als Teil der Website, nur 
 | `src/lib/buchhaltung/kalender.js` | Terminkalender (Jahr/Monat/Woche/Tag), Sperrtage & Urlaub, Vormerkungen, Absage & Weitervermittlung, „Anfrage einfügen“ |
 | `src/lib/buchhaltung/kommunikation.js` | E-Mail-Vorlagen in der Sie-Form (in den Einstellungen bearbeitbar), Stornobedingungen & Stornorechnung, Foto-/Videofreigabe, Instagram-Post |
 | `src/lib/buchhaltung/technik.js` | Location-Datenbank, Technik-Check pro Gig, Packliste mit Rückkontrolle, Equipment-Vermietung mit Kaution, Reservierungen |
+| `src/lib/buchhaltung/ablauf.js` | Ablauf & Programmpunkte mit Musik (Version, Startsekunde, Zeichen), Änderungen seit der letzten Absprache, Kunden-Fragebogen, Playlist-Vorlagen & Musikabgleich (nur Dateinamen), Zeitplan rückwärts, Schlechtwetterplan, Ablaufplan- und Gig-Mappe-PDF |
+| `src/lib/buchhaltung/heute.js` | „Heute“-Ansicht fürs iPhone: Timer, nächster Programmpunkt, Verlängerung mit Preisvorschau, Barzahlungen & Trinkgeld mit PDF-Beleg, Musikwünsche per QR-Code (WhatsApp) |
+| `src/lib/buchhaltung/qr.js` | QR-Code-Erzeugung ohne fremde Bibliothek |
+| `src/lib/fragebogen.ts`, `src/app/fragebogen/[token]`, `src/app/api/fragebogen`, `src/app/api/admin/buchhaltung/fragebogen` | Öffentlicher Fragebogen nur mit geheimem Link (in der Datenbank steht nur der SHA-256-Hash), Antworten werden in der Buchhaltung übernommen |
 | `src/lib/buchhaltung/erkennen.js` | erkennt Name, Kontakt, Datum, Uhrzeit, Location und Art aus E-Mail-/WhatsApp-Text (nur im Browser) |
 | `src/app/api/admin/buchhaltung/kalender` | geheimen Abo-Link für den Apple-Kalender erzeugen/beenden |
 | `src/app/api/kalender?t=…` | Kalender-Abo (iCalendar): nur bestätigte Gigs, nur mit gültigem Link |

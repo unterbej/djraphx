@@ -26,6 +26,8 @@ import { privatBelegSpeichern } from './privat.js';
 import { kassaCsv, pdfKassabuch } from './kassa.js';
 import './kalender.js';
 import './technik.js';
+import './ablauf.js';
+import './heute.js';
 
 // ===== AKTIONEN =====
 ACT.mclose = () => closeModal();
@@ -210,7 +212,7 @@ ACT.mahnOpen = el => {
 };
 
 // Mail-Dialog (Prüfen & Freigeben)
-EXT.mailModal = o => mailModal(o);
+EXT.mailModal = o => mailModal(o); EXT.vorschau = vorschau; EXT.mitLaden = mitLaden;
 function mailModal(o) {
   const S = D.settings; const bcc = S.bccMich ? S.firma.email : '';
   const w = modal(`<h2>${esc(o.titel)}</h2>${o.info ? `<p class="hintbox">${o.info}</p>` : ''}
@@ -274,6 +276,7 @@ ACT.exportStb = el => mitLaden(el, async () => {
   const belegDatei = a => a.datei ? `Belege/${a.belegNr} ${dateiName(a.lieferant)}.pdf` : '';
   const journal = [['Datum', 'Art', 'Beleg-/Rechnungsnr.', 'Partner', 'Beschreibung', 'Kategorie', 'Gig', 'Einnahme', 'Ausgabe', 'PDF-Datei']];
   for (const g of D.gigs) for (const z of g.zahlungen) if (z.datum.startsWith(y)) journal.push([fmtD(z.datum), z.betrag < 0 ? 'Rückzahlung an Kunde' : 'Einnahme', (g.rechnung && g.rechnung.nummer) || (g.angebot && g.angebot.nummer) || '', kundeVon(D, g).name, z.notiz || 'Zahlungseingang', 'Erlös DJ-Dienstleistung', `${artLabel(g.art)} ${fmtD(g.datum)}`, eurPlain(z.betrag), '', g.rechnung && g.rechnung.datei ? `Rechnungen/${g.rechnung.nummer}.pdf` : '']);
+  for (const g of D.gigs) for (const t of g.trinkgeld || []) if (t.datum.startsWith(y)) journal.push([fmtD(t.datum), 'Einnahme', (g.rechnung && g.rechnung.nummer) || '', kundeVon(D, g).name, 'Trinkgeld' + (t.art === 'bar' ? ' (bar)' : ''), 'Trinkgeld', `${artLabel(g.art)} ${fmtD(g.datum)}`, eurPlain(t.betrag), '', '']);
   for (const v of D.vermietungen || []) for (const z of v.zahlungen || []) if (z.datum.startsWith(y)) journal.push([fmtD(z.datum), z.betrag < 0 ? 'Rückzahlung an Mieter' : 'Einnahme', v.nummer || '', v.kunde || '', (z.notiz || 'Mietzahlung') + (v.geraeteText ? ' – ' + v.geraeteText : ''), 'Erlös Vermietung', 'Vermietung', eurPlain(z.betrag), '', '']);
   const rateDatei = (a, z) => z.datei ? `Belege/${a.belegNr} Rate ${z.rate} ${dateiName((z.von && z.von.lieferant) || a.lieferant)}.pdf` : '';
   for (const a of aus) for (const z of ausZahlungen(a)) if (z.datum.startsWith(y)) { const g = a.gigId && gigById(a.gigId); journal.push([fmtD(z.datum), (a.typ === 'gutschrift' ? 'Gutschrift Lieferant' : a.anlageId ? 'Ausgabe (Anlage)' : 'Ausgabe') + (z.rate ? ` – ${RATEN_TEXT(a, z)}` : ''), a.belegNr, a.lieferant, a.beschreibung, a.kategorie, g ? `${artLabel(g.art)} ${fmtD(g.datum)}` : 'Allgemein', '', eurPlain(z.betrag), rateDatei(a, z) || belegDatei(a)]); }

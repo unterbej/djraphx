@@ -130,7 +130,7 @@ function newGig(kundeId) {
     angebot: null, zahlungen: [], verl: { minuten: 0, bestaetigt: false, datum: '' },
     rechnung: null, verlauf: [], mahnungen: {},
     foto: { status: 'offen', notiz: '', datum: '', quelle: '' }, storno: null,
-    locationId: '', bedarf: null, vorOrt: {}, pack: null
+    locationId: '', bedarf: null, vorOrt: {}, pack: null, ablauf: null, trinkgeld: []
   };
 }
 
@@ -434,6 +434,7 @@ function monatWerte(D, y, m) {
   const eing = [];
   for (const g of D.gigs) for (const z of g.zahlungen) if (z.datum.startsWith(key)) eing.push({ ...z, gig: g });
   for (const v of D.vermietungen || []) for (const z of v.zahlungen || []) if (z.datum.startsWith(key)) eing.push({ ...z, verm: v }); // Vermietung: eigene Einnahmeart
+  for (const g of D.gigs) for (const t of g.trinkgeld || []) if (t.datum.startsWith(key)) eing.push({ ...t, gig: g, tip: true }); // Trinkgeld: Betriebseinnahme, nicht Teil der Gage
   const aus = D.ausgaben.flatMap(a => ausZahlungen(a).filter(z => z.datum.startsWith(key)).map(z => ({ ...a, betrag: z.betrag, zahlDatum: z.datum, weg: z.weg, rateNr: z.rate })));
   const sE = eing.reduce((s, z) => s + z.betrag, 0), sA = aus.reduce((s, a) => s + a.betrag, 0);
   let ford = 0; const fordGigs = [];
@@ -455,8 +456,8 @@ function monatWerte(D, y, m) {
   const priv = (D.privat || []).filter(p => (p.datum || '').startsWith(key));
   const pe = priv.filter(p => p.art === 'einlage'), pa = priv.filter(p => p.art === 'entnahme');
   const sumG = l => l.filter(p => p.form === 'geld').reduce((s, p) => s + p.betrag, 0), sumS = l => l.filter(p => p.form === 'sache').reduce((s, p) => s + p.betrag, 0);
-  const sVerm = eing.filter(z => z.verm).reduce((s, z) => s + z.betrag, 0);
-  return { key, y, m, eing, aus, sE, sA, sVerm, diff: sE - sA, pe, pa, sPE: sumG(pe), sPA: sumG(pa), sPEs: sumS(pe), sPAs: sumS(pa), ford, fordGigs, liefOffen, liefList, gigs, ergeb, topGig: ergeb[0] || null, maxZ, maxA, zukunft, umsatzGigs: ergeb.reduce((s, x) => s + x.w.erloes, 0) };
+  const sVerm = eing.filter(z => z.verm).reduce((s, z) => s + z.betrag, 0), sTip = eing.filter(z => z.tip).reduce((s, z) => s + z.betrag, 0);
+  return { key, y, m, eing, aus, sE, sA, sVerm, sTip, diff: sE - sA, pe, pa, sPE: sumG(pe), sPA: sumG(pa), sPEs: sumS(pe), sPAs: sumS(pa), ford, fordGigs, liefOffen, liefList, gigs, ergeb, topGig: ergeb[0] || null, maxZ, maxA, zukunft, umsatzGigs: ergeb.reduce((s, x) => s + x.w.erloes, 0) };
 }
 function jahrWerte(D, y) {
   const mon = []; for (let m = 1; m <= 12; m++) mon.push(monatWerte(D, y, m));
@@ -531,6 +532,7 @@ const dateiName = s => String(s || '').normalize('NFC').replace(/[\/\\:*?"<>|#&'
 function kassaBuchungen(D) {
   const L = [], kn = g => ((D.kunden || []).find(k => k.id === g.kundeId) || {}).name || 'Kunde';
   for (const g of D.gigs) for (const z of g.zahlungen || []) if (z.art === 'bar') L.push({ datum: z.datum, ts: z.erfasst || '', text: `${z.betrag < 0 ? 'Rückzahlung bar an' : 'Barzahlung'} ${kn(g)} – ${artLabel(g.art)} ${fmtD(g.datum)}`, beleg: (g.rechnung && g.rechnung.nummer) || (g.angebot && g.angebot.nummer) || '', ein: Math.max(0, z.betrag), aus: Math.max(0, -z.betrag), q: { typ: 'gig', id: g.id } });
+  for (const g of D.gigs) for (const t of g.trinkgeld || []) if (t.art === 'bar') L.push({ datum: t.datum, ts: t.erfasst || '', text: `Trinkgeld bar ${kn(g)} – ${artLabel(g.art)} ${fmtD(g.datum)}`, beleg: '', ein: t.betrag, aus: 0, q: { typ: 'gig', id: g.id } });
   for (const v of D.vermietungen || []) for (const z of v.zahlungen || []) if (z.art === 'bar') L.push({ datum: z.datum, ts: z.erfasst || '', text: `${z.betrag < 0 ? 'Rückzahlung bar an' : 'Vermietung bar'} ${v.kunde || 'Mieter'}${z.notiz ? ' – ' + z.notiz : ''}`, beleg: v.nummer || '', ein: Math.max(0, z.betrag), aus: Math.max(0, -z.betrag), q: { typ: 'verm', id: v.id } });
   for (const a of D.ausgaben || []) for (const z of ausZahlungen(a)) if (z.weg === 'bar') L.push({ datum: z.datum, ts: a.created || '', text: `${a.typ === 'gutschrift' ? 'Gutschrift bar erhalten' : z.rate ? `Rate ${z.rate}/${a.raten.anzahl} bar` : 'Barausgabe'}: ${a.lieferant || 'Lieferant'}${a.beschreibung ? ' – ' + a.beschreibung : ''}`, beleg: a.belegNr || '', ein: Math.max(0, -z.betrag), aus: Math.max(0, z.betrag), q: { typ: 'beleg', id: a.id } });
   for (const p of D.privat || []) if (p.form === 'geld' && p.weg === 'bar') L.push({ datum: p.datum, ts: p.created || '', text: `${p.art === 'einlage' ? 'Privateinlage bar' : 'Privatentnahme bar'}${p.beschreibung ? ' – ' + p.beschreibung : ''}`, beleg: '', ein: p.art === 'einlage' ? p.betrag : 0, aus: p.art === 'entnahme' ? p.betrag : 0, q: { typ: 'privat', id: p.id } });
@@ -543,7 +545,7 @@ function kassaBuchungen(D) {
 const kassaStand = (D, bis) => { const L = kassaBuchungen(D).filter(b => !bis || b.datum <= bis); return L.length ? L[L.length - 1].stand : (D.settings.kassaAnfang || 0); };
 function rkGrenzen(D, y) {
   let umsatz = 0, bar = 0;
-  for (const z of [...D.gigs.flatMap(g => g.zahlungen || []), ...(D.vermietungen || []).flatMap(v => v.zahlungen || [])]) if (z.datum.startsWith(String(y))) { umsatz += z.betrag; if (z.art === 'bar') bar += z.betrag; }
+  for (const z of [...D.gigs.flatMap(g => [...(g.zahlungen || []), ...(g.trinkgeld || [])]), ...(D.vermietungen || []).flatMap(v => v.zahlungen || [])]) if (z.datum.startsWith(String(y))) { umsatz += z.betrag; if (z.art === 'bar') bar += z.betrag; }
   return { umsatz, bar, gU: 1500000, gB: 750000, pflicht: umsatz > 1500000 && bar > 750000 };
 }
 
