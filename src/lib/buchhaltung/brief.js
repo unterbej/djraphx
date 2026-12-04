@@ -1,6 +1,6 @@
 // DJ RaphX Buchhaltung – Briefpapier-PDFs: Angebot, Rechnung, Gutschrift
 import {
-  addDays, angebotGueltig, artenListe, direkt, fmtD, fmtNum, fotoText, gigCalc, rechnungDaten, stornoBed, stornoText, todayISO
+  addDays, angebotGueltig, artenListe, direkt, fmtD, fmtNum, fotoText, gigCalc, rechnungDaten, stornoBed, stornoText, todayISO, ustSatz, ustTeil
 } from './core.js';
 import { BRIEF_FONTS, BRIEF_LOGO, BRIEF_LOGO_SIZE } from './assets.js';
 import { b64 } from './store.js';
@@ -34,6 +34,13 @@ function anredeZeile(k) {
   return 'Sehr geehrte Damen und Herren,';
 }
 const KU_STANDARD = 'Umsatzsteuerbefreit – Kleinunternehmer gem. § 6 Abs. 1 Z 27 UStG';
+// Netto/USt/Brutto bzw. Kleinunternehmer-Hinweis, je nach Datum des Dokuments
+function steuerZeilen(S, was, datum, total) {
+  const sat = ustSatz(S, datum), Z = [];
+  if (sat) { const u = ustTeil(total, sat); Z.push({ label: 'Gesamtbetrag netto', wert: brEUR(total - u) }, { label: `zzgl. ${sat} % Umsatzsteuer`, wert: brEUR(u) }); }
+  else { const ku = kuZeile(S, was); if (ku) Z.push({ label: ku }); Z.push({ label: 'Gesamtbetrag netto', wert: brEUR(total) }); }
+  return Z;
+}
 const kuZeile = (S, was) => !S.kuHinweis ? '' : S.kuHinweis.trim() === KU_STANDARD ? `Der ${was} enthält gem. § 6 Abs. 1 Z 27 UStG 1994 keine Umsatzsteuer` : S.kuHinweis;
 
 // Open Sans als TrueType (WinAnsi) einbetten – gemeinsam für Briefpapier und Monatsberichte
@@ -165,8 +172,7 @@ async function briefRechnung(D, g, snap) {
   briefTabelle(ctx, r.pos);
   const Z = [{ label: 'Summe Positionen', wert: brEUR(r.brutto) }];
   if (r.skonto) Z.push({ label: `Skonto ${String(S.skonto).replace('.', ',')} % für Vorauszahlung (auf ${brEUR(r.skontoBasis)})`, wert: brEUR(-r.skonto) });
-  const ku = kuZeile(S, 'Rechnungsbetrag'); if (ku) Z.push({ label: ku });
-  Z.push({ label: 'Gesamtbetrag netto', wert: brEUR(r.total) }, { label: 'Gesamtbetrag brutto', wert: brEUR(r.total), bold: true, linie: true, grau: true });
+  Z.push(...steuerZeilen(S, 'Rechnungsbetrag', g.datum || re.datum || todayISO(), r.total), { label: 'Gesamtbetrag brutto', wert: brEUR(r.total), bold: true, linie: true, grau: true });
   const barVoll = re.barText && r.offen <= 0;
   if (r.zahlungen.length && !barVoll && r.offen !== 0) {
     for (const z of r.zahlungen) Z.push({ label: `${z.betrag < 0 ? 'Rückzahlung' : z.art === 'bar' ? 'Erhaltene Barzahlung' : 'Erhaltene Zahlung'} vom ${fmtD(z.datum)}`, wert: brEUR(-z.betrag), grau: false });
@@ -196,13 +202,13 @@ async function briefAngebot(D, g, sig) {
   briefKopf(ctx, D, g, { rows, kunde: k.nr }, `Angebot für das Auflegen bei ${anlassText(g)} am ${fmtD(g.datum)}`,
     'vielen Dank für Ihre Anfrage und das damit verbundene Vertrauen!\nGerne biete ich Ihnen die folgenden Leistungen an:');
   briefTabelle(ctx, v.pos);
-  const Z = [{ label: 'Summe Positionen', wert: brEUR(v.summe) }]; const ku = kuZeile(S, 'Angebotsbetrag'); if (ku) Z.push({ label: ku });
-  Z.push({ label: 'Gesamtbetrag netto', wert: brEUR(v.summe) }, { label: 'Gesamtbetrag brutto', wert: brEUR(v.summe), bold: true, linie: true, grau: true });
+  const Z = [{ label: 'Summe Positionen', wert: brEUR(v.summe) }]; Z.push(...steuerZeilen(S, 'Angebotsbetrag', g.datum || a.datum || todayISO(), v.summe), { label: 'Gesamtbetrag brutto', wert: brEUR(v.summe), bold: true, linie: true, grau: true });
   briefSummen(ctx, Z);
   ctx.y += 25.4;
   ctx.labelPara('Verlängerung:', `je angefangene Stunde ${brEUR(v.tarif.verl)} (1–60 Minuten = 1 Stunde). Wird nach der Veranstaltung abgerechnet und ist im Angebotsbetrag nicht enthalten.`); ctx.y += 5;
   ctx.labelPara('Zahlung:', `50 % (${brEUR(c.anz)}) bis ${fmtD(c.frist)}, die restlichen 50 % (${brEUR(c.rest)}) am Veranstaltungstag – oder Vorauszahlung des Gesamtbetrags bis ${fmtD(c.frist)} mit ${String(S.skonto).replace('.', ',')} % Skonto: dann nur ${brEUR(c.voraus)}. Verwendungszweck: ${nr}.`); ctx.y += 5;
   const sb = stornoBed(g, S); if (sb) { ctx.labelPara('Stornierung:', stornoText(sb)); ctx.y += 5; }
+  const ausf = !a.status || a.status === 'entwurf' ? (S.notfall && S.notfall.imAngebot && S.notfall.klausel) || '' : a.ausfall || ''; if (ausf) { ctx.labelPara('Ausfall:', ausf); ctx.y += 5; }
   ctx.labelPara('Fotos & Videos:', fotoText(a.status && a.status !== 'entwurf' && a.foto ? a.foto : g.foto)); ctx.y += 5;
   if (sig) ctx.para(`Elektronisch unterschrieben am ${fmtD(sig.datum)}${sig.zeit ? ' um ' + sig.zeit + ' Uhr' : ''} (${sig.art}) – damit verbindlicher Auftrag. Unveränderliche Fassung, spätere Zusatzleistungen werden gesondert verrechnet.`, { size: 7, lh: 9, color: K.mut });
   else ctx.para('Mit Ihrer Unterschrift wird das Angebot zum verbindlichen Auftrag.');
@@ -234,8 +240,8 @@ async function briefGutschrift(D, g, gu) {
     `${gu.art === 'storno' ? 'Stornogutschrift' : 'Gutschrift'} zu Rechnung ${re.nummer} vom ${fmtD(re.datum)}`,
     `${gu.art === 'storno' ? `hiermit storniere ich die Rechnung ${re.nummer} vom ${fmtD(re.datum)} vollständig.` : `zur Rechnung ${re.nummer} vom ${fmtD(re.datum)} schreibe ich Ihnen folgenden Betrag gut.`}${gu.grund ? ' Grund: ' + gu.grund + '.' : ''}`);
   briefTabelle(ctx, gu.pos.map(p => ({ text: p.text, detail: '', menge: 1, einheit: 'pausch.', preis: p.betrag, betrag: p.betrag })));
-  const ku = kuZeile(S, 'Gutschriftbetrag');
-  briefSummen(ctx, [{ label: 'Summe Positionen', wert: brEUR(gu.total) }, ...(ku ? [{ label: ku }] : []), { label: 'Gutschriftbetrag brutto', wert: brEUR(gu.total), bold: true, linie: true, grau: true }]);
+  const gst = steuerZeilen(S, 'Gutschriftbetrag', g.datum || re.datum, gu.total).filter(z => !/^Gesamtbetrag netto$/.test(z.label) || ustSatz(S, g.datum || re.datum));
+  briefSummen(ctx, [{ label: 'Summe Positionen', wert: brEUR(gu.total) }, ...gst, { label: 'Gutschriftbetrag brutto', wert: brEUR(gu.total), bold: true, linie: true, grau: true }]);
   const vorher = (g.gutschriften || []).filter(x => x.id !== gu.id && x.datum <= gu.datum).reduce((s, x) => s + x.total, 0);
   const neu = rd.total - vorher - gu.total, bez = g.zahlungen.filter(z => z.datum <= gu.datum).reduce((s, z) => s + z.betrag, 0), saldo = neu - bez;
   ctx.y += 20; ctx.ensure(110); ctx.t(`Abrechnung zur Rechnung ${re.nummer}`, BR.TX, ctx.y, { bold: true }); ctx.y += 16;

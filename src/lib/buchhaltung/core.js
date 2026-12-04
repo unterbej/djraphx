@@ -52,8 +52,8 @@ const ARTEN = [
 const naechsteKundenNr = D => Math.max(20000, ...D.kunden.map(k => parseInt(k.nr, 10) || 0)) + 1;
 const artenListe = () => ARTEN.concat((typeof D !== 'undefined' && D && D.settings && D.settings.arten) || []);
 const artLabel = id => (artenListe().find(a => a.id === id) || { label: 'Veranstaltung' }).label;
-const KANAELE = ['WhatsApp', 'Instagram', 'Facebook', 'TikTok', 'Webseite', 'Telefon', 'E-Mail', 'Empfehlung', 'Sonstiges'];
-const KATEGORIEN = ['Showtechnik / Technikmiete', 'Fahrtkosten / Kfz', 'Musik & Lizenzen', 'Equipment & Zubehör', 'Software & Abos', 'Werbung & Marketing', 'Telefon & Internet', 'Versicherung', 'Gebühren & Beiträge', 'Sonstiges'];
+const KANAELE = ['WhatsApp', 'Instagram', 'Facebook', 'TikTok', 'Webseite', 'Telefon', 'E-Mail', 'Empfehlung', 'Messe', 'Sonstiges'];
+const KATEGORIEN = ['Showtechnik / Technikmiete', 'Fahrtkosten / Kfz', 'Musik & Lizenzen', 'Equipment & Zubehör', 'Software & Abos', 'Werbung & Marketing', 'Telefon & Internet', 'Versicherung', 'Gebühren & Beiträge', 'SVS-Beiträge', 'Sonstiges'];
 const ANL_KAT = ['DJ-Controller / Mixer', 'Lautsprecher / PA', 'Licht', 'Mikrofon', 'Computer / Laptop', 'Kabel & Zubehör', 'Case / Transport', 'Sonstiges'];
 const _eig = k => (typeof D !== 'undefined' && D && D.settings && D.settings[k]) || [];
 const katAusgaben = () => [...KATEGORIEN.slice(0, -1), ..._eig('katAusgaben'), KATEGORIEN[KATEGORIEN.length - 1]];
@@ -179,6 +179,9 @@ function angebotGeaendert(g, S) {
   const l = angebotLive(g, S);
   return l.summe !== g.angebot.summe || JSON.stringify(l.pos.map(p => [p.text, p.detail, p.betrag])) !== JSON.stringify(g.angebot.pos.map(p => [p.text, p.detail, p.betrag]));
 }
+// Umsatzsteuer: ab dem eingestellten Datum regelbesteuert (Preise in der App bleiben Bruttopreise = was der Kunde zahlt)
+const ustSatz = (S, datum) => (S.ust && S.ust.ab && (datum || todayISO()) >= S.ust.ab ? (+S.ust.satz || 20) : 0);
+const ustTeil = (brutto, satz) => (satz ? brutto - Math.round(brutto * 100 / (100 + satz)) : 0);
 const beauftragt = g => !!(g.angebot && (g.angebot.status === 'unterschrieben' || g.angebot.status === 'direkt'));
 const direkt = g => !!(g.angebot && g.angebot.status === 'direkt');
 const verlStunden = min => (+min > 0 ? Math.ceil(+min / 60) : 0);
@@ -707,7 +710,7 @@ export {
   gwgGrenze, hoechsteNummer, istRaten, jahrWerte, kassaBuchungen, kassaStand, katAnlagen, katAusgaben, katOpts,
   lieferantFinden, lieferantenListe, mahnStufen, monatWerte, naechsteAktion, naechsteKundenNr, newGig,
   nextNummer, nowTS, nrText, nummernAufraeumen, pad, parseAmount, parseISO, ratenPlan, rechnungDaten,
-  restbuchwertBei, restwertEnde, rkGrenzen, stundenAusZeit, syncRaten, tarifId, toISO, todayISO, uid, vereinbart,
+  restbuchwertBei, restwertEnde, rkGrenzen, ustSatz, ustTeil, stundenAusZeit, syncRaten, tarifId, toISO, todayISO, uid, vereinbart,
   verlStunden, wirdFrei,
   ABSAGE_GRUENDE, KAL_TYPEN, diffDays, gigImKalender, kalEintraege, kalStatus, konflikte, terminTage, terminTitel,
   vormerkungAktiv,

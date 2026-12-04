@@ -719,3 +719,28 @@ body:has(.bh){font-size:15px}
 .bh .ksumme .neg{color:#ff5d73}.ksumme .pos{color:#22c55e}
 .bh .row.mt{margin-top:10px;flex-wrap:wrap}
 @media(max-width:560px){.bh #sec-mahnung .tbl{table-layout:fixed;width:100%}.bh #sec-mahnung .tbl td{overflow-wrap:anywhere}.bh #sec-mahnung .tbl .btn{white-space:normal;text-align:center;max-width:100%}.bh #sec-mahnung .tbl td{padding-left:4px;padding-right:4px}}
+
+/* Steuer & SVS */
+.bh tr.sub td{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--d,#9aa0c4);padding-top:14px}
+.bh tr.sum td{border-top:1px solid #ffffff26}
+.bh .kzmap{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:0 12px;margin-top:8px}
+.bh .kubar{position:relative;height:16px;border-radius:99px;background:#ffffff12;margin:14px 0 8px;display:flex;overflow:visible}
+.bh .kubar i{display:block;height:100%}.bh .kubar i.ist{background:linear-gradient(90deg,#0ea5ff,#7c3aff);border-radius:99px 0 0 99px}.bh .kubar i.geb{background:#7c3aff55}
+.bh .kubar b{position:absolute;top:-5px;bottom:-5px;width:2px;background:#ffb020}.bh .kubar b.m2{background:#ff5d73;margin-left:-2px}
+.bh .kuleg{display:flex;flex-wrap:wrap;gap:6px 16px;color:var(--d,#9aa0c4)}.bh .kuleg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px;vertical-align:-1px}
+.bh .kuleg i.ist{background:#0ea5ff}.bh .kuleg i.geb{background:#7c3aff55}
+.bh .liqd{list-style:none;margin:6px 0 0;padding:0;font-size:13px}.bh .liqd li{display:flex;justify-content:space-between;gap:10px;padding:3px 0;border-bottom:1px dashed #ffffff14}
+.bh .liqd li span{overflow-wrap:anywhere}.bh .pos{color:#22c55e}.bh .neg{color:#ff5d73}
+.bh .lrow.done{opacity:.55}
+/* Kennzahlen */
+.bh .mbars{display:grid;grid-template-columns:repeat(12,1fr);gap:6px;height:140px;align-items:end;margin:14px 0}
+.bh .mb{display:flex;flex-direction:column;justify-content:flex-end;height:100%;text-align:center}.bh .mb i{display:block;background:#ffffff26;border-radius:6px 6px 2px 2px;min-height:2px}
+.bh .mb.top i{background:linear-gradient(180deg,#0ea5ff,#7c3aff)}.bh .mb span{font-size:11px;color:var(--d,#9aa0c4);margin-top:4px}
+.bh .ziel{margin:12px 0}.bh .ziel .zk{display:flex;justify-content:space-between;gap:10px}.bh .ziel .bar{height:10px;border-radius:99px;background:#ffffff12;margin:6px 0;overflow:hidden}
+.bh .ziel .bar i{display:block;height:100%;background:linear-gradient(90deg,#0ea5ff,#7c3aff)}
+.bh .fixrow{align-items:end}
+/* Ablage & Suche */
+.bh .nfrow{border-top:1px solid #ffffff12;padding-top:8px;margin-top:8px}
+.bh #suchFeld{width:100%;font-size:17px;padding:12px 14px;border-radius:12px;background:#ffffff0d;border:1px solid #ffffff26;color:inherit}
+.bh .sucherg{margin-top:12px;max-height:60vh;overflow:auto}.bh .sucherg .lrow{width:100%;text-align:left}
+@media(max-width:560px){.bh .suchbtn{padding-left:9px;padding-right:9px}.bh .mbars{gap:3px}.bh .mb span{font-size:9px}}

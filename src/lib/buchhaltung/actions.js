@@ -31,6 +31,9 @@ import './heute.js';
 import './sparen.js';
 import './nachbereitung.js';
 import './buero.js';
+import './steuer.js';
+import './kennzahlen.js';
+import './ablage.js';
 
 // ===== AKTIONEN =====
 ACT.mclose = () => closeModal();
@@ -70,7 +73,7 @@ async function mitLaden(btn, fn) { const t = btn && btn.innerHTML; if (btn) { bt
 ACT.angebotNeu = () => { const g = CX.g; g.angebot = { nummer: nextNummer(D, 'AN'), datum: todayISO(), version: 1, status: 'entwurf', gesendet: [] }; log(g, `Angebot ${g.angebot.nummer} erstellt`); save(); renderGig(true); setTimeout(() => scrollSec('angebot'), 50); };
 ACT.angebotPdf = el => mitLaden(el, async () => { const g = CX.g; vorschau('Angebot ' + g.angebot.nummer, await briefAngebot(D, g), `${g.angebot.nummer}.pdf`); });
 ACT.angebotVersion = () => { const g = CX.g, a = g.angebot; a.status = 'entwurf'; a.version = (a.version || 1) + 1; a.datum = todayISO(); delete a.pos; log(g, `Neue Angebotsversion ${a.version} begonnen`); save(); renderGig(true); };
-function angebotSnap(g) { const l = angebotLive(g, D.settings); return { pos: l.pos, summe: l.summe, tarif: l.tarif, storno: stornoLive(g, D.settings), foto: { status: (g.foto && g.foto.status) || 'offen', notiz: (g.foto && g.foto.notiz) || '' }, datum: g.angebot.status === 'entwurf' ? (g.angebot.datumManuell && g.angebot.datum ? g.angebot.datum : todayISO()) : g.angebot.datum }; }
+function angebotSnap(g) { const l = angebotLive(g, D.settings), nf = D.settings.notfall; return { ausfall: (nf && nf.imAngebot && nf.klausel) || '', pos: l.pos, summe: l.summe, tarif: l.tarif, storno: stornoLive(g, D.settings), foto: { status: (g.foto && g.foto.status) || 'offen', notiz: (g.foto && g.foto.notiz) || '' }, datum: g.angebot.status === 'entwurf' ? (g.angebot.datumManuell && g.angebot.datum ? g.angebot.datum : todayISO()) : g.angebot.datum }; }
 ACT.angebotSenden = el => mitLaden(el, async () => {
   const g = CX.g, a = g.angebot, S = D.settings, k = kundeVon(D, g);
   const snap = a.status === 'entwurf' ? angebotSnap(g) : 'storno' in a ? {} : { storno: stornoLive(g, S), foto: { status: (g.foto && g.foto.status) || 'offen', notiz: (g.foto && g.foto.notiz) || '' } };
