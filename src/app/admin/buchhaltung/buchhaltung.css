@@ -690,3 +690,16 @@ body:has(.bh){font-size:15px}
 .bh .qrwrap svg{border-radius:10px;flex:none;width:180px;height:180px}
 .bh .qrwrap > div{flex:1;min-width:180px}
 @media (max-width:820px){.bh .hgrid{grid-template-columns:1fr}.bh .heute .btn.big{width:100%}.bh .hk .btn{padding:6px 10px}}
+
+/* ===== Sparen ===== */
+.bh .szlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+.bh .sz{padding:14px;border-radius:14px;background:var(--bg2);border:1px solid #ffffff12}
+.bh .sz.ok{border-color:#22c55e55}
+.bh .sz .ch{margin:0 0 6px}
+.bh .sz .ch b{font-size:16px}
+.bh .szzahl{display:flex;align-items:baseline;gap:8px}
+.bh .szzahl b{font-size:24px}
+.bh .szzahl span:last-child{margin-left:auto;color:var(--dim)}
+.bh .sz.ok .bar i{background:var(--green)}
+.bh .wz{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid #ffffff0d;flex-wrap:wrap}
+.bh .wz .tx{flex:1;min-width:200px;display:flex;flex-direction:column;gap:2px}

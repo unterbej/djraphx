@@ -28,6 +28,7 @@ import './kalender.js';
 import './technik.js';
 import './ablauf.js';
 import './heute.js';
+import './sparen.js';
 
 // ===== AKTIONEN =====
 ACT.mclose = () => closeModal();
