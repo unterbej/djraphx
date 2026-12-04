@@ -33,6 +33,11 @@ export function ensureBuchhaltungTables(): Promise<void> {
         data BLOB NOT NULL,
         erstellt TEXT DEFAULT (datetime('now'))
       )`);
+      await db.execute(`CREATE TABLE IF NOT EXISTS buchhaltung_kalender (
+        id INTEGER PRIMARY KEY CHECK (id = 1),
+        token TEXT NOT NULL,
+        erstellt TEXT DEFAULT (datetime('now'))
+      )`);
     })().catch(e => { tabellen = null; throw e; });
   }
   return tabellen;

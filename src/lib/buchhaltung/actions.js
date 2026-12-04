@@ -23,11 +23,12 @@ import {
 } from './ui.js';
 import { privatBelegSpeichern } from './privat.js';
 import { kassaCsv, pdfKassabuch } from './kassa.js';
+import './kalender.js';
 
 // ===== AKTIONEN =====
 ACT.mclose = () => closeModal();
 ACT.neueAnfrage = el => {
-  const kid = el.dataset.k || neuerKunde().id; const g = newGig(kid); g.verlauf = [{ ts: nowTS(), text: 'Anfrage angelegt' }];
+  const kid = el.dataset.k || neuerKunde().id; const g = newGig(kid); g.datumOffen = true; g.verlauf = [{ ts: nowTS(), text: 'Anfrage angelegt' }];
   D.gigs.push(g); save(); while ($('#modalRoot').children.length) closeModal(); go('gig-' + g.id);
 };
 ACT.gigFilter = el => { UI.gigFilter = el.dataset.f; render(); };
@@ -47,7 +48,7 @@ Object.assign(INP, {
 // Gig-Formular
 ACT.extraAdd = () => { CX.g.extra.push({ text: '', menge: 1, einheit: 'Stk.', preis: 0 }); save(); renderGig(true); };
 ACT.extraDel = el => { CX.g.extra.splice(+el.dataset.i, 1); save(); renderGig(true); };
-ACT.gigAbsagen = async () => { const g = CX.g; if (!g.abgesagt && !(await frage('Gig absagen?', 'Der Gig bleibt gespeichert, zählt aber nicht mehr in Auswertungen und Erinnerungen.', 'Absagen', { danger: true }))) return; g.abgesagt = !g.abgesagt; log(g, g.abgesagt ? 'Gig abgesagt' : 'Absage zurückgenommen'); save(); renderGig(true); };
+// ACT.gigAbsagen: siehe kalender.js (Absagegrund, Weitervermittlung)
 ACT.gigDel = async () => { const g = CX.g; if (!(await frage('Anfrage löschen?', 'Die Anfrage wird endgültig entfernt.', 'Löschen', { danger: true }))) return; D.gigs = D.gigs.filter(x => x !== g); const k = CX.k; if (k && !k.name && !D.gigs.some(x => x.kundeId === k.id)) D.kunden = D.kunden.filter(x => x !== k); save(); go('gigs'); };
 
 // PDF-Vorschau

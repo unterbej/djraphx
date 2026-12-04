@@ -15,8 +15,12 @@ Buchungsjournal, E/A-Rechnung und Jahresabschluss – als Teil der Website, nur 
 | `src/app/api/admin/buchhaltung/daten` | Datenstand (JSON) mit Version – schützt vor Überschreiben zwischen Mac und iPhone |
 | `src/app/api/admin/buchhaltung/datei` | PDFs speichern, laden, verschieben (max. 4 MB pro Datei) |
 | `src/app/api/admin/buchhaltung/dateien` | Liste aller PDFs (für „Sicherung speichern“) |
+| `src/lib/buchhaltung/kalender.js` | Terminkalender (Jahr/Monat/Woche/Tag), Sperrtage & Urlaub, Vormerkungen, Absage & Weitervermittlung, „Anfrage einfügen“ |
+| `src/lib/buchhaltung/erkennen.js` | erkennt Name, Kontakt, Datum, Uhrzeit, Location und Art aus E-Mail-/WhatsApp-Text (nur im Browser) |
+| `src/app/api/admin/buchhaltung/kalender` | geheimen Abo-Link für den Apple-Kalender erzeugen/beenden |
+| `src/app/api/kalender?t=…` | Kalender-Abo (iCalendar): nur bestätigte Gigs, nur mit gültigem Link |
 
-Tabellen (werden automatisch angelegt): `buchhaltung_daten`, `buchhaltung_sicherungen`
+Tabellen (werden automatisch angelegt): `buchhaltung_daten`, `buchhaltung_kalender` (Abo-Link), `buchhaltung_sicherungen`
 (Stand vor der ersten Änderung jedes Tages, 120 Tage), `buchhaltung_dateien` (PDFs als BLOB).
 
 ## Wichtig

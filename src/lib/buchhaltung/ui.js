@@ -7,7 +7,7 @@ import {
   gigPhase, gigWerte, gutschriftSumme, gwgGrenze, istRaten, jahrWerte, kassaStand, katAnlagen, katAusgaben,
   katOpts, lieferantFinden, lieferantenListe, mahnStufen, monatWerte, naechsteAktion, naechsteKundenNr,
   nextNummer, nowTS, pad, parseAmount, parseISO, ratenPlan, rechnungDaten, restbuchwertBei, restwertEnde,
-  rkGrenzen, stundenAusZeit, syncRaten, tarifId, toISO, todayISO, uid, vereinbart, verlStunden
+  rkGrenzen, stundenAusZeit, syncRaten, tarifId, toISO, todayISO, uid, vereinbart, verlStunden, konflikte
 } from './core.js';
 import { Store, sha256 } from './store.js';
 import { empfaenger, kundeVon, pdfAnzeigen, pdfTextZeilen } from './docs.js';
@@ -18,6 +18,8 @@ import { abschlussMonate, monatsBuchungen } from './monat.js';
 let CX = {}, saveT = null, belegQueue = [];
 // Aktions-Register (Klick → ACT[name], Eingabe → INP[name]); befüllt in actions.js, privat.js, kassa.js
 const ACT = {}, INP = {};
+// Erweiterungen aus anderen Modulen (z. B. kalender.js), damit ui.js sie nicht selbst importieren muss
+const EXT = {};
 const UI = { gigFilter: 'kommend', gigSuche: '', jahr: new Date().getFullYear(), monat: new Date().getMonth() + 1, ausFilter: 'alle', ausJahr: String(new Date().getFullYear()), ausMonat: 'alle' };
 
 function setSave(s, m) { const e = $('#saveState'); if (!e) return; e.className = 'save ' + s; e.textContent = s === 'ok' ? 'Gespeichert' : s === 'err' ? 'Nicht gespeichert!' : 'Speichert …'; e.title = m || 'Gespeichert in der Website-Datenbank'; }
@@ -55,6 +57,7 @@ const gigById = id => D.gigs.find(g => g.id === id);
 const gigTitel = g => `${artLabel(g.art)} · ${kundeVon(D, g).name || 'Neue Anfrage'}`;
 const chip = (t, ton) => `<span class="chip ${ton || ''}">${esc(t)}</span>`;
 const dateTile = (s, big) => { if (!s) return ''; const d = parseISO(s); return `<div class="dtile${big ? ' big' : ''}"><b>${d.getDate()}</b><span>${MON_K[d.getMonth()]} ${String(d.getFullYear()).slice(2)}</span></div>`; };
+const offenTile = () => '<div class="dtile offen"><b>?</b><span>Datum</span></div>';
 const money = c => `<span class="num">${eur(c)}</span>`;
 const icon = n => ({
   home: '<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
@@ -66,7 +69,7 @@ const icon = n => ({
   user: '<circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/>',
   box: '<path d="M3 7l9-4 9 4-9 4zM3 7v10l9 4 9-4V7M12 11v10"/>',
   gear: '<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/>',
-  plus: '<path d="M12 5v14M5 12h14"/>', edit: '<path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/>', down: '<path d="M12 4v11M7 10l5 5 5-5M5 20h14"/>', cash: '<rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 9v.01M18 15v.01"/>', wallet: '<path d="M3 7h15a3 3 0 0 1 3 3v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M3 7l12-4v4M16 14h2"/>', back: '<path d="M15 5l-7 7 7 7"/>', x: '<path d="M6 6l12 12M18 6L6 18"/>'
+  plus: '<path d="M12 5v14M5 12h14"/>', edit: '<path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/>', down: '<path d="M12 4v11M7 10l5 5 5-5M5 20h14"/>', cash: '<rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 9v.01M18 15v.01"/>', wallet: '<path d="M3 7h15a3 3 0 0 1 3 3v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M3 7l12-4v4M16 14h2"/>', back: '<path d="M15 5l-7 7 7 7"/>', cal: '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>', x: '<path d="M6 6l12 12M18 6L6 18"/>'
 }[n] || '');
 const ico = n => `<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${icon(n)}</svg>`;
 
@@ -118,7 +121,13 @@ const HOOKS = {
     if (p === 'g.stunden') g.stundenManuell = true;
     if (e.type === 'change' && ['g.art', 'g.tarifOverride', 'g.show.aktiv', 'g.show.status', 'g.reAbweichend'].includes(p)) return renderGig(true);
     if (p === 'g.titel' || p === 'g.datum' || p === 'g.art') { const tv = $('#titelVorschau'); if (tv) tv.textContent = '„… für das Auflegen bei ' + anlassText(g) + ' am ' + fmtD(g.datum) + '“'; }
-    if (p.startsWith('g.datum') && /^\d{4}-\d{2}-\d{2}$/.test(g.datum)) $('#gigHead') && ($('#gigHead').outerHTML = gigHead(g));
+    if (p === 'g.datum' && /^\d{4}-\d{2}-\d{2}$/.test(v)) {
+      if (g.datumOffen) { g.datumOffen = false; const c = $('#f_g_datumOffen'); if (c) c.checked = false; }
+      // Überschneidungen prüfen, sobald das Datum fertig eingegeben ist (Block liegt außerhalb des Datumsfelds, Fokus bleibt)
+      clearTimeout(HOOKS._dt); HOOKS._dt = setTimeout(() => { if (CX.g !== g) return; if (EXT.renderTerminBlock) EXT.renderTerminBlock(); const k = konflikte(D, g.datum, g).filter(x => x.schwer); if (k.length) toast('Achtung: ' + k[0].text, 'err'); }, 700);
+    }
+    if (p === 'g.datumOffen' && EXT.renderTerminBlock) EXT.renderTerminBlock();
+    if (p.startsWith('g.datum') && (g.datumOffen || /^\d{4}-\d{2}-\d{2}$/.test(g.datum))) $('#gigHead') && ($('#gigHead').outerHTML = gigHead(g));
     renderGigLive();
   },
   k(p) { if (location.hash.startsWith('#gig-')) { renderGigLive(); const h = $('#gigHead'); if (h) h.outerHTML = gigHead(CX.g); } },
@@ -156,10 +165,11 @@ function render() {
   if (UI.entsperrt && h !== 'gig-' + UI.entsperrt) UI.entsperrt = null;
   const act = { gig: 'gigs', kunde: 'kunden' }[base] || base;
   $$('[data-nav]').forEach(a => a.classList.toggle('on', a.dataset.nav === act || (act === 'mehr' && a.dataset.nav === 'mehr')));
-  $$('.bnav [data-nav]').forEach(a => a.classList.toggle('on', a.dataset.nav === act || (['kunden', 'anlagen', 'einstellungen', 'privat', 'kassa'].includes(act) && a.dataset.nav === 'mehr')));
+  $$('.bnav [data-nav]').forEach(a => a.classList.toggle('on', a.dataset.nav === act || (['kunden', 'anlagen', 'einstellungen', 'privat', 'kassa', 'auswertung'].includes(act) && a.dataset.nav === 'mehr')));
   const m = $('#main'); CX = { s: D.settings, a: CX.a, an: CX.an, z: CX.z, kd: CX.kd };
   if (base === 'gig') { const g = gigById(h.slice(4)); if (!g) return go('gigs'); if (!D.kunden.some(k => k.id === g.kundeId)) { g.kundeId = neuerKunde().id; save(); } CX.g = g; CX.k = kundeVon(D, g); m.innerHTML = viewGig(g); afterGig(g); }
   else { m.innerHTML = (VIEWS[base] || VIEWS.start)(); if (AFTER[base]) AFTER[base](); }
+  if (EXT.nachRender) EXT.nachRender(base);
   window.scrollTo(0, 0); renderBanner();
 }
 
@@ -174,12 +184,12 @@ VIEWS.start = () => {
   return `
   <section class="hero">
     <div><p class="eyebrow">${fmtWD(h)}, ${fmtDL(h)}</p><h1>Als Nächstes</h1></div>
-    <div class="row"><button class="btn ghost" data-act="belegUpload">${ico('beleg')} Beleg hochladen</button><button class="btn ghost" data-act="nurRechnungNeu">+ Nur Rechnung</button><button class="btn grad" data-act="neueAnfrage">${ico('plus')} Neue Anfrage</button></div>
+    <div class="row"><button class="btn ghost" data-act="belegUpload">${ico('beleg')} Beleg hochladen</button><button class="btn ghost" data-act="nurRechnungNeu">+ Nur Rechnung</button><button class="btn ghost" data-act="anfrageEinfuegen">Anfrage einfügen</button><button class="btn grad" data-act="neueAnfrage">${ico('plus')} Neue Anfrage</button></div>
   </section>
   ${(() => { const rk = rkGrenzen(D, J.y); return rk.pflicht ? `<a class="todoRow warn" href="#kassa"><div class="tx"><b>Registrierkassenpflicht prüfen</b><span>${J.y}: Umsatz ${eur(rk.umsatz)} und Barumsätze ${eur(rk.bar)} – beide Grenzen überschritten</span></div><span class="act">Ansehen →</span></a>` : ''; })()}
   ${faelligeRaten(D, toISO(new Date(Date.now() + 3 * 864e5))).map(({ a, rp }) => `<a class="todoRow ${rp.naechste.faellig < h ? 'warn' : ''}" href="#belege" data-act="belegEdit" data-id="${a.id}">${dateTile(rp.naechste.faellig)}<div class="tx"><b>Rate ${rp.naechste.nr}/${rp.n} ${rp.naechste.faellig < h ? 'überfällig' : 'fällig'}: ${esc(a.lieferant || 'Ratenkauf')}</b><span>${esc([a.beschreibung, eur(rp.naechste.offen), 'Rest ' + eur(rp.rest)].filter(Boolean).join(' · '))}</span></div><span class="act">Rate erfassen →</span></a>`).join('')}
   <section class="todo">${aktionen.length ? aktionen.map(({ g, a }) => `
-    <a class="todoRow ${a.ton}" href="#gig-${g.id}" data-sec="${a.ziel}">${dateTile(g.datum)}<div class="tx"><b>${esc(gigTitel(g))}</b><span>${esc(g.location.name || g.location.adresse || 'Ort offen')}</span></div><span class="act">${esc(a.label)} →</span></a>`).join('') : `<div class="empty card"><b>Alles erledigt.</b><span>Neue Anfragen aus WhatsApp, Social Media oder der Webseite legst du mit „Neue Anfrage“ an.</span></div>`}</section>
+    <a class="todoRow ${a.ton}" href="#gig-${g.id}" data-sec="${a.ziel}">${dateTile(g.datum)}<div class="tx"><b>${esc(gigTitel(g))}</b><span>${esc(g.location.name || g.location.adresse || 'Ort offen')}</span></div><span class="act">${esc(a.label)} →</span></a>`).join('') : `<div class="empty card"><b>Alles erledigt.</b><span>Neue Anfragen aus WhatsApp, Social Media oder der Webseite legst du mit „Anfrage einfügen“ oder „Neue Anfrage“ an.</span></div>`}</section>
   <section class="grid kpis">
     ${kpi('Geldeingänge ' + MONATE[M.m - 1], M.sE, 'mon-ein')}${kpi('Bezahlte Ausgaben', M.sA, 'mon-aus')}${kpi('Differenz', M.diff, 'mon-ein', M.diff < 0 ? 'neg' : 'pos')}
     ${kpi('Offene Kundenforderungen', M.ford, 'mon-ford', M.ford ? 'warn' : '')}${kpi('Offene Lieferantenrechnungen', M.liefOffen, 'mon-lief', M.liefOffen ? 'warn' : '')}
@@ -209,22 +219,25 @@ VIEWS.gigs = () => {
     return true;
   });
   list.sort((a, b) => f === 'vergangen' || f === 'alle' ? b.datum.localeCompare(a.datum) : a.datum.localeCompare(b.datum));
-  return `<section class="hero"><h1>Gigs</h1><div class="row"><button class="btn ghost" data-act="nurRechnungNeu">+ Nur Rechnung</button><button class="btn grad" data-act="neueAnfrage">${ico('plus')} Neue Anfrage</button></div></section>
-  <div class="filters"><div class="seg">${[['kommend', 'Kommend'], ['offen', 'Offene Beträge'], ['vergangen', 'Vergangen'], ['alle', 'Alle'], ['abgesagt', 'Abgesagt']].map(([k, l]) => `<button class="${f === k ? 'on' : ''}" data-act="gigFilter" data-f="${k}">${l}</button>`).join('')}</div>
+  return `<section class="hero"><h1>Gigs</h1><div class="row"><button class="btn ghost" data-act="nurRechnungNeu">+ Nur Rechnung</button><button class="btn ghost" data-act="anfrageEinfuegen">Anfrage einfügen</button><button class="btn grad" data-act="neueAnfrage">${ico('plus')} Neue Anfrage</button></div></section>
+  <div class="filters"><div class="seg">${[['kommend', 'Kommend'], ['offen', 'Offene Beträge'], ['vergangen', 'Vergangen'], ['alle', 'Alle'], ['abgesagt', 'Abgesagt / weitervermittelt']].map(([k, l]) => `<button class="${f === k ? 'on' : ''}" data-act="gigFilter" data-f="${k}">${l}</button>`).join('')}</div>
   <input class="search" type="search" placeholder="Suchen: Kunde, Ort, Datum" value="${esc(UI.gigSuche)}" data-act-input="gigSuche"></div>
+  ${f === 'abgesagt' && EXT.absageStatistik ? EXT.absageStatistik() : ''}
   <div class="list">${list.length ? list.map(gigRow).join('') : '<div class="empty card"><b>Keine Gigs in dieser Ansicht.</b></div>'}</div>`;
 };
 function gigRow(g) {
   const p = gigPhase(g, D), a = naechsteAktion(g, D), w = gigWerte(g, D);
-  return `<a class="lrow" href="#gig-${g.id}">${dateTile(g.datum)}<div class="tx"><b>${esc(gigTitel(g))}</b><span>${esc([g.location.name, g.beginn && g.ende ? g.beginn + '–' + g.ende : ''].filter(Boolean).join(' · ') || '–')}</span></div>
-  <div class="st">${chip(p.label, p.ton)}${a && a.label !== 'Erledigt' ? `<small class="${a.ton}">${esc(a.label)}</small>` : ''}</div><div class="am">${g.angebot ? money(w.verrechnet) : '<span class="mut">–</span>'}${w.offen > 0 && beauftragt(g) ? `<small class="warn">${eur(w.offen)} offen</small>` : ''}</div></a>`;
+  const ab = g.abgesagt && EXT.absageKurz ? EXT.absageKurz(g) : '';
+  return `<a class="lrow" href="#gig-${g.id}">${g.datumOffen ? offenTile() : dateTile(g.datum)}<div class="tx"><b>${esc(gigTitel(g))}</b><span>${esc([g.location.name, g.beginn && g.ende ? g.beginn + '–' + g.ende : ''].filter(Boolean).join(' · ') || '–')}</span></div>
+  <div class="st">${chip(p.label, p.ton)}${a && a.label !== 'Erledigt' ? `<small class="${a.ton}">${esc(a.label)}</small>` : ''}${ab ? `<small class="mut">${esc(ab)}</small>` : ''}</div><div class="am">${g.angebot ? money(w.verrechnet) : '<span class="mut">–</span>'}${w.offen > 0 && beauftragt(g) ? `<small class="warn">${eur(w.offen)} offen</small>` : ''}</div></a>`;
 }
 
 // --- Auftragsansicht ---
 function gigHead(g) {
   const p = gigPhase(g, D), a = naechsteAktion(g, D);
+  const ueber = !g.abgesagt && !g.datumOffen ? konflikte(D, g.datum, g).filter(e => e.schwer) : [];
   return `<section class="ghead" id="gigHead"><a class="back" href="#gigs">${ico('back')} Gigs</a>
-  <div class="gh">${dateTile(g.datum, true)}<div><p class="eyebrow">${fmtWD(g.datum)}, ${fmtDL(g.datum)}${g.beginn ? ' · ' + g.beginn + '–' + g.ende + ' Uhr' : ''}</p><h1>${esc(gigTitel(g))}</h1><div class="row">${chip(p.label, p.ton)}${g.angebot && g.angebot.nummer ? chip(g.angebot.nummer, '') : ''}${g.rechnung && g.rechnung.nummer ? chip(g.rechnung.nummer, '') : ''}</div></div></div>
+  <div class="gh">${g.datumOffen ? offenTile() : dateTile(g.datum, true)}<div><p class="eyebrow">${g.datumOffen ? 'Datum noch offen' : `${fmtWD(g.datum)}, ${fmtDL(g.datum)}`}${g.beginn ? ' · ' + g.beginn + '–' + g.ende + ' Uhr' : ''}</p><h1>${esc(gigTitel(g))}</h1><div class="row">${chip(p.label, p.ton)}${ueber.length ? `<button class="chip red" data-act="scrollSec" data-sec="termin" title="${esc(ueber.map(e => e.text).join(' · '))}">Terminüberschneidung</button>` : ''}${g.angebot && g.angebot.nummer ? chip(g.angebot.nummer, '') : ''}${g.rechnung && g.rechnung.nummer ? chip(g.rechnung.nummer, '') : ''}</div></div></div>
   ${a ? `<button class="btn ${a.ton === 'ok' ? 'ghost' : 'grad'} nextbtn" data-act="scrollSec" data-sec="${a.ziel}">${esc(a.label)} →</button>` : ''}</section>`;
 }
 function viewGig(g) {
@@ -251,6 +264,7 @@ function gigForm(g) {
   const sh = g.show;
   return `<section class="card" id="sec-eckdaten">
     <div class="ch"><h2>Eckdaten</h2>${locked ? `<span class="chip green">${gesperrt} – Leistungen gesperrt</span><button class="btn ghost sm" data-act="gigEntsperren">${ico('edit')} Trotzdem bearbeiten</button>` : gesperrt ? `<span class="chip amber">Nachträgliche Bearbeitung</span><button class="btn ghost sm" data-act="gigSperren">Fertig – wieder sperren</button>` : ''}</div>
+    ${EXT.absageInfo ? EXT.absageInfo(g) : ''}
     <h3>Kunde</h3>
     <div class="f2">${fld('Kunde auswählen', 'g.kundeId', { type: 'select', opts: kOpts })}${fld('Name', 'k.name', { ph: 'z. B. Anna & Markus Huber' })}</div>
     <div class="f3">${fld('Anrede auf Dokumenten', 'k.anrede', { type: 'select', opts: ANREDEN })}${fld('Kundennummer', 'k.nr', { cls: 'sm' })}${fld('Land', 'k.land', { ph: 'Österreich' })}</div>
@@ -263,6 +277,7 @@ function gigForm(g) {
     <div class="f2">${fld('Anfragekanal', 'g.kanal', { type: 'select', opts: KANAELE.map(k => [k, k]) })}${fld('Veranstaltungsart', 'g.art', { type: 'select', opts: [...artenListe().map(a => [a.id, a.label]), ...(locked ? [] : [['__neu', '+ Eigene Veranstaltungsart …']])], ...L })}</div>
     ${fld('Bezeichnung auf Angebot & Rechnung (optional)', 'g.titel', { ph: 'z. B. Disco-Hits & Schlager Party', hint: `<span id="titelVorschau">${esc('„… für das Auflegen bei ' + anlassText(g) + ' am ' + fmtD(g.datum) + '“')}</span>` })}
     <div class="f3e">${fld('Datum', 'g.datum', { type: 'date', ...L })}${fld('Beginn', 'g.beginn', { type: 'time', ...L })}${fld('Ende', 'g.ende', { type: 'time', ...L })}</div>
+    <div id="sec-termin">${EXT.terminBlock ? EXT.terminBlock(g) : ''}</div>
     <div class="f2">${fld('Gebuchte DJ-Stunden', 'g.stunden', { t: 'num', ...L, hint: 'aus der Spielzeit berechnet, änderbar' })}${fld('Tarif', 'g.tarifOverride', { type: 'select', opts: [['', 'Automatisch nach Art'], ['premium', D.settings.tarife.premium.label], ['standard', D.settings.tarife.standard.label]], ...L, hint: `${esc(t.label)}: ${eur(C(t.std))}/Std. · Vorbereitung ${eur(C(t.vor))} · Verlängerung ${eur(C(t.verl))}` })}</div>
     <div class="f2">${fld('Location', 'g.location.name', { ph: 'z. B. Schloss Velden' })}${fld('Adresse', 'g.location.adresse')}</div>
     <h3>Leistungen</h3>
@@ -277,7 +292,7 @@ function gigForm(g) {
     ${locked ? '' : '<button class="btn ghost sm" data-act="extraAdd">+ Position</button>'}
     <h3>Gesprächsnotizen</h3>
     ${fld('', 'g.notizen', { type: 'area', rows: 5, ph: 'Wünsche, Ablauf, Musikstil, Ansprechpartner vor Ort …' })}
-    <div class="row end dangerzone"><button class="btn ghost sm" data-act="gigAbsagen">${g.abgesagt ? 'Absage zurücknehmen' : 'Gig absagen'}</button><button class="btn ghost sm danger" data-act="gigDel">Gig löschen</button></div>
+    <div class="row end dangerzone"><button class="btn ghost sm" data-act="gigAbsagen">${g.abgesagt ? 'Absage zurücknehmen' : 'Absagen / weitervermitteln'}</button><button class="btn ghost sm danger" data-act="gigDel">Gig löschen</button></div>
   </section>`;
 }
 
@@ -620,6 +635,7 @@ VIEWS.einstellungen = () => {
     <div class="f3">${fld('Erinnerung nach Gig (Tage)', 's.erinnerung.nach1', { t: 'num' })}${fld('1. Mahnung nach Gig (Tage)', 's.erinnerung.nach2', { t: 'num' })}<div></div></div>
     <p class="hintbox" id="tarifInfo">${tarifInfo()}</p>
     <p class="small mut">Neue Preise gelten für neue und noch nicht versendete Angebote. Versendete Angebote behalten ihre Preise.</p></section>
+  ${EXT.kalAboKarte ? EXT.kalAboKarte() : ''}
   <section class="card" id="artenCard">${artenKarte()}</section>
   <section class="card" id="katCard">${katKarte()}</section>
   <section class="card"><div class="ch"><h2>Nummernkreise ${y}</h2></div>
@@ -758,10 +774,10 @@ function privatRow(p) {
 }
 
 // --- „Mehr“ (Handy-Navigation) ---
-VIEWS.mehr = () => `<section class="hero"><h1>Mehr</h1></section><div class="list">${[['#kassa', 'Kassabuch', 'cash', 'Barzahlungen, Kassastand, Registrierkassen-Grenzen'], ['#kunden', 'Kunden', 'user', 'Alle Kunden & Kontaktdaten'], ['#privat', 'Privat', 'wallet', 'Privateinlagen & -entnahmen'], ['#anlagen', 'Anlagenverzeichnis', 'box', 'DJ-Controller, Lautsprecher, Licht – GWG & AfA'], ['#einstellungen', 'Einstellungen', 'gear', 'Firmendaten, Bank, Preise, Sicherung'], ['/admin', 'Website-Admin', 'home', 'Buchungsanfragen, Kalender, Galerie, Inhalte']].map(([h, l, i, s]) => `<a class="lrow" href="${h}"><div class="av">${ico(i)}</div><div class="tx"><b>${l}</b><span>${s}</span></div><span></span><span class="mut">→</span></a>`).join('')}</div>`;
+VIEWS.mehr = () => `<section class="hero"><h1>Mehr</h1></section><div class="list">${[['#auswertung', 'Auswertung', 'chart', 'Einnahmen, Ausgaben, Monats- und Jahresabschluss'], ['#kassa', 'Kassabuch', 'cash', 'Barzahlungen, Kassastand, Registrierkassen-Grenzen'], ['#kunden', 'Kunden', 'user', 'Alle Kunden & Kontaktdaten'], ['#privat', 'Privat', 'wallet', 'Privateinlagen & -entnahmen'], ['#anlagen', 'Anlagenverzeichnis', 'box', 'DJ-Controller, Lautsprecher, Licht – GWG & AfA'], ['#einstellungen', 'Einstellungen', 'gear', 'Firmendaten, Bank, Preise, Sicherung'], ['/admin', 'Website-Admin', 'home', 'Buchungsanfragen, Kalender, Galerie, Inhalte']].map(([h, l, i, s]) => `<a class="lrow" href="${h}"><div class="av">${ico(i)}</div><div class="tx"><b>${l}</b><span>${s}</span></div><span></span><span class="mut">→</span></a>`).join('')}</div>`;
 
 export {
-  ACT, AFTER, CX, HOOKS, INP, UI, VIEWS, anlageAusBeleg, anlageModal, artNeuModal, artenKarte, ausFilterText,
+  ACT, AFTER, CX, EXT, HOOKS, INP, UI, VIEWS, anlageAusBeleg, anlageModal, artNeuModal, artenKarte, ausFilterText,
   ausgabenGefiltert, barText, belegModal, belegeVerarbeiten, chip, closeModal, dateTile, drill, fld, frage,
   gigById, gigGesperrt, gigHead, gigTitel, go, guModal, guTotal, ico, jahresListe, katKarte, katNeuModal,
   kundeModal, log, modal, money, neueAusgabe, neuerKunde, onBind, pName, pdfAktLinks, preisModal, privatRow,

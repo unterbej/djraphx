@@ -480,3 +480,112 @@ body:has(.bh){font-size:15px}
 .bh,.bh *{animation:none!important;transition:none!important}
 }
 
+
+/* ===== Kalender ===== */
+.bh{--k-anfrage:#0ea5ff;--k-vormerkung:#f5b942;--k-bestaetigt:#22c55e;--k-sperre:#ff5d73;--k-termin:#a78bfa}
+.bh .hintbox.bad{background:#ff5d7314;border-color:#ff5d7355;color:#ffc2cb}
+.bh .dtile.offen{border-style:dashed;color:var(--dim)}
+.bh .kbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+.bh .knav{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.bh .knav h2{margin-left:6px;font-size:26px}
+.bh .knav h2 small{font-family:var(--fb);font-size:13px;letter-spacing:0;text-transform:none}
+.bh .knav .fw .ico{transform:scaleX(-1)}
+.bh .klegende{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.bh .kl{display:inline-flex;align-items:center;gap:7px;padding:5px 11px;border-radius:999px;border:1px solid var(--border);background:var(--bg2);font-size:12.5px;color:var(--text);cursor:pointer}
+.bh .kl span{width:10px;height:10px;border-radius:3px;background:var(--c)}
+.bh .kl.aus{opacity:.45;text-decoration:line-through}
+.bh .kl.anfrage,.bh .ke.anfrage,.bh .kdots .anfrage,.bh .jt.anfrage,.bh .kzeile.anfrage{--c:var(--k-anfrage)}
+.bh .kl.vormerkung,.bh .ke.vormerkung,.bh .kdots .vormerkung,.bh .jt.vormerkung,.bh .kzeile.vormerkung{--c:var(--k-vormerkung)}
+.bh .kl.bestaetigt,.bh .ke.bestaetigt,.bh .kdots .bestaetigt,.bh .jt.bestaetigt,.bh .kzeile.bestaetigt{--c:var(--k-bestaetigt)}
+.bh .kl.sperre,.bh .ke.sperre,.bh .kdots .sperre,.bh .jt.sperre,.bh .kzeile.sperre{--c:var(--k-sperre)}
+.bh .kl.termin,.bh .ke.termin,.bh .kdots .termin,.bh .jt.termin,.bh .kzeile.termin{--c:var(--k-termin)}
+.bh .kl.vormerkung span{background:repeating-linear-gradient(135deg,var(--c) 0 3px,transparent 3px 5px);box-shadow:inset 0 0 0 1px var(--c)}
+.bh .kl.sperre span{background:repeating-linear-gradient(45deg,var(--c) 0 2px,#ff5d7355 2px 4px)}
+/* Einträge */
+.bh .ke{display:flex;align-items:baseline;gap:5px;width:100%;padding:3px 7px;border-radius:7px;border:0;border-left:3px solid var(--c);background:color-mix(in srgb,var(--c) 16%,transparent);color:var(--text);font-size:12px;line-height:1.3;text-align:left;cursor:pointer;overflow:hidden}
+.bh .ke:hover{background:color-mix(in srgb,var(--c) 28%,transparent)}
+.bh .ke i{font-style:normal;color:var(--dim);font-variant-numeric:tabular-nums;flex:none}
+.bh .ke b{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bh .ke small{color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bh .ke.vormerkung{border-left-style:dashed;background:repeating-linear-gradient(135deg,#f5b9421f 0 6px,#f5b9420d 6px 12px)}
+.bh .ke.anfrage{background:transparent;box-shadow:inset 0 0 0 1px #0ea5ff40}
+.bh .ke.sperre{background:repeating-linear-gradient(45deg,#ff5d7326 0 6px,#ff5d7314 6px 12px)}
+/* Monat */
+.bh .kmonat{border:1px solid var(--border);border-radius:var(--rl);overflow:hidden;background:var(--bg1)}
+.bh .kwt,.bh .kgrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}
+.bh .kwt span{padding:8px 10px;font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);border-bottom:1px solid var(--border)}
+.bh .kz{min-height:112px;padding:6px;border-right:1px solid #ffffff0d;border-bottom:1px solid #ffffff0d;display:flex;flex-direction:column;gap:4px}
+.bh .kz:nth-child(7n){border-right:0}
+.bh .kz.anders{background:#00000033}
+.bh .kz.anders .kd{color:var(--muted)}
+.bh .kz.vorbei .kes{opacity:.7}
+.bh .kz.gesperrt{background:repeating-linear-gradient(45deg,#ff5d730f 0 8px,transparent 8px 16px)}
+.bh .kd{align-self:flex-start;min-width:28px;height:28px;padding:0 6px;border-radius:999px;border:0;background:none;color:var(--text);font-size:13px;font-weight:600;cursor:pointer;font-variant-numeric:tabular-nums}
+.bh .kd:hover{background:var(--bg3)}
+.bh .kz.heute .kd{background:var(--grad);color:#fff}
+.bh .kes{display:grid;gap:3px;min-width:0}
+.bh .kmehr{border:0;background:none;color:var(--blue);font-size:11.5px;text-align:left;padding:0 4px;cursor:pointer}
+.bh .kdots{display:none;gap:3px;flex-wrap:wrap;padding:0 2px}
+.bh .kdots i{width:7px;height:7px;border-radius:50%;background:var(--c)}
+/* Jahr */
+.bh .kjahr{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,232px),1fr));gap:12px}
+.bh .jm{background:var(--bg1);border:1px solid var(--border);border-radius:var(--r);padding:10px 12px 12px}
+.bh .jmk{display:flex;justify-content:space-between;align-items:baseline;width:100%;border:0;background:none;padding:0 0 6px;cursor:pointer;text-align:left}
+.bh .jmk b{font-family:var(--fd);font-weight:400;font-size:20px;letter-spacing:.03em;text-transform:uppercase}
+.bh .jmk small{color:#4ade80}
+.bh .jwt,.bh .jtage{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px}
+.bh .jwt span{font-size:10px;color:var(--muted);text-align:center}
+.bh .jt{aspect-ratio:1;border:0;border-radius:6px;background:transparent;color:var(--dim);font-size:11px;cursor:pointer;padding:0;font-variant-numeric:tabular-nums}
+.bh .jt:hover{background:var(--bg3);color:var(--text)}
+.bh .jt.anfrage,.bh .jt.termin{box-shadow:inset 0 0 0 1.5px var(--c);color:var(--text)}
+.bh .jt.vormerkung{background:repeating-linear-gradient(135deg,#f5b94255 0 3px,#f5b94222 3px 6px);color:var(--text)}
+.bh .jt.bestaetigt{background:var(--c);color:#04120a;font-weight:700}
+.bh .jt.sperre{background:var(--c);color:#1a0509;font-weight:700}
+.bh .jt.heute{outline:2px solid var(--blue);outline-offset:1px}
+/* Woche */
+.bh .kwoche{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}
+.bh .kw{background:var(--bg1);border:1px solid var(--border);border-radius:var(--r);padding:8px;min-height:180px;display:flex;flex-direction:column;gap:8px}
+.bh .kw.heute{border-color:var(--border2);box-shadow:0 0 0 1px #0ea5ff40}
+.bh .kw.gesperrt{background:repeating-linear-gradient(45deg,#ff5d7312 0 8px,var(--bg1) 8px 16px)}
+.bh .kwk{display:grid;gap:2px;border:0;background:none;text-align:left;cursor:pointer;padding:2px}
+.bh .kwk span{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
+.bh .kwk b{font-size:14px}
+.bh .kw .ke{flex-direction:column;align-items:flex-start;gap:1px;padding:6px 8px}
+.bh .kw .ke b{white-space:normal}
+.bh .kw .ke small{white-space:normal}
+.bh .modal .chips+.fld,.bh .modal .chips+h3{margin-top:14px}
+.bh .frei{font-size:12px;color:var(--muted);padding:2px}
+/* Tag */
+.bh .ktag .hintbox{margin-bottom:12px}
+.bh .kzeile{grid-template-columns:auto minmax(0,1fr) auto auto}
+.bh .kstrich{width:5px;align-self:stretch;border-radius:3px;background:var(--c)}
+.bh .kzeile.vormerkung .kstrich{background:repeating-linear-gradient(180deg,var(--c) 0 6px,transparent 6px 10px)}
+.bh .kzeile .tx small{display:block}
+.bh small.warn{color:var(--amber)}
+/* Gig: Termin, Vormerkung, Absage */
+.bh #sec-termin{scroll-margin-top:120px}
+.bh .kkonfl{display:grid;gap:4px;margin:0 0 12px}
+.bh .kkonfl .lnk{text-align:left;color:inherit;text-decoration:underline;text-decoration-color:#ffffff40;font-size:13.5px}
+.bh .kvorm .ch{margin-bottom:8px}
+.bh .kabsage{display:grid;gap:4px;margin-bottom:14px}
+.bh .tmgr{margin:12px 0 4px}
+.bh .tmgr .chip,.bh .modal .chips .chip{cursor:pointer}
+.bh .iatext{width:100%;min-height:150px;padding:12px 14px;border-radius:12px;border:1px solid var(--border2);background:var(--bg2);resize:vertical;font-size:14.5px;line-height:1.45}
+.bh hr.sep{border:0;border-top:1px solid var(--border);margin:18px 0 4px}
+.bh .aboLink code{display:block;padding:10px 12px;word-break:break-all;user-select:all}
+@media (max-width:980px){
+.bh .kwoche{grid-template-columns:minmax(0,1fr)}
+.bh .kw{min-height:0;display:grid;grid-template-columns:90px minmax(0,1fr);align-items:start}
+}
+@media (max-width:700px){
+.bh .kz{min-height:62px;padding:3px;gap:2px;align-items:center}
+.bh .kz .kes{display:none}
+.bh .kz .kdots{display:flex;justify-content:center}
+.bh .kd{align-self:center;font-size:12.5px;min-width:26px;height:26px}
+.bh .kwt span{padding:6px 0;text-align:center;letter-spacing:.04em}
+.bh .kz.hat-bestaetigt .kd{box-shadow:inset 0 0 0 2px var(--k-bestaetigt)}
+.bh .kz.hat-sperre .kd{box-shadow:inset 0 0 0 2px var(--k-sperre)}
+.bh .knav h2{font-size:22px;width:100%;margin:4px 0 0}
+.bh .kzeile{grid-template-columns:auto minmax(0,1fr) auto}
+.bh .kzeile .st{grid-column:2}
+}

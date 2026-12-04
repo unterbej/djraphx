@@ -72,10 +72,11 @@ function defaultData() {
       },
       km: 1, technik: 100, showAufschlag: 10, skonto: 3, fristTage: 7,
       erinnerung: { nach1: 3, nach2: 7 },
+      vormerkTage: 7, vormerkErinnerung: 2,
       bccMich: true, kassaAnfang: 0, kassaAnfangDatum: '', arten: [], katAusgaben: [], katAnlagen: [],
       nummern: { AN: {}, RE: {}, B: {}, GU: {} }
     },
-    kunden: [], gigs: [], ausgaben: [], anlagen: [], privat: [], kassa: []
+    kunden: [], gigs: [], ausgaben: [], anlagen: [], privat: [], kassa: [], termine: []
   };
 }
 
@@ -274,7 +275,8 @@ function gigWerte(g, D, asOf) {
 
 function gigPhase(g, D) {
   const S = D.settings, h = todayISO(), c = gigCalc(g, S);
-  if (g.abgesagt) return { id: 'abgesagt', label: 'Abgesagt', ton: 'mut' };
+  if (g.abgesagt) return { id: 'abgesagt', label: g.absage && g.absage.weiter ? 'Weitervermittelt' : 'Abgesagt', ton: 'mut' };
+  if (vormerkungAktiv(g, h)) return { id: g.angebot ? (g.angebot.status === 'gesendet' ? 'gesendet' : 'angebot') : 'anfrage', label: 'Vorgemerkt bis ' + fmtD(g.vormerkung.bis), ton: 'amber' };
   if (!g.angebot) return { id: 'anfrage', label: 'Anfrage', ton: 'blue' };
   if (direkt(g) && (!g.rechnung || g.rechnung.status !== 'freigegeben')) return { id: 'direkt', label: 'Nur Rechnung – in Arbeit', ton: 'blue' };
   if (g.angebot.status === 'entwurf') return { id: 'angebot', label: 'Angebot in Arbeit', ton: 'blue' };
@@ -321,6 +323,12 @@ function naechsteAktion(g, D) {
   const S = D.settings, h = todayISO(), c = gigCalc(g, S);
   if (g.abgesagt) return null;
   const A = (label, ziel, ton) => ({ label, ziel, ton: ton || 'go' });
+  // Vormerkung: rechtzeitig vor dem Ablauf beim Kunden nachfassen
+  if (g.vormerkung && g.vormerkung.bis && !beauftragt(g) && (g.datumOffen || g.datum >= h)) {
+    const bis = g.vormerkung.bis, tage = diffDays(h, bis), vor = S.vormerkErinnerung ?? 2;
+    if (bis < h) return A(`Vormerkung abgelaufen (${fmtD(bis)}) – nachfassen`, 'termin', 'warn');
+    if (tage <= vor) return A(tage === 0 ? 'Vormerkung endet heute – nachfassen' : `Vormerkung endet ${fmtD(bis)} – nachfassen`, 'termin', 'warn');
+  }
   if (g.show.aktiv && g.show.status === 'angefragt' && (!g.angebot || g.angebot.status === 'entwurf')) return A('Showtechnik-Preis eintragen', 'eckdaten', 'wait');
   if (!g.angebot) return A('Angebot erstellen', 'angebot');
   if (direkt(g)) {
@@ -538,6 +546,67 @@ function lieferantFinden(D, name, ohne) {
   return lieferantenListe({ ausgaben: D.ausgaben.filter(a => a !== ohne) }).find(l => { const lk = lfNorm(l.name); return lk === k || (k.length >= 5 && lk.length >= 5 && (lk.includes(k) || k.includes(lk))); }) || null;
 }
 
+// ----- Kalender: Anfragen, Vormerkungen, bestätigte Gigs, Sperrtage und eigene Termine -----
+const ISO_RE = /^\d{4}-\d{2}-\d{2}$/;
+const KAL_TYPEN = {
+  anfrage: { label: 'Anfrage', ton: 'blue' },
+  vormerkung: { label: 'Vorgemerkt', ton: 'amber' },
+  bestaetigt: { label: 'Bestätigter Gig', ton: 'green' },
+  sperre: { label: 'Sperrtag / Urlaub', ton: 'red' },
+  termin: { label: 'Eigener Termin', ton: 'violet' }
+};
+const ABSAGE_GRUENDE = ['Zu teuer', 'Anderer DJ', 'Veranstaltung abgesagt', 'Termin schon vergeben', 'Keine Rückmeldung', 'Sonstiges'];
+const vormerkungAktiv = (g, h = todayISO()) => !!(g.vormerkung && g.vormerkung.bis && g.vormerkung.bis >= h && !g.abgesagt && !beauftragt(g));
+const gigImKalender = g => !g.abgesagt && !g.datumOffen && ISO_RE.test(g.datum || '');
+function kalStatus(g, h = todayISO()) {
+  if (g.abgesagt) return 'abgesagt';
+  if (beauftragt(g)) return 'bestaetigt';
+  if (vormerkungAktiv(g, h)) return 'vormerkung';
+  return 'anfrage';
+}
+const kundenName = (D, g) => ((D.kunden || []).find(k => k.id === g.kundeId) || {}).name || '';
+// Alle Tage eines Termins (von … bis, höchstens 400 Tage)
+function terminTage(t) {
+  if (!ISO_RE.test(t.von || '')) return [];
+  const bis = ISO_RE.test(t.bis || '') && t.bis >= t.von ? t.bis : t.von, out = [];
+  for (let d = t.von, i = 0; d <= bis && i < 400; d = addDays(d, 1), i++) out.push(d);
+  return out;
+}
+const terminTitel = t => (t.titel || '').trim() || (t.typ === 'sperre' ? (t.grund || 'Gesperrt') : 'Termin');
+// Einträge zwischen von und bis (jeweils einschließlich), nach Datum und Uhrzeit sortiert
+function kalEintraege(D, von, bis, h = todayISO()) {
+  const out = [];
+  for (const g of D.gigs) {
+    if (!gigImKalender(g) || g.datum < von || g.datum > bis) continue;
+    const typ = kalStatus(g, h);
+    out.push({ datum: g.datum, typ, gig: g, beginn: g.beginn || '', ende: g.ende || '', titel: kundenName(D, g) || 'Neue Anfrage', sub: [artLabel(g.art), g.location && g.location.name].filter(Boolean).join(' · ') });
+  }
+  for (const t of D.termine || []) {
+    const tage = terminTage(t);
+    for (const d of tage) {
+      if (d < von || d > bis) continue;
+      const mehr = tage.length > 1 ? ` (${tage.indexOf(d) + 1}/${tage.length})` : '';
+      out.push({ datum: d, typ: t.typ === 'sperre' ? 'sperre' : 'termin', termin: t, beginn: t.ganztags === false ? t.beginn || '' : '', ende: t.ganztags === false ? t.ende || '' : '', titel: terminTitel(t) + mehr, sub: t.notiz || '' });
+    }
+  }
+  const rang = { sperre: 0, bestaetigt: 1, vormerkung: 2, anfrage: 3, termin: 4 };
+  return out.sort((a, b) => a.datum.localeCompare(b.datum) || (a.beginn || '00:00').localeCompare(b.beginn || '00:00') || rang[a.typ] - rang[b.typ]);
+}
+// Was liegt an diesem Tag schon? (ohne den Gig selbst) – mit verständlichem Hinweistext
+function konflikte(D, datum, ohneGig, h = todayISO()) {
+  if (!ISO_RE.test(datum || '')) return [];
+  return kalEintraege(D, datum, datum, h).filter(e => !(e.gig && e.gig === ohneGig)).map(e => {
+    const g = e.gig, t = e.termin;
+    let text;
+    if (e.typ === 'bestaetigt') text = `Gebucht: ${artLabel(g.art)} für ${e.titel}${g.beginn ? ` (${g.beginn}–${g.ende} Uhr)` : ''}`;
+    else if (e.typ === 'vormerkung') text = `Vorgemerkt für ${e.titel} bis ${fmtD(g.vormerkung.bis)}`;
+    else if (e.typ === 'anfrage') text = `Weitere Anfrage: ${artLabel(g.art)} von ${e.titel}`;
+    else if (e.typ === 'sperre') text = `Gesperrt: ${terminTitel(t)}${t.bis && t.bis !== t.von ? ` (${fmtD(t.von)} – ${fmtD(t.bis)})` : ''}`;
+    else text = `Termin: ${terminTitel(t)}${e.beginn ? ` (${e.beginn}–${e.ende} Uhr)` : ''}`;
+    return { ...e, text, schwer: e.typ === 'bestaetigt' || e.typ === 'sperre' || e.typ === 'vormerkung' };
+  });
+}
+
 // Gültigkeit eines Angebots (Standard: 14 Tage ab Angebotsdatum)
 const angebotGueltig = a => a.gueltigBis || addDays(a.datum || todayISO(), 14);
 
@@ -550,5 +619,7 @@ export {
   lieferantFinden, lieferantenListe, mahnStufen, monatWerte, naechsteAktion, naechsteKundenNr, newGig,
   nextNummer, nowTS, nrText, nummernAufraeumen, pad, parseAmount, parseISO, ratenPlan, rechnungDaten,
   restbuchwertBei, restwertEnde, rkGrenzen, stundenAusZeit, syncRaten, tarifId, toISO, todayISO, uid, vereinbart,
-  verlStunden, wirdFrei
+  verlStunden, wirdFrei,
+  ABSAGE_GRUENDE, KAL_TYPEN, diffDays, gigImKalender, kalEintraege, kalStatus, konflikte, terminTage, terminTitel,
+  vormerkungAktiv
 };

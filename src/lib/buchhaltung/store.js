@@ -45,6 +45,10 @@ const Store = {
     try { const r = await api('/datei', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ aktion: 'verschieben', von: rel, nach: neu }) }); return (await r.json()).pfad; }
     catch (e) { return null; }
   },
+  // Apple-Kalender: geheimer Abo-Link (Token) – lesen, neu erzeugen, beenden
+  async kalenderAbo() { return (await (await api('/kalender')).json()).token || null; },
+  async kalenderAboNeu() { return (await (await api('/kalender', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{}' })).json()).token; },
+  async kalenderAboAus() { await api('/kalender', { method: 'DELETE' }); },
   async listFiles() { return (await (await api('/dateien')).json()).dateien || []; },
   // PDF in neuem Tab öffnen (ohne vorher zu laden, damit Safari das Fenster nicht blockiert)
   open(rel, name) {
