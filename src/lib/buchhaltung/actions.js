@@ -36,6 +36,7 @@ import './kennzahlen.js';
 import './ablage.js';
 import './assistent.js';
 import './briefing.js';
+import './epc.js';
 
 // ===== AKTIONEN =====
 ACT.mclose = () => closeModal();

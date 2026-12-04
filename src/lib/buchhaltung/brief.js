@@ -5,6 +5,7 @@ import {
 import { BRIEF_FONTS, BRIEF_LOGO, BRIEF_LOGO_SIZE } from './assets.js';
 import { b64 } from './store.js';
 import { dataUrlBytes, empfaenger, kundeVon, pdfLib, pt } from './docs.js';
+import { epcText, qrMatrix } from './qr.js';
 
 // ===== Briefpapier (Angebot, Rechnung, Gutschrift) im Stil der DJ-RAPHX-Vorlage =====
 // Koordinaten in „top“ (Abstand von oben, wie in der Vorlage gemessen), A4 595,28 × 841,89 pt.
@@ -159,6 +160,18 @@ function briefGruss(ctx, D) {
   ctx.t('Mit freundlichen Grüßen', BR.TX, ctx.y); ctx.t(`${f.inhaber} - ${String(f.name || '').toUpperCase()}`, BR.TX, ctx.y + 10.8); ctx.y += 22;
 }
 
+// Zahlungs-QR-Code (EPC/GiroCode) links, Erklärung rechts daneben – nur wenn IBAN und Kontoinhaber gültig sind
+function briefZahlQr(ctx, D, betrag, zweck) {
+  const text = epcText(D.settings, betrag, zweck); if (!text) return;
+  const M = qrMatrix(text), n = M.length, size = 78, m = size / n, x = BR.TX;
+  ctx.ensure(size + 24); ctx.y += 12; const top = ctx.y;
+  M.forEach((row, yy) => row.forEach((on, xx) => { if (on) ctx.rect(x + xx * m, top + yy * m, m + 0.04, m + 0.04, ctx.K.ink); }));
+  const tx = x + size + 16, maxW = BR.XR - tx; let y = top + 8;
+  ctx.t('Bequem mit der Banking-App bezahlen', tx, y, { bold: true }); y += 13;
+  for (const l of ctx.wrap(`QR-Code scannen (z. B. „Scan & Pay“ oder „QR-Code“ in Ihrer Banking-App) – Empfänger, IBAN, Betrag von ${brEUR(betrag)} und Verwendungszweck „${zweck}“ sind bereits ausgefüllt.`, 9, false, maxW)) { ctx.t(l, tx, y); y += 10.8; }
+  ctx.y = top + size + 12;
+}
+
 // --- Rechnung ---
 async function briefRechnung(D, g, snap) {
   const S = D.settings, r = snap || rechnungDaten(g, D), re = g.rechnung || {}, k = kundeVon(D, g), nr = re.nummer || 'Entwurf';
@@ -181,7 +194,7 @@ async function briefRechnung(D, g, snap) {
   briefSummen(ctx, Z);
   ctx.y += 25.4;
   if (barVoll) ctx.para(re.barText);
-  else if (r.offen > 0) ctx.para(`Bitte überweisen Sie den ${r.zahlungen.length ? 'offenen ' : ''}Betrag von ${brEUR(r.offen)} umgehend unter Angabe der Rechnungsnummer ${nr} auf das unten angeführte Konto.`);
+  else if (r.offen > 0) { ctx.para(`Bitte überweisen Sie den ${r.zahlungen.length ? 'offenen ' : ''}Betrag von ${brEUR(r.offen)} umgehend unter Angabe der Rechnungsnummer ${nr} auf das unten angeführte Konto.`); briefZahlQr(ctx, D, r.offen, re.nummer ? `Rechnung ${re.nummer}` : `DJ ${fmtD(g.datum)}`); }
   else if (r.offen === 0) ctx.para(r.zahlungen.length ? 'Der Rechnungsbetrag wurde bereits vollständig bezahlt. Vielen Dank!' : 'Vielen Dank!');
   else ctx.para(`Den zu viel bezahlten Betrag von ${brEUR(-r.offen)} überweise ich Ihnen zurück.`);
   if (r.skonto) { ctx.y += 4; ctx.para(`Für die vollständige Vorauszahlung bis ${fmtD(addDays(g.datum, -S.fristTage))} wurde Skonto auf die ursprünglich gebuchten Leistungen gewährt. Eine Verlängerung wird zum vollen Tarif verrechnet.`); }

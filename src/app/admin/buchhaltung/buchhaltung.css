@@ -783,3 +783,8 @@ body:has(.bh){font-size:15px}
 .bh .brFuss{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:12px}
 .bh .brZu{display:inline-flex;align-items:center;gap:6px;background:none;border:1px dashed var(--border);border-radius:999px;color:var(--dim);font:inherit;font-size:13px;padding:6px 12px;cursor:pointer;margin:0 0 12px}
 @media(max-width:600px){.bh .brGrid{grid-template-columns:1fr}.bh .brKurz{font-size:15.5px}}
+/* Zahlungs-QR (EPC) */
+.bh .epcWrap{display:flex;gap:18px;align-items:center;flex-wrap:wrap;margin:12px 0}
+.bh .epcWrap svg{border-radius:10px;flex:none;max-width:100%;height:auto}
+.bh .epcInfo{display:flex;flex-direction:column;gap:4px;min-width:0}.bh .epcInfo b{font-size:28px}.bh .epcInfo .mono{font-family:ui-monospace,Menlo,monospace;font-size:13px;overflow-wrap:anywhere}
+@media(max-width:600px){.bh .epcWrap{justify-content:center;text-align:center}.bh .epcInfo{align-items:center}}

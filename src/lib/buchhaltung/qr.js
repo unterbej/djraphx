@@ -95,4 +95,30 @@ function qrSvg(text, o = {}) {
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${s} ${s}" shape-rendering="crispEdges"${o.size ? ` width="${o.size}" height="${o.size}"` : ''}><rect width="${s}" height="${s}" fill="#fff"/><path d="${d}" fill="#000"/></svg>`;
 }
 
-export { qrMatrix, qrSvg };
+// ===== Zahlungs-QR-Code (EPC-QR / „GiroCode“, Standard EPC069-12, Version 002, UTF-8) =====
+const ibanNorm = s => String(s || '').replace(/\s+/g, '').toUpperCase();
+function ibanGueltig(iban) {
+  if (!/^[A-Z]{2}\d{2}[A-Z0-9]{10,30}$/.test(iban)) return false;
+  const r = (iban.slice(4) + iban.slice(0, 4)).replace(/[A-Z]/g, c => c.charCodeAt(0) - 55);
+  let m = 0; for (const ch of r) m = (m * 10 + +ch) % 97;
+  return m === 1;
+}
+const kuerze = (s, n) => { s = String(s || '').replace(/[\r\n]+/g, ' ').trim(); while (new TextEncoder().encode(s).length > n) s = s.slice(0, -1); return s; };
+const empfaengerName = f => kuerze(f.kontoinhaber || f.inhaber || f.name, 70);
+
+// Inhalt des QR-Codes; null, wenn IBAN/Name fehlen oder der Betrag nicht passt
+function epcText(S, betrag, zweck) {
+  const f = S.firma || {}, iban = ibanNorm(f.iban), bic = ibanNorm(f.bic), name = empfaengerName(f);
+  if (!ibanGueltig(iban) || !name || !(betrag >= 1) || betrag > 99999999999) return null;
+  const zeilen = ['BCD', '002', '1', 'SCT', /^[A-Z0-9]{8}([A-Z0-9]{3})?$/.test(bic) ? bic : '', name, iban, `EUR${(betrag / 100).toFixed(2)}`, '', '', kuerze(zweck, 140)];
+  return zeilen.join('\n');
+}
+// Warum es (noch) keinen QR-Code gibt – für Hinweise in der App
+function epcHinweis(S) {
+  const f = S.firma || {}, iban = ibanNorm(f.iban);
+  if (!iban) return 'IBAN fehlt – bitte unter Einstellungen → Firmendaten → Bankverbindung eintragen.';
+  if (!ibanGueltig(iban)) return 'Die IBAN in den Einstellungen ist ungültig (Prüfziffer passt nicht).';
+  if (!empfaengerName(f)) return 'Kontoinhaber fehlt – bitte in den Einstellungen eintragen.';
+  return '';
+}
+export { empfaengerName, epcHinweis, epcText, ibanGueltig, ibanNorm, qrMatrix, qrSvg };
