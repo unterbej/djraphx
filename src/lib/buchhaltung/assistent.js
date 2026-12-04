@@ -248,6 +248,7 @@ ACT.assistent = () => {
 };
 ACT.asSenden = () => senden($('#asIn') && $('#asIn').value);
 ACT.asBeispiel = el => senden(el.dataset.t);
+ACT.asFrage = el => { ACT.assistent(); senden(el.dataset.t); };
 ACT.asNeu = () => { if (laeuft) return; H.length = 0; zeige(); };
 document.addEventListener('keydown', e => {
   if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'j') { e.preventDefault(); if ($('#asLog')) closeModal(); else ACT.assistent(); }

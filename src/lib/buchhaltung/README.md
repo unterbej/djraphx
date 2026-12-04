@@ -27,6 +27,7 @@ Buchungsjournal, E/A-Rechnung und Jahresabschluss – als Teil der Website, nur 
 | `src/lib/buchhaltung/kennzahlen.js` | Buchungs-/Umsatzstatistik, Arbeitszeit je Gig und echter Stundenlohn, Fixkosten & Break-even, Jahresziele, Werbekanäle, „DJ RaphX Wrapped“ (Canvas) |
 | `src/lib/buchhaltung/ablage.js` | Versicherungen mit Dokumenten (`dokumente/versicherungen/`), Notfallplan inkl. Ausfall-Klausel im Angebot, Suche über alles (Strg/⌘ + K) |
 | `src/lib/buchhaltung/assistent.js` | Assistent (Strg/⌘ + J): Fragen per Text oder Sprache; Werkzeuge laufen im Browser und schicken nur Summen/kurze Listen ohne Kontaktdaten an Claude. Server: `src/app/api/admin/buchhaltung/assistent/route.ts`, braucht `ANTHROPIC_API_KEY` in Vercel. Nur lesen. |
+| `src/lib/buchhaltung/briefing.js` | Morgen-Briefing oben auf der Übersicht: heute, nächste 7 Tage, überfällig, erwartete Eingänge, dringende Schritte, eigene Zahlungen/Fristen, Anfragen; Vorlesen über die Sprachausgabe des Geräts; für heute ausblendbar (je Gerät) |
 | `src/lib/buchhaltung/qr.js` | QR-Code-Erzeugung ohne fremde Bibliothek |
 | `src/lib/fragebogen.ts`, `src/app/fragebogen/[token]`, `src/app/api/fragebogen`, `src/app/api/admin/buchhaltung/fragebogen` | Öffentlicher Fragebogen nur mit geheimem Link (in der Datenbank steht nur der SHA-256-Hash), Antworten werden in der Buchhaltung übernommen |
 | `src/lib/buchhaltung/erkennen.js` | erkennt Name, Kontakt, Datum, Uhrzeit, Location und Art aus E-Mail-/WhatsApp-Text (nur im Browser) |

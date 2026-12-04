@@ -188,6 +188,7 @@ VIEWS.start = () => {
     <div><p class="eyebrow">${fmtWD(h)}, ${fmtDL(h)}</p><h1>Als Nächstes</h1></div>
     <div class="row"><button class="btn ghost" data-act="belegUpload">${ico('beleg')} Beleg hochladen</button><button class="btn ghost" data-act="nurRechnungNeu">+ Nur Rechnung</button><button class="btn ghost" data-act="anfrageEinfuegen">Anfrage einfügen</button><button class="btn grad" data-act="neueAnfrage">${ico('plus')} Neue Anfrage</button></div>
   </section>
+  ${EXT.briefing ? EXT.briefing() : ''}
   ${(() => { const rk = rkGrenzen(D, J.y); return rk.pflicht ? `<a class="todoRow warn" href="#kassa"><div class="tx"><b>Registrierkassenpflicht prüfen</b><span>${J.y}: Umsatz ${eur(rk.umsatz)} und Barumsätze ${eur(rk.bar)} – beide Grenzen überschritten</span></div><span class="act">Ansehen →</span></a>` : ''; })()}
   ${faelligeRaten(D, toISO(new Date(Date.now() + 3 * 864e5))).map(({ a, rp }) => `<a class="todoRow ${rp.naechste.faellig < h ? 'warn' : ''}" href="#belege" data-act="belegEdit" data-id="${a.id}">${dateTile(rp.naechste.faellig)}<div class="tx"><b>Rate ${rp.naechste.nr}/${rp.n} ${rp.naechste.faellig < h ? 'überfällig' : 'fällig'}: ${esc(a.lieferant || 'Ratenkauf')}</b><span>${esc([a.beschreibung, eur(rp.naechste.offen), 'Rest ' + eur(rp.rest)].filter(Boolean).join(' · '))}</span></div><span class="act">Rate erfassen →</span></a>`).join('')}
   ${(EXT.startTodos || []).map(f => f()).join('')}
