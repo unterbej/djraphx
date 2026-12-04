@@ -73,10 +73,12 @@ function defaultData() {
       km: 1, technik: 100, showAufschlag: 10, skonto: 3, fristTage: 7,
       erinnerung: { nach1: 3, nach2: 7 },
       vormerkTage: 7, vormerkErinnerung: 2,
+      storno: { aktiv: true, frueh: 25, staffel: [{ tage: 90, prozent: 50 }, { tage: 30, prozent: 75 }, { tage: 14, prozent: 100 }], zusatz: 'Bereits geleistete Zahlungen werden angerechnet.' },
+      vorlagen: {}, zubehoer: [],
       bccMich: true, kassaAnfang: 0, kassaAnfangDatum: '', arten: [], katAusgaben: [], katAnlagen: [],
       nummern: { AN: {}, RE: {}, B: {}, GU: {} }
     },
-    kunden: [], gigs: [], ausgaben: [], anlagen: [], privat: [], kassa: [], termine: []
+    kunden: [], gigs: [], ausgaben: [], anlagen: [], privat: [], kassa: [], termine: [], locations: [], vermietungen: []
   };
 }
 
@@ -126,7 +128,9 @@ function newGig(kundeId) {
     show: { aktiv: false, status: 'angefragt', lieferant: '', beschreibung: 'Licht, Bühne & Mikrofone', einkauf: 0 },
     extra: [], notizen: '', zahlungsweise: 'regulaer', abgesagt: false,
     angebot: null, zahlungen: [], verl: { minuten: 0, bestaetigt: false, datum: '' },
-    rechnung: null, verlauf: [], mahnungen: {}
+    rechnung: null, verlauf: [], mahnungen: {},
+    foto: { status: 'offen', notiz: '', datum: '', quelle: '' }, storno: null,
+    locationId: '', bedarf: null, vorOrt: {}, pack: null
   };
 }
 
@@ -233,8 +237,8 @@ function gigCalc(g, S, asOf) {
   const rd = g.rechnung.status === 'freigegeben' && g.rechnung.snap ? g.rechnung.snap : rechnungPos(g, S, c);
   c.rd = rd;
   const kuerzen = betrag => { let rest = betrag; for (let i = c.f.length - 1; i >= 0 && rest > 0; i--) { const x = Math.min(rest, c.f[i].betrag); c.f[i].betrag -= x; rest -= x; } };
-  const diff = rd.total - (c.leistung + c.verlBetrag);
-  if (diff > 0) c.f.push({ label: 'Zusatzpositionen / Anpassungen', betrag: diff, faellig: g.rechnung.datum || g.datum }); else if (diff < 0) kuerzen(-diff);
+  if (g.rechnung.storno) c.f = [{ label: 'Stornogebühr', betrag: rd.total, faellig: g.rechnung.datum || c.heute }]; // Stornorechnung: fällig mit dem Rechnungsdatum
+  else { const diff = rd.total - (c.leistung + c.verlBetrag); if (diff > 0) c.f.push({ label: 'Zusatzpositionen / Anpassungen', betrag: diff, faellig: g.rechnung.datum || g.datum }); else if (diff < 0) kuerzen(-diff); }
   c.gutschrift = gutschriftSumme(g, asOf); if (c.gutschrift) kuerzen(c.gutschrift);
   let rp = Math.max(0, c.bezahlt); for (const x of c.f) { x.bezahlt = Math.max(0, Math.min(rp, x.betrag)); rp -= x.bezahlt; x.offen = x.betrag - x.bezahlt; }
   c.ziel = rd.total - c.gutschrift; c.offen = c.ziel - c.bezahlt;
@@ -269,13 +273,17 @@ function gigWerte(g, D, asOf) {
   const k = gigKosten(g, D);
   const kosten = k.reduce((s, a) => s + a.betrag, 0);
   const kostenBez = k.reduce((s, a) => s + ausBezahlt(a, asOf), 0);
-  const erloes = g.abgesagt ? 0 : c.rd ? c.rd.total - (c.gutschrift || 0) : c.leistung + c.verlBetrag;
-  return { c, kosten, kostenBez, erloes, ergebnis: erloes - kosten, geldstand: c.bezahlt - kostenBez, verrechnet: g.abgesagt ? 0 : c.ziel, offen: g.abgesagt ? 0 : c.offen };
+  const weg = g.abgesagt && !stornoRe(g); // abgesagt ohne Stornorechnung: nichts verrechnet
+  const erloes = weg ? 0 : c.rd ? c.rd.total - (c.gutschrift || 0) : c.leistung + c.verlBetrag;
+  return { c, kosten, kostenBez, erloes, ergebnis: erloes - kosten, geldstand: c.bezahlt - kostenBez, verrechnet: weg ? 0 : c.ziel, offen: weg ? 0 : c.offen };
 }
 
 function gigPhase(g, D) {
   const S = D.settings, h = todayISO(), c = gigCalc(g, S);
-  if (g.abgesagt) return { id: 'abgesagt', label: g.absage && g.absage.weiter ? 'Weitervermittelt' : 'Abgesagt', ton: 'mut' };
+  if (g.abgesagt) {
+    if (stornoRe(g)) { const fr = g.rechnung.status === 'freigegeben'; return { id: 'abgesagt', label: !fr ? 'Abgesagt – Stornorechnung in Arbeit' : c.offen > 0 ? 'Storniert – Gebühr offen' : c.offen < 0 ? 'Storniert – Guthaben offen' : 'Storniert – erledigt', ton: !fr || c.offen ? 'amber' : 'mut' }; }
+    return { id: 'abgesagt', label: g.absage && g.absage.weiter ? 'Weitervermittelt' : 'Abgesagt', ton: 'mut' };
+  }
   if (vormerkungAktiv(g, h)) return { id: g.angebot ? (g.angebot.status === 'gesendet' ? 'gesendet' : 'angebot') : 'anfrage', label: 'Vorgemerkt bis ' + fmtD(g.vormerkung.bis), ton: 'amber' };
   if (!g.angebot) return { id: 'anfrage', label: 'Anfrage', ton: 'blue' };
   if (direkt(g) && (!g.rechnung || g.rechnung.status !== 'freigegeben')) return { id: 'direkt', label: 'Nur Rechnung – in Arbeit', ton: 'blue' };
@@ -293,7 +301,8 @@ function gigPhase(g, D) {
 function mahnStufen(g, D, heute) {
   heute = heute || todayISO();
   const S = D.settings;
-  if (g.abgesagt || !beauftragt(g)) return [];
+  if (!beauftragt(g)) return [];
+  if (g.abgesagt && !(stornoRe(g) && g.rechnung.status === 'freigegeben')) return [];
   if (direkt(g) && !(g.rechnung && g.rechnung.status === 'freigegeben')) return [];
   const c = gigCalc(g, S, heute);
   const nr = g.rechnung && g.rechnung.status === 'freigegeben' ? g.rechnung.nummer : g.angebot.nummer || '';
@@ -301,8 +310,8 @@ function mahnStufen(g, D, heute) {
   // Anzahlung: nach Ablauf der Frist (spätestens 3 Tage vor dem Termin)
   const anzAb = addDays(c.frist, 1);
   const anzOffen = Math.max(0, c.anz - c.bezahlt);
-  if (!direkt(g)) st.push({ key: 'anz', typ: 'Zahlungserinnerung Anzahlung', ab: anzAb, bis: addDays(g.datum, -1), betrag: anzOffen, faellig: c.frist, nr, aktiv: heute >= anzAb && heute < g.datum, offenBetrag: anzOffen });
-  const basisDatum = direkt(g) && g.rechnung.datum > g.datum ? g.rechnung.datum : g.datum;
+  if (!direkt(g) && !g.abgesagt) st.push({ key: 'anz', typ: 'Zahlungserinnerung Anzahlung', ab: anzAb, bis: addDays(g.datum, -1), betrag: anzOffen, faellig: c.frist, nr, aktiv: heute >= anzAb && heute < g.datum, offenBetrag: anzOffen });
+  const basisDatum = stornoRe(g) ? (g.rechnung.datum || g.datum) : direkt(g) && g.rechnung.datum > g.datum ? g.rechnung.datum : g.datum;
   const e1 = addDays(basisDatum, S.erinnerung.nach1), e2 = addDays(basisDatum, S.erinnerung.nach2);
   const restOffen = Math.max(0, c.offen);
   st.push({ key: 'er', typ: 'Zahlungserinnerung', ab: e1, betrag: restOffen, faellig: basisDatum, nr, aktiv: heute >= e1 && heute < e2, offenBetrag: restOffen });
@@ -321,8 +330,19 @@ const offeneEntwuerfe = D => D.gigs.flatMap(g => mahnStufen(g, D).filter(s => s.
 
 function naechsteAktion(g, D) {
   const S = D.settings, h = todayISO(), c = gigCalc(g, S);
-  if (g.abgesagt) return null;
   const A = (label, ziel, ton) => ({ label, ziel, ton: ton || 'go' });
+  if (g.abgesagt) {
+    if (!beauftragt(g) || direkt(g)) return null;
+    const r = g.rechnung;
+    if (!r) { if (g.absage && g.absage.ohneStorno) return c.bezahlt > 0 ? A(`Erhaltene ${eur(c.bezahlt)} zurückzahlen`, 'zahlungen', 'warn') : null; return A('Stornorechnung vorbereiten', 'rechnung', 'warn'); }
+    if (!r.storno) return null;
+    if (r.status !== 'freigegeben') return A('Stornorechnung freigeben', 'rechnung');
+    if (!(r.gesendet || []).length) return A('Stornorechnung senden', 'rechnung');
+    if (c.offen < 0) return A(`Guthaben ${eur(-c.offen)} zurückzahlen`, 'zahlungen', 'warn');
+    const e = mahnStufen(g, D).find(s => s.status === 'entwurf'); if (e) return A(e.typ + ' freigeben', 'mahnung', 'warn');
+    if (c.offen > 0) return A('Zahlung der Stornogebühr prüfen', 'zahlungen', 'warn');
+    return null;
+  }
   // Vormerkung: rechtzeitig vor dem Ablauf beim Kunden nachfassen
   if (g.vormerkung && g.vormerkung.bis && !beauftragt(g) && (g.datumOffen || g.datum >= h)) {
     const bis = g.vormerkung.bis, tage = diffDays(h, bis), vor = S.vormerkErinnerung ?? 2;
@@ -413,27 +433,30 @@ function monatWerte(D, y, m) {
   const zukunft = `${key}-01` > h;
   const eing = [];
   for (const g of D.gigs) for (const z of g.zahlungen) if (z.datum.startsWith(key)) eing.push({ ...z, gig: g });
+  for (const v of D.vermietungen || []) for (const z of v.zahlungen || []) if (z.datum.startsWith(key)) eing.push({ ...z, verm: v }); // Vermietung: eigene Einnahmeart
   const aus = D.ausgaben.flatMap(a => ausZahlungen(a).filter(z => z.datum.startsWith(key)).map(z => ({ ...a, betrag: z.betrag, zahlDatum: z.datum, weg: z.weg, rateNr: z.rate })));
   const sE = eing.reduce((s, z) => s + z.betrag, 0), sA = aus.reduce((s, a) => s + a.betrag, 0);
   let ford = 0; const fordGigs = [];
   let liefOffen = 0; const liefList = [];
   if (!zukunft) {
     for (const g of D.gigs) {
-      if (g.abgesagt || !beauftragt(g)) continue;
+      if ((g.abgesagt && !stornoRe(g)) || !beauftragt(g)) continue;
       const c = gigCalc(g, D.settings, stich);
       const o = c.faelligBis(stich) - c.bezahlt;
       if (o > 0) { ford += o; fordGigs.push({ gig: g, betrag: o }); }
     }
+    for (const v of D.vermietungen || []) { const o = vermWerte(v, stich).offen; if (o > 0 && v.von <= stich) { ford += o; fordGigs.push({ verm: v, betrag: o }); } }
     for (const a of D.ausgaben) { const rest = a.betrag - ausBezahlt(a, stich); if (a.belegDatum <= stich && rest !== 0) { liefOffen += rest; liefList.push({ ...a, betrag: rest }); } }
   }
-  const gigs = D.gigs.filter(g => !g.abgesagt && g.datum.startsWith(key) && beauftragt(g));
+  const gigs = D.gigs.filter(g => (!g.abgesagt || stornoRe(g)) && g.datum.startsWith(key) && beauftragt(g));
   const ergeb = gigs.map(g => ({ gig: g, w: gigWerte(g, D) })).sort((a, b) => b.w.ergebnis - a.w.ergebnis);
   const maxZ = eing.slice().sort((a, b) => b.betrag - a.betrag)[0] || null;
   const maxA = aus.slice().sort((a, b) => b.betrag - a.betrag)[0] || null;
   const priv = (D.privat || []).filter(p => (p.datum || '').startsWith(key));
   const pe = priv.filter(p => p.art === 'einlage'), pa = priv.filter(p => p.art === 'entnahme');
   const sumG = l => l.filter(p => p.form === 'geld').reduce((s, p) => s + p.betrag, 0), sumS = l => l.filter(p => p.form === 'sache').reduce((s, p) => s + p.betrag, 0);
-  return { key, y, m, eing, aus, sE, sA, diff: sE - sA, pe, pa, sPE: sumG(pe), sPA: sumG(pa), sPEs: sumS(pe), sPAs: sumS(pa), ford, fordGigs, liefOffen, liefList, gigs, ergeb, topGig: ergeb[0] || null, maxZ, maxA, zukunft, umsatzGigs: ergeb.reduce((s, x) => s + x.w.erloes, 0) };
+  const sVerm = eing.filter(z => z.verm).reduce((s, z) => s + z.betrag, 0);
+  return { key, y, m, eing, aus, sE, sA, sVerm, diff: sE - sA, pe, pa, sPE: sumG(pe), sPA: sumG(pa), sPEs: sumS(pe), sPAs: sumS(pa), ford, fordGigs, liefOffen, liefList, gigs, ergeb, topGig: ergeb[0] || null, maxZ, maxA, zukunft, umsatzGigs: ergeb.reduce((s, x) => s + x.w.erloes, 0) };
 }
 function jahrWerte(D, y) {
   const mon = []; for (let m = 1; m <= 12; m++) mon.push(monatWerte(D, y, m));
@@ -508,6 +531,7 @@ const dateiName = s => String(s || '').normalize('NFC').replace(/[\/\\:*?"<>|#&'
 function kassaBuchungen(D) {
   const L = [], kn = g => ((D.kunden || []).find(k => k.id === g.kundeId) || {}).name || 'Kunde';
   for (const g of D.gigs) for (const z of g.zahlungen || []) if (z.art === 'bar') L.push({ datum: z.datum, ts: z.erfasst || '', text: `${z.betrag < 0 ? 'Rückzahlung bar an' : 'Barzahlung'} ${kn(g)} – ${artLabel(g.art)} ${fmtD(g.datum)}`, beleg: (g.rechnung && g.rechnung.nummer) || (g.angebot && g.angebot.nummer) || '', ein: Math.max(0, z.betrag), aus: Math.max(0, -z.betrag), q: { typ: 'gig', id: g.id } });
+  for (const v of D.vermietungen || []) for (const z of v.zahlungen || []) if (z.art === 'bar') L.push({ datum: z.datum, ts: z.erfasst || '', text: `${z.betrag < 0 ? 'Rückzahlung bar an' : 'Vermietung bar'} ${v.kunde || 'Mieter'}${z.notiz ? ' – ' + z.notiz : ''}`, beleg: v.nummer || '', ein: Math.max(0, z.betrag), aus: Math.max(0, -z.betrag), q: { typ: 'verm', id: v.id } });
   for (const a of D.ausgaben || []) for (const z of ausZahlungen(a)) if (z.weg === 'bar') L.push({ datum: z.datum, ts: a.created || '', text: `${a.typ === 'gutschrift' ? 'Gutschrift bar erhalten' : z.rate ? `Rate ${z.rate}/${a.raten.anzahl} bar` : 'Barausgabe'}: ${a.lieferant || 'Lieferant'}${a.beschreibung ? ' – ' + a.beschreibung : ''}`, beleg: a.belegNr || '', ein: Math.max(0, -z.betrag), aus: Math.max(0, z.betrag), q: { typ: 'beleg', id: a.id } });
   for (const p of D.privat || []) if (p.form === 'geld' && p.weg === 'bar') L.push({ datum: p.datum, ts: p.created || '', text: `${p.art === 'einlage' ? 'Privateinlage bar' : 'Privatentnahme bar'}${p.beschreibung ? ' – ' + p.beschreibung : ''}`, beleg: '', ein: p.art === 'einlage' ? p.betrag : 0, aus: p.art === 'entnahme' ? p.betrag : 0, q: { typ: 'privat', id: p.id } });
   for (const k of D.kassa || []) L.push({ datum: k.datum, ts: k.created || '', text: (k.art === 'einzahlung' ? 'Bareinzahlung auf Bankkonto' : 'Abhebung vom Bankkonto') + (k.text ? ' – ' + k.text : ''), beleg: k.beleg || '', ein: k.art === 'abhebung' ? k.betrag : 0, aus: k.art === 'einzahlung' ? k.betrag : 0, q: { typ: 'kassa', id: k.id } });
@@ -519,7 +543,7 @@ function kassaBuchungen(D) {
 const kassaStand = (D, bis) => { const L = kassaBuchungen(D).filter(b => !bis || b.datum <= bis); return L.length ? L[L.length - 1].stand : (D.settings.kassaAnfang || 0); };
 function rkGrenzen(D, y) {
   let umsatz = 0, bar = 0;
-  for (const g of D.gigs) for (const z of g.zahlungen || []) if (z.datum.startsWith(String(y))) { umsatz += z.betrag; if (z.art === 'bar') bar += z.betrag; }
+  for (const z of [...D.gigs.flatMap(g => g.zahlungen || []), ...(D.vermietungen || []).flatMap(v => v.zahlungen || [])]) if (z.datum.startsWith(String(y))) { umsatz += z.betrag; if (z.art === 'bar') bar += z.betrag; }
   return { umsatz, bar, gU: 1500000, gB: 750000, pflicht: umsatz > 1500000 && bar > 750000 };
 }
 
@@ -608,6 +632,69 @@ function konflikte(D, datum, ohneGig, h = todayISO()) {
 }
 
 // Gültigkeit eines Angebots (Standard: 14 Tage ab Angebotsdatum)
+// ===== Stornobedingungen & Stornorechnung =====
+const stornoRe = g => !!(g && g.abgesagt && g.rechnung && g.rechnung.storno);
+const stornoKopie = b => b ? { frueh: +b.frueh || 0, staffel: (b.staffel || []).filter(x => isFinite(+x.tage) && isFinite(+x.prozent)).map(x => ({ tage: Math.max(0, Math.round(+x.tage)), prozent: Math.min(100, Math.max(0, +x.prozent)) })).sort((a, b) => b.tage - a.tage), zusatz: String(b.zusatz || '').trim() } : null;
+// Bedingungen, die für ein neues bzw. noch nicht versendetes Angebot gelten (Einstellungen oder eigene je Gig)
+function stornoLive(g, S) {
+  const x = g.storno;
+  if (x && x.keine) return null;
+  if (x && x.eigen) return stornoKopie(x);
+  return S.storno && S.storno.aktiv ? stornoKopie(S.storno) : null;
+}
+// Vereinbarte Bedingungen: beim Versenden/Unterschreiben im Angebot festgehalten. Ältere Angebote ohne Eintrag → keine vereinbart.
+function stornoBed(g, S) {
+  const a = g.angebot;
+  if (!a || a.status === 'entwurf') return stornoLive(g, S);
+  if (a.status === 'direkt') return null;
+  return 'storno' in a ? a.storno : null;
+}
+const stornoProzent = (b, tage) => { if (!b) return 0; let p = b.frueh; for (const x of b.staffel) if (tage <= x.tage) p = x.prozent; return p; };
+function stornoText(b) {
+  if (!b) return '';
+  const st = b.staffel, teile = [], pr = p => p ? `${String(p).replace('.', ',')} %` : 'kostenfrei';
+  if (!st.length) teile.push(`jederzeit ${pr(b.frueh)}`);
+  else {
+    teile.push(`mehr als ${st[0].tage} Tage vor der Veranstaltung ${pr(b.frueh)}`);
+    st.forEach((x, i) => { const n = st[i + 1]; teile.push(n ? `${x.tage} bis ${n.tage + 1} Tage vorher ${pr(x.prozent)}` : `ab ${x.tage} Tagen vorher ${pr(x.prozent)}`); });
+  }
+  return `Bei einer Absage durch den Auftraggeber wird folgende Stornogebühr vom Angebotsbetrag verrechnet: ${teile.join(', ')}.${b.zusatz ? ' ' + b.zusatz : ''}`;
+}
+const stornoKurz = b => !b ? 'keine' : [b.frueh ? b.frueh + ' %' : '0 %', ...b.staffel.map(x => `${x.prozent} % ab ${x.tage} T.`)].join(' · ');
+function stornoBerechnen(g, D, datum) {
+  const S = D.settings, b = stornoBed(g, S), basis = (g.angebot && g.angebot.status !== 'entwurf' && g.angebot.summe != null) ? g.angebot.summe : vereinbart(g, S).summe;
+  const tage = Math.max(0, diffDays(datum || todayISO(), g.datum)), prozent = stornoProzent(b, tage);
+  return { b, basis, tage, prozent, betrag: Math.round(basis * prozent / 100) };
+}
+
+// ===== Foto- und Videofreigabe für Social Media =====
+const FOTO = {
+  offen: { label: 'Noch nicht geklärt', kurz: 'Fotos: offen', ton: 'mut' },
+  ja: { label: 'Fotos & Videos erlaubt', kurz: 'Fotos: erlaubt', ton: 'green' },
+  ohne_gaeste: { label: 'Nur ohne erkennbare Gäste', kurz: 'Fotos: ohne Gäste', ton: 'amber' },
+  intern: { label: 'Nur intern, nicht veröffentlichen', kurz: 'Fotos: nur intern', ton: 'amber' },
+  nein: { label: 'Keine Fotos & Videos', kurz: 'Fotos: nein', ton: 'red' }
+};
+function fotoText(f) {
+  const st = (f && f.status) || 'offen', n = f && String(f.notiz || '').trim();
+  const t = {
+    offen: 'Gerne zeige ich Eindrücke meiner Veranstaltungen auf Social Media (z. B. Instagram) und auf meiner Website. Bitte teilen Sie mir mit, ob ich Fotos und Videos Ihrer Veranstaltung dafür verwenden darf.',
+    ja: 'Der Auftraggeber ist einverstanden, dass Fotos und Videos der Veranstaltung für die Präsentation von DJ RaphX auf Social Media (z. B. Instagram, Facebook, TikTok) und auf der Website verwendet werden.',
+    ohne_gaeste: 'Fotos und Videos der Veranstaltung dürfen auf Social Media und auf der Website verwendet werden, sofern Gäste darauf nicht erkennbar sind (z. B. DJ-Pult, Lichtshow, Stimmung von hinten).',
+    intern: 'Fotos und Videos der Veranstaltung werden nur intern verwendet und nicht veröffentlicht.',
+    nein: 'Fotos und Videos der Veranstaltung werden weder auf Social Media noch auf der Website veröffentlicht.'
+  }[st] || '';
+  return t + (n ? ' Hinweis: ' + (/[.!?]$/.test(n) ? n : n + '.') : '');
+}
+
+// ===== Vermietung von Equipment =====
+const vermSumme = v => Math.round(+v.preis || 0);
+function vermWerte(v, bis) {
+  const z = (v.zahlungen || []).filter(x => !bis || x.datum <= bis), summe = vermSumme(v);
+  const bezahlt = z.filter(x => !x.kaution).reduce((s, x) => s + x.betrag, 0), einbehalt = z.filter(x => x.kaution).reduce((s, x) => s + x.betrag, 0);
+  return { summe, bezahlt, einbehalt, offen: summe - bezahlt };
+}
+
 const angebotGueltig = a => a.gueltigBis || addDays(a.datum || todayISO(), 14);
 
 export {
@@ -621,5 +708,7 @@ export {
   restbuchwertBei, restwertEnde, rkGrenzen, stundenAusZeit, syncRaten, tarifId, toISO, todayISO, uid, vereinbart,
   verlStunden, wirdFrei,
   ABSAGE_GRUENDE, KAL_TYPEN, diffDays, gigImKalender, kalEintraege, kalStatus, konflikte, terminTage, terminTitel,
-  vormerkungAktiv
+  vormerkungAktiv,
+  FOTO, fotoText, stornoBed, stornoBerechnen, stornoKopie, stornoKurz, stornoLive, stornoProzent, stornoRe, stornoText,
+  vermSumme, vermWerte
 };

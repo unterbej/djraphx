@@ -69,6 +69,7 @@ const icon = n => ({
   user: '<circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/>',
   box: '<path d="M3 7l9-4 9 4-9 4zM3 7v10l9 4 9-4V7M12 11v10"/>',
   gear: '<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/>',
+  speaker: '<rect x="5" y="2" width="14" height="20" rx="2"/><circle cx="12" cy="14" r="4"/><circle cx="12" cy="6.5" r="1.2"/>', mail: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>', check: '<path d="M5 12l5 5 9-10"/>',
   plus: '<path d="M12 5v14M5 12h14"/>', edit: '<path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/>', down: '<path d="M12 4v11M7 10l5 5 5-5M5 20h14"/>', cash: '<rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 9v.01M18 15v.01"/>', wallet: '<path d="M3 7h15a3 3 0 0 1 3 3v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M3 7l12-4v4M16 14h2"/>', back: '<path d="M15 5l-7 7 7 7"/>', cal: '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>', x: '<path d="M6 6l12 12M18 6L6 18"/>'
 }[n] || '');
 const ico = n => `<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${icon(n)}</svg>`;
@@ -163,9 +164,9 @@ function render() {
   if (!D) return;
   const h = location.hash.slice(1) || 'start'; const base = h.split('-')[0];
   if (UI.entsperrt && h !== 'gig-' + UI.entsperrt) UI.entsperrt = null;
-  const act = { gig: 'gigs', kunde: 'kunden' }[base] || base;
+  const act = { gig: 'gigs', kunde: 'kunden', verm: 'technik', location: 'technik' }[base] || base;
   $$('[data-nav]').forEach(a => a.classList.toggle('on', a.dataset.nav === act || (act === 'mehr' && a.dataset.nav === 'mehr')));
-  $$('.bnav [data-nav]').forEach(a => a.classList.toggle('on', a.dataset.nav === act || (['kunden', 'anlagen', 'einstellungen', 'privat', 'kassa', 'auswertung'].includes(act) && a.dataset.nav === 'mehr')));
+  $$('.bnav [data-nav]').forEach(a => a.classList.toggle('on', a.dataset.nav === act || (['kunden', 'anlagen', 'einstellungen', 'privat', 'kassa', 'auswertung', 'technik', 'verm', 'location'].includes(act) && a.dataset.nav === 'mehr')));
   const m = $('#main'); CX = { s: D.settings, a: CX.a, an: CX.an, z: CX.z, kd: CX.kd };
   if (base === 'gig') { const g = gigById(h.slice(4)); if (!g) return go('gigs'); if (!D.kunden.some(k => k.id === g.kundeId)) { g.kundeId = neuerKunde().id; save(); } CX.g = g; CX.k = kundeVon(D, g); m.innerHTML = viewGig(g); afterGig(g); }
   else { m.innerHTML = (VIEWS[base] || VIEWS.start)(); if (AFTER[base]) AFTER[base](); }
@@ -177,7 +178,7 @@ function render() {
 const VIEWS = {}, AFTER = {};
 VIEWS.start = () => {
   const h = todayISO(), J = jahrWerte(D, UI.jahr = new Date().getFullYear()), M = monatWerte(D, J.y, new Date().getMonth() + 1);
-  const aktionen = D.gigs.filter(g => !g.abgesagt).map(g => ({ g, a: naechsteAktion(g, D) })).filter(x => x.a && x.a.label !== 'Erledigt' && !x.a.label.includes('alles bereit'))
+  const aktionen = D.gigs.map(g => ({ g, a: naechsteAktion(g, D) })).filter(x => x.a && x.a.label !== 'Erledigt' && !x.a.label.includes('alles bereit'))
     .sort((x, y) => (x.a.ton === 'warn' ? 0 : 1) - (y.a.ton === 'warn' ? 0 : 1) || x.g.datum.localeCompare(y.g.datum));
   const kommend = D.gigs.filter(g => !g.abgesagt && g.datum >= h).sort((a, b) => a.datum.localeCompare(b.datum)).slice(0, 8);
   const ku = Math.min(100, Math.round(J.ein / J.kuGrenze * 100));
@@ -188,6 +189,7 @@ VIEWS.start = () => {
   </section>
   ${(() => { const rk = rkGrenzen(D, J.y); return rk.pflicht ? `<a class="todoRow warn" href="#kassa"><div class="tx"><b>Registrierkassenpflicht prüfen</b><span>${J.y}: Umsatz ${eur(rk.umsatz)} und Barumsätze ${eur(rk.bar)} – beide Grenzen überschritten</span></div><span class="act">Ansehen →</span></a>` : ''; })()}
   ${faelligeRaten(D, toISO(new Date(Date.now() + 3 * 864e5))).map(({ a, rp }) => `<a class="todoRow ${rp.naechste.faellig < h ? 'warn' : ''}" href="#belege" data-act="belegEdit" data-id="${a.id}">${dateTile(rp.naechste.faellig)}<div class="tx"><b>Rate ${rp.naechste.nr}/${rp.n} ${rp.naechste.faellig < h ? 'überfällig' : 'fällig'}: ${esc(a.lieferant || 'Ratenkauf')}</b><span>${esc([a.beschreibung, eur(rp.naechste.offen), 'Rest ' + eur(rp.rest)].filter(Boolean).join(' · '))}</span></div><span class="act">Rate erfassen →</span></a>`).join('')}
+  ${(EXT.startTodos || []).map(f => f()).join('')}
   <section class="todo">${aktionen.length ? aktionen.map(({ g, a }) => `
     <a class="todoRow ${a.ton}" href="#gig-${g.id}" data-sec="${a.ziel}">${dateTile(g.datum)}<div class="tx"><b>${esc(gigTitel(g))}</b><span>${esc(g.location.name || g.location.adresse || 'Ort offen')}</span></div><span class="act">${esc(a.label)} →</span></a>`).join('') : `<div class="empty card"><b>Alles erledigt.</b><span>Neue Anfragen aus WhatsApp, Social Media oder der Webseite legst du mit „Anfrage einfügen“ oder „Neue Anfrage“ an.</span></div>`}</section>
   <section class="grid kpis">
@@ -237,14 +239,14 @@ function gigHead(g) {
   const p = gigPhase(g, D), a = naechsteAktion(g, D);
   const ueber = !g.abgesagt && !g.datumOffen ? konflikte(D, g.datum, g).filter(e => e.schwer) : [];
   return `<section class="ghead" id="gigHead"><a class="back" href="#gigs">${ico('back')} Gigs</a>
-  <div class="gh">${g.datumOffen ? offenTile() : dateTile(g.datum, true)}<div><p class="eyebrow">${g.datumOffen ? 'Datum noch offen' : `${fmtWD(g.datum)}, ${fmtDL(g.datum)}`}${g.beginn ? ' · ' + g.beginn + '–' + g.ende + ' Uhr' : ''}</p><h1>${esc(gigTitel(g))}</h1><div class="row">${chip(p.label, p.ton)}${ueber.length ? `<button class="chip red" data-act="scrollSec" data-sec="termin" title="${esc(ueber.map(e => e.text).join(' · '))}">Terminüberschneidung</button>` : ''}${g.angebot && g.angebot.nummer ? chip(g.angebot.nummer, '') : ''}${g.rechnung && g.rechnung.nummer ? chip(g.rechnung.nummer, '') : ''}</div></div></div>
+  <div class="gh">${g.datumOffen ? offenTile() : dateTile(g.datum, true)}<div><p class="eyebrow">${g.datumOffen ? 'Datum noch offen' : `${fmtWD(g.datum)}, ${fmtDL(g.datum)}`}${g.beginn ? ' · ' + g.beginn + '–' + g.ende + ' Uhr' : ''}</p><h1>${esc(gigTitel(g))}</h1><div class="row">${chip(p.label, p.ton)}${ueber.length ? `<button class="chip red" data-act="scrollSec" data-sec="termin" title="${esc(ueber.map(e => e.text).join(' · '))}">Terminüberschneidung</button>` : ''}${g.angebot && g.angebot.nummer ? chip(g.angebot.nummer, '') : ''}${g.rechnung && g.rechnung.nummer ? chip(g.rechnung.nummer, '') : ''}${(EXT.kopfChips || []).map(f => f(g)).join('')}</div></div></div>
   ${a ? `<button class="btn ${a.ton === 'ok' ? 'ghost' : 'grad'} nextbtn" data-act="scrollSec" data-sec="${a.ziel}">${esc(a.label)} →</button>` : ''}</section>`;
 }
 function viewGig(g) {
   const live = g.datum === todayISO() || g.datum === addDays(todayISO(), -1);
   return `${gigHead(g)}
-  <nav class="secnav">${[['eckdaten', 'Eckdaten'], ['angebot', 'Angebot'], ['zahlungen', 'Zahlungen'], ['spielzeit', 'Spielzeit'], ['rechnung', 'Rechnung'], ['mahnung', 'Erinnerungen'], ['ausgaben', 'Ausgaben'], ['verlauf', 'Verlauf']].map(([k, l]) => `<button data-act="scrollSec" data-sec="${k}">${l}</button>`).join('')}</nav>
-  ${live && beauftragt(g) ? `<section class="card live"><div><b>Gig-Modus</b><span>Schnell erfassen während des Auftritts</span></div><div class="row"><button class="btn grad big" data-act="zahlung">+ Zahlung</button><button class="btn ghost big" data-act="scrollSec" data-sec="spielzeit">Zusatzzeit</button></div></section>` : ''}
+  <nav class="secnav">${[['eckdaten', 'Eckdaten'], ['angebot', 'Angebot'], ['nachrichten', 'Nachrichten'], ['technik', 'Technik'], ['zahlungen', 'Zahlungen'], ['spielzeit', 'Spielzeit'], ['rechnung', 'Rechnung'], ['mahnung', 'Erinnerungen'], ['ausgaben', 'Ausgaben'], ['verlauf', 'Verlauf']].map(([k, l]) => `<button data-act="scrollSec" data-sec="${k}">${l}</button>`).join('')}</nav>
+  ${live && beauftragt(g) ? `<section class="card live"><div><b>Gig-Modus</b><span>Schnell erfassen während des Auftritts</span>${(EXT.liveInfo || []).map(f => f(g)).join('')}</div><div class="row"><button class="btn grad big" data-act="zahlung">+ Zahlung</button><button class="btn ghost big" data-act="scrollSec" data-sec="spielzeit">Zusatzzeit</button><button class="btn ghost big" data-act="scrollSec" data-sec="technik">Packliste</button></div></section>` : ''}
   <div id="gigLiveTop"></div>
   <div class="gwrap${g.angebot ? ' livefirst' : ''}"><div class="gleft" id="gigForm">${gigForm(g)}</div><div class="gright" id="gigLive"></div></div>`;
 }
@@ -279,7 +281,7 @@ function gigForm(g) {
     <div class="f3e">${fld('Datum', 'g.datum', { type: 'date', ...L })}${fld('Beginn', 'g.beginn', { type: 'time', ...L })}${fld('Ende', 'g.ende', { type: 'time', ...L })}</div>
     <div id="sec-termin">${EXT.terminBlock ? EXT.terminBlock(g) : ''}</div>
     <div class="f2">${fld('Gebuchte DJ-Stunden', 'g.stunden', { t: 'num', ...L, hint: 'aus der Spielzeit berechnet, änderbar' })}${fld('Tarif', 'g.tarifOverride', { type: 'select', opts: [['', 'Automatisch nach Art'], ['premium', D.settings.tarife.premium.label], ['standard', D.settings.tarife.standard.label]], ...L, hint: `${esc(t.label)}: ${eur(C(t.std))}/Std. · Vorbereitung ${eur(C(t.vor))} · Verlängerung ${eur(C(t.verl))}` })}</div>
-    <div class="f2">${fld('Location', 'g.location.name', { ph: 'z. B. Schloss Velden' })}${fld('Adresse', 'g.location.adresse')}</div>
+    <div id="sec-location">${EXT.locationFeld ? EXT.locationFeld(g) : `<div class="f2">${fld('Location', 'g.location.name', { ph: 'z. B. Schloss Velden' })}${fld('Adresse', 'g.location.adresse')}</div>`}</div>
     <h3>Leistungen</h3>
     <div class="f2">${fld('Verrechenbare Kilometer (gesamt)', 'g.km', { t: 'num', ...L, hint: 'wird 1:1 übernommen, keine Verdoppelung' })}<div class="fld"><span>&nbsp;</span>${fld('Eigene DJ-Technik (' + eur(C(D.settings.technik)) + ')', 'g.technik', { type: 'bool', ...L })}</div></div>
     ${fld('Externe Showtechnik (Licht, Bühne, Mikrofone)', 'g.show.aktiv', { type: 'bool', ...L })}
@@ -325,6 +327,7 @@ function renderGigLive() {
     ${posT(ver.pos)}
     <p class="small mut">Verlängerung: ${eur(ver.tarif.verl)} je angefangener Stunde – nicht in der Summe enthalten.${eigenePreise ? ' <span class="chip violet">eigene Preise</span>' : ''}</p>
     ${direkt(g) ? '<p class="small mut">Leistungen für die Rechnung – ohne Angebot, Unterschrift und Skonto.</p>' : ''}<div class="vari"${direkt(g) ? ' hidden' : ''}><div class="${g.zahlungsweise === 'regulaer' ? 'on' : ''}"><b>Regulär</b><span>${eur(c.anz)} bis ${fmtD(c.frist)}<br>${eur(c.rest)} am ${fmtD(g.datum)}</span></div><div class="${g.zahlungsweise === 'voraus' ? 'on' : ''}"><b>Vorauszahlung −${S.skonto} %</b><span>${eur(c.voraus)} bis ${fmtD(c.frist)}<br>Skonto ${eur(c.skontoC)}</span></div></div>
+    ${EXT.angebotFelder ? EXT.angebotFelder(g) : ''}
     ${signiert ? `<div class="signed"><b>Unterschrieben am ${fmtD(a.signiert.datum)}${a.signiert.zeit ? ', ' + a.signiert.zeit + ' Uhr' : ''}</b><span>${esc(a.signiert.art)}${a.signiert.kundeName ? ' · ' + esc(a.signiert.kundeName) : ''}</span>${a.signiert.sha ? `<small>Prüfsumme SHA-256: ${a.signiert.sha.slice(0, 16)}…</small>` : ''}${(a.signiert.versandt || []).map(v => `<small>Versendet ${fmtD(v.datum)} an ${esc(v.an)}</small>`).join('')}</div>` : ''}
     <div class="row">${aBtns}</div></section>`;
   // Zahlungen
@@ -345,11 +348,12 @@ function renderGigLive() {
     ${rLock ? '<p class="small mut">Rechnung freigegeben – Spielzeit gesperrt. <button class="lnk" data-act="gigEntsperren">Trotzdem bearbeiten</button></p>' : `<div class="row">${g.datum === h && g.ende ? '<button class="btn ghost" data-act="vjetzt">Bis jetzt gespielt</button>' : ''}<button class="btn ${vl.bestaetigt ? 'ghost' : 'grad'}" data-act="vbest"${!sign ? ' disabled' : ''}>${vl.bestaetigt ? 'Erneut bestätigen' : 'Spielzeit bestätigen'}</button></div>`}</section>`;
   // Rechnung
   const r = g.rechnung; let rBody = '';
-  if (!sign) rBody = `<p class="mut">Die Rechnung entsteht nach dem Auftritt aus dem unterschriebenen Angebot.</p>${!a ? '<div class="row"><button class="btn ghost" data-act="nurRechnung">Nur Rechnung erstellen (ohne Angebot)</button></div>' : ''}`;
+  if (g.abgesagt && !r) rBody = EXT.stornoBlock ? EXT.stornoBlock(g) : '<p class="mut">Abgesagt.</p>';
+  else if (!sign) rBody = `<p class="mut">Die Rechnung entsteht nach dem Auftritt aus dem unterschriebenen Angebot.</p>${!a ? '<div class="row"><button class="btn ghost" data-act="nurRechnung">Nur Rechnung erstellen (ohne Angebot)</button></div>' : ''}`;
   else if (!r) rBody = `<p class="mut small">${direkt(g) ? 'Bereit zur Erstellung.' : g.datum > h ? 'Nach dem Auftritt erstellen.' : vl.bestaetigt ? 'Bereit zur Erstellung.' : 'Tipp: zuerst die Spielzeit bestätigen.'}</p><div class="row"><button class="btn ${g.datum <= h ? 'grad' : 'ghost'}" data-act="reNeu">Rechnung erstellen</button></div>`;
   else {
     const rd = r.status === 'freigegeben' ? r.snap : rechnungDaten(g, D); const bezLive = c.bezahlt; const gsum = c.gutschrift || 0; const offLive = rd.total - gsum - bezLive;
-    rBody = `<table class="tbl pos"><tbody>${rd.pos.map(p => `<tr><td><b>${esc(p.text)}</b><small>${esc(p.detail || '')}${p.zusatz ? ' Zusatzposition' : ''}${p.angepasst ? ` · angepasst (Angebot ${eur(p.orig)})` : ''}</small></td><td class="r nw">${fmtNum(Math.round(p.menge * 100), p.menge % 1 ? 2 : 0)} × ${eur(p.preis)}</td><td class="r nw">${eur(p.betrag)}</td></tr>`).join('')}</tbody><tfoot>
+    rBody = `<table class="tbl pos"><tbody>${rd.pos.map(p => `<tr><td><b>${esc(p.text)}</b><small>${esc(p.detail || '')}${p.zusatz && !r.storno ? ' Zusatzposition' : ''}${p.angepasst ? ` · angepasst (Angebot ${eur(p.orig)})` : ''}</small></td><td class="r nw">${fmtNum(Math.round(p.menge * 100), p.menge % 1 ? 2 : 0)} × ${eur(p.preis)}</td><td class="r nw">${eur(p.betrag)}</td></tr>`).join('')}</tbody><tfoot>
       ${rd.skonto ? `<tr><td colspan="2">Zwischensumme</td><td class="r nw">${eur(rd.brutto)}</td></tr><tr class="okc"><td colspan="2">abzgl. ${S.skonto} % Skonto auf ${eur(rd.skontoBasis)}</td><td class="r nw">−${eur(rd.skonto)}</td></tr>` : ''}
       <tr><td colspan="2">Rechnungsbetrag</td><td class="r nw">${eur(rd.total)}</td></tr>${(g.gutschriften || []).map(x => `<tr class="okc"><td colspan="2">abzgl. Gutschrift ${esc(x.nummer)} vom ${fmtD(x.datum)}</td><td class="r nw">−${eur(x.total)}</td></tr>`).join('')}<tr class="muted"><td colspan="2">Bereits erhalten${g.zahlungen.some(z => z.betrag < 0) ? ' (abzgl. Rückzahlungen)' : ''}</td><td class="r nw">−${eur(bezLive)}</td></tr><tr class="${offLive > 0 ? 'warnc' : 'okc'}"><td colspan="2">${offLive > 0 ? 'Noch zu zahlen' : offLive < 0 ? 'Guthaben' : 'Vollständig bezahlt'}</td><td class="r nw">${eur(Math.abs(offLive))}</td></tr></tfoot></table>
       ${rd.total > 1000000 && !(empfaenger(D, g)[4]) ? '<p class="hintbox warn">Über 10.000 €: bei Firmenkunden die UID des Empfängers ergänzen.</p>' : ''}
@@ -361,7 +365,7 @@ function renderGigLive() {
       ${(g.gutschriften || []).length ? `<h3>Gutschriften</h3><table class="tbl"><tbody>${g.gutschriften.map(x => `<tr><td><b>${esc(x.nummer)}</b><small>${fmtD(x.datum)} · ${x.art === 'storno' ? 'Storno' : 'Teilgutschrift'}${x.grund ? ' · ' + esc(x.grund) : ''}${(x.gesendet || []).length ? ' · gesendet ' + fmtD(x.gesendet.slice(-1)[0].datum) : ''}</small></td><td class="r nw">−${eur(x.total)}</td><td class="r nw"><button class="btn ghost sm" data-act="guOpen" data-id="${x.id}">PDF</button> <button class="btn ${(x.gesendet || []).length ? 'ghost' : 'grad'} sm" data-act="guSenden" data-id="${x.id}">Senden</button> <button class="btn ghost sm" data-act="guEdit" data-id="${x.id}" aria-label="Gutschrift bearbeiten">${ico('edit')}</button> <button class="btn ghost sm danger" data-act="guDel" data-id="${x.id}" aria-label="Gutschrift löschen">${ico('x')}</button></td></tr>`).join('')}</tbody></table>` : ''}
       ${(r.gesendet || []).map(v => `<small class="mut">Versendet ${fmtD(v.datum)} an ${esc(v.an)}</small>`).join('<br>')}`;
   }
-  const rechnung = `<section class="card" id="sec-rechnung"><div class="ch"><h2>Rechnung</h2>${r ? chip(r.status === 'freigegeben' ? r.nummer : r.nummer ? r.nummer + ' · wird bearbeitet' : 'Entwurf', r.status === 'freigegeben' ? 'violet' : r.nummer ? 'amber' : 'blue') : ''}</div>${rBody}</section>`;
+  const rechnung = `<section class="card" id="sec-rechnung"><div class="ch"><h2>${r && r.storno ? 'Stornorechnung' : 'Rechnung'}</h2>${r ? chip(r.status === 'freigegeben' ? r.nummer : r.nummer ? r.nummer + ' · wird bearbeitet' : 'Entwurf', r.status === 'freigegeben' ? 'violet' : r.nummer ? 'amber' : 'blue') : ''}</div>${rBody}</section>`;
   // Mahnwesen
   const st = mahnStufen(g, D);
   const stLbl = { geplant: ['geplant', ''], entwurf: ['zur Freigabe', 'amber'], versandt: ['versendet', 'violet'], verworfen: ['verworfen', 'mut'], erledigt: ['erledigt – bezahlt', 'green'], abgelaufen: ['übersprungen', 'mut'] };
@@ -375,7 +379,8 @@ function renderGigLive() {
     <div class="row"><button class="btn ghost" data-act="belegUpload" data-gig="${g.id}">Beleg hochladen</button></div></section>`;
   const verlauf = `<section class="card" id="sec-verlauf"><div class="ch"><h2>Verlauf</h2></div>${g.verlauf.length ? `<ul class="vl">${g.verlauf.map(v => `<li><time>${esc(fmtD(v.ts.slice(0, 10)) + ' ' + v.ts.slice(11))}</time>${esc(v.text)}</li>`).join('')}</ul>` : '<p class="mut small">Noch keine Einträge.</p>'}<p class="small mut">Angelegt ${esc(g.created)} · Kanal ${esc(g.kanal)}</p></section>`;
   $('#gigLiveTop').innerHTML = blick;
-  $('#gigLive').innerHTML = angebot + zahlungen + spiel + rechnung + mahn + ausg + verlauf;
+  $('#gigLive').innerHTML = angebot + (EXT.nachrichtenKarte ? EXT.nachrichtenKarte(g) : '') + (EXT.technikKarte ? EXT.technikKarte(g) : '') + zahlungen + spiel + rechnung + mahn + ausg + verlauf;
+  (EXT.nachGigLive || []).forEach(f => f(g));
 }
 
 // --- Kunden ---
@@ -554,6 +559,7 @@ function anlageModal(an) {
     <div class="f2">${fld(an.quelle === 'einlage' ? 'Einlagewert (Teilwert)' : 'Anschaffungskosten (brutto)', 'an.kosten', { t: 'cent', pre: '€', dis: !!a || an.quelle === 'einlage' })}${fld('Lieferant', 'an.lieferant', { dis: !!a || an.quelle === 'einlage' })}</div>
     ${an.entnahme ? `<p class="hintbox warn">Privat entnommen am ${fmtD(an.entnahme.datum)} zum Teilwert ${eur(an.entnahme.teilwert)} · Restbuchwert ${eur(restbuchwertBei(an))}. <button class="lnk" data-act="privatEdit" data-id="${an.entnahme.privatId}">Entnahme öffnen</button></p>` : ''}
     ${an.quelle === 'einlage' ? `<p class="hintbox">Aus einer Privateinlage – Wert und Datum kommen aus der Einlage. <button class="lnk" data-act="privatEdit" data-id="${an.privatId}">Einlage öffnen</button></p>` : a ? `<p class="hintbox">Verknüpft mit Beleg ${esc(a.belegNr)} · ${istRaten(a) ? (r => r.fertig ? `in ${r.n} Raten vollständig abbezahlt (${fmtD(a.zahlDatum)})` : `Ratenzahlung: ${r.bezahltAnzahl} von ${r.n} Raten bezahlt, Restschuld ${eur(r.rest)}`)(ratenPlan(a)) : a.status === 'bezahlt' ? 'bezahlt am ' + fmtD(a.zahlDatum) : 'noch offen'} – Betrag & Datum kommen aus dem Beleg. <button class="lnk" data-act="belegEdit" data-id="${a.id}">Beleg öffnen</button></p>` : fld('Bezahlt am', 'an.zahlDatum', { type: 'date' })}
+    ${EXT.anlageFelder ? `<div id="anlPack">${EXT.anlageFelder(an)}</div>` : ''}
     <div id="anlLive"></div>
     <div class="row end"><button class="btn ghost danger sm" data-act="anlageDel">Aus Verzeichnis entfernen</button><button class="btn grad" data-act="mclose">Fertig</button></div>`, { onclose: () => { save(); if (location.hash === '#anlagen') rerenderCurrent(); } });
   renderAnlageLive();
@@ -578,7 +584,7 @@ VIEWS.auswertung = () => {
     <div class="grid mk">
       ${mk('Geldeingänge', eur(M.sE), 'mon-ein')}${mk('Bezahlte Ausgaben', eur(M.sA), 'mon-aus')}${mk('Differenz', eur(M.diff), 'mon-ein', M.diff < 0 ? 'neg' : '')}
       ${mk('Offene Kundenforderungen', M.zukunft ? '–' : eur(M.ford), 'mon-ford', M.ford ? 'warn' : '')}${mk('Offene Lieferantenrechnungen', M.zukunft ? '–' : eur(M.liefOffen), 'mon-lief', M.liefOffen ? 'warn' : '')}
-      ${mk('Höchste Einzelzahlung', M.maxZ ? eur(M.maxZ.betrag) : '–', 'mon-maxz', '', M.maxZ ? esc(kundeVon(D, M.maxZ.gig).name) + ' · ' + fmtD(M.maxZ.datum) : '')}
+      ${mk('Höchste Einzelzahlung', M.maxZ ? eur(M.maxZ.betrag) : '–', 'mon-maxz', '', M.maxZ ? esc(M.maxZ.gig ? kundeVon(D, M.maxZ.gig).name : 'Vermietung ' + (M.maxZ.verm.kunde || '')) + ' · ' + fmtD(M.maxZ.datum) : '')}
       ${mk('Größte Einzelausgabe', M.maxA ? eur(M.maxA.betrag) : '–', 'mon-maxa', '', M.maxA ? esc(M.maxA.lieferant) : '')}
       ${mk('Gig mit höchstem Ergebnis', M.topGig ? eur(M.topGig.w.ergebnis) : '–', 'mon-top', '', M.topGig ? esc(gigTitel(M.topGig.gig)) : '')}
       ${mk('Gigs im Veranstaltungsmonat', String(M.gigs.length), 'mon-gigs', '', M.gigs.length ? 'Erlös ' + eur(M.umsatzGigs) : '')}
@@ -606,10 +612,11 @@ function jahresabschlussKarte(y) {
 function mk(label, val, d, ton, sub) { return `<button class="kpi ${ton || ''}" data-act="drill" data-d="${d}" data-y="${UI.jahr}" data-m="${UI.monat}"><span>${esc(label)}</span><b class="num">${val}</b>${sub ? `<small>${sub}</small>` : ''}</button>`; }
 function drill(d, y, m) {
   const M = monatWerte(D, +y, +m); const t = `${MONATE[m - 1]} ${y}`;
-  const zRow = z => `<a class="lrow" href="#gig-${z.gig.id}">${dateTile(z.datum)}<div class="tx"><b>${esc(kundeVon(D, z.gig).name)}</b><span>${esc(gigTitel(z.gig))} · ${fmtD(z.gig.datum)}${z.notiz ? ' · ' + esc(z.notiz) : ''}</span></div><div class="am">${money(z.betrag)}</div></a>`;
+  const vRow = (v, betrag, datum, notiz) => `<a class="lrow" href="#verm-${v.id}">${dateTile(datum)}<div class="tx"><b>Vermietung ${esc(v.kunde || '')}</b><span>${esc(v.geraeteText || 'Equipment')} · ${fmtD(v.von)}${notiz ? ' · ' + esc(notiz) : ''}</span></div><div class="am">${money(betrag)}</div></a>`;
+  const zRow = z => z.verm ? vRow(z.verm, z.betrag, z.datum, z.notiz) : `<a class="lrow" href="#gig-${z.gig.id}">${dateTile(z.datum)}<div class="tx"><b>${esc(kundeVon(D, z.gig).name)}</b><span>${esc(gigTitel(z.gig))} · ${fmtD(z.gig.datum)}${z.notiz ? ' · ' + esc(z.notiz) : ''}</span></div><div class="am">${money(z.betrag)}</div></a>`;
   const aRow = a => `<button class="lrow" data-act="belegEdit" data-id="${a.id}">${dateTile(a.zahlDatum || a.belegDatum)}<div class="tx"><b>${esc(a.lieferant)}</b>${a.beschreibung ? `<em class="bdesc">${esc(a.beschreibung)}</em>` : ''}<span>${esc([a.belegNr, a.kategorie, a.rateNr ? `Rate ${a.rateNr}/${a.raten.anzahl}` : istRaten(a) && a.status !== 'bezahlt' ? 'Restschuld Ratenkauf' : ''].filter(Boolean).join(' · '))}</span></div><div class="am">${money(a.betrag)}</div></button>`;
   const gRow = x => `<a class="lrow" href="#gig-${x.gig.id}">${dateTile(x.gig.datum)}<div class="tx"><b>${esc(gigTitel(x.gig))}</b><span>Erlös ${eur(x.w.erloes)} − Kosten ${eur(x.w.kosten)}</span></div><div class="am">${money(x.w.ergebnis)}</div></a>`;
-  const C_ = { 'mon-ein': ['Geldeingänge ' + t, M.eing.map(zRow)], 'mon-aus': ['Bezahlte Ausgaben ' + t, M.aus.map(aRow)], 'mon-ford': ['Offene Kundenforderungen ' + t, M.fordGigs.map(x => `<a class="lrow" href="#gig-${x.gig.id}">${dateTile(x.gig.datum)}<div class="tx"><b>${esc(gigTitel(x.gig))}</b></div><div class="am">${money(x.betrag)}</div></a>`)], 'mon-lief': ['Offene Lieferantenrechnungen ' + t, M.liefList.map(aRow)], 'mon-maxz': ['Höchste Einzelzahlung ' + t, M.maxZ ? [zRow(M.maxZ)] : []], 'mon-maxa': ['Größte Einzelausgabe ' + t, M.maxA ? [aRow(M.maxA)] : []], 'mon-top': ['Gigs nach Ergebnis ' + t, M.ergeb.map(gRow)], 'mon-gigs': ['Gigs im ' + t, M.ergeb.map(gRow)], 'mon-pe': ['Privateinlagen ' + t, M.pe.map(privatRow)], 'mon-pa': ['Privatentnahmen ' + t, M.pa.map(privatRow)] }[d];
+  const C_ = { 'mon-ein': ['Geldeingänge ' + t, M.eing.map(zRow)], 'mon-aus': ['Bezahlte Ausgaben ' + t, M.aus.map(aRow)], 'mon-ford': ['Offene Kundenforderungen ' + t, M.fordGigs.map(x => x.verm ? vRow(x.verm, x.betrag, x.verm.von, 'offen') : `<a class="lrow" href="#gig-${x.gig.id}">${dateTile(x.gig.datum)}<div class="tx"><b>${esc(gigTitel(x.gig))}</b></div><div class="am">${money(x.betrag)}</div></a>`)], 'mon-lief': ['Offene Lieferantenrechnungen ' + t, M.liefList.map(aRow)], 'mon-maxz': ['Höchste Einzelzahlung ' + t, M.maxZ ? [zRow(M.maxZ)] : []], 'mon-maxa': ['Größte Einzelausgabe ' + t, M.maxA ? [aRow(M.maxA)] : []], 'mon-top': ['Gigs nach Ergebnis ' + t, M.ergeb.map(gRow)], 'mon-gigs': ['Gigs im ' + t, M.ergeb.map(gRow)], 'mon-pe': ['Privateinlagen ' + t, M.pe.map(privatRow)], 'mon-pa': ['Privatentnahmen ' + t, M.pa.map(privatRow)] }[d];
   modal(`<h2>${esc(C_[0])}</h2><div class="list">${C_[1].length ? C_[1].join('') : '<p class="mut">Keine Einträge.</p>'}</div>`);
 }
 
@@ -636,6 +643,7 @@ VIEWS.einstellungen = () => {
     <p class="hintbox" id="tarifInfo">${tarifInfo()}</p>
     <p class="small mut">Neue Preise gelten für neue und noch nicht versendete Angebote. Versendete Angebote behalten ihre Preise.</p></section>
   ${EXT.kalAboKarte ? EXT.kalAboKarte() : ''}
+  ${(EXT.einst || []).map(f => f()).join('')}
   <section class="card" id="artenCard">${artenKarte()}</section>
   <section class="card" id="katCard">${katKarte()}</section>
   <section class="card"><div class="ch"><h2>Nummernkreise ${y}</h2></div>
@@ -774,7 +782,7 @@ function privatRow(p) {
 }
 
 // --- „Mehr“ (Handy-Navigation) ---
-VIEWS.mehr = () => `<section class="hero"><h1>Mehr</h1></section><div class="list">${[['#auswertung', 'Auswertung', 'chart', 'Einnahmen, Ausgaben, Monats- und Jahresabschluss'], ['#kassa', 'Kassabuch', 'cash', 'Barzahlungen, Kassastand, Registrierkassen-Grenzen'], ['#kunden', 'Kunden', 'user', 'Alle Kunden & Kontaktdaten'], ['#privat', 'Privat', 'wallet', 'Privateinlagen & -entnahmen'], ['#anlagen', 'Anlagenverzeichnis', 'box', 'DJ-Controller, Lautsprecher, Licht – GWG & AfA'], ['#einstellungen', 'Einstellungen', 'gear', 'Firmendaten, Bank, Preise, Sicherung'], ['/admin', 'Website-Admin', 'home', 'Buchungsanfragen, Kalender, Galerie, Inhalte']].map(([h, l, i, s]) => `<a class="lrow" href="${h}"><div class="av">${ico(i)}</div><div class="tx"><b>${l}</b><span>${s}</span></div><span></span><span class="mut">→</span></a>`).join('')}</div>`;
+VIEWS.mehr = () => `<section class="hero"><h1>Mehr</h1></section><div class="list">${[['#auswertung', 'Auswertung', 'chart', 'Einnahmen, Ausgaben, Monats- und Jahresabschluss'], ['#kassa', 'Kassabuch', 'cash', 'Barzahlungen, Kassastand, Registrierkassen-Grenzen'], ['#kunden', 'Kunden', 'user', 'Alle Kunden & Kontaktdaten'], ['#privat', 'Privat', 'wallet', 'Privateinlagen & -entnahmen'], ['#anlagen', 'Anlagenverzeichnis', 'box', 'DJ-Controller, Lautsprecher, Licht – GWG & AfA'], ['#technik', 'Technik & Locations', 'speaker', 'Locations, Zubehör, Vermietungen, Reservierungen'], ['#einstellungen', 'Einstellungen', 'gear', 'Firmendaten, Bank, Preise, Sicherung'], ['/admin', 'Website-Admin', 'home', 'Buchungsanfragen, Kalender, Galerie, Inhalte']].map(([h, l, i, s]) => `<a class="lrow" href="${h}"><div class="av">${ico(i)}</div><div class="tx"><b>${l}</b><span>${s}</span></div><span></span><span class="mut">→</span></a>`).join('')}</div>`;
 
 export {
   ACT, AFTER, CX, EXT, HOOKS, INP, UI, VIEWS, anlageAusBeleg, anlageModal, artNeuModal, artenKarte, ausFilterText,

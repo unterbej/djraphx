@@ -48,6 +48,7 @@ ACT.kassaSave = () => { const k = CX.ks; if (!k.datum || !(k.betrag > 0)) return
 ACT.kassaQuelle = el => {
   const { typ, id } = el.dataset;
   if (typ === 'gig') return go('gig-' + id);
+  if (typ === 'verm') return go('verm-' + id);
   if (typ === 'beleg') { const a = D.ausgaben.find(x => x.id === id); if (a) belegModal(a); return; }
   if (typ === 'privat') { const p = D.privat.find(x => x.id === id); if (p) privatModal(p); return; }
   const k = D.kassa.find(x => x.id === id); if (!k) return; CX.ks = k;

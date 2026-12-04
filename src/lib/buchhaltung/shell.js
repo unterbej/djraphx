@@ -8,7 +8,7 @@ const SHELL_HTML = `<header class="top">
     <span class="bsub">Buchhaltung</span>
   </a>
   <nav class="tabs" aria-label="Hauptnavigation">
-    <a href="#start" data-nav="start">Übersicht</a><a href="#gigs" data-nav="gigs">Gigs</a><a href="#kalender" data-nav="kalender">Kalender</a><a href="#kunden" data-nav="kunden">Kunden</a><a href="#belege" data-nav="belege">Ausgaben</a><a href="#kassa" data-nav="kassa">Kassa</a><a href="#privat" data-nav="privat">Privat</a><a href="#anlagen" data-nav="anlagen">Anlagen</a><a href="#auswertung" data-nav="auswertung">Auswertung</a><a href="#einstellungen" data-nav="einstellungen" class="gear" aria-label="Einstellungen" title="Einstellungen"><i data-ico="gear"></i></a><a href="/admin" class="gear" aria-label="Zurück zum Website-Admin" title="Zurück zum Website-Admin"><i data-ico="admin"></i></a>
+    <a href="#start" data-nav="start">Übersicht</a><a href="#gigs" data-nav="gigs">Gigs</a><a href="#kalender" data-nav="kalender">Kalender</a><a href="#kunden" data-nav="kunden">Kunden</a><a href="#belege" data-nav="belege">Ausgaben</a><a href="#kassa" data-nav="kassa">Kassa</a><a href="#privat" data-nav="privat">Privat</a><a href="#anlagen" data-nav="anlagen">Anlagen</a><a href="#technik" data-nav="technik">Technik</a><a href="#auswertung" data-nav="auswertung">Auswertung</a><a href="#einstellungen" data-nav="einstellungen" class="gear" aria-label="Einstellungen" title="Einstellungen"><i data-ico="gear"></i></a><a href="/admin" class="gear" aria-label="Zurück zum Website-Admin" title="Zurück zum Website-Admin"><i data-ico="admin"></i></a>
   </nav>
   <div class="tools"><span id="saveState" class="save busy">Lädt …</span><button class="btn grad sm" data-act="neueAnfrage">+ Anfrage</button></div>
 </header>

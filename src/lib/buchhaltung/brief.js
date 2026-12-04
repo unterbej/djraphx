@@ -1,6 +1,6 @@
 // DJ RaphX Buchhaltung – Briefpapier-PDFs: Angebot, Rechnung, Gutschrift
 import {
-  addDays, angebotGueltig, artenListe, direkt, fmtD, fmtNum, gigCalc, rechnungDaten, todayISO
+  addDays, angebotGueltig, artenListe, direkt, fmtD, fmtNum, fotoText, gigCalc, rechnungDaten, stornoBed, stornoText, todayISO
 } from './core.js';
 import { BRIEF_FONTS, BRIEF_LOGO, BRIEF_LOGO_SIZE } from './assets.js';
 import { b64 } from './store.js';
@@ -158,8 +158,10 @@ async function briefRechnung(D, g, snap) {
   const ctx = await neuerBrief(D);
   const rows = [['Rechnungs-Nr.', nr], ['Rechnungsdatum', fmtD(re.datum || todayISO())]];
   if (g.angebot && g.angebot.nummer && !direkt(g)) rows.push(['Referenz', 'Angebot ' + g.angebot.nummer]);
-  rows.push(['Leistungsdatum', fmtD(g.datum)]);
-  briefKopf(ctx, D, g, { rows, kunde: k.nr }, `Rechnung für das Auflegen bei ${anlassText(g)} am ${fmtD(g.datum)}`, 'vielen Dank für Ihren Auftrag und das damit verbundene Vertrauen!\nHiermit stelle ich Ihnen die folgenden Leistungen in Rechnung:');
+  const st = re.storno;
+  if (st) rows.push(['Veranstaltungsdatum', fmtD(g.datum)], ['Absage am', fmtD(st.datum)]); else rows.push(['Leistungsdatum', fmtD(g.datum)]);
+  if (st) briefKopf(ctx, D, g, { rows, kunde: k.nr }, `Stornorechnung zum Auflegen bei ${anlassText(g)} am ${fmtD(g.datum)}`, `wie vereinbart stelle ich Ihnen für die Absage vom ${fmtD(st.datum)} – ${st.tage} Tage vor der Veranstaltung – gemäß den Stornobedingungen${g.angebot && g.angebot.nummer ? ' meines Angebots ' + g.angebot.nummer : ''} folgende Stornogebühr in Rechnung:`);
+  else briefKopf(ctx, D, g, { rows, kunde: k.nr }, `Rechnung für das Auflegen bei ${anlassText(g)} am ${fmtD(g.datum)}`, 'vielen Dank für Ihren Auftrag und das damit verbundene Vertrauen!\nHiermit stelle ich Ihnen die folgenden Leistungen in Rechnung:');
   briefTabelle(ctx, r.pos);
   const Z = [{ label: 'Summe Positionen', wert: brEUR(r.brutto) }];
   if (r.skonto) Z.push({ label: `Skonto ${String(S.skonto).replace('.', ',')} % für Vorauszahlung (auf ${brEUR(r.skontoBasis)})`, wert: brEUR(-r.skonto) });
@@ -200,6 +202,8 @@ async function briefAngebot(D, g, sig) {
   ctx.y += 25.4;
   ctx.labelPara('Verlängerung:', `je angefangene Stunde ${brEUR(v.tarif.verl)} (1–60 Minuten = 1 Stunde). Wird nach der Veranstaltung abgerechnet und ist im Angebotsbetrag nicht enthalten.`); ctx.y += 5;
   ctx.labelPara('Zahlung:', `50 % (${brEUR(c.anz)}) bis ${fmtD(c.frist)}, die restlichen 50 % (${brEUR(c.rest)}) am Veranstaltungstag – oder Vorauszahlung des Gesamtbetrags bis ${fmtD(c.frist)} mit ${String(S.skonto).replace('.', ',')} % Skonto: dann nur ${brEUR(c.voraus)}. Verwendungszweck: ${nr}.`); ctx.y += 5;
+  const sb = stornoBed(g, S); if (sb) { ctx.labelPara('Stornierung:', stornoText(sb)); ctx.y += 5; }
+  ctx.labelPara('Fotos & Videos:', fotoText(a.status && a.status !== 'entwurf' && a.foto ? a.foto : g.foto)); ctx.y += 5;
   if (sig) ctx.para(`Elektronisch unterschrieben am ${fmtD(sig.datum)}${sig.zeit ? ' um ' + sig.zeit + ' Uhr' : ''} (${sig.art}) – damit verbindlicher Auftrag. Unveränderliche Fassung, spätere Zusatzleistungen werden gesondert verrechnet.`, { size: 7, lh: 9, color: K.mut });
   else ctx.para('Mit Ihrer Unterschrift wird das Angebot zum verbindlichen Auftrag.');
   // Unterschriften: links „Angebot angenommen“ (Kunde), rechts Gruß + Unterschrift DJ
@@ -246,5 +250,5 @@ async function briefGutschrift(D, g, gu) {
 }
 
 export {
-  anlassText, brFontCtx, briefAngebot, briefGutschrift, briefRechnung, nachname
+  anlassText, anredeZeile, brFontCtx, briefAngebot, briefGutschrift, briefRechnung, nachname
 };

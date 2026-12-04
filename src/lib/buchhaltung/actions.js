@@ -13,8 +13,9 @@ import { dataUrlBytes, kundeVon, pdfAnzeigen, pdfJahresbericht, pdfLib, pdfTextZ
 import { briefAngebot, briefGutschrift, briefRechnung } from './brief.js';
 import { EAR_NOTIZ_STANDARD, abschlussMonate, mName, pdfJahr, pdfMonat } from './monat.js';
 import { SHELL_HTML } from './shell.js';
+import { fotoBeimSignieren, gutschriftMail, mahnMail, rechnungMail, stornoLive, vorlage } from './kommunikation.js';
 import {
-  ACT, AFTER, CX, INP, UI, VIEWS, anlageAusBeleg, anlageModal, artNeuModal, artenKarte, ausFilterText,
+  ACT, AFTER, CX, EXT, INP, UI, VIEWS, anlageAusBeleg, anlageModal, artNeuModal, artenKarte, ausFilterText,
   ausgabenGefiltert, barText, belegModal, belegeVerarbeiten, chip, closeModal, dateTile, drill, fld, frage,
   gigById, gigGesperrt, gigHead, gigTitel, go, guModal, guTotal, ico, katKarte, katNeuModal, kundeModal, log,
   modal, money, neueAusgabe, neuerKunde, onBind, pdfAktLinks, preisModal, reModal, render, renderAnlageLive,
@@ -24,6 +25,7 @@ import {
 import { privatBelegSpeichern } from './privat.js';
 import { kassaCsv, pdfKassabuch } from './kassa.js';
 import './kalender.js';
+import './technik.js';
 
 // ===== AKTIONEN =====
 ACT.mclose = () => closeModal();
@@ -63,19 +65,18 @@ async function mitLaden(btn, fn) { const t = btn && btn.innerHTML; if (btn) { bt
 ACT.angebotNeu = () => { const g = CX.g; g.angebot = { nummer: nextNummer(D, 'AN'), datum: todayISO(), version: 1, status: 'entwurf', gesendet: [] }; log(g, `Angebot ${g.angebot.nummer} erstellt`); save(); renderGig(true); setTimeout(() => scrollSec('angebot'), 50); };
 ACT.angebotPdf = el => mitLaden(el, async () => { const g = CX.g; vorschau('Angebot ' + g.angebot.nummer, await briefAngebot(D, g), `${g.angebot.nummer}.pdf`); });
 ACT.angebotVersion = () => { const g = CX.g, a = g.angebot; a.status = 'entwurf'; a.version = (a.version || 1) + 1; a.datum = todayISO(); delete a.pos; log(g, `Neue Angebotsversion ${a.version} begonnen`); save(); renderGig(true); };
-function angebotSnap(g) { const l = angebotLive(g, D.settings); return { pos: l.pos, summe: l.summe, tarif: l.tarif, datum: g.angebot.status === 'entwurf' ? (g.angebot.datumManuell && g.angebot.datum ? g.angebot.datum : todayISO()) : g.angebot.datum }; }
+function angebotSnap(g) { const l = angebotLive(g, D.settings); return { pos: l.pos, summe: l.summe, tarif: l.tarif, storno: stornoLive(g, D.settings), foto: { status: (g.foto && g.foto.status) || 'offen', notiz: (g.foto && g.foto.notiz) || '' }, datum: g.angebot.status === 'entwurf' ? (g.angebot.datumManuell && g.angebot.datum ? g.angebot.datum : todayISO()) : g.angebot.datum }; }
 ACT.angebotSenden = el => mitLaden(el, async () => {
   const g = CX.g, a = g.angebot, S = D.settings, k = kundeVon(D, g);
-  const snap = a.status === 'entwurf' ? angebotSnap(g) : {};
+  const snap = a.status === 'entwurf' ? angebotSnap(g) : 'storno' in a ? {} : { storno: stornoLive(g, S), foto: { status: (g.foto && g.foto.status) || 'offen', notiz: (g.foto && g.foto.notiz) || '' } };
   const clone = { ...g, angebot: { ...a, ...snap, status: 'gesendet' } };
   const name = `${a.nummer}${a.version > 1 ? ' V' + a.version : ''}.pdf`;
   const rel = await Store.putFile('dokumente/' + name, await briefAngebot(D, clone));
   const c = gigCalc(clone, S);
   mailModal({
-    titel: 'Angebot senden', to: k.email, subject: `Angebot ${a.nummer} – DJ RaphX für ${artLabel(g.art)} am ${fmtD(g.datum)}`,
-    body: `Hallo ${vorname(k.name)},\n\nvielen Dank für eure Anfrage! Anbei findest du mein Angebot ${a.nummer} für ${artLabel(g.art)} am ${fmtDL(g.datum)}${g.location.name ? ' (' + g.location.name + ')' : ''}.\n\nAngebotssumme: ${eur(c.sum)}\nZahlung regulär: ${eur(c.anz)} bis ${fmtD(c.frist)} und ${eur(c.rest)} am Veranstaltungstag\noder Vorauszahlung mit ${S.skonto} % Skonto: ${eur(c.voraus)} bis ${fmtD(c.frist)}\n\nZur Bestätigung das Angebot bitte unterschreiben und an mich zurückschicken – oder wir unterschreiben gemeinsam beim nächsten Termin.\n\nLiebe Grüße\nRaphael\n${S.firma.name} · ${S.firma.telefon} · ${S.firma.web}`,
+    titel: 'Angebot senden', to: k.email, ...vorlage('angebot', clone), 
     files: [{ rel, name }],
-    onSent: (kanal, an) => { Object.assign(a, snap); if (a.status === 'entwurf') a.status = 'gesendet'; (a.gesendet = a.gesendet || []).push({ datum: todayISO(), an, kanal }); a.datei = rel; log(g, `Angebot ${a.nummer} gesendet an ${an} (${kanal})`); save(); renderGig(true); }
+    onSent: (kanal, an) => { Object.assign(a, snap); if (g.foto && !g.foto.datum) { g.foto.datum = todayISO(); g.foto.quelle = 'mit dem Angebot versendet'; } if (a.status === 'entwurf') a.status = 'gesendet'; (a.gesendet = a.gesendet || []).push({ datum: todayISO(), an, kanal }); a.datei = rel; log(g, `Angebot ${a.nummer} gesendet an ${an} (${kanal})`); save(); renderGig(true); }
   });
 });
 // Unterschrift
@@ -99,19 +100,20 @@ ACT.signieren = () => {
   const w = modal(`<h2>Angebot ${esc(g.angebot.nummer)} unterschreiben</h2><p class="mut small">${esc(gigTitel(g))} · ${fmtDL(g.datum)} · Angebotssumme <b>${eur(c.sum)}</b>. Mit Finger, Apple Pencil oder Maus unterschreiben.</p>
     <div class="sigs"><div class="sigbox"><div class="f2"><label class="fld"><span>Auftraggeber:in</span><input id="sigName" value="${esc(k.name)}"></label><label class="fld"><span>Ort</span><input id="sigOrt" value="${esc(k.ort || D.settings.firma.ort)}"></label></div><div class="pad"><canvas id="padK"></canvas><i>Unterschrift / Firmenstempel Kund:in</i></div><button class="lnk" data-act="sigClear" data-c="padK">Neu unterschreiben</button></div>
     <div class="sigbox"><label class="fld"><span>${esc(D.settings.firma.name)}</span><input value="${esc(D.settings.firma.inhaber)}" disabled></label>${D.settings.unterschrift ? `<div class="sigprev big"><img src="${D.settings.unterschrift}" alt="Deine gespeicherte Unterschrift"></div><span class="small mut">Deine gespeicherte Unterschrift aus den Einstellungen</span>` : `<div class="pad"><canvas id="padD"></canvas><i>Unterschrift DJ</i></div><button class="lnk" data-act="sigClear" data-c="padD">Neu unterschreiben</button>`}</div></div>
+    ${EXT.fotoWahl ? EXT.fotoWahl(g) : ''}
     <div class="row end"><button class="btn ghost" data-act="mclose">Abbrechen</button><button class="btn grad" data-act="sigSave">Unterschriften übernehmen</button></div>`, { wide: true, nofocus: true });
   requestAnimationFrame(() => { setupPad($('#padK', w)); if ($('#padD', w)) setupPad($('#padD', w)); });
 };
 ACT.sigClear = el => { const cv = document.getElementById(el.dataset.c); cv.getContext('2d').clearRect(0, 0, cv.width, cv.height); cv._ink = false; cv.parentElement.classList.remove('inked'); };
 ACT.sigSave = el => mitLaden(el, async () => {
   const pk = $('#padK'), pd = $('#padD'); if (!pk._ink || (pd && !pd._ink)) return toast(pd ? 'Bitte beide Unterschriften erfassen.' : 'Bitte unterschreiben lassen.', 'err');
-  const g = CX.g, a = g.angebot, snap = a.status === 'entwurf' ? angebotSnap(g) : {};
+  const g = CX.g, a = g.angebot, foto = fotoBeimSignieren(g), snap = { ...(a.status === 'entwurf' ? angebotSnap(g) : 'storno' in a ? {} : { storno: stornoLive(g, D.settings) }), foto };
   const d = new Date(), sig = { kunde: padPng(pk), dj: pd ? padPng(pd) : dataUrlBytes(D.settings.unterschrift), kundeName: $('#sigName').value.trim(), ort: $('#sigOrt').value.trim(), datum: todayISO(), zeit: `${pad(d.getHours())}:${pad(d.getMinutes())}`, art: 'vor Ort auf diesem Gerät unterschrieben' };
   const clone = { ...g, angebot: { ...a, ...snap, status: 'unterschrieben' } };
   const bytes = await briefAngebot(D, clone, sig); const sha = await sha256(bytes);
   const rel = await Store.putFile(`dokumente/${a.nummer} unterschrieben.pdf`, bytes);
   Object.assign(a, snap, { status: 'unterschrieben', signiert: { datum: sig.datum, zeit: sig.zeit, art: sig.art, kundeName: sig.kundeName, ort: sig.ort, datei: rel, sha, versandt: [] } });
-  log(g, `Angebot ${a.nummer} von beiden Seiten unterschrieben (vor Ort)`); save(true); closeModal(); renderGig(true);
+  log(g, `Angebot ${a.nummer} von beiden Seiten unterschrieben (vor Ort)`); log(g, `Fotofreigabe bei der Unterschrift: ${foto.status === 'offen' ? 'noch offen' : foto.status}`); save(true); closeModal(); renderGig(true);
   setTimeout(() => ACT.signSenden(), 150);
 });
 ACT.signUpload = () => pickFile({ accept: 'application/pdf', mode: 'sign' });
@@ -126,8 +128,7 @@ ACT.signOpen = () => { const a = CX.g.angebot; Store.open(a.signiert.datei, `${a
 ACT.signSenden = () => {
   const g = CX.g, a = g.angebot, k = kundeVon(D, g), S = D.settings;
   mailModal({
-    titel: 'Unterschriebene Fassung senden', to: k.email, subject: `Unterschriebenes Angebot ${a.nummer} – DJ RaphX`,
-    body: `Hallo ${vorname(k.name)},\n\nvielen Dank für euren Auftrag! Anbei die von beiden Seiten unterschriebene Fassung des Angebots ${a.nummer} für ${artLabel(g.art)} am ${fmtDL(g.datum)}.\n\nIch freue mich schon sehr auf eure Veranstaltung!\n\nLiebe Grüße\nRaphael\n${S.firma.name} · ${S.firma.telefon}`,
+    titel: 'Unterschriebene Fassung senden', to: k.email, ...vorlage('auftrag', g), 
     files: [{ rel: a.signiert.datei, name: `${a.nummer} unterschrieben.pdf` }],
     onSent: (kanal, an) => { (a.signiert.versandt = a.signiert.versandt || []).push({ datum: todayISO(), an, kanal }); log(g, `Unterschriebene Fassung gesendet an ${an}${S.bccMich ? ' + Kopie an mich' : ''}`); save(); renderGig(true); }
   });
@@ -174,7 +175,7 @@ ACT.reFrei = async el => {
   const spaeter = korr ? null : D.gigs.map(x => x.rechnung).filter(x => x && x.status === 'freigegeben' && x.nummer && x.nummer.startsWith(`RE-${y}-`) && x.datum > rdat).sort((p, q) => q.datum.localeCompare(p.datum))[0];
   const datHinweis = `${rdat !== todayISO() ? `<br><br>Rechnungsdatum: <b>${fmtD(rdat)}</b>${!korr && y !== String(new Date().getFullYear()) ? ` – Nummer aus dem Nummernkreis ${y}` : ''}.` : ''}${rdat > todayISO() ? '<br><b>Achtung:</b> Das Datum liegt in der Zukunft.' : ''}${spaeter ? `<br><b>Hinweis:</b> ${esc(spaeter.nummer)} hat schon ein späteres Datum (${fmtD(spaeter.datum)}) – Nummern und Daten sind dann nicht in derselben Reihenfolge.` : ''}${D.settings.belegeFix && D.settings.belegeFix[y] ? `<br><b>Hinweis:</b> Das Jahr ${y} wurde schon für die Steuerberatung exportiert.` : ''}`;
   const bar = g.rechnung.bar && g.rechnung.bar.aktiv, barOff = rechnungDaten(g, D).total - gigCalc(g, D.settings).bezahlt, barDat = bar ? (g.rechnung.bar.manuell && g.rechnung.bar.datum ? g.rechnung.bar.datum : g.datum) : '';
-  if (!(await frage(korr ? 'Geänderte Rechnung freigeben?' : 'Rechnung freigeben?', `${korr ? `Die geänderte Rechnung behält die Nummer <b>${nr}</b>${g.rechnung.vorher ? ` und ersetzt die bisherige Fassung (${eur(g.rechnung.vorher.snap.total)} → ${eur(rechnungDaten(g, D).total)})` : ''}.` : `Die Rechnung erhält die fortlaufende Nummer <b>${nr}</b>, wird als PDF gespeichert und ist danach unveränderlich.`}${datHinweis}${bar && barOff > 0 ? `<br><br><b>Bar erhalten:</b> ${eur(barOff)} am ${fmtD(barDat)} – wird als Barzahlung ins Kassabuch eingetragen.` : ''}${g.verl.bestaetigt || direkt(g) ? '' : '<br><br><b>Achtung:</b> Die Spielzeit ist noch nicht bestätigt – es wird keine Verlängerung verrechnet.'}`, 'Freigeben'))) return;
+  if (!(await frage(korr ? 'Geänderte Rechnung freigeben?' : 'Rechnung freigeben?', `${korr ? `Die geänderte Rechnung behält die Nummer <b>${nr}</b>${g.rechnung.vorher ? ` und ersetzt die bisherige Fassung (${eur(g.rechnung.vorher.snap.total)} → ${eur(rechnungDaten(g, D).total)})` : ''}.` : `Die Rechnung erhält die fortlaufende Nummer <b>${nr}</b>, wird als PDF gespeichert und ist danach unveränderlich.`}${datHinweis}${bar && barOff > 0 ? `<br><br><b>Bar erhalten:</b> ${eur(barOff)} am ${fmtD(barDat)} – wird als Barzahlung ins Kassabuch eingetragen.` : ''}${g.verl.bestaetigt || direkt(g) || g.rechnung.storno ? '' : '<br><br><b>Achtung:</b> Die Spielzeit ist noch nicht bestätigt – es wird keine Verlängerung verrechnet.'}`, 'Freigeben'))) return;
   await mitLaden(el, async () => {
     const r = g.rechnung; if (!korr) r.nummer = nextNummer(D, 'RE', rdat); r.datum = rdat;
     if (bar && barOff > 0) { g.zahlungen.push({ id: uid(), datum: barDat, betrag: barOff, notiz: 'Bar erhalten – ' + r.nummer, art: 'bar', erfasst: nowTS() }); r.barText = barText(g, barOff, barDat); log(g, `Bar erhalten: ${eur(barOff)} am ${fmtD(barDat)} – ins Kassabuch eingetragen`); }
@@ -188,21 +189,14 @@ ACT.reOpen = () => Store.open(CX.g.rechnung.datei, CX.g.rechnung.nummer + '.pdf'
 ACT.reSenden = () => {
   const g = CX.g, r = g.rechnung, k = kundeVon(D, g), S = D.settings, off = r.snap.total - gigCalc(g, S).bezahlt;
   mailModal({
-    titel: 'Rechnung senden', to: k.email, subject: `Rechnung ${r.nummer} – DJ RaphX`,
-    body: `Hallo ${vorname(k.name)},\n\nvielen Dank, dass ich bei eurer ${artLabel(g.art)} am ${fmtDL(g.datum)} auflegen durfte! Anbei findest du die Rechnung ${r.nummer}.\n\nRechnungsbetrag: ${eur(r.snap.total)}${r.snap.skonto ? ` (inkl. ${S.skonto} % Skonto auf die gebuchten Leistungen)` : ''}\n${r.barText ? r.barText + ' Die Rechnung dient dir als Beleg – vielen Dank!' : `Bereits bezahlt: ${eur(r.snap.total - off)}`}\n${r.barText ? '' : off > 0 ? `Noch offen: ${eur(off)}\n\nBitte überweise den offenen Betrag auf:\n${S.firma.inhaber}, IBAN ${S.firma.iban || '—'}${S.firma.bic ? ', BIC ' + S.firma.bic : ''}\nVerwendungszweck: ${r.nummer}` : 'Der Betrag ist bereits vollständig beglichen – danke!'}\n\nLiebe Grüße\nRaphael\n${S.firma.name} · ${S.firma.telefon}`,
+    titel: r.storno ? 'Stornorechnung senden' : 'Rechnung senden', to: k.email, ...rechnungMail(g), 
     files: [{ rel: r.datei, name: r.nummer + '.pdf' }],
     onSent: (kanal, an) => { (r.gesendet = r.gesendet || []).push({ datum: todayISO(), an, kanal }); log(g, `Rechnung ${r.nummer} gesendet an ${an}`); save(); renderGig(true); }
   });
 };
 
 // Erinnerungen & Mahnungen
-function mahnText(g, s) {
-  const S = D.settings, k = kundeVon(D, g), f = S.firma, bank = `${f.inhaber}, IBAN ${f.iban || '—'}${f.bic ? ', BIC ' + f.bic : ''}`;
-  const base = `Offener Betrag: ${eur(s.offenBetrag)}\nFällig seit: ${fmtD(s.faellig)}\nBezug: ${s.nr}\nBankverbindung: ${bank}\nVerwendungszweck: ${s.nr}`;
-  if (s.key === 'anz') return { subject: `Zahlungserinnerung Anzahlung – ${s.nr}`, body: `Hallo ${vorname(k.name)},\n\nnur eine kurze, freundliche Erinnerung: Für eure ${artLabel(g.art)} am ${fmtDL(g.datum)} ist die Anzahlung noch offen.\n\n${base}\n\nFalls du schon überwiesen hast, betrachte diese Nachricht bitte als erledigt. Ich freue mich auf eure Feier!\n\nLiebe Grüße\nRaphael – ${f.name}` };
-  if (s.key === 'er') return { subject: `Zahlungserinnerung – ${s.nr}`, body: `Hallo ${vorname(k.name)},\n\nich hoffe, ihr hattet eine großartige ${artLabel(g.art)}! Laut meinen Unterlagen ist noch ein Betrag offen.\n\n${base}\n\nFalls die Zahlung schon unterwegs ist, passt alles – danke!\n\nLiebe Grüße\nRaphael – ${f.name}` };
-  return { subject: `1. Mahnung – ${s.nr}`, body: `Hallo ${vorname(k.name)},\n\ntrotz Fälligkeit ist für die ${artLabel(g.art)} am ${fmtDL(g.datum)} leider noch ein Betrag offen.\n\n${base}\n\nBitte überweise den offenen Betrag innerhalb der nächsten 7 Tage. Bei Fragen melde dich gerne direkt bei mir.\n\nLiebe Grüße\nRaphael – ${f.name}\n${f.telefon}` };
-}
+function mahnText(g, s) { return mahnMail(g, s); }
 ACT.mahnOpen = el => {
   const g = CX.g, key = el.dataset.k, s = mahnStufen(g, D).find(x => x.key === key); if (!s || s.status !== 'entwurf') return renderGigLive();
   const t = mahnText(g, s); const k = kundeVon(D, g);
@@ -216,6 +210,7 @@ ACT.mahnOpen = el => {
 };
 
 // Mail-Dialog (Prüfen & Freigeben)
+EXT.mailModal = o => mailModal(o);
 function mailModal(o) {
   const S = D.settings; const bcc = S.bccMich ? S.firma.email : '';
   const w = modal(`<h2>${esc(o.titel)}</h2>${o.info ? `<p class="hintbox">${o.info}</p>` : ''}
@@ -279,6 +274,7 @@ ACT.exportStb = el => mitLaden(el, async () => {
   const belegDatei = a => a.datei ? `Belege/${a.belegNr} ${dateiName(a.lieferant)}.pdf` : '';
   const journal = [['Datum', 'Art', 'Beleg-/Rechnungsnr.', 'Partner', 'Beschreibung', 'Kategorie', 'Gig', 'Einnahme', 'Ausgabe', 'PDF-Datei']];
   for (const g of D.gigs) for (const z of g.zahlungen) if (z.datum.startsWith(y)) journal.push([fmtD(z.datum), z.betrag < 0 ? 'Rückzahlung an Kunde' : 'Einnahme', (g.rechnung && g.rechnung.nummer) || (g.angebot && g.angebot.nummer) || '', kundeVon(D, g).name, z.notiz || 'Zahlungseingang', 'Erlös DJ-Dienstleistung', `${artLabel(g.art)} ${fmtD(g.datum)}`, eurPlain(z.betrag), '', g.rechnung && g.rechnung.datei ? `Rechnungen/${g.rechnung.nummer}.pdf` : '']);
+  for (const v of D.vermietungen || []) for (const z of v.zahlungen || []) if (z.datum.startsWith(y)) journal.push([fmtD(z.datum), z.betrag < 0 ? 'Rückzahlung an Mieter' : 'Einnahme', v.nummer || '', v.kunde || '', (z.notiz || 'Mietzahlung') + (v.geraeteText ? ' – ' + v.geraeteText : ''), 'Erlös Vermietung', 'Vermietung', eurPlain(z.betrag), '', '']);
   const rateDatei = (a, z) => z.datei ? `Belege/${a.belegNr} Rate ${z.rate} ${dateiName((z.von && z.von.lieferant) || a.lieferant)}.pdf` : '';
   for (const a of aus) for (const z of ausZahlungen(a)) if (z.datum.startsWith(y)) { const g = a.gigId && gigById(a.gigId); journal.push([fmtD(z.datum), (a.typ === 'gutschrift' ? 'Gutschrift Lieferant' : a.anlageId ? 'Ausgabe (Anlage)' : 'Ausgabe') + (z.rate ? ` – ${RATEN_TEXT(a, z)}` : ''), a.belegNr, a.lieferant, a.beschreibung, a.kategorie, g ? `${artLabel(g.art)} ${fmtD(g.datum)}` : 'Allgemein', '', eurPlain(z.betrag), rateDatei(a, z) || belegDatei(a)]); }
   journal.splice(1, journal.length - 1, ...journal.slice(1).sort((p, q) => p[0].split('.').reverse().join('').localeCompare(q[0].split('.').reverse().join(''))));
@@ -430,8 +426,7 @@ ACT.guOpen = el => { const x = CX.g.gutschriften.find(y => y.id === el.dataset.i
 ACT.guSenden = el => {
   const g = CX.g, x = g.gutschriften.find(y => y.id === el.dataset.id), k = kundeVon(D, g), S = D.settings, c = gigCalc(g, S);
   mailModal({
-    titel: 'Gutschrift senden', to: k.email, subject: `Gutschrift ${x.nummer} zu Rechnung ${g.rechnung.nummer} – DJ RaphX`,
-    body: `Hallo ${vorname(k.name)},\n\nanbei findest du die Gutschrift ${x.nummer} zur Rechnung ${g.rechnung.nummer} über ${eur(x.total)}${x.grund ? ' (' + x.grund + ')' : ''}.\n\n${c.offen < 0 ? `Den Betrag von ${eur(-c.offen)} überweise ich dir zurück. Schick mir bitte kurz deine IBAN, falls ich sie noch nicht habe.` : c.offen > 0 ? `Es bleiben noch ${eur(c.offen)} offen.` : 'Damit ist die Rechnung vollständig ausgeglichen.'}\n\nLiebe Grüße\nRaphael\n${S.firma.name} · ${S.firma.telefon}`,
+    titel: 'Gutschrift senden', to: k.email, ...gutschriftMail(g, x), 
     files: [{ rel: x.datei, name: x.nummer + '.pdf' }],
     onSent: (kanal, an) => { (x.gesendet = x.gesendet || []).push({ datum: todayISO(), an, kanal }); log(g, `Gutschrift ${x.nummer} gesendet an ${an}`); save(); renderGig(true); }
   });

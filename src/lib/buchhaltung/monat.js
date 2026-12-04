@@ -19,6 +19,7 @@ const listeText = xs => { const u = [...new Set(xs.map(x => String(x || '').trim
 function monatsBuchungen(D, y, m) {
   const M = monatWerte(D, y, m), rows = [], afaAnl = [];
   for (const z of M.eing) {
+    if (z.verm) { const v = z.verm; rows.push({ datum: z.datum, nr: v.nummer || '', text: `Vermietung ${v.kunde || ''}`.trim() + (v.geraeteText ? ' – ' + v.geraeteText : '') + (z.notiz ? ' – ' + z.notiz : z.art === 'bar' ? ' – bar' : ''), kat: z.betrag < 0 ? 'Rückzahlung' : 'Vermietung', ein: z.betrag, aus: 0, verm: v }); continue; }
     const g = z.gig, r = g.rechnung && g.rechnung.status === 'freigegeben' ? g.rechnung.nummer : '';
     rows.push({ datum: z.datum, nr: r || (g.angebot && g.angebot.nummer) || '', text: `${artLabel(g.art)} ${kundeVon(D, g).name || ''}`.trim() + (z.notiz && !/^Bar erhalten/.test(z.notiz) ? ' – ' + z.notiz : z.art === 'bar' ? ' – bar' : ''), kat: z.betrag < 0 ? 'Rückzahlung' : 'DJ Gage', ein: z.betrag, aus: 0, gig: g });
   }
@@ -95,9 +96,10 @@ function seiteEAR(X, D, y, m) {
   const summe = (a, betrag) => { X.rect(X.X0, X.y, X.X1 - X.X0, 18, K.hell); X.t(a, X.X0 + 3, X.y + 4.5, { size: fz, bold: true }); X.t(eurPdf(betrag), cB, X.y + 4.5, { size: fz, bold: true, align: 'right' }); X.y += 18; };
   // Einnahmen
   X.band('EINNAHMEN', { h: 20, size: 11.5 }); tabKopf('Position');
-  const ein = B.rows.filter(r => r.ein > 0), rueck = B.rows.filter(r => r.ein < 0);
+  const ein = B.rows.filter(r => r.ein > 0 && r.gig), vein = B.rows.filter(r => r.ein > 0 && r.verm), rueck = B.rows.filter(r => r.ein < 0);
   zeile('Betriebseinnahmen', ein.length ? 'DJ Gagen (' + listeText(ein.map(r => `${artLabel(r.gig.art)} ${nachname(kundeVon(D, r.gig).name)}`.trim())) + ')' : 'DJ Gagen', ein.reduce((s, r) => s + r.ein, 0));
-  if (rueck.length) zeile('Rückzahlungen', 'an Kunden (' + listeText(rueck.map(r => nachname(kundeVon(D, r.gig).name))) + ')', rueck.reduce((s, r) => s + r.ein, 0));
+  if (vein.length) zeile('Vermietung', 'Equipment (' + listeText(vein.map(r => nachname(r.verm.kunde))) + ')', vein.reduce((s, r) => s + r.ein, 0));
+  if (rueck.length) zeile('Rückzahlungen', 'an Kunden (' + listeText(rueck.map(r => nachname(r.gig ? kundeVon(D, r.gig).name : r.verm.kunde))) + ')', rueck.reduce((s, r) => s + r.ein, 0));
   summe('Summe Einnahmen', B.sE); X.y += 18;
   // Ausgaben nach Kategorie
   X.platz(80); X.band('AUSGABEN', { h: 20, size: 11.5 }); tabKopf('Kategorie');
@@ -177,8 +179,10 @@ function seiteEARJahr(X, D, y) {
   const zeile = (a, b, betrag, o = {}) => { X.platz(17); X.t(X.F.kuerzen(a, fz, false, cD - X.X0 - 10), X.X0 + 3, X.y + 3.5, { size: fz }); X.t(X.F.kuerzen(b, fz, false, cB - cD - 80), cD, X.y + 3.5, { size: fz }); X.t(eurPdf(betrag), cB, X.y + 3.5, { size: fz, align: 'right', color: o.farbe }); X.y += 17; };
   const summe = (a, betrag) => { X.rect(X.X0, X.y, X.X1 - X.X0, 18, K.hell); X.t(a, X.X0 + 3, X.y + 4.5, { size: fz, bold: true }); X.t(eurPdf(betrag), cB, X.y + 4.5, { size: fz, bold: true, align: 'right' }); X.y += 18; };
   X.band('EINNAHMEN', { h: 20, size: 11.5 }); tabKopf('Position');
-  const gigsZ = new Set(); mon.forEach(x => x.B.rows.filter(r => r.ein).forEach(r => gigsZ.add(r.gig.id)));
-  zeile('Betriebseinnahmen', `DJ Gagen (${gigsZ.size} Auftr${gigsZ.size === 1 ? 'ag' : 'äge'})`, J.ein);
+  const gigsZ = new Set(), vermZ = new Set(); mon.forEach(x => x.B.rows.filter(r => r.ein).forEach(r => r.gig ? gigsZ.add(r.gig.id) : vermZ.add(r.verm.id)));
+  const vSum = mon.reduce((s, x) => s + x.B.rows.filter(r => r.verm).reduce((t, r) => t + r.ein, 0), 0);
+  zeile('Betriebseinnahmen', `DJ Gagen (${gigsZ.size} Auftr${gigsZ.size === 1 ? 'ag' : 'äge'})`, J.ein - vSum);
+  if (vermZ.size) zeile('Vermietung', `Equipment (${vermZ.size} Vermietung${vermZ.size === 1 ? '' : 'en'})`, vSum);
   if (J.entnSache) zeile('Sachentnahmen', 'Entnahme von Anlagen (Teilwert)', J.entnSache);
   summe('Summe Einnahmen', J.einEA); X.y += 18;
   X.platz(90); X.band('AUSGABEN', { h: 20, size: 11.5 }); tabKopf('Kategorie');

@@ -229,7 +229,7 @@ function absageModal(g) {
   const a = g.absage || {};
   CX.ab = { grund: a.grund || '', notiz: a.notiz || '', weiterAktiv: !!a.weiter, dj: (a.weiter || {}).dj || '', kontakt: (a.weiter || {}).kontakt || '', provision: (a.weiter || {}).provision || '', provisionStatus: (a.weiter || {}).provisionStatus || 'offen' };
   CX.abGig = g;
-  modal(`<h2>${g.abgesagt ? 'Absage bearbeiten' : 'Absage erfassen'}</h2>${!g.abgesagt && beauftragt(g) ? '<p class="hintbox warn">Der Gig ist bereits beauftragt. Er bleibt gespeichert, zählt aber nicht mehr in Auswertungen und Erinnerungen.</p>' : ''}
+  modal(`<h2>${g.abgesagt ? 'Absage bearbeiten' : 'Absage erfassen'}</h2>${!g.abgesagt && beauftragt(g) ? '<p class="hintbox warn">Der Gig ist bereits beauftragt. Er bleibt gespeichert und zählt nur noch mit einer Stornorechnung in den Auswertungen.</p>' : ''}${!g.abgesagt && EXT.stornoHinweis ? EXT.stornoHinweis(g) : ''}
     <div id="abForm">${absageForm()}</div>
     <div class="row end"><button class="btn ghost" data-act="mclose">Abbrechen</button><button class="btn ${CX.ab.weiterAktiv ? 'grad' : 'danger'}" data-act="absageSave" id="abSave">${g.abgesagt ? 'Speichern' : CX.ab.weiterAktiv ? 'Weitervermitteln' : 'Absagen'}</button></div>`, { nofocus: true });
 }
@@ -254,12 +254,16 @@ ACT.absageSave = () => {
   const w = g.absage.weiter;
   log(g, (neu ? '' : 'Absage geändert: ') + (w ? `Weitervermittelt an ${w.dj}${w.provision ? ` (Provision ${eur(Math.round(w.provision * 100))}, ${w.provisionStatus === 'erhalten' ? 'erhalten' : 'offen'})` : ''}` : 'Abgesagt') + (g.absage.grund && !(w && g.absage.grund === 'Weitervermittelt') ? ` – ${g.absage.grund}` : ''));
   save(); CX.abGig = null; closeModal(); renderGig(true);
+  if (neu && !w && beauftragt(g)) setTimeout(() => { const el = document.getElementById('sec-rechnung'); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 80);
 };
 ACT.absageEdit = () => absageModal(CX.g);
 ACT.gigAbsagen = async () => {
   const g = CX.g;
   if (!g.abgesagt) return absageModal(g);
-  if (!(await frage('Absage zurücknehmen?', 'Der Gig wird wieder aktiv und erscheint wieder im Kalender.', 'Zurücknehmen'))) return;
+  const sr = g.rechnung && g.rechnung.storno;
+  if (sr && g.rechnung.status === 'freigegeben') return toast(`Die Stornorechnung ${g.rechnung.nummer} ist schon freigegeben – zuerst per Gutschrift ausgleichen bzw. löschen.`, 'err');
+  if (!(await frage('Absage zurücknehmen?', `Der Gig wird wieder aktiv und erscheint wieder im Kalender.${sr ? ' Der Entwurf der Stornorechnung wird verworfen.' : ''}`, 'Zurücknehmen'))) return;
+  if (sr) g.rechnung = null;
   g.abgesagt = false; log(g, 'Absage zurückgenommen' + (g.absage && g.absage.grund ? ` (war: ${g.absage.grund})` : '')); g.absage = null; save(); renderGig(true);
 };
 // Übersicht der Absagegründe (in der Gigs-Liste beim Filter „Abgesagt“)
