@@ -29,6 +29,8 @@ import './technik.js';
 import './ablauf.js';
 import './heute.js';
 import './sparen.js';
+import './nachbereitung.js';
+import './buero.js';
 
 // ===== AKTIONEN =====
 ACT.mclose = () => closeModal();
@@ -213,7 +215,7 @@ ACT.mahnOpen = el => {
 };
 
 // Mail-Dialog (Prüfen & Freigeben)
-EXT.mailModal = o => mailModal(o); EXT.vorschau = vorschau; EXT.mitLaden = mitLaden;
+EXT.mailModal = o => mailModal(o); EXT.vorschau = vorschau; EXT.mitLaden = mitLaden; EXT.pickFile = pickFile; EXT.zip = zip; EXT.herunterladen = (n, d) => herunterladen(n, d);
 function mailModal(o) {
   const S = D.settings; const bcc = S.bccMich ? S.firma.email : '';
   const w = modal(`<h2>${esc(o.titel)}</h2>${o.info ? `<p class="hintbox">${o.info}</p>` : ''}
@@ -238,8 +240,8 @@ ACT.mManuell = el => { const w = mw(el), o = w._mail; const p = mailPruefen(w); 
 
 // Belege & Ausgaben
 let pickCtx = {};
-function pickFile(o) { pickCtx = o; const i = $('#fileIn'); i.accept = o.accept || 'application/pdf'; i.multiple = !!o.multiple; i.value = ''; i.click(); }
-ACT.belegUpload = el => pickFile({ accept: 'application/pdf,.pdf', multiple: true, mode: 'beleg', gig: el.dataset.gig || '', anlage: !!el.dataset.anlage });
+function pickFile(o) { pickCtx = o; const i = $('#fileIn'); i.accept = o.accept || 'application/pdf'; i.multiple = !!o.multiple; if (o.capture) i.setAttribute('capture', 'environment'); else i.removeAttribute('capture'); i.value = ''; i.click(); }
+ACT.belegUpload = el => pickFile({ accept: 'application/pdf,.pdf,image/*,.heic,.heif', multiple: true, mode: 'beleg', gig: el.dataset.gig || '', anlage: !!el.dataset.anlage });
 ACT.belegEdit = el => { const a = D.ausgaben.find(x => x.id === el.dataset.id); if (a) belegModal(a); };
 ACT.belegManuell = () => { const a = neueAusgabe({ erkannt: { lieferant: true, datum: true, nummer: true, betrag: true } }); a.belegNr = nextNummer(D, 'B', a.belegDatum); D.ausgaben.push(a); save(); belegModal(a, false); };
 ACT.belegOpen = () => { const a = CX.a; Store.open(a.datei, `${a.belegNr} ${dateiName(a.lieferant)}.pdf`); };

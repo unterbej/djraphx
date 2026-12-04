@@ -59,6 +59,7 @@ VIEWS.heute = () => {
       <section class="card"><div class="ch"><h2>Ablauf</h2><a class="lnk" href="#gig-${g.id}" data-sec="ablauf">bearbeiten</a></div><div id="hAblauf">${ablaufHtml(g)}</div></section>
       <section class="card"><div class="ch"><h2>Kontakte vor Ort</h2></div>${kontakteHtml(g)}</section>
       <section class="card"><div class="ch"><h2>Zeitplan & Packliste</h2></div><p class="zplan">${esc(zeitplanText(z))}</p>${packHtml(g)}${a.outdoor ? `<p class="small">${a.schlechtwetter ? '<b>Schlechtwetter:</b> ' + esc(a.schlechtwetter) : '<span class="warnc">Outdoor – keine Ausweichvariante hinterlegt</span>'}</p>` : ''}${a.nogos ? `<p class="small"><b>No-Gos:</b> ${esc(a.nogos)}</p>` : ''}${a.playlistLink ? `<p class="small"><a href="${esc(a.playlistLink)}" target="_blank" rel="noopener noreferrer">Playlist des Kunden öffnen</a></p>` : ''}</section>
+      ${(EXT.heuteKarten || []).map(f => f(g)).join('')}
       <section class="card hqr">${qrHtml()}</section>
     </div></section>`;
 };

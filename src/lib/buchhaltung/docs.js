@@ -161,6 +161,6 @@ async function pdfTextZeilen(bytes) {
 }
 
 export {
-  dataUrlBytes, empfaenger, kundeVon, neuesPDF, pdfAnzeigen, pdfJahresbericht, pdfLib, pdfTextZeilen, pt,
+  dataUrlBytes, drawLogo, empfaenger, kundeVon, neuesPDF, pdfAnzeigen, pdfJahresbericht, pdfLib, pdfTextZeilen, pt,
   vorname
 };

@@ -703,3 +703,19 @@ body:has(.bh){font-size:15px}
 .bh .sz.ok .bar i{background:var(--green)}
 .bh .wz{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid #ffffff0d;flex-wrap:wrap}
 .bh .wz .tx{flex:1;min-width:200px;display:flex;flex-direction:column;gap:2px}
+
+/* Nachbereitung & Kundenpflege */
+.bh .lnotiz{border-left:3px solid var(--v,#7c3aff);padding:6px 10px;margin:8px 0;background:#ffffff08;border-radius:0 10px 10px 0}
+.bh .lnotiz p{margin:4px 0;white-space:pre-line;overflow-wrap:anywhere}
+.bh .setlist{margin:8px 0;padding-left:22px;max-height:320px;overflow:auto;font-size:14px}
+.bh .setlist li{margin:2px 0;overflow-wrap:anywhere}
+.bh .igwrap{display:grid;grid-template-columns:minmax(0,340px) 1fr;gap:16px;align-items:start}
+.bh .igwrap canvas{width:100%;height:auto;border-radius:12px;border:1px solid #ffffff1f;background:#05060d}
+@media(max-width:700px){.bh .igwrap{grid-template-columns:1fr}}
+/* Büro */
+.bh .abo{border-top:1px solid #ffffff12;padding-top:8px;margin-top:8px}
+.bh .ksgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:0 10px}
+.bh .ksumme{margin:10px 0;padding:10px 12px;border-radius:12px;background:#ffffff0a}
+.bh .ksumme .neg{color:#ff5d73}.ksumme .pos{color:#22c55e}
+.bh .row.mt{margin-top:10px;flex-wrap:wrap}
+@media(max-width:560px){.bh #sec-mahnung .tbl{table-layout:fixed;width:100%}.bh #sec-mahnung .tbl td{overflow-wrap:anywhere}.bh #sec-mahnung .tbl .btn{white-space:normal;text-align:center;max-width:100%}.bh #sec-mahnung .tbl td{padding-left:4px;padding-right:4px}}

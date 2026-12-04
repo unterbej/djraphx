@@ -164,10 +164,10 @@ function render() {
   if (!D) return;
   const h = location.hash.slice(1) || 'start'; const base = h.split('-')[0];
   if (UI.entsperrt && h !== 'gig-' + UI.entsperrt) UI.entsperrt = null;
-  const act = { gig: 'gigs', kunde: 'kunden', verm: 'technik', location: 'technik' }[base] || base;
+  const act = { gig: 'gigs', kunde: 'kunden', verm: 'technik', location: 'technik', kundenwert: 'kunden', fahrten: 'kassa' }[base] || base;
   if (EXT.vorRender) EXT.vorRender(base);
   $$('[data-nav]').forEach(a => a.classList.toggle('on', a.dataset.nav === act || (act === 'mehr' && a.dataset.nav === 'mehr')));
-  $$('.bnav [data-nav]').forEach(a => a.classList.toggle('on', a.dataset.nav === act || (['kunden', 'belege', 'anlagen', 'einstellungen', 'privat', 'kassa', 'auswertung', 'technik', 'verm', 'location', 'musik', 'sparen'].includes(act) && a.dataset.nav === 'mehr')));
+  $$('.bnav [data-nav]').forEach(a => a.classList.toggle('on', a.dataset.nav === act || (['kunden', 'belege', 'anlagen', 'einstellungen', 'privat', 'kassa', 'auswertung', 'technik', 'verm', 'location', 'musik', 'sparen', 'fahrten', 'kundenwert'].includes(act) && a.dataset.nav === 'mehr')));
   const m = $('#main'); CX = { s: D.settings, a: CX.a, an: CX.an, z: CX.z, kd: CX.kd };
   if (base === 'gig') { const g = gigById(h.slice(4)); if (!g) return go('gigs'); if (!D.kunden.some(k => k.id === g.kundeId)) { g.kundeId = neuerKunde().id; save(); } CX.g = g; CX.k = kundeVon(D, g); m.innerHTML = viewGig(g); afterGig(g); }
   else { m.innerHTML = (VIEWS[base] || VIEWS.start)(); if (AFTER[base]) AFTER[base](); }
@@ -246,7 +246,7 @@ function gigHead(g) {
 function viewGig(g) {
   const live = g.datum === todayISO() || g.datum === addDays(todayISO(), -1);
   return `${gigHead(g)}
-  <nav class="secnav">${[['eckdaten', 'Eckdaten'], ['angebot', 'Angebot'], ['nachrichten', 'Nachrichten'], ['ablauf', 'Ablauf'], ['technik', 'Technik'], ['zahlungen', 'Zahlungen'], ['spielzeit', 'Spielzeit'], ['rechnung', 'Rechnung'], ['mahnung', 'Erinnerungen'], ['ausgaben', 'Ausgaben'], ['verlauf', 'Verlauf']].map(([k, l]) => `<button data-act="scrollSec" data-sec="${k}">${l}</button>`).join('')}</nav>
+  <nav class="secnav">${[['eckdaten', 'Eckdaten'], ['angebot', 'Angebot'], ['nachrichten', 'Nachrichten'], ['ablauf', 'Ablauf'], ['nach', 'Nachbereitung'], ['technik', 'Technik'], ['zahlungen', 'Zahlungen'], ['spielzeit', 'Spielzeit'], ['rechnung', 'Rechnung'], ['mahnung', 'Erinnerungen'], ['ausgaben', 'Ausgaben'], ['verlauf', 'Verlauf']].map(([k, l]) => `<button data-act="scrollSec" data-sec="${k}">${l}</button>`).join('')}</nav>
   ${live && beauftragt(g) ? `<section class="card live"><div><b>Gig-Modus</b><span>Schnell erfassen während des Auftritts</span>${(EXT.liveInfo || []).map(f => f(g)).join('')}</div><div class="row"><button class="btn grad big" data-act="zahlung">+ Zahlung</button><button class="btn ghost big" data-act="scrollSec" data-sec="spielzeit">Zusatzzeit</button><button class="btn ghost big" data-act="scrollSec" data-sec="technik">Packliste</button><a class="btn grad big" href="#heute-${g.id}">Heute-Ansicht</a></div></section>` : ''}
   <div id="gigLiveTop"></div>
   <div class="gwrap${g.angebot ? ' livefirst' : ''}"><div class="gleft" id="gigForm">${gigForm(g)}</div><div class="gright" id="gigLive"></div></div>`;
@@ -380,14 +380,14 @@ function renderGigLive() {
     <div class="row"><button class="btn ghost" data-act="belegUpload" data-gig="${g.id}">Beleg hochladen</button></div></section>`;
   const verlauf = `<section class="card" id="sec-verlauf"><div class="ch"><h2>Verlauf</h2></div>${g.verlauf.length ? `<ul class="vl">${g.verlauf.map(v => `<li><time>${esc(fmtD(v.ts.slice(0, 10)) + ' ' + v.ts.slice(11))}</time>${esc(v.text)}</li>`).join('')}</ul>` : '<p class="mut small">Noch keine Einträge.</p>'}<p class="small mut">Angelegt ${esc(g.created)} · Kanal ${esc(g.kanal)}</p></section>`;
   $('#gigLiveTop').innerHTML = blick;
-  $('#gigLive').innerHTML = angebot + (EXT.nachrichtenKarte ? EXT.nachrichtenKarte(g) : '') + (EXT.ablaufKarte ? EXT.ablaufKarte(g) : '') + (EXT.technikKarte ? EXT.technikKarte(g) : '') + zahlungen + spiel + rechnung + mahn + ausg + verlauf;
+  $('#gigLive').innerHTML = angebot + (EXT.nachrichtenKarte ? EXT.nachrichtenKarte(g) : '') + (EXT.ablaufKarte ? EXT.ablaufKarte(g) : '') + (EXT.nachKarte ? EXT.nachKarte(g) : '') + (EXT.technikKarte ? EXT.technikKarte(g) : '') + zahlungen + spiel + rechnung + mahn + ausg + verlauf;
   (EXT.nachGigLive || []).forEach(f => f(g));
 }
 
 // --- Kunden ---
 VIEWS.kunden = () => {
   const list = D.kunden.slice().sort((a, b) => (a.name || '').localeCompare(b.name || ''));
-  return `<section class="hero"><h1>Kunden</h1><button class="btn grad" data-act="kundeNeu">${ico('plus')} Kunde</button></section>
+  return `<section class="hero"><h1>Kunden</h1><div class="row">${EXT.kundenwert ? '<a class="btn ghost" href="#kundenwert">Kundenwert & Stammkunden</a>' : ''}<button class="btn grad" data-act="kundeNeu">${ico('plus')} Kunde</button></div></section>
   <div class="list">${list.length ? list.map(k => { const gs = D.gigs.filter(g => g.kundeId === k.id); const off = gs.reduce((s, g) => s + Math.max(0, beauftragt(g) ? gigWerte(g, D).offen : 0), 0); return `<button class="lrow" data-act="kundeEdit" data-id="${k.id}"><div class="av">${esc((k.name || '?').slice(0, 1).toUpperCase())}</div><div class="tx"><b>${esc(k.name || '(ohne Name)')}</b><span>${esc([k.telefon, k.email, k.ort].filter(Boolean).join(' · ') || '–')}</span></div><div class="st"><small>${gs.length} Gig${gs.length === 1 ? '' : 's'}</small></div><div class="am">${off ? `<small class="warn">${eur(off)} offen</small>` : ''}</div></button>`; }).join('') : '<div class="empty card"><b>Noch keine Kunden.</b><span>Kunden entstehen automatisch mit jeder neuen Anfrage.</span></div>'}</div>`;
 };
 const ANREDEN = [['', 'Sehr geehrte Damen und Herren'], ['frau', 'Frau'], ['herr', 'Herr'], ['familie', 'Familie'], ['paar', 'Brautpaar']];
@@ -395,7 +395,7 @@ function kundeModal(k) {
   CX.kd = k; const gs = D.gigs.filter(g => g.kundeId === k.id).sort((a, b) => b.datum.localeCompare(a.datum));
   modal(`<h2>${esc(k.name || 'Kunde')}</h2>
     <div class="f2">${fld('Name', 'kd.name')}${fld('Firma', 'kd.firma')}</div><div class="f3">${fld('Anrede auf Dokumenten', 'kd.anrede', { type: 'select', opts: ANREDEN })}${fld('Kundennummer', 'kd.nr', { cls: 'sm' })}${fld('Land', 'kd.land', { ph: 'Österreich' })}</div><div class="f2">${fld('Telefon', 'kd.telefon', { type: 'tel' })}${fld('E-Mail', 'kd.email', { type: 'email' })}</div>
-    <div class="f3">${fld('Straße', 'kd.strasse')}${fld('PLZ', 'kd.plz', { cls: 'sm' })}${fld('Ort', 'kd.ort')}</div>${fld('UID', 'kd.uid')}${fld('Notizen', 'kd.notizen', { type: 'area' })}
+    <div class="f3">${fld('Straße', 'kd.strasse')}${fld('PLZ', 'kd.plz', { cls: 'sm' })}${fld('Ort', 'kd.ort')}</div>${fld('UID', 'kd.uid')}${EXT.kundeFelder ? EXT.kundeFelder(k) : ''}${fld('Notizen', 'kd.notizen', { type: 'area' })}
     <h3>Gigs</h3>${gs.length ? `<div class="list">${gs.map(gigRow).join('')}</div>` : '<p class="mut small">Keine Gigs.</p>'}
     <div class="row end">${gs.length ? '' : '<button class="btn ghost danger sm" data-act="kundeDel">Löschen</button>'}<button class="btn grad" data-act="neueAnfrage" data-k="${k.id}">Neuer Gig für diesen Kunden</button></div>`, { onclose: () => { if (location.hash === '#kunden') render(); } });
 }
@@ -418,7 +418,7 @@ VIEWS.belege = () => {
   const { list, proMonat } = ausgabenGefiltert();
   const fixJ = Object.keys(D.settings.belegeFix || {}).filter(y => D.settings.belegeFix[y]).sort();
   const sum = list.reduce((s, a) => s + a.betrag, 0), offen = list.reduce((s, a) => s + a.betrag - ausBezahlt(a), 0);
-  return `<section class="hero"><h1>Ausgaben & Belege</h1><div class="row"><button class="btn ghost" data-act="belegManuell">Ohne PDF erfassen</button><button class="btn ghost" data-act="lieferantGutschrift">+ Gutschrift vom Lieferanten</button><button class="btn grad" data-act="belegUpload">${ico('beleg')} PDF-Belege hochladen</button></div></section>
+  return `<section class="hero"><h1>Ausgaben & Belege</h1><div class="row">${EXT.belegeKnoepfe ? EXT.belegeKnoepfe() : ''}<button class="btn ghost" data-act="belegManuell">Ohne PDF erfassen</button><button class="btn ghost" data-act="lieferantGutschrift">+ Gutschrift vom Lieferanten</button><button class="btn grad" data-act="belegUpload">${ico('beleg')} PDF-Belege hochladen</button></div></section>
   <div class="drop" data-act="belegUpload" id="dropZone"><b>PDF hier ablegen</b><span>Lieferant, Datum, Rechnungsnummer und Betrag werden lokal ausgelesen – du prüfst und korrigierst.</span></div>
   <div class="filters"><div class="seg">${[['alle', 'Alle'], ['offen', 'Offen'], ['gig', 'Gigs'], ['allg', 'Allgemein'], ['anlage', 'Anlagen'], ['gu', 'Gutschriften'], ...(D.ausgaben.some(istRaten) ? [['raten', 'Ratenkäufe']] : []), ...(D.ausgaben.some(a => !a.datei) ? [['ohnepdf', 'Ohne PDF']] : [])].map(([k, l]) => `<button class="${UI.ausFilter === k ? 'on' : ''}" data-act="ausFilter" data-f="${k}">${l}</button>`).join('')}</div>
   <select data-act-input="ausSort" class="search" aria-label="Sortierung">${[['nr-asc', 'Nach Monaten – älteste zuerst'], ['nr-desc', 'Nach Monaten – neueste zuerst'], ['lf', 'Lieferant A–Z'], ['betrag', 'Betrag (größte zuerst)']].map(([k, l]) => `<option value="${k}"${(UI.ausSort || 'nr-asc') === k ? ' selected' : ''}>${l}</option>`).join('')}</select>
@@ -431,8 +431,9 @@ VIEWS.belege = () => {
 function monatKopf(mk, xs) { const [y, m] = mk.split('-'); const s = xs.reduce((t, a) => t + a.betrag, 0), off = xs.reduce((t, a) => t + a.betrag - ausBezahlt(a), 0); return `<div class="mkopf"><b>${m ? MONATE[+m - 1] + ' ' + y : 'Ohne Datum'}</b><span>${xs.length} Beleg${xs.length === 1 ? '' : 'e'} · ${eur(s)}${off ? ` · offen ${eur(off)}` : ''}</span></div>`; }
 function neueAusgabe(o = {}) { return { id: uid(), belegNr: '', lieferant: '', nummer: '', belegDatum: todayISO(), betrag: 0, beschreibung: '', kategorie: KATEGORIEN[KATEGORIEN.length - 1], gigId: '', status: 'offen', zahlDatum: '', datei: '', sha: '', erkannt: {}, anlageId: '', created: nowTS(), ...o }; }
 async function belegeVerarbeiten(files, gigId, alsAnlage) {
+  if (EXT.bilderZuPdf) files = await EXT.bilderZuPdf(files);
   const pdfs = [...files].filter(f => /pdf$/i.test(f.type) || /\.pdf$/i.test(f.name));
-  if (!pdfs.length) return toast('Bitte PDF-Dateien wählen.', 'err');
+  if (!pdfs.length) return toast('Bitte PDF-Dateien oder Fotos wählen.', 'err');
   for (const f of pdfs) {
     const bytes = new Uint8Array(await f.arrayBuffer()); const sha = await sha256(bytes);
     const dup = D.ausgaben.find(a => a.sha && a.sha === sha);
@@ -455,7 +456,7 @@ function nextBeleg() { const n = belegQueue.shift(); if (!n) { render(); return;
 function belegModal(a, neu) {
   CX.a = a; CX.lNeu = false; CX.an = a.anlageId ? D.anlagen.find(x => x.id === a.anlageId) : null;
   CX.pdfVorschlag = null;
-  const w = modal(`<div class="bm"><div class="bpdf" id="pdfView">${a.datei ? '' : pdfLeer()}</div><div class="bform"><h2>${neu ? 'Beleg prüfen' : 'Beleg'} <small class="mut">${esc(a.belegNr)}</small></h2><div id="pdfAkt">${a.datei ? pdfAktLinks() : ''}</div>${neu && a.textGefunden === false ? '<p class="hintbox warn">Kein Text im PDF gefunden (gescannt?). Bitte Werte eintragen.</p>' : neu ? '<p class="hintbox">Erkannte Werte bitte kurz prüfen. Gelb markierte Felder sind unsicher.</p>' : ''}<div id="belegForm"></div></div></div>`, { wide: true, onclose: () => { nummernOrdnen(a); save(); if (belegQueue.length) nextBeleg(); else rerenderCurrent(); } });
+  const w = modal(`<div class="bm"><div class="bpdf" id="pdfView">${a.datei ? '' : pdfLeer()}</div><div class="bform"><h2>${neu ? 'Beleg prüfen' : 'Beleg'} <small class="mut">${esc(a.belegNr)}</small></h2><div id="pdfAkt">${a.datei ? pdfAktLinks() : ''}</div>${neu && a.textGefunden === false ? '<p class="hintbox warn">Kein Text im PDF gefunden (gescannt?). Bitte Werte eintragen.</p>' : neu ? '<p class="hintbox">Erkannte Werte bitte kurz prüfen. Gelb markierte Felder sind unsicher.</p>' : ''}<div id="belegForm"></div></div></div>`, { wide: true, onclose: async () => { if (neu && EXT.belegPruefen && D.ausgaben.includes(a)) await EXT.belegPruefen(a); nummernOrdnen(a); save(); if (belegQueue.length) nextBeleg(); else rerenderCurrent(); } });
   renderBelegForm();
   if (a.datei) Store.getFile(a.datei).then(b => b && pdfAnzeigen(b, $('#pdfView', w)));
 }
@@ -590,7 +591,7 @@ VIEWS.auswertung = () => {
       ${mk('Gig mit höchstem Ergebnis', M.topGig ? eur(M.topGig.w.ergebnis) : '–', 'mon-top', '', M.topGig ? esc(gigTitel(M.topGig.gig)) : '')}
       ${mk('Gigs im Veranstaltungsmonat', String(M.gigs.length), 'mon-gigs', '', M.gigs.length ? 'Erlös ' + eur(M.umsatzGigs) : '')}
       ${mk('Privateinlagen', eur(M.sPE), 'mon-pe', '', M.sPEs ? '+ Sachwerte ' + eur(M.sPEs) : 'gewinnneutral')}${mk('Privatentnahmen', eur(M.sPA), 'mon-pa', '', M.sPAs ? '+ Sachwerte ' + eur(M.sPAs) : 'gewinnneutral')}
-    </div></section>
+    </div>${EXT.monatAktionen ? EXT.monatAktionen(y, M.m) : ''}</section>
   <section class="card"><div class="ch"><h2>Ausgaben nach Kategorie</h2><span class="num mut">${eur(J.ausLaufend)} bezahlt</span></div>
     ${J.kategorien.length ? `<div class="katbars">${J.kategorien.map(k => `<button class="katrow" data-act="katDrill" data-k="${esc(k.kat)}" data-y="${y}"><span>${esc(k.kat)}<small>${k.list.length} Beleg${k.list.length === 1 ? '' : 'e'}</small></span><i style="--w:${Math.max(2, Math.round(k.summe / J.kategorien[0].summe * 100))}%"></i><b class="num">${eur(k.summe)}</b></button>`).join('')}</div>` : '<p class="mut small">Noch keine bezahlten Ausgaben in diesem Jahr.</p>'}
     <p class="small mut">Laufende, bezahlte Ausgaben nach Zahlungsjahr. Anlagen laufen über GWG bzw. Abschreibung.</p></section>
@@ -783,7 +784,7 @@ function privatRow(p) {
 }
 
 // --- „Mehr“ (Handy-Navigation) ---
-VIEWS.mehr = () => `<section class="hero"><h1>Mehr</h1></section><div class="list">${[['#belege', 'Ausgaben', 'beleg', 'Belege hochladen, Rechnungen von Lieferanten'], ['#auswertung', 'Auswertung', 'chart', 'Einnahmen, Ausgaben, Monats- und Jahresabschluss'], ['#kassa', 'Kassabuch', 'cash', 'Barzahlungen, Kassastand, Registrierkassen-Grenzen'], ['#kunden', 'Kunden', 'user', 'Alle Kunden & Kontaktdaten'], ['#privat', 'Privat', 'wallet', 'Privateinlagen & -entnahmen'], ['#anlagen', 'Anlagenverzeichnis', 'box', 'DJ-Controller, Lautsprecher, Licht – GWG & AfA'], ['#technik', 'Technik & Locations', 'speaker', 'Locations, Zubehör, Vermietungen, Reservierungen'], ['#musik', 'Musik', 'gigs', 'Musikbibliothek, Einkaufsliste, Playlist-Vorlagen'], ['#sparen', 'Sparen', 'wallet', 'Sparziele, Rücklagen, Wunschliste für den nächsten Kauf'], ['#einstellungen', 'Einstellungen', 'gear', 'Firmendaten, Bank, Preise, Sicherung'], ['/admin', 'Website-Admin', 'home', 'Buchungsanfragen, Kalender, Galerie, Inhalte']].map(([h, l, i, s]) => `<a class="lrow" href="${h}"><div class="av">${ico(i)}</div><div class="tx"><b>${l}</b><span>${s}</span></div><span></span><span class="mut">→</span></a>`).join('')}</div>`;
+VIEWS.mehr = () => `<section class="hero"><h1>Mehr</h1></section><div class="list">${[['#belege', 'Ausgaben', 'beleg', 'Belege hochladen, Rechnungen von Lieferanten'], ['#auswertung', 'Auswertung', 'chart', 'Einnahmen, Ausgaben, Monats- und Jahresabschluss'], ['#kassa', 'Kassabuch', 'cash', 'Barzahlungen, Kassastand, Registrierkassen-Grenzen'], ['#kunden', 'Kunden', 'user', 'Alle Kunden & Kontaktdaten'], ['#privat', 'Privat', 'wallet', 'Privateinlagen & -entnahmen'], ['#anlagen', 'Anlagenverzeichnis', 'box', 'DJ-Controller, Lautsprecher, Licht – GWG & AfA'], ['#technik', 'Technik & Locations', 'speaker', 'Locations, Zubehör, Vermietungen, Reservierungen'], ['#musik', 'Musik', 'gigs', 'Musikbibliothek, Einkaufsliste, Playlist-Vorlagen'], ['#sparen', 'Sparen', 'wallet', 'Sparziele, Rücklagen, Wunschliste für den nächsten Kauf'], ['#kundenwert', 'Kundenwert & Stammkunden', 'user', 'Umsatz je Kunde, Stammkunden, Empfehlungen, Geburtstage'], ['#fahrten', 'Fahrtenbuch', 'cal', 'Fahrten zu Gigs, Kilometergeld'], ['#einstellungen', 'Einstellungen', 'gear', 'Firmendaten, Bank, Preise, Sicherung'], ['/admin', 'Website-Admin', 'home', 'Buchungsanfragen, Kalender, Galerie, Inhalte']].map(([h, l, i, s]) => `<a class="lrow" href="${h}"><div class="av">${ico(i)}</div><div class="tx"><b>${l}</b><span>${s}</span></div><span></span><span class="mut">→</span></a>`).join('')}</div>`;
 
 export {
   ACT, AFTER, CX, EXT, HOOKS, INP, UI, VIEWS, anlageAusBeleg, anlageModal, artNeuModal, artenKarte, ausFilterText,

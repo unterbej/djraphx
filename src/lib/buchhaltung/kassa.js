@@ -3,7 +3,7 @@ import { D, esc, toast } from './base.js';
 import { csv, eur, eurPlain, fmtD, kassaBuchungen, kassaStand, nowTS, rkGrenzen, todayISO, uid } from './core.js';
 import { neuesPDF } from './docs.js';
 import {
-  ACT, CX, HOOKS, UI, VIEWS, belegModal, chip, closeModal, fld, frage, go, jahresListe, modal, render,
+  ACT, CX, EXT, HOOKS, UI, VIEWS, belegModal, chip, closeModal, fld, frage, go, jahresListe, modal, render,
   rerenderCurrent, save
 } from './ui.js';
 import { mitLaden, vorschau } from './actions.js';
@@ -23,6 +23,7 @@ VIEWS.kassa = () => {
     <div class="kpi"><span>Barausgaben ${y}</span><b class="num">${eur(aus)}</b></div>
     <div class="kpi"><span>Übertrag 1.1.${y}</span><b class="num">${eur(uebertrag)}</b></div>
   </section>
+  ${EXT.kassaKarte ? EXT.kassaKarte() : ''}
   ${neg ? `<p class="hintbox warn">⚠ Der Kassastand wird am ${fmtD(neg.datum)} negativ (${eur(neg.stand)}). Eine Kasse kann nicht im Minus sein – vermutlich fehlt eine Abhebung, eine Bareinlage oder der Anfangsbestand.</p>` : ''}
   <section class="card"><div class="ch"><h2>Registrierkassen-Grenzen ${y}</h2>${rk.pflicht ? chip('⚠ beide Grenzen überschritten', 'red') : chip('unter den Grenzen', 'green')}</div>
     ${meter('Jahresumsatz', rk.umsatz, rk.gU)}${meter('davon Barumsätze', rk.bar, rk.gB)}

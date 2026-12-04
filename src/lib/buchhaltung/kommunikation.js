@@ -123,9 +123,22 @@ Selbstverständlich respektiere ich Ihre Entscheidung.
 
 herzlichen Dank, dass ich bei {anlass} am {datum_lang} für Sie auflegen durfte! Es hat mir große Freude gemacht, mit Ihnen und Ihren Gästen zu feiern.
 
-Über eine kurze Bewertung oder eine Weiterempfehlung würde ich mich sehr freuen.
+{bewertung}
 
 Ich wünsche Ihnen alles Gute und freue mich, wenn wir uns bei einer der nächsten Feiern wiedersehen.
+
+{gruss}`
+  },
+  hochzeitstag: {
+    titel: 'Gruß zum Hochzeitstag', frei: false,
+    betreff: 'Alles Gute zum Hochzeitstag!',
+    text: `{anrede}
+
+heute vor {jahre} durfte ich bei Ihrer Hochzeit{location_klammer} für Sie auflegen – ich erinnere mich sehr gerne an diesen schönen Abend!
+
+Ich wünsche Ihnen von Herzen alles Gute zum Hochzeitstag und noch viele glückliche gemeinsame Jahre.
+
+Falls Sie wieder einmal etwas zu feiern haben, bin ich sehr gerne wieder für Sie da.
 
 {gruss}`
   },
@@ -221,7 +234,7 @@ const PLATZHALTER = [
   ['anrede', 'Sehr geehrte Frau Huber,'], ['anlass', 'Ihrer Hochzeit'], ['art', 'Hochzeit'], ['datum', '12.06.2027'], ['datum_lang', '12. Juni 2027'],
   ['location', 'Name der Location'], ['nummer', 'Angebots- bzw. Rechnungsnummer'], ['summe', 'Angebotssumme'], ['anzahlung', '50 % Anzahlung'],
   ['frist', 'Zahlungsfrist'], ['gueltig', 'Angebot gültig bis'], ['vormerk_bis', 'Vormerkung bis'], ['zahlung_info', 'Zahlungshinweis mit Konto'],
-  ['bank', 'Bankverbindung'], ['telefon', 'deine Telefonnummer'], ['gruss', 'Mit freundlichen Grüßen + Name, Telefon, Web']
+  ['bank', 'Bankverbindung'], ['bewertung', 'Bitte um Google-Bewertung (Link aus den Einstellungen)'], ['telefon', 'deine Telefonnummer'], ['gruss', 'Mit freundlichen Grüßen + Name, Telefon, Web']
 ];
 const vorlageText = key => ({ ...VORLAGEN[key], ...((D.settings.vorlagen || {})[key] || {}) });
 function fuellen(text, v) {
@@ -249,6 +262,7 @@ function mailVars(g, x = {}) {
     frist: fmtD(c.frist), gueltig: a.gueltigBis ? fmtD(a.gueltigBis) : a.datum ? fmtD(new Date(new Date(a.datum).getTime() + 14 * 864e5).toISOString().slice(0, 10)) : '',
     vormerk_bis: g.vormerkung && g.vormerkung.bis ? fmtDL(g.vormerkung.bis) : fmtDL(new Date(Date.now() + (S.vormerkTage || 7) * 864e5).toISOString().slice(0, 10)),
     vormerk_tage: S.vormerkTage || 7, zahlung_info: zahlungInfo, storno_hinweis: stornoHinweisMail(g),
+    bewertung: S.googleBewertung && /^https:\/\//i.test(S.googleBewertung) ? `Über eine kurze Bewertung auf Google würde ich mich sehr freuen – das dauert nur eine Minute:\n${S.googleBewertung}` : 'Über eine kurze Bewertung oder eine Weiterempfehlung würde ich mich sehr freuen.',
     bank, inhaber: f.inhaber, firma: f.name, telefon: f.telefon, email: f.email, web: f.web,
     gruss: `Mit freundlichen Grüßen\n${f.inhaber} - ${String(f.name || '').toUpperCase()}\n${[f.telefon, f.web].filter(Boolean).join(' · ')}`,
     ...x
