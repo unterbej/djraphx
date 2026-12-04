@@ -34,6 +34,7 @@ import './buero.js';
 import './steuer.js';
 import './kennzahlen.js';
 import './ablage.js';
+import './assistent.js';
 
 // ===== AKTIONEN =====
 ACT.mclose = () => closeModal();

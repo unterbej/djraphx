@@ -744,3 +744,25 @@ body:has(.bh){font-size:15px}
 .bh #suchFeld{width:100%;font-size:17px;padding:12px 14px;border-radius:12px;background:#ffffff0d;border:1px solid #ffffff26;color:inherit}
 .bh .sucherg{margin-top:12px;max-height:60vh;overflow:auto}.bh .sucherg .lrow{width:100%;text-align:left}
 @media(max-width:560px){.bh .suchbtn{padding-left:9px;padding-right:9px}.bh .mbars{gap:3px}.bh .mb span{font-size:9px}}
+/* Assistent */
+.bh .asbtn{color:var(--cyan)}
+.bh .modal.asModal{width:min(720px,100%);display:flex;flex-direction:column;max-height:min(88vh,900px)}
+.bh .assist{display:flex;flex-direction:column;min-height:0;flex:1}
+.bh .asKopf{display:flex;align-items:center;gap:12px;padding-right:40px}.bh .asKopf h2{display:flex;align-items:center;gap:8px}.bh .asKopf h2 .ico{color:var(--cyan)}.bh .asKopf .lnk{margin-left:auto}
+.bh .asLog{flex:1;min-height:220px;max-height:60vh;overflow:auto;display:flex;flex-direction:column;gap:10px;padding:14px 2px;overscroll-behavior:contain}
+.bh .asMsg{max-width:88%;padding:10px 14px;border-radius:16px;line-height:1.5;overflow-wrap:anywhere}
+.bh .asMsg.ich{align-self:flex-end;background:var(--grad);color:#fff;border-bottom-right-radius:5px}
+.bh .asMsg.du{align-self:flex-start;background:var(--bg2);border:1px solid var(--border);border-bottom-left-radius:5px}
+.bh .asMsg.err{align-self:flex-start;background:#ff5d7314;border:1px solid #ff5d7344;color:#ffb3bf}
+.bh .asMsg p{margin:.25em 0}.bh .asMsg ul{margin:.3em 0;padding-left:1.2em}
+.bh .asMsg.lade{color:var(--dim);display:flex;align-items:center;gap:8px}
+.bh .asPunkte{display:inline-flex;gap:4px}.bh .asPunkte i{width:6px;height:6px;border-radius:50%;background:var(--cyan);animation:asP 1s infinite ease-in-out}.bh .asPunkte i:nth-child(2){animation-delay:.15s}.bh .asPunkte i:nth-child(3){animation-delay:.3s}
+@keyframes asP{0%,80%,100%{opacity:.25;transform:scale(.8)}40%{opacity:1;transform:scale(1)}}
+.bh .asLeer{margin:auto 0;text-align:center}.bh .asBsp{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:12px}
+.bh .asBsp .chipbtn{font:inherit;font-size:13.5px;padding:7px 13px;border-radius:999px;background:var(--bg2);border:1px solid var(--border);color:var(--text);cursor:pointer;text-align:left}.bh .asBsp .chipbtn:hover{border-color:var(--border2)}
+.bh .asEin{display:flex;gap:8px;align-items:flex-end;border-top:1px solid var(--border);padding-top:12px}
+.bh .asEin textarea{flex:1;min-width:0;resize:none;min-height:44px;max-height:140px;line-height:1.4}
+.bh .asEin .btn{flex:none;min-height:44px}
+.bh .asMic.on{background:#ff5d7326;border-color:var(--red);color:var(--red);animation:asP 1.4s infinite}
+.bh .asFuss{margin:8px 0 0}
+@media(max-width:600px){.bh .modal.asModal{max-height:calc(100dvh - 20px)}.bh .asLog{max-height:none}.bh .asMsg{max-width:94%}.bh .asEin #asSend{padding-left:14px;padding-right:14px}}
