@@ -752,7 +752,7 @@ img,video{display:block;max-width:100%;height:auto}
 <style>
 .facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin-top:clamp(40px,5vw,64px)}
 .fact{border-top:1px solid var(--ln);padding-top:22px}
-.fact b{display:block;font-size:clamp(48px,6vw,80px);font-weight:600;letter-spacing:-.04em;line-height:1}
+.fact b{display:block;font-size:clamp(48px,6vw,80px);font-weight:600;letter-spacing:-.04em;line-height:1;font-variant-numeric:tabular-nums}
 .fact span{display:block;color:var(--mut2);margin-top:10px;font-size:17px}
 @media (max-width:833px){.facts{grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 20px}}
 </style>
@@ -1143,6 +1143,21 @@ $$('#gnav a').forEach(a=>a.addEventListener('click',()=>setMenu(false)));
 
 /* Einblenden beim Scrollen */
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
+/* „DJ RAPHX in Zahlen“: Zahlen zählen beim Hineinscrollen von 0 bis zum Endwert hoch. Im HTML steht der Endwert (ohne JS bleibt er stehen). */
+(()=>{
+ const els=[...document.querySelectorAll('#zahlen .fact b')];if(RM||!els.length)return;
+ const parts=b=>{const m=b.dataset.fin.match(/^(\D*)(\d+)(?:,(\d+))?(.*)$/);return m&&{pre:m[1],dec:m[3]?m[3].length:0,to:parseFloat(m[2]+'.'+(m[3]||0)),suf:m[4]}};
+ const fmt=(q,v)=>q.pre+v.toFixed(q.dec).replace('.',',')+q.suf;
+ const run=b=>{
+  const q=parts(b);if(!q){b.textContent=b.dataset.fin;return}
+  const dur=1600,t0=performance.now();
+  const step=t=>{const p=Math.min(1,(t-t0)/dur),e=1-Math.pow(1-p,3);b.textContent=p<1?fmt(q,q.to*e):b.dataset.fin;if(p<1)requestAnimationFrame(step)};
+  requestAnimationFrame(step);
+ };
+ els.forEach(b=>{b.dataset.fin=b.textContent;b.setAttribute('aria-label',b.textContent);const q=parts(b);if(q)b.textContent=fmt(q,0)});
+ const zo=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){zo.unobserve(e.target);run(e.target)}}),{threshold:.6});
+ els.forEach(b=>zo.observe(b));
+})();
 $$('.rv').forEach(el=>RM?el.classList.add('in'):io.observe(el));
 
 /* Vollbild-Player */
