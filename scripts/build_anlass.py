@@ -1,0 +1,322 @@
+# Erzeugt die Anlass-Unterseiten (public/v3/anlass/*.html) aus einer Vorlage.
+import json, html, os, sys
+ROOT = sys.argv[1]
+OUT = os.path.join(ROOT, 'public/v3/anlass')
+os.makedirs(OUT, exist_ok=True)
+REV = {r['name'].split()[-1].lower(): r for r in json.load(open(os.path.join(os.path.dirname(__file__), 'anlass-reviews.json')))}
+E = html.escape
+
+PK = {
+ 'Hochzeitspaket': ('Hochzeit', 'Von der Trauung bis zur Partynacht', [('Spielzeit', 'bis zu 8 Stunden'), ('Technik', 'Sound und Licht')], ['Professionelle Soundanlage', 'Stimmungsvolle Lichttechnik', 'Persönliches Vorgespräch und Musikwunschliste', 'Musik vom Empfang bis zum Hochzeitstanz', 'Mikrofon für Reden und Ansagen', 'Aufbau und Abbau inklusive']),
+ 'Basic Paket': ('Basic', 'Für Geburtstage und kleinere Feiern', [('Spielzeit', '4 bis 6 Stunden'), ('Gäste', 'bis 100')], ['Professionelle Soundanlage', 'Basic-Lichttechnik', 'Vorgespräch und Musikwünsche', 'Aufbau und Abbau inklusive']),
+ 'Standardpaket': ('Standard', 'Für Geburtstage, Firmenfeiern und Events', [('Spielzeit', '6 bis 8 Stunden'), ('Gäste', 'bis 200')], ['Professionelle Soundanlage', 'Moderne Lichttechnik', 'Mikrofon für Reden und Ansagen', 'Persönliche Musikplanung', 'Vorgespräch und Musikwünsche', 'Aufbau und Abbau inklusive']),
+ 'Premium Paket': ('Premium', 'Für große Veranstaltungen', [('Gäste', 'ab 200'), ('Technik', 'Showtechnik')], ['Große professionelle Soundanlage', 'Professionelle Lichttechnik', 'Funkmikrofone', 'Nebelmaschine und Showeffekte', 'Persönliche Musikplanung', 'Aufbau und Abbau inklusive']),
+ 'Club Paket': ('Club', 'Für Club-Auftritte und Nacht-Events', [('Spielzeit', 'nach Anfrage'), ('Technik', 'Anlage vor Ort')], ['Open Format', 'Eigene Set-Vorbereitung', 'Exklusive Übergänge und Mashups', 'Energieaufbau über den Abend', 'Event-Promotion']),
+}
+
+NAV = [('hochzeit', '💍', 'Hochzeit', 'Elegant und emotional'), ('firmenfeier', '🏢', 'Firmenfeier', 'Hochwertig und professionell'),
+       ('weihnachtsfeier', '🎄', 'Weihnachtsfeier', 'Festlich und gemütlich'), ('geburtstag', '🎂', 'Geburtstag', 'Persönlich und ausgelassen'),
+       ('maturaball', '🎓', 'Maturaball', 'Modern und energiegeladen'), ('zeltfest', '🎪', 'Zeltfest', 'Große Bühne, volle Stimmung'),
+       ('club', '🎧', 'Club', 'Elektronisch und neon')]
+
+P = {}
+P['hochzeit'] = dict(
+ emoji='💍', name='Hochzeit', anlass='Hochzeit', paket='Hochzeitspaket', a1='#f3d3a5', a2='#e79bb0', serif=True,
+ title='Hochzeits-DJ in Kärnten | DJ RAPHX', desc='Hochzeits-DJ in Kärnten: Musik vom Empfang über den Hochzeitstanz bis zur Partynacht, mit Mikrofon für Reden und eurer Musikwunschliste. Jetzt Verfügbarkeit prüfen.',
+ eyebrow='Hochzeits-DJ in Kärnten', h1='Euer schönster Tag. <em>Eure Musik.</em>',
+ lead='Vom ersten Glas beim Empfang über euren Hochzeitstanz bis zum letzten Song der Nacht. Ich plane die Musik mit euch und spüre am Abend, was eure Gäste bewegt.',
+ media=('img', '/v3/img/hochzeit.webp', 1000, 1250, 'Brautpaar beim ersten Tanz im Bühnennebel', '50% 25%', True),
+ cards=[('Persönlich geplant', 'Im Vorgespräch lernen wir uns kennen. Ihr bekommt eine Musikwunschliste, auch für Lieder, die auf keinen Fall laufen sollen.'),
+        ('Die großen Momente', 'Einzug, Hochzeitstanz, Torte, Mitternachtseinlage: Ich stimme jeden Moment mit euch und eurem Zeitplan ab.'),
+        ('Ein Ansprechpartner', 'Ich stimme mich mit Location und Trauzeugen ab, damit Reden, Spiele und Musik nahtlos ineinandergreifen.')],
+ music=[('Empfang', 'Leichte, warme Stimmung zum Ankommen und Anstoßen.', ['Lounge', 'Akustik-Pop', 'Sanfte Klassiker']),
+        ('Abendessen', 'Dezent im Hintergrund, damit ihr euch gut unterhalten könnt.', ['Evergreens', 'Soul', 'Jazz-Pop']),
+        ('Hochzeitstanz', 'Euer Lied, genau im richtigen Moment und mit passendem Licht.', ['Euer Song', 'Auf Wunsch als Mix']),
+        ('Party', 'Danach wird gefeiert, für jede Generation etwas dabei.', ['Charts', 'Disco-Hits', 'Schlager', '90er und 2000er'])],
+ flow=[('17:00', 'Sektempfang', 'Lockere Musik zum Ankommen, Fotos und Gratulieren.'), ('18:30', 'Abendessen', 'Dezente Dinnermusik, Mikrofon für die ersten Reden.'),
+       ('20:30', 'Reden und Spiele', 'Ich übernehme Ansagen und spiele passende Musik zu euren Programmpunkten.'), ('21:00', 'Hochzeitstanz', 'Euer Lied, danach öffne ich die Tanzfläche für alle.'),
+       ('21:15', 'Party', 'Die Tanzfläche füllt sich, ich lese die Stimmung und baue Energie auf.'), ('00:00', 'Mitternachtseinlage', 'Torte, Brautstraußwurf oder eine Überraschung, mit passender Musik.'),
+       ('01:00', 'Ausklang', 'Die letzten Lieblingssongs, bevor es nach Hause geht.')],
+ tech=['Professionelle Soundanlage, abgestimmt auf eure Location', 'Stimmungsvolle Lichttechnik für Dinner und Tanzfläche', 'Mikrofon für Reden und Ansagen', 'Auf Wunsch Musik für die Trauung', 'Aufbau vor dem Empfang, Abbau nach der Feier'],
+ reviews=['kapeller', 'pesentheiner', 'reiter'],
+ faq=[('Spielst du auch bei der Trauung?', 'Ja, auf Wunsch übernehme ich auch die Musik bei der Trauung, zum Beispiel für Einzug, Ringtausch und Auszug. Das klären wir im Vorgespräch.'),
+      ('Können wir Lieder ausschließen?', 'Ja. Auf der Musikwunschliste tragt ihr eure Lieblingssongs und auch eure No-Gos ein. Daran halte ich mich.'),
+      ('Wie lange spielst du auf einer Hochzeit?', 'Im Hochzeitspaket bis zu 8 Stunden. Verlängerungsstunden sind möglich.'),
+      ('Gibt es ein Mikrofon für Reden?', 'Ja, ein Mikrofon für Reden und Ansagen ist im Hochzeitspaket dabei.')])
+
+P['firmenfeier'] = dict(
+ emoji='🏢', name='Firmenfeier', anlass='Firmenfeier', paket='Standardpaket', a1='#a9c7ff', a2='#3d6fff', serif=False,
+ title='DJ für Firmenfeiern in Kärnten | DJ RAPHX', desc='DJ für Firmenfeiern in Kärnten: dezente Musik zum Empfang und Essen, Mikrofon für Reden und danach eine volle Tanzfläche. Professionell geplant, zuverlässig umgesetzt.',
+ eyebrow='DJ für Firmenfeiern in Kärnten', h1='Professionell geplant. <em>Ausgelassen gefeiert.</em>',
+ lead='Eure Firmenfeier soll zum Unternehmen passen: seriös beim Empfang und bei den Reden, ausgelassen auf der Tanzfläche. Ich sorge für beides und halte mich an euren Ablauf.',
+ media=('img', '/v3/img/g-tracht-pult.webp', 700, 1050, 'DJ RAPHX in Hemd und Weste am DJ-Pult', '50% 30%', False),
+ cards=[('Zuverlässig', 'Pünktlicher Aufbau, klarer Ablauf und ein fixer Ansprechpartner. Ihr könnt euch um eure Gäste kümmern.'),
+        ('Passend zu euch', 'Ich stimme Musik und Lautstärke auf euer Publikum ab, vom Lehrling bis zur Geschäftsführung.'),
+        ('Reden und Ehrungen', 'Mikrofon für Begrüßung, Ehrungen und Ansagen. Ich spiele passende Musik zu euren Programmpunkten.')],
+ music=[('Empfang', 'Ein hochwertiger Rahmen zum Ankommen und Netzwerken.', ['Lounge', 'Deep House', 'Akustik']),
+        ('Abendessen', 'Leise genug für Gespräche, mit Stil.', ['Evergreens', 'Soul', 'Jazz-Pop']),
+        ('Party', 'Später wird gefeiert, alle Abteilungen auf einer Tanzfläche.', ['Charts', 'Disco-Hits', 'Party-Klassiker', 'Schlager'])],
+ flow=[('18:00', 'Ankommen', 'Lounge-Musik zum Empfang und für die ersten Gespräche.'), ('19:00', 'Begrüßung und Reden', 'Mikrofon für Geschäftsführung, Ehrungen und Ansagen.'),
+       ('19:30', 'Essen', 'Dezente Musik, damit sich alle gut unterhalten können.'), ('21:00', 'Tanzfläche', 'Ich eröffne die Tanzfläche und baue Schritt für Schritt Stimmung auf.'),
+       ('23:30', 'Höhepunkt', 'Die größten Party-Hits, wenn die Stimmung am besten ist.'), ('00:30', 'Ausklang', 'Ein ruhiger Abschluss, ganz nach eurem Zeitplan.')],
+ tech=['Professionelle Soundanlage für Reden und Musik', 'Moderne Lichttechnik', 'Mikrofon für Begrüßung und Ehrungen', 'Bei mehr als 150 Gästen mit Dobesch Showtechnik', 'Aufbau und Abbau inklusive'],
+ reviews=['lagger', 'kapeller'],
+ faq=[('Kannst du dezent anfangen und später Party machen?', 'Genau so plane ich Firmenfeiern: ruhig zum Empfang und Essen, danach steigere ich die Stimmung.'),
+      ('Gibt es ein Mikrofon für Reden und Ehrungen?', 'Ja, ein Mikrofon für Reden und Ansagen ist im Standardpaket dabei.'),
+      ('Was ist bei großen Feiern?', 'Bei mehr als 150 Gästen plane ich die Technik gemeinsam mit Dobesch Showtechnik. Für Veranstaltungen ab 200 Gästen gibt es das Premium Paket.'),
+      ('Bekommen wir ein schriftliches Angebot?', 'Ja. Nach dem Kennenlerngespräch bekommt ihr ein klares Angebot mit allen Posten.')])
+
+P['weihnachtsfeier'] = dict(
+ emoji='🎄', name='Weihnachtsfeier', anlass='Weihnachtsfeier', paket='Standardpaket', a1='#ffd27a', a2='#e5484d', serif=True,
+ title='DJ für Weihnachtsfeiern in Kärnten | DJ RAPHX', desc='DJ für Weihnachtsfeiern in Kärnten: festliche Stimmung beim Ankommen, Mikrofon für Reden und danach Party bis zum Schluss. Jetzt freien Termin im Dezember prüfen.',
+ eyebrow='DJ für Weihnachtsfeiern in Kärnten', h1='Festlich ankommen. <em>Ausgelassen feiern.</em>',
+ lead='Die Weihnachtsfeier ist der Abend, an dem sich das Team einmal anders erlebt. Ich sorge für eine festliche Stimmung zum Ankommen und für eine volle Tanzfläche danach.',
+ media=('img', '/v3/img/firmenfeier.webp', 1000, 1250, 'Gäste stoßen an einer festlichen Tafel mit Lichterketten an', '50% 72%', True),
+ cards=[('Festliche Stimmung', 'Zum Ankommen gemütlich und weihnachtlich, ohne aufdringlich zu sein.'),
+        ('Für das ganze Team', 'Musik, die alle Generationen abholt, vom Weihnachtsklassiker bis zum aktuellen Hit.'),
+        ('Rechtzeitig planen', 'Freitage und Samstage im Dezember sind begehrt. Prüft euren Wunschtermin am besten früh.')],
+ music=[('Ankommen', 'Weihnachtliche Atmosphäre zum Glühwein oder Aperitif.', ['Weihnachtsklassiker', 'Swing', 'Lounge']),
+        ('Festessen', 'Dezent und warm, damit Gespräche Platz haben.', ['Evergreens', 'Soul', 'Akustik']),
+        ('Party', 'Danach wird getanzt.', ['Charts', 'Disco-Hits', 'Schlager', 'Après-Ski-Hits'])],
+ flow=[('18:00', 'Ankommen', 'Weihnachtliche Musik zum Glühwein und Anstoßen.'), ('19:00', 'Rede und Ehrungen', 'Mikrofon für Begrüßung, Jahresrückblick und Ehrungen.'),
+       ('19:30', 'Festessen', 'Dezente Musik im Hintergrund.'), ('21:00', 'Party', 'Ich eröffne die Tanzfläche, von Klassikern bis zu aktuellen Hits.'),
+       ('23:30', 'Höhepunkt', 'Die besten Mitsing-Hits des Abends.'), ('00:30', 'Ausklang', 'Ein schöner Abschluss nach eurem Zeitplan.')],
+ tech=['Professionelle Soundanlage', 'Moderne Lichttechnik für eine festliche Stimmung', 'Mikrofon für Reden und Ehrungen', 'Bei mehr als 150 Gästen mit Dobesch Showtechnik', 'Aufbau und Abbau inklusive'],
+ reviews=['vejzovic', 'pesentheiner'],
+ faq=[('Spielst du auch Weihnachtslieder?', 'Ja, zum Ankommen und auf Wunsch auch später am Abend. Wie viel Weihnachten es sein darf, besprechen wir vorab.'),
+      ('Gibt es ein Mikrofon für Reden?', 'Ja, ein Mikrofon für Reden und Ansagen ist im Standardpaket dabei.'),
+      ('Wie früh sollten wir anfragen?', 'So früh wie möglich, vor allem für Freitage und Samstage im Dezember. Hier unten seht ihr sofort, ob euer Tag noch frei ist.'),
+      ('Wie lange spielst du?', 'Im Standardpaket 6 bis 8 Stunden. Verlängerungsstunden sind möglich.')])
+
+P['geburtstag'] = dict(
+ emoji='🎂', name='Geburtstag', anlass='Geburtstag', paket='Basic Paket', a1='#ffb547', a2='#ff4fa0', serif=False,
+ title='DJ für Geburtstage in Kärnten | DJ RAPHX', desc='DJ für Geburtstage in Kärnten: vom 18er bis zum 60er, mit euren Lieblingssongs und Wunschliedern der Gäste. Persönlich geplant, Aufbau und Abbau inklusive.',
+ eyebrow='DJ für Geburtstage in Kärnten', h1='Dein Fest. <em>Deine Lieblingssongs.</em>',
+ lead='Ob 18er, 30er oder 50er: Ich spiele die Musik, die zu dir und deinen Gästen passt. Mit deinen Lieblingssongs und offen für spontane Wünsche am Abend.',
+ media=('img', '/v3/img/geburtstag.webp', 800, 1422, 'Gäste tanzen mit erhobenen Armen unter bunten Partylichtern', '50% 40%', False),
+ cards=[('Ganz persönlich', 'Wir sprechen vorab über dich, deine Gäste und deine Lieblingsmusik. So wird es dein Abend.'),
+        ('Wunschlieder', 'Spontane Musikwünsche der Gäste nehme ich gerne an, solange sie zur Stimmung passen.'),
+        ('Unkompliziert', 'Ich baue auf, lege auf und baue wieder ab. Du kümmerst dich nur ums Feiern.')],
+ music=[('Ankommen', 'Gute Laune zum Anstoßen.', ['Feel-Good-Pop', 'Lounge']),
+        ('Essen', 'Im Hintergrund, damit ihr euch unterhalten könnt.', ['Evergreens', 'Disco-Klassiker']),
+        ('Party', 'Dann wird getanzt, quer durch die Jahrzehnte.', ['Charts', '80er bis 2000er', 'Disco-Hits', 'Schlager', 'House'])],
+ flow=[('19:00', 'Gäste kommen', 'Gute-Laune-Musik zum Ankommen und Gratulieren.'), ('20:00', 'Essen', 'Dezente Musik, Mikrofon für eine Rede oder ein Ständchen.'),
+       ('21:00', 'Torte', 'Das Geburtstagslied und dein Moment im Mittelpunkt.'), ('21:30', 'Tanzfläche', 'Deine Lieblingssongs und die Wünsche deiner Gäste.'),
+       ('00:00', 'Mitternachts-Hit', 'Der Song, bei dem alle mitsingen.'), ('01:00', 'Ausklang', 'Die letzten Hits des Abends.')],
+ tech=['Professionelle Soundanlage', 'Lichttechnik für die Tanzfläche', 'Mikrofon für Reden und Ständchen (Standardpaket)', 'Für bis zu 100 Gäste das Basic Paket, darüber das Standardpaket', 'Aufbau und Abbau inklusive'],
+ reviews=['kapeller', 'reiter', 'pesentheiner'], video=('/v3/media/highlights.mp4', '/v3/media/highlights-poster.jpg', 'Eindrücke von meinen Auftritten 2026'),
+ faq=[('Nimmst du Musikwünsche der Gäste an?', 'Ja, spontane Musikwünsche nehme ich am Abend gerne an. Deine eigenen Wünsche plane ich vorab ein.'),
+      ('Welches Paket passt für meinen Geburtstag?', 'Für Feiern bis 100 Gäste passt meist das Basic Paket mit 4 bis 6 Stunden. Für größere Feiern oder mit Mikrofon das Standardpaket.'),
+      ('Spielst du auch in kleinen Locations?', 'Ja, ich stimme Anlage und Lautstärke auf den Raum ab, ob Gasthaus, Keller oder Garten.'),
+      ('Wie schnell bekomme ich eine Antwort?', 'Innerhalb von 24 Stunden. Am schnellsten per WhatsApp unter +43 660 5459207.')])
+
+P['maturaball'] = dict(
+ emoji='🎓', name='Maturaball', anlass='Ball oder Zeltfest', paket='Premium Paket', a1='#00d4ff', a2='#7857ff', serif=False,
+ title='DJ für Maturabälle in Kärnten | DJ RAPHX', desc='DJ für Maturabälle in Kärnten: moderne Party-Musik, Showtechnik und abgestimmte Mitternachtseinlage. Von der Eröffnung bis zur Aftershow.',
+ eyebrow='DJ für Maturabälle in Kärnten', h1='Euer Jahrgang. <em>Eure Nacht.</em>',
+ lead='Ein Maturaball ist einmalig. Ich bringe die Energie auf die Tanzfläche, stimme mich mit eurem Ballkomitee ab und mache eure Mitternachtseinlage zum Höhepunkt.',
+ media=('video', '/v3/media/highlights.mp4', 540, 960, 'Zusammenschnitt: volle Tanzflächen und Lichter bei Auftritten von DJ RAPHX', '/v3/media/highlights-poster.jpg', False),
+ cards=[('Energie pur', 'Aktuelle Hits, Mashups und Übergänge, die den Saal die ganze Nacht in Bewegung halten.'),
+        ('Mit euch geplant', 'Ich stimme Ablauf, Einlagen und Musik mit eurem Ballkomitee ab.'),
+        ('Große Technik', 'Für große Säle plane ich Sound, Licht und Showeffekte mit Dobesch Showtechnik.')],
+ music=[('Eröffnung', 'Musik nach eurem Ablauf, für Einzug und Eröffnung.', ['Nach Absprache']),
+        ('Tanzfläche', 'Von Anfang an Stimmung im Saal.', ['Charts', 'Party-Hits', 'Deutschrap', 'Throwbacks']),
+        ('Aftershow', 'Später wird es elektronischer.', ['EDM', 'House', 'Mashups'])],
+ flow=[('20:00', 'Einzug und Eröffnung', 'Musik genau nach eurem Ablauf.'), ('21:00', 'Tanzfläche', 'Aktuelle Hits, damit sich der Saal schnell füllt.'),
+       ('23:00', 'Steigerung', 'Mehr Tempo, mehr Licht, mehr Energie.'), ('00:00', 'Mitternachtseinlage', 'Eure Musik zum richtigen Zeitpunkt, mit passendem Licht.'),
+       ('00:30', 'Partyblock', 'Die größten Hits der Nacht.'), ('02:00', 'Aftershow', 'Elektronischer, bis zum letzten Song.')],
+ tech=['Große professionelle Soundanlage', 'Professionelle Lichttechnik', 'Funkmikrofone für Moderation und Einlagen', 'Nebelmaschine und Showeffekte', 'Bei großen Bällen gemeinsam mit Dobesch Showtechnik'],
+ reviews=['lagger', 'vejzovic'],
+ faq=[('Stimmst du dich mit unserem Ballkomitee ab?', 'Ja. Wir gehen gemeinsam Ablauf, Einlagen und Musikwünsche durch, damit am Abend alles passt.'),
+      ('Spielst du die Musik für unsere Mitternachtseinlage?', 'Ja. Schickt mir eure Musik vorab, ich spiele sie zum richtigen Zeitpunkt ab.'),
+      ('Reicht deine Technik für einen großen Saal?', 'Für große Veranstaltungen gibt es das Premium Paket. Bei mehr als 150 Gästen plane ich die Technik gemeinsam mit Dobesch Showtechnik.'),
+      ('Wie läuft eine Buchung ab?', 'Anfrage, persönliches Kennenlerngespräch, Besichtigung der Location, Angebot, Setlist vorab und dann euer Ball.')])
+
+P['zeltfest'] = dict(
+ emoji='🎪', name='Zeltfest', anlass='Ball oder Zeltfest', paket='Premium Paket', a1='#ffb000', a2='#ff5a36', serif=False,
+ title='DJ für Zeltfeste und Stadtfeste in Kärnten | DJ RAPHX', desc='DJ für Zeltfeste, Stadtfeste und Feuerwehrfeste in Kärnten: große Bühne, volles Zelt, Showtechnik mit Dobesch. Live erlebt beim St. Veiter Wiesenmarkt 2026.',
+ eyebrow='DJ für Zeltfeste in Kärnten', h1='Großes Zelt. <em>Große Stimmung.</em>',
+ lead='Wenn das Zelt voll ist und alle mitsingen, bin ich in meinem Element. Ich bringe die Hits, die Kärnten feiert, und plane mit euch die Technik für die große Bühne.',
+ media=('img', '/v3/img/zeltfest.webp', 800, 1278, 'DJ RAPHX auf der LED-Wand im vollen Festzelt beim St. Veiter Wiesenmarkt', '50% 30%', False),
+ cards=[('Volle Tanzfläche', 'Schlager, Charts und Mitsing-Hits, die ein ganzes Zelt zum Feiern bringen.'),
+        ('Bühnenerfahrung', 'Ich habe beim St. Veiter Wiesenmarkt 2026 im vollen Festzelt aufgelegt.'),
+        ('Showtechnik', 'Sound, Licht und Effekte plane ich mit Dobesch Showtechnik passend zu eurem Zelt.')],
+ music=[('Warm-up', 'Das Zelt füllt sich, die Stimmung steigt.', ['Party-Klassiker', 'Charts']),
+        ('Höhepunkt', 'Alle Hände oben.', ['Schlager', 'Après-Ski-Hits', 'Mitsing-Hits', 'Partyschlager']),
+        ('Später', 'Für die, die noch nicht nach Hause wollen.', ['EDM', 'House', 'Mashups'])],
+ flow=[('20:00', 'Einlass', 'Warm-up mit Party-Klassikern, während sich das Zelt füllt.'), ('21:30', 'Stimmung', 'Charts und Schlager, die ersten Mitsing-Momente.'),
+       ('23:00', 'Höhepunkt', 'Die größten Hits mit Licht und Showeffekten.'), ('00:30', 'Mitsing-Block', 'Die Lieder, die jeder im Zelt kennt.'),
+       ('02:00', 'Ausklang', 'Elektronischer bis zum Schluss, ganz nach eurer Sperrstunde.')],
+ tech=['Große professionelle Soundanlage', 'Professionelle Lichttechnik', 'Funkmikrofone für Ansagen', 'Nebelmaschine und Showeffekte', 'Planung gemeinsam mit Dobesch Showtechnik'],
+ reviews=['lagger', 'vejzovic'], video=('/v3/media/wiesenmarkt-2026.mp4', '/v3/media/wiesenmarkt-poster.jpg', 'Live beim St. Veiter Wiesenmarkt 2026'),
+ faq=[('Hast du Erfahrung mit großen Zelten?', 'Ja, zum Beispiel beim St. Veiter Wiesenmarkt 2026 im vollen Festzelt. Ausschnitte davon seht ihr auf dieser Seite.'),
+      ('Bringst du die Technik mit?', 'Für große Veranstaltungen plane ich Sound, Licht und Effekte gemeinsam mit Dobesch Showtechnik, passend zu Zeltgröße und Besucherzahl.'),
+      ('Spielst du auch Schlager?', 'Ja. Schlager, Partyschlager und Mitsing-Hits gehören auf jedes Zeltfest, dazu Charts und Party-Klassiker.'),
+      ('Kannst du auch Ansagen machen?', 'Ja, mit Funkmikrofon für Ansagen, Verlosungen oder Programmpunkte.')])
+
+P['club'] = dict(
+ emoji='🎧', name='Club', anlass='Club', paket='Club Paket', a1='#39ff88', a2='#ff2bd6', serif=False, neon=True,
+ title='Club-DJ in Kärnten | DJ RAPHX', desc='Club-DJ in Kärnten: Open Format mit eigenen Übergängen und Mashups, Energieaufbau über die ganze Nacht. Regelmäßig im Senita\'s Treff, in der Golden Goose Bar und im Schankbaron.',
+ eyebrow='Club-DJ in Kärnten', h1='Licht aus. <em>Bass an.</em>',
+ lead='Im Club zählt jede Minute. Ich spiele Open Format mit eigenen Übergängen und Mashups und baue die Energie über die Nacht auf, bis zum letzten Track.',
+ media=('img', '/v3/img/club.webp', 1000, 1250, 'Volle Tanzfläche im Club unter grünen Lasern', '50% 70%', True),
+ cards=[('Open Format', 'House, EDM, Charts und Throwbacks, abgestimmt auf euer Publikum und eure Nacht.'),
+        ('Eigene Mashups', 'Vorbereitete Übergänge und Mashups, die ihr so nicht im Radio hört.'),
+        ('Mit Promotion', 'Ich bewerbe den Abend auf meinen Kanälen, damit euer Club voll wird.')],
+ music=[('Warm-up', 'Der Raum füllt sich, der Groove kommt.', ['Deep House', 'Nu Disco']),
+        ('Peak Time', 'Volle Energie.', ['House', 'EDM', 'Charts-Remixes']),
+        ('Late Night', 'Für die, die bis zum Schluss bleiben.', ['Mashups', 'Throwbacks', 'Hands-up'])],
+ flow=[('22:00', 'Warm-up', 'Groove und Spannung aufbauen, während sich der Club füllt.'), ('00:00', 'Peak Time', 'Die Tanzfläche ist voll, die Energie ganz oben.'),
+       ('02:00', 'Mashup-Block', 'Eigene Übergänge und Überraschungen.'), ('04:00', 'Closing', 'Der letzte Track, der allen im Kopf bleibt.')],
+ tech=['Gespielt wird auf der Anlage im Club', 'Eigene Set-Vorbereitung', 'Exklusive Übergänge und Mashups', 'Event-Promotion auf meinen Kanälen'],
+ reviews=['vejzovic', 'lagger'], video=('/v3/media/highlights.mp4', '/v3/media/highlights-poster.jpg', 'Eindrücke von meinen Auftritten 2026'),
+ faq=[('Bringst du eigene Technik mit?', 'Im Club spiele ich auf der vorhandenen Anlage. Für Events ohne Anlage gibt es meine anderen Pakete mit eigener Technik.'),
+      ('Welche Musik spielst du im Club?', 'Open Format: House, EDM, Charts-Remixes, Throwbacks und eigene Mashups, abgestimmt auf euer Publikum.'),
+      ('Wo kann ich dich live hören?', 'Regelmäßig im Senita\'s Treff in Feffernitz, in der Golden Goose Bar in Klagenfurt und im Schankbaron in Velden. Alle Termine stehen im Kalender auf der Startseite.'),
+      ('Machst du Werbung für den Abend?', 'Ja, Event-Promotion ist im Club Paket enthalten.')])
+
+STAR = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5-4.8-4.6 6.6-.9z"/></svg>'
+CHK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M5 12.5l4.5 4.5L19 7.5"/></svg>'
+WA = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35zM12.04 21.5h-.01a9.45 9.45 0 01-4.82-1.32l-.35-.2-3.58.94.96-3.49-.23-.36a9.43 9.43 0 01-1.45-5.04c0-5.22 4.25-9.47 9.48-9.47 2.53 0 4.91.99 6.7 2.78a9.42 9.42 0 012.77 6.7c0 5.22-4.25 9.46-9.47 9.46zm8.06-17.53A11.33 11.33 0 0012.04.62C5.76.62.65 5.73.65 12.01c0 2.01.52 3.97 1.52 5.7L.55 23.62l6.05-1.59a11.36 11.36 0 005.44 1.39h.01c6.28 0 11.39-5.11 11.39-11.39 0-3.04-1.18-5.9-3.34-8.06z"/></svg>'
+
+def header(cur, q):
+    items = ''.join(f'<a href="/{k}"{" aria-current=\"page\" class=\"on\"" if k == cur else ""}><i>{e}</i><span>{n}<small>{d}</small></span></a>' for k, e, n, d in NAV)
+    return f'''<header class="gn" id="gn"><div class="gn-in">
+ <a class="gn-logo" href="/" aria-label="DJ RAPHX, zur Startseite"><img src="/v3/img/logo.png" alt="DJ RAPHX" width="410" height="131"></a>
+ <nav id="gnav" aria-label="Hauptmenü">
+  <div class="dd"><a class="dd-t on" href="/#anlaesse">Erlebnisse</a><div class="dd-m">{items}</div></div>
+  <a href="/#ablauf">Leistungen</a><a href="/#pakete">Pakete</a><a href="/#ueber-mich">Über mich</a><a href="/#termine">Termine</a>
+ </nav>
+ <a class="pill gn-cta" href="/?{q}#anfrage">Jetzt anfragen</a>
+ <a class="gn-wa" href="https://wa.me/436605459207" target="_blank" rel="noopener" aria-label="WhatsApp an DJ RAPHX schreiben">{WA}</a>
+ <button id="mb" type="button" aria-expanded="false" aria-controls="gnav" aria-label="Menü öffnen"><i></i><i></i></button>
+</div></header>'''
+
+def page(slug, d):
+    url = f'https://www.djraphx.at/{slug}'
+    pk = PK[d['paket']]
+    q = f"anlass={d['anlass'].replace(' ', '+')}&amp;paket={d['paket'].replace(' ', '+')}"
+    m = d['media']
+    if m[0] == 'img':
+        media = f'<img src="{m[1]}" alt="{E(m[4])}" width="{m[2]}" height="{m[3]}" fetchpriority="high" style="object-position:{m[5]}">' + ('<span class="badge">Symbolfoto</span>' if m[6] else '')
+    else:
+        media = f'<video src="{m[1]}" poster="{m[5]}" muted loop playsinline preload="metadata" aria-label="{E(m[4])}" data-auto></video>'
+    revs = [REV[k] for k in d['reviews']]
+    kw = {'hochzeit': 'Hochzeit', 'firmenfeier': 'Firm', 'weihnachtsfeier': 'Weihnacht', 'geburtstag': 'Geburtstag', 'maturaball': 'Ball', 'zeltfest': 'Zelt', 'club': 'Lokal'}[slug]
+    passend = all(kw.lower() in (r['ctx'] + r['text']).lower() for r in revs)
+    rev_note = '' if passend else '<p class="sub2 rv">Stimmen von Kunden aus anderen Feiern. Alle Bewertungen sind echt und unverändert.</p>'
+    rev_html = ''.join(f'<figure class="q rv"><div class="stars" aria-label="5 von 5 Sternen">{STAR*5}</div><blockquote>{r["text"]}</blockquote><figcaption><b>{r["name"]}</b><span>{r["ctx"]}</span></figcaption></figure>' for r in revs)
+    video = ''
+    if d.get('video'):
+        v = d['video']
+        video = f'''<section class="sec vid"><h2 class="rv">So klingt es live.</h2><p class="sub2 rv">{E(v[2])}.</p>
+ <div class="vid-f rv"><video src="{v[0]}" poster="{v[1]}" muted loop playsinline preload="none" controls aria-label="{E(v[2])}" data-auto></video></div></section>'''
+    faq_ld = {'@type': 'FAQPage', 'mainEntity': [{'@type': 'Question', 'name': a, 'acceptedAnswer': {'@type': 'Answer', 'text': b}} for a, b in d['faq']]}
+    ld = {'@context': 'https://schema.org', '@graph': [
+        {'@type': 'Service', 'name': d['eyebrow'], 'serviceType': f"DJ für {d['name']}", 'url': url, 'areaServed': {'@type': 'State', 'name': 'Kärnten'},
+         'provider': {'@id': 'https://www.djraphx.at/#business'}, 'description': d['desc']},
+        {'@type': 'BreadcrumbList', 'itemListElement': [{'@type': 'ListItem', 'position': 1, 'name': 'DJ RAPHX', 'item': 'https://www.djraphx.at/'}, {'@type': 'ListItem', 'position': 2, 'name': d['name'], 'item': url}]},
+        faq_ld]}
+    others = ''.join(f'<a href="/{k}"><i>{e}</i>{n}</a>' for k, e, n, _ in NAV if k != slug)
+    serif = ' serif' if d.get('serif') else ''
+    neon = ' neon' if d.get('neon') else ''
+    return f'''<!DOCTYPE html>
+<html lang="de-AT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{E(d['title'])}</title>
+<meta name="description" content="{E(d['desc'])}">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="{url}">
+<meta property="og:type" content="website"><meta property="og:locale" content="de_AT"><meta property="og:site_name" content="DJ RAPHX">
+<meta property="og:title" content="{E(d['title'])}"><meta property="og:description" content="{E(d['desc'])}"><meta property="og:url" content="{url}">
+<meta property="og:image" content="https://www.djraphx.at/v3/img/og-image.jpg">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="/v3/img/icon.png"><link rel="apple-touch-icon" href="/v3/img/icon.png">
+<link rel="stylesheet" href="/v3/anlass.css?v=1">
+<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
+</head>
+<body class="an{serif}{neon}" style="--a1:{d['a1']};--a2:{d['a2']}" data-anlass="{E(d['anlass'])}" data-paket="{E(d['paket'])}" data-name="{E(d['name'])}">
+{header(slug, q)}
+<main>
+<section class="hero">
+ <div class="hero-t">
+  <p class="eyebrow ld"><span>{d['emoji']}</span>{E(d['eyebrow'])}</p>
+  <h1 class="ld ld2">{d['h1']}</h1>
+  <p class="lead ld ld3">{E(d['lead'])}</p>
+  <div class="cta ld ld4"><a class="pill glow" href="#check">Verfügbarkeit prüfen</a><a class="pill ol" href="/?{q}#anfrage">Jetzt anfragen</a></div>
+  <p class="proof ld ld4"><span class="stars" aria-label="5 von 5 Sternen">{STAR*5}</span>5,0 aus 5 Bewertungen</p>
+ </div>
+ <div class="hero-m ld ld3"><div class="frame">{media}</div></div>
+</section>
+
+<section class="sec">
+ <h2 class="rv">Darauf könnt ihr euch verlassen.</h2>
+ <div class="cards">{''.join(f'<article class="card rv"><h3>{E(a)}</h3><p>{E(b)}</p></article>' for a, b in d['cards'])}</div>
+</section>
+
+<section class="sec band">
+ <h2 class="rv">So klingt euer Abend.</h2>
+ <p class="sub2 rv">Jede Phase bekommt ihre eigene Musik. Eure Wünsche plane ich vorab ein.</p>
+ <div class="music">{''.join(f'<article class="ph rv"><span class="ph-n">{i+1:02d}</span><h3>{E(a)}</h3><p>{E(b)}</p><ul>{"".join(f"<li>{E(c)}</li>" for c in cs)}</ul></article>' for i, (a, b, cs) in enumerate(d['music']))}</div>
+</section>
+{video}
+<section class="sec">
+ <h2 class="rv">Ein möglicher Ablauf.</h2>
+ <p class="sub2 rv">Ein Beispiel. Euren genauen Zeitplan legen wir im Kennenlerngespräch gemeinsam fest.</p>
+ <ol class="flow">{''.join(f'<li class="rv"><time>{a}</time><div><h3>{E(b)}</h3><p>{E(c)}</p></div></li>' for a, b, c in d['flow'])}</ol>
+</section>
+
+<section class="sec band">
+ <h2 class="rv">Technik und Paket.</h2>
+ <div class="tp">
+  <div class="tech rv"><h3>Das bringe ich mit</h3><ul>{''.join(f'<li>{CHK}<span>{E(t)}</span></li>' for t in d['tech'])}</ul></div>
+  <article class="pk rv"><p class="pk-tag">Passendes Paket</p><h3>{pk[0]}</h3><p class="pk-sub">{E(pk[1])}</p>
+   <dl>{''.join(f'<div><dt>{a}</dt><dd>{b}</dd></div>' for a, b in pk[2])}</dl>
+   <ul>{''.join(f'<li>{CHK}<span>{E(x)}</span></li>' for x in pk[3])}</ul>
+   <a class="pill glow" href="/?{q}#anfrage">{pk[0]} anfragen</a>
+   <a class="more" href="/#pakete">Alle Pakete vergleichen</a></article>
+ </div>
+</section>
+
+<section class="sec">
+ <h2 class="rv">Was meine Kunden sagen.</h2>
+ {rev_note}
+ <div class="quotes">{rev_html}</div>
+</section>
+
+<section class="sec band" id="check">
+ <div class="chk rv">
+  <h2>Ist euer Termin noch frei?</h2>
+  <p class="sub2">Wählt euer Datum, ich zeige euch sofort, ob bei mir schon etwas eingetragen ist.</p>
+  <form class="chk-f" id="chk-f"><label for="chk-d">Datum der Feier</label><div class="chk-row"><input type="date" id="chk-d" required><button class="pill glow" type="submit">Prüfen</button></div></form>
+  <div class="chk-r" id="chk-r" aria-live="polite"></div>
+  <p class="chk-alt">Oder direkt: <a class="wa-l" href="https://wa.me/436605459207" target="_blank" rel="noopener">WhatsApp +43 660 5459207</a></p>
+ </div>
+</section>
+
+<section class="sec">
+ <h2 class="rv">Häufige Fragen.</h2>
+ <div class="faq rv">{''.join(f'<details><summary>{E(a)}</summary><p>{E(b)}</p></details>' for a, b in d['faq'])}</div>
+</section>
+
+<section class="sec end">
+ <h2 class="rv">Lasst uns euren Abend planen.</h2>
+ <div class="cta rv"><a class="pill glow" href="/?{q}#anfrage">Jetzt anfragen</a><a class="pill wa" href="https://wa.me/436605459207" target="_blank" rel="noopener">{WA}WhatsApp</a></div>
+ <nav class="others rv" aria-label="Weitere Erlebnisse">{others}</nav>
+</section>
+</main>
+<footer class="ft">
+ <p>Mit „Symbolfoto“ gekennzeichnete Bilder stammen von Unsplash. Preise erhaltet ihr im persönlichen Angebot nach dem Kennenlerngespräch.</p>
+ <div class="ft-bot"><span>© 2026 DJ RAPHX, Raphael Taxer, Lina-Domenig Straße 118, 9710 Feffernitz</span>
+ <nav aria-label="Rechtliches"><a href="/">Startseite</a><a href="/v3/rechtliches#impressum">Impressum</a><a href="/v3/rechtliches#agb">AGB</a><a href="/v3/rechtliches#datenschutz">Datenschutz</a></nav></div>
+</footer>
+<script src="/v3/anlass.js?v=1" defer></script>
+</body>
+</html>
+'''
+
+for slug, d in P.items():
+    open(os.path.join(OUT, slug + '.html'), 'w').write(page(slug, d))
+print('ok', list(P))

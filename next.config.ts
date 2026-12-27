@@ -14,6 +14,8 @@ const nextConfig: NextConfig = {
     return [
       { source: '/', destination: '/v3/index.html' },
       { source: '/v3/rechtliches', destination: '/v3/rechtliches.html' },
+      // Erlebnis-Unterseiten je Anlass (public/v3/anlass/*.html, erzeugt aus einer Vorlage)
+      ...['hochzeit', 'firmenfeier', 'weihnachtsfeier', 'geburtstag', 'maturaball', 'zeltfest', 'club'].map((s) => ({ source: `/${s}`, destination: `/v3/anlass/${s}.html` })),
     ];
   },
 };
