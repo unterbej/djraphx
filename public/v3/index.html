@@ -623,19 +623,19 @@ section[style*="--tile2"]{background:linear-gradient(#000,var(--tile2) 180px,var
 
 <main>
 <style>
-.hero{--hg:max(22px,calc((100vw - 1200px)/2));position:relative;overflow:hidden;padding:0 var(--hg);display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);align-items:center;column-gap:clamp(24px,4vw,64px);min-height:min(calc(100svh - 56px),900px)}
+.hero{--hg:max(22px,calc((100vw - 1200px)/2));position:relative;overflow:hidden;padding:0 var(--hg);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);align-items:center;column-gap:clamp(16px,2.5vw,40px);min-height:min(calc(100svh - 56px),980px)}
 .hero-txt{position:relative;z-index:2;padding:clamp(48px,6vw,96px) 0}
 .hero h1 span{display:block}
 .h1-k{font-size:clamp(15px,1.3vw,18px);font-weight:600;letter-spacing:-.005em;color:var(--mut2);margin-bottom:18px}
 .h1-k b{font-weight:700}
-.h1-a{font-size:clamp(44px,6.2vw,88px);font-weight:700;letter-spacing:-.045em;line-height:1;padding-bottom:.06em}
-.h1-a em{font-style:normal;display:inline-block;padding-bottom:.08em}
+.h1-a{font-size:clamp(40px,5.3vw,78px);font-weight:700;letter-spacing:-.045em;line-height:1;padding-bottom:.06em}
+.h1-a em{font-style:normal;display:inline-block;padding-bottom:.08em;white-space:nowrap}
 .hero .lead{font-size:clamp(18px,1.6vw,22px);line-height:1.4;color:var(--mut2);max-width:28em;margin:24px 0 0;letter-spacing:-.015em}
 .hero-cta{display:flex;flex-wrap:wrap;align-items:center;gap:14px 28px;margin-top:34px}
 .hero-proof{display:flex;align-items:center;gap:8px;margin-top:22px;color:var(--mut);font-size:14px;letter-spacing:-.01em}
 .hero-proof span{display:flex;color:#ffc83d}
 .hero-proof svg{width:15px;height:15px}
-.hero-art{position:relative;align-self:end;justify-self:center;width:100%;max-width:560px;aspect-ratio:1000/1180}
+.hero-art{position:relative;align-self:end;justify-self:center;width:118%;max-width:760px;margin-right:-9%;aspect-ratio:1000/1180}
 .hero-art::before{content:"";position:absolute;left:50%;top:6%;width:130%;height:80%;translate:-50% 0;background:radial-gradient(closest-side at 38% 50%,rgba(0,212,255,.42),transparent 70%),radial-gradient(closest-side at 64% 46%,rgba(120,87,255,.5),transparent 72%),radial-gradient(closest-side,rgba(0,122,255,.55),rgba(120,87,255,.2) 55%,transparent);filter:blur(34px);animation:licht 11s ease-in-out infinite alternate}
 /* Dezente Lichtreflexe hinter dem Porträt */
 @keyframes licht{0%{transform:translateX(-5%) scale(1);opacity:.85}50%{opacity:1}100%{transform:translateX(5%) scale(1.08);opacity:.9}}
@@ -651,12 +651,12 @@ section[style*="--tile2"]{background:linear-gradient(#000,var(--tile2) 180px,var
 /* Handy und Tablet hoch: zuerst das Gesicht, der Text schiebt sich unten ins Bild */
 @media (max-width:899px){
 .hero{grid-template-columns:1fr;min-height:0;text-align:center}
-.hero-art{order:-1;align-self:start;max-width:500px;aspect-ratio:1/1;margin-top:8px}
-.hero-art img{object-position:50% 30%}
+.hero-art{order:-1;align-self:start;width:calc(100% + 2*var(--hg));max-width:640px;margin:0 calc(var(--hg)*-1);aspect-ratio:4/5}
+.hero-art img{object-position:50% 60%}
 .hero-art::after{height:42%;background:linear-gradient(to top,#000 22%,transparent)}
-.hero-chip{left:auto;right:0;bottom:30%;padding:8px 13px 8px 10px}
+.hero-chip{left:auto;right:var(--hg);bottom:32%;padding:8px 13px 8px 10px}
 .hero-chip b{font-size:19px}
-.hero-txt{padding:0 0 56px;margin-top:-72px}
+.hero-txt{padding:0 0 56px;margin-top:-110px}
 .h1-k{margin-bottom:12px}
 .h1-a{font-size:clamp(40px,11.5vw,72px)}
 .hero .lead{margin-inline:auto}
