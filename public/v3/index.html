@@ -674,21 +674,39 @@ section[style*="--tile2"]{background:linear-gradient(#000,var(--tile2) 180px,var
 .spez-c{position:relative;display:block;aspect-ratio:4/5;border-radius:28px;overflow:hidden;background:var(--tile);isolation:isolate;color:var(--ink);text-decoration:none}
 .spez-c img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:scale 1.4s cubic-bezier(.2,.7,.2,1)}
 .spez-c:hover img{scale:1.06}
+.spez-c img.zoom{scale:1.4}.spez-c:hover img.zoom{scale:1.47}
 .spez-c::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(to top,rgba(0,0,0,.9) 0%,rgba(0,0,0,.45) 40%,transparent 68%)}
 .spez-t{position:absolute;left:26px;right:26px;bottom:24px}
 .spez-t h3{font-size:clamp(26px,2.4vw,34px);letter-spacing:-.03em}
 .spez-t p{color:rgba(245,245,247,.8);margin-top:8px;font-size:16px;line-height:1.45}
 .spez-t .more{display:inline-block;margin-top:12px;font-size:15px}
+.spez-l{font-size:14px;font-weight:600;color:#3da5ff;margin-top:26px}
+.spez-l+.spez-g{margin-top:12px}
+.spez-zw{margin-top:clamp(64px,8vw,110px);max-width:40em}
+.spez-zw .spez-l{margin-top:0}
+.spez-zw h3{font-size:clamp(26px,2.8vw,38px);letter-spacing:-.03em;margin-top:8px;line-height:1.1}
+.spez-zw p:last-child{color:var(--mut2);margin-top:12px;font-size:clamp(16px,1.3vw,18px);line-height:1.5}
 @media (max-width:833px){.spez-g{grid-template-columns:1fr;gap:14px}.spez-c{aspect-ratio:4/3.6}}
 </style>
 <section class="sec spez" id="spezialgebiete" aria-labelledby="h-spez">
  <p class="spez-k rv">Meine Spezialgebiete</p>
  <h2 class="rv" id="h-spez">Feiern, bei denen sich alle Generationen auf der Tanzfläche treffen.</h2>
  <p class="spez-f rv">Euer DJ in Kärnten für:</p>
+ <p class="spez-l rv">Private Feiern</p>
  <div class="spez-g">
   <a class="spez-c rv" href="/hochzeit"><img src="/v3/img/hochzeit.webp" alt="Brautpaar beim ersten Tanz im Bühnennebel" width="1000" height="1250" loading="lazy" style="object-position:50% 25%"><span class="badge">Symbolfoto</span><div class="spez-t"><h3>Hochzeiten</h3><p>Vom Empfang über den Hochzeitstanz bis zur Party in die Nacht. Die Musik plane ich gemeinsam mit euch.</p><span class="more">Mehr zur Hochzeit</span></div></a>
   <a class="spez-c rv" href="/geburtstag" style="--d:80ms"><img src="/v3/img/geburtstag.webp" alt="Gäste tanzen mit erhobenen Armen unter bunten Partylichtern" width="800" height="1422" loading="lazy" style="object-position:50% 40%"><div class="spez-t"><h3>Geburtstage</h3><p>Vom 18er bis zum runden Fest. Mit euren Wunschliedern und Hits, bei denen Jung und Alt mittanzen.</p><span class="more">Mehr zum Geburtstag</span></div></a>
-  <a class="spez-c rv" href="#anlaesse" style="--d:160ms"><img src="/v3/img/zeltfest.webp" alt="DJ RAPHX auf der LED-Wand im vollen Festzelt beim St. Veiter Wiesenmarkt" width="800" height="1278" loading="lazy" style="object-position:50% 30%"><div class="spez-t"><h3>Events</h3><p>Firmen- und Weihnachtsfeiern, Bälle, Zeltfeste und Clubnächte. Mit passender Technik für jede Größe.</p><span class="more">Alle Erlebnisse</span></div></a>
+  <a class="spez-c rv" href="/firmenfeier" style="--d:160ms"><img src="/v3/img/firmenfeier.webp" alt="Gäste stoßen an einer festlichen Tafel mit Lichterketten an" width="1000" height="1250" loading="lazy" style="object-position:50% 72%"><span class="badge">Symbolfoto</span><div class="spez-t"><h3>Firmenfeiern</h3><p>Firmen- und Weihnachtsfeiern mit ruhiger Musik zum Essen und Party, sobald die Tanzfläche ruft.</p><span class="more">Mehr zur Firmenfeier</span></div></a>
+ </div>
+ <div class="spez-zw rv">
+  <p class="spez-l">Öffentliche Veranstaltungen</p>
+  <h3>Von der Bar bis zum vollen Festzelt.</h3>
+  <p>Auch bei großen Events sorge ich für Stimmung, mit eigenen Übergängen, Mashups und auf Wunsch der passenden Showtechnik.</p>
+ </div>
+ <div class="spez-g">
+  <a class="spez-c rv" href="/club"><img src="/v3/img/bar-party.jpg" alt="Gäste feiern mit erhobenen Händen in einer Bar unter bunten Lichtern" width="576" height="590" loading="lazy" class="zoom" style="object-position:42% 50%;transform-origin:42% 78%"><div class="spez-t"><h3>Club & Bar</h3><p>Open Format für Clubs und Bars. Gespielt wird auf der Anlage vor Ort.</p><span class="more">Mehr zu Club & Bar</span></div></a>
+  <a class="spez-c rv" href="/maturaball" style="--d:80ms"><img src="/v3/img/club.webp" alt="Volle Tanzfläche unter grünen Lasern" width="1000" height="1250" loading="lazy" style="object-position:50% 70%"><span class="badge">Symbolfoto</span><div class="spez-t"><h3>Maturabälle</h3><p>Von der Mitternachtseinlage bis zur Disco danach. Party bis in die Früh für den ganzen Jahrgang.</p><span class="more">Mehr zum Maturaball</span></div></a>
+  <a class="spez-c rv" href="/zeltfest" style="--d:160ms"><img src="/v3/img/zeltfest.webp" alt="DJ RAPHX auf der LED-Wand im vollen Festzelt beim St. Veiter Wiesenmarkt" width="800" height="1278" loading="lazy" style="object-position:50% 30%"><div class="spez-t"><h3>Zeltfeste</h3><p>Große Bühne, volles Zelt. Mit Dobesch Showtechnik für Sound und Licht.</p><span class="more">Mehr zum Zeltfest</span></div></a>
  </div>
 </section>
 
