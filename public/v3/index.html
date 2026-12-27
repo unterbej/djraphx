@@ -23,9 +23,6 @@
 <meta name="theme-color" content="#000000">
 <link rel="icon" href="/v3/img/icon.png">
 <link rel="apple-touch-icon" href="/v3/img/icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..800&display=swap" rel="stylesheet">
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -506,6 +503,8 @@
 }
 </script>
 <style>
+@font-face { font-family: 'Inter'; font-style: normal; font-weight: 300 800; font-display: swap; src: url(/v3/fonts/inter-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Inter'; font-style: normal; font-weight: 300 800; font-display: swap; src: url(/v3/fonts/inter-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
 /* Plan: aufgebaut wie eine Apple-Produktseite. Reines Schwarz, Text #f5f5f7, Grau #86868b, Kacheln #1d1d1f mit 28px Radius. SF Pro auf Apple-Geräten, sonst Inter. Raphaels Logo-Verlauf Cyan → Blau → Violett ist der einzige Farbakzent (große Wörter, Lichtschein), Buttons im Logo-Blau, WhatsApp grün. Bewegung nur dort, wo sie etwas zeigt: Film öffnet sich beim Scrollen, Satz leuchtet Wort für Wort auf. */
 :root,:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark;--bg:#000;--tile:#1d1d1f;--tile2:#161617;--ink:#f5f5f7;--mut:#86868b;--mut2:#a1a1a6;--ln:#424245;--blue:#2f6bff;--link:#4aa8ff;--grad:linear-gradient(90deg,#19c3ff 0%,#3d6bff 50%,#7c3aff 100%);--wa:#25d366;--g:max(22px,calc((100vw - 1024px)/2));--sf:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text",Inter,system-ui,"Helvetica Neue",Arial,sans-serif}
 *{box-sizing:border-box;min-width:0}
