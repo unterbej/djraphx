@@ -801,6 +801,9 @@ img,video{display:block;max-width:100%;height:auto}
 .ev h4{margin:0;font-size:19px;font-weight:600;letter-spacing:-.02em;line-height:1.25}
 .ev p{color:var(--mut2);font-size:15px;margin-top:3px}
 .ev p.ev-w{color:var(--mut);font-size:14px}
+.ev-loc{display:inline-flex;align-items:center;gap:5px;color:var(--link);font-size:15px;text-decoration:none}
+.ev-loc:hover{text-decoration:underline}
+.ev-loc svg{flex:none}
 .ev-empty{color:var(--mut2);padding:20px 0;border-bottom:1px solid var(--ln)}
 .ev-all{margin-top:16px;background:none;border:0;padding:0;font:inherit;cursor:pointer}
 .ev-past{margin-top:28px}
@@ -1342,6 +1345,8 @@ $$('#cmp [data-pkg]').forEach(b=>b.addEventListener('click',()=>{
 }));
 /* Veranstaltungskalender: live aus /api/calendar, als Reserve der Stand vom 27.12.2026 */
 let EV={"2026-03-28": "Disco Hits & Schlager Party – Senita's Treff", "2026-04-18": "Bravo Hits Party – Senita's Treff", "2026-05-09": "Single's Party – Senita's Treff", "2026-05-15": "Tanzkurs Zechgemeinschaft – Feffernitz", "2026-05-16": "Bravo Hits Party 2.0 – Senita's Treff", "2026-05-24": "Privat ausgebucht", "2026-06-06": "DJ Night – Senita's Treff", "2026-07-03": "Feffernitzer Jahreskirchtag – Feffernitz", "2026-07-18": "Privat ausgebucht", "2026-07-25": "Privat ausgebucht", "2026-08-01": "Privat ausgebucht", "2026-08-14": "Privat ausgebucht", "2026-08-15": "10 Jahre Senita – Senita's Treff", "2026-09-12": "Privat ausgebucht", "2026-09-16": "Privat ausgebucht", "2026-09-19": "Privat ausgebucht", "2026-09-26": "St. Veiter Wiesenmarkt – St. Veit an der Glan", "2026-09-30": "St. Veiter Wiesenmarkt – St. Veit an der Glan", "2026-10-02": "St. Veiter Wiesenmarkt – St. Veit an der Glan", "2026-10-03": "St. Veiter Wiesenmarkt – St. Veit an der Glan", "2026-10-17": "Event – Senita's Treff", "2026-10-24": "Privat ausgebucht", "2026-10-30": "Privat ausgebucht", "2026-10-31": "Halloween Party – Golden Goose Bar, Klagenfurt", "2026-11-07": "Event – Senita's Treff", "2026-11-14": "Event – Senita's Treff", "2026-11-20": "Krampuskränzchen – Zum Schankbaron, Velden", "2026-11-21": "Privat ausgebucht", "2026-11-27": "Privat ausgebucht", "2026-11-28": "Privat ausgebucht", "2026-12-12": "Event – Senita's Treff", "2026-12-25": "Xmas Party – Senita's Treff", "2026-12-26": "Privat ausgebucht", "2026-12-31": "Privat ausgebucht", "2027-01-10": "Faschingssitzung – Feistritz an der Drau", "2027-01-15": "Faschingssitzung – Feistritz an der Drau", "2027-01-16": "Faschingssitzung – Feistritz an der Drau", "2027-01-22": "Faschingssitzung – Feistritz an der Drau", "2027-01-23": "Faschingssitzung – Feistritz an der Drau", "2027-01-24": "Faschingssitzung – Feistritz an der Drau", "2027-01-29": "Faschingssitzung – Feistritz an der Drau", "2027-01-30": "Faschingssitzung – Feistritz an der Drau", "2027-02-06": "Termin wird freigehalten", "2027-04-16": "BAFEP Maturaball – Klagenfurt", "2027-06-05": "Privat ausgebucht", "2027-07-02": "Feffernitzer Jahreskirchtag – Feffernitz", "2027-07-04": "Feffernitzer Jahreskirchtag – Feffernitz"};
+let LOC={};
+const locA=k=>{const l=LOC[k];return l?` <a class="ev-loc" href="https://www.google.com/maps/search/?api=1&amp;query=${encodeURIComponent(l)}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z"/></svg>${esc(l)}</a>`:''};
 const MN=['Jänner','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'];
 const MS=['Jän.','Feb.','März','Apr.','Mai','Juni','Juli','Aug.','Sep.','Okt.','Nov.','Dez.'];
 const WD=['So','Mo','Di','Mi','Do','Fr','Sa'],WL=['Sonntag','Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Samstag'];
@@ -1351,7 +1356,7 @@ const splitT=t=>{const i=t.indexOf(' – ');return i<0?[t,'']:[t.slice(0,i),t.sl
 const dOf=k=>{const [y,m,d]=k.split('-').map(Number);return new Date(y,m-1,d)};
 const longD=k=>{const x=dOf(k);return `${WD[x.getDay()]}, ${x.getDate()}. ${MN[x.getMonth()]} ${x.getFullYear()}`};
 const und=a=>a.length<2?a[0]:a.slice(0,-1).join(', ')+' und '+a[a.length-1];
-function grp(l){const g=[];for(const [k,t] of l){const L=g[g.length-1];if(L&&L.t===t)L.d.push(k);else g.push({t,d:[k]})}return g}
+function grp(l){const g=[];for(const [k,t] of l){const L=g[g.length-1],lo=LOC[k]||'';if(L&&L.t===t&&L.l===lo)L.d.push(k);else g.push({t,l:lo,d:[k]})}return g}
 function datesTxt(ds){
  if(ds.length===1)return longD(ds[0]);
  const xs=ds.map(dOf),same=xs.every(x=>x.getMonth()===xs[0].getMonth()&&x.getFullYear()===xs[0].getFullYear());
@@ -1363,9 +1368,9 @@ function evRender(){
  const t=today(),pub=Object.entries(EV).filter(([,v])=>!isBk(v)).sort(([a],[b])=>a.localeCompare(b));
  const up=grp(pub.filter(([k])=>k>=t)),past=grp(pub.filter(([k])=>k<t)).reverse();
  const shown=evAll?up:up.slice(0,5);
- $('#ev-list').innerHTML=shown.length?shown.map((g,i)=>{const [a,b]=splitT(g.t),x=dOf(g.d[0]);return `<li class="ev${i===0?' nx':''}"><div class="ev-d" aria-hidden="true"><b>${x.getDate()}</b><small>${MS[x.getMonth()]}</small></div><div><h4>${esc(a)}</h4>${b?`<p>${esc(b)}</p>`:''}<p class="ev-w">${datesTxt(g.d)}</p></div></li>`}).join(''):'<li class="ev-empty">Gerade ist keine öffentliche Veranstaltung eingetragen. Neue Termine findest du hier und auf Instagram.</li>';
+ $('#ev-list').innerHTML=shown.length?shown.map((g,i)=>{const [a,b]=splitT(g.t),x=dOf(g.d[0]);return `<li class="ev${i===0?' nx':''}"><div class="ev-d" aria-hidden="true"><b>${x.getDate()}</b><small>${MS[x.getMonth()]}</small></div><div><h4>${esc(a)}</h4>${b?`<p>${esc(b)}</p>`:''}${g.l?`<p class="ev-p">${locA(g.d[0]).trim()}</p>`:''}<p class="ev-w">${datesTxt(g.d)}</p></div></li>`}).join(''):'<li class="ev-empty">Gerade ist keine öffentliche Veranstaltung eingetragen. Neue Termine findest du hier und auf Instagram.</li>';
  const all=$('#ev-all');all.hidden=up.length<=5||evAll;
- $('#ev-past-list').innerHTML=past.map(g=>{const [a,b]=splitT(g.t);return `<li><time datetime="${g.d[0]}">${pastTxt(g.d)}</time><span>${esc(a)}${b?', '+esc(b):''}</span></li>`}).join('');
+ $('#ev-past-list').innerHTML=past.map(g=>{const [a,b]=splitT(g.t);return `<li><time datetime="${g.d[0]}">${pastTxt(g.d)}</time><span>${esc(a)}${b?', '+esc(b):''}${g.l&&!(b&&g.l.includes(b))?' · '+esc(g.l):''}</span></li>`}).join('');
  $('#ev-past').hidden=!past.length;
 }
 $('#ev-all').addEventListener('click',()=>{evAll=true;evRender()});
@@ -1382,7 +1387,7 @@ function calRender(focus){
  for(let d=1;d<=n;d++){
   const k=isoD(cal.y,cal.m,d),e=EV[k],c=['cal-day'];
   if(k<t)c.push('past');if(k===t)c.push('today');if(e)c.push(isBk(e)?'bk':'pe');
-  const lab=`${WL[new Date(cal.y,cal.m,d).getDay()]}, ${d}. ${MN[cal.m]} ${cal.y}`+(e?(isBk(e)?', schon gebucht':', '+splitT(e).filter(Boolean).join(', ')):(k<t?'':', noch nichts eingetragen'))+(k===t?', heute':'');
+  const lab=`${WL[new Date(cal.y,cal.m,d).getDay()]}, ${d}. ${MN[cal.m]} ${cal.y}`+(e?(isBk(e)?', schon gebucht':', '+splitT(e).concat(LOC[k]||'').filter(Boolean).join(', ')):(k<t?'':', noch nichts eingetragen'))+(k===t?', heute':'');
   h+=`<button type="button" class="${c.join(' ')}" data-d="${k}" tabindex="${k===cal.foc?0:-1}" aria-pressed="${k===cal.sel}" aria-label="${esc(lab)}">${d}</button>`;
  }
  $('#cal-g').innerHTML=h;
@@ -1393,7 +1398,7 @@ function calInfo(){
  const k=cal.sel,box=$('#cal-info');
  if(!k){box.innerHTML='<p>Tippe auf einen Tag, um zu sehen, ob er noch frei ist.</p>';return}
  const e=EV[k],pastD=k<today();let h=`<div><b>${longD(k)}</b>`;
- if(e&&!isBk(e)){const [a,b]=splitT(e);h+=`<p>${pastD?'Hier habe ich aufgelegt':'Hier lege ich auf'}: ${esc(a)}${b?', '+esc(b):''}.</p></div>`}
+ if(e&&!isBk(e)){const [a,b]=splitT(e);h+=`<p>${pastD?'Hier habe ich aufgelegt':'Hier lege ich auf'}: ${esc(a)}${b?', '+esc(b):''}.</p>${LOC[k]?`<p>${locA(k).trim()}</p>`:''}</div>`}
  else if(pastD)h+='<p>Dieser Tag liegt schon zurück.</p></div>';
  else if(e)h+='<p>An diesem Tag bin ich schon gebucht.</p></div>';
  else h+='<p>Für diesen Tag ist noch nichts eingetragen.</p></div><button type="button" class="pill" id="cal-ask">Diesen Tag anfragen</button>';
@@ -1418,7 +1423,7 @@ function availHint(){
 }
 function calInit(){const n=new Date();cal.y=n.getFullYear();cal.m=n.getMonth();evRender();calRender();calInfo()}
 calInit();
-fetch('/api/calendar').then(r=>r.ok?r.json():null).then(j=>{if(j&&typeof j==='object'&&!Array.isArray(j)&&Object.keys(j).length){EV=j;evRender();calRender();calInfo();availHint()}}).catch(()=>{});
+fetch('/api/calendar?mit=location').then(r=>r.ok?r.json():null).then(j=>{if(j&&typeof j==='object'&&!Array.isArray(j)&&Object.keys(j).length){const ev={},lo={};for(const [k,v] of Object.entries(j)){if(v&&typeof v==='object'){ev[k]=String(v.t||'');if(v.l)lo[k]=String(v.l)}else ev[k]=String(v)}EV=ev;LOC=lo;evRender();calRender();calInfo();availHint()}}).catch(()=>{});
 const start=d=>{if(d&&typeof d==='object'&&'step' in d)S=Object.assign(fresh(),d);render()};
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
 

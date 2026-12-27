@@ -52,8 +52,16 @@ export async function ensureInit(): Promise<void> {
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     date TEXT NOT NULL UNIQUE,
     title TEXT NOT NULL,
-    created_at TEXT DEFAULT (datetime('now'))
+    created_at TEXT DEFAULT (datetime('now')),
+    location TEXT DEFAULT ''
   )`);
+
+  // Migration: Location für Kalender-Termine
+  try {
+    await db.execute(`ALTER TABLE calendar_events ADD COLUMN location TEXT DEFAULT ''`);
+  } catch {
+    // column already exists
+  }
 
   await db.execute(`CREATE TABLE IF NOT EXISTS cms_content (
     id INTEGER PRIMARY KEY AUTOINCREMENT,

@@ -2,12 +2,14 @@ import { NextRequest, NextResponse } from 'next/server';
 import { isAdminAuthenticated } from '@/lib/auth';
 import { dbAll, dbRun } from '@/lib/db';
 
+const clean = (v: unknown) => (typeof v === 'string' ? v.trim().slice(0, 200) : '');
+
 export async function GET() {
   if (!(await isAdminAuthenticated())) {
     return NextResponse.json({ error: 'Nicht autorisiert' }, { status: 401 });
   }
-  const events = await dbAll<{ id: number; date: string; title: string }>(
-    `SELECT id, date, title FROM calendar_events ORDER BY date ASC`
+  const events = await dbAll<{ id: number; date: string; title: string; location: string }>(
+    `SELECT id, date, title, COALESCE(location, '') AS location FROM calendar_events ORDER BY date ASC`
   );
   return NextResponse.json(events);
 }
@@ -16,14 +18,14 @@ export async function POST(req: NextRequest) {
   if (!(await isAdminAuthenticated())) {
     return NextResponse.json({ error: 'Nicht autorisiert' }, { status: 401 });
   }
-  const { date, title } = await req.json();
+  const { date, title, location } = await req.json();
   if (!date || !title) {
     return NextResponse.json({ error: 'Datum und Titel erforderlich' }, { status: 400 });
   }
   try {
     const result = await dbRun(
-      `INSERT INTO calendar_events (date, title) VALUES (?, ?)`,
-      [date, title]
+      `INSERT INTO calendar_events (date, title, location) VALUES (?, ?, ?)`,
+      [date, title, clean(location)]
     );
     return NextResponse.json({ success: true, id: Number(result.lastInsertRowid) });
   } catch {
@@ -35,8 +37,8 @@ export async function PUT(req: NextRequest) {
   if (!(await isAdminAuthenticated())) {
     return NextResponse.json({ error: 'Nicht autorisiert' }, { status: 401 });
   }
-  const { id, date, title } = await req.json();
-  await dbRun(`UPDATE calendar_events SET date = ?, title = ? WHERE id = ?`, [date, title, id]);
+  const { id, date, title, location } = await req.json();
+  await dbRun(`UPDATE calendar_events SET date = ?, title = ?, location = ? WHERE id = ?`, [date, title, clean(location), id]);
   return NextResponse.json({ success: true });
 }
 

@@ -3,17 +3,19 @@
 import { useEffect, useState } from 'react';
 import { IcoPlus, IcoEdit, IcoTrash, IcoSave, IcoClose } from './icons';
 
-interface CalEvent { id: number; date: string; title: string; }
+interface CalEvent { id: number; date: string; title: string; location?: string; }
 
 export default function AdminCalendar() {
   const [events, setEvents] = useState<CalEvent[]>([]);
   const [loading, setLoading] = useState(true);
   const [newDate, setNewDate] = useState('');
   const [newTitle, setNewTitle] = useState('');
+  const [newLocation, setNewLocation] = useState('');
   const [adding, setAdding] = useState(false);
   const [editId, setEditId] = useState<number | null>(null);
   const [editDate, setEditDate] = useState('');
   const [editTitle, setEditTitle] = useState('');
+  const [editLocation, setEditLocation] = useState('');
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState('');
 
@@ -32,24 +34,27 @@ export default function AdminCalendar() {
     setAdding(true); setError('');
     const res = await fetch('/api/admin/calendar', {
       method: 'POST', headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ date: newDate, title: newTitle }),
+      body: JSON.stringify({ date: newDate, title: newTitle, location: newLocation }),
     });
-    if (res.ok) { setNewDate(''); setNewTitle(''); load(); }
+    if (res.ok) { setNewDate(''); setNewTitle(''); setNewLocation(''); load(); }
     else { const d = await res.json(); setError(d.error || 'Fehler'); }
     setAdding(false);
   };
 
-  const startEdit = (ev: CalEvent) => { setEditId(ev.id); setEditDate(ev.date); setEditTitle(ev.title); };
+  const startEdit = (ev: CalEvent) => { setEditId(ev.id); setEditDate(ev.date); setEditTitle(ev.title); setEditLocation(ev.location || ''); };
 
   const saveEdit = async () => {
     if (!editDate || !editTitle.trim()) return;
     setSaving(true);
     await fetch('/api/admin/calendar', {
       method: 'PUT', headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ id: editId, date: editDate, title: editTitle }),
+      body: JSON.stringify({ id: editId, date: editDate, title: editTitle, location: editLocation }),
     });
     setEditId(null); setSaving(false); load();
   };
+
+  // Bisher verwendete Locations als Vorschläge
+  const knownLocations = Array.from(new Set(events.map(e => (e.location || '').trim()).filter(Boolean))).sort((a, b) => a.localeCompare(b, 'de'));
 
   const deleteEvent = async (id: number) => {
     if (!confirm('Event wirklich löschen?')) return;
@@ -79,7 +84,7 @@ export default function AdminCalendar() {
         <h3 style={{ fontFamily: 'var(--font-d)', fontSize: '18px', letterSpacing: '.06em', textTransform: 'uppercase', marginBottom: '16px', color: 'var(--cyan)' }}>
           Neues Event
         </h3>
-        <div style={{ display: 'grid', gridTemplateColumns: '180px 1fr auto', gap: '12px', alignItems: 'end' }}>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(170px, 1fr))', gap: '12px', alignItems: 'end' }}>
           <div className="field">
             <label>Datum</label>
             <input type="date" value={newDate} onChange={e => setNewDate(e.target.value)} style={{ color: 'var(--text)' }} />
@@ -88,10 +93,16 @@ export default function AdminCalendar() {
             <label>Titel</label>
             <input type="text" value={newTitle} onChange={e => setNewTitle(e.target.value)} placeholder="z.B. Privat ausgebucht" style={{ color: 'var(--text)' }} />
           </div>
+          <div className="field">
+            <label>Location <span style={{ color: 'var(--muted)', textTransform: 'none', letterSpacing: 0 }}>(optional)</span></label>
+            <input type="text" list="cal-locations" value={newLocation} onChange={e => setNewLocation(e.target.value)} placeholder="z.B. Senita's Treff, Feffernitz" style={{ color: 'var(--text)' }} />
+          </div>
           <button onClick={addEvent} disabled={adding} className="btn btn-primary btn-sm" style={{ fontFamily: 'inherit', height: '46px', display: 'flex', alignItems: 'center', gap: '7px' }}>
             <IcoPlus size={14} /> {adding ? 'Hinzufügen …' : 'Hinzufügen'}
           </button>
         </div>
+        <datalist id="cal-locations">{knownLocations.map(l => <option key={l} value={l} />)}</datalist>
+        <p style={{ color: 'var(--muted)', fontSize: '12px', marginTop: '10px' }}>Die Location erscheint auf der Webseite beim Termin. Bei privaten Terminen (z.B. „Privat ausgebucht“) wird sie nicht angezeigt.</p>
         {error && <p style={{ color: '#ff7a93', fontSize: '13px', marginTop: '8px' }}>{error}</p>}
       </div>
 
@@ -109,11 +120,12 @@ export default function AdminCalendar() {
         ) : (
           <div style={{ maxHeight: '600px', overflowY: 'auto' }}>
             {events.map(ev => (
-              <div key={ev.id} style={{ padding: '12px 24px', borderBottom: '1px solid rgba(255,255,255,.04)', display: 'flex', alignItems: 'center', gap: '14px' }}>
+              <div key={ev.id} style={{ padding: '12px 24px', borderBottom: '1px solid rgba(255,255,255,.04)', display: 'flex', alignItems: 'center', gap: '14px', flexWrap: 'wrap' }}>
                 {editId === ev.id ? (
                   <>
                     <input type="date" value={editDate} onChange={e => setEditDate(e.target.value)} style={{ background: 'rgba(255,255,255,.05)', border: '1px solid var(--border2)', color: 'var(--text)', padding: '8px 12px', borderRadius: '8px', fontFamily: 'inherit', fontSize: '13px', width: '160px' }} />
-                    <input type="text" value={editTitle} onChange={e => setEditTitle(e.target.value)} style={{ background: 'rgba(255,255,255,.05)', border: '1px solid var(--border2)', color: 'var(--text)', padding: '8px 12px', borderRadius: '8px', fontFamily: 'inherit', fontSize: '13px', flex: 1 }} />
+                    <input type="text" value={editTitle} onChange={e => setEditTitle(e.target.value)} placeholder="Titel" style={{ background: 'rgba(255,255,255,.05)', border: '1px solid var(--border2)', color: 'var(--text)', padding: '8px 12px', borderRadius: '8px', fontFamily: 'inherit', fontSize: '13px', flex: 1, minWidth: '160px' }} />
+                    <input type="text" list="cal-locations" value={editLocation} onChange={e => setEditLocation(e.target.value)} placeholder="Location (optional)" aria-label="Location" style={{ background: 'rgba(255,255,255,.05)', border: '1px solid var(--border2)', color: 'var(--text)', padding: '8px 12px', borderRadius: '8px', fontFamily: 'inherit', fontSize: '13px', flex: 1, minWidth: '160px' }} />
                     <button onClick={saveEdit} disabled={saving} style={{ ...iconBtn('var(--cyan)', 'var(--border2)'), background: 'rgba(14,165,255,.08)' }}>
                       <IcoSave /> {saving ? 'Speichern …' : 'Speichern'}
                     </button>
@@ -126,7 +138,10 @@ export default function AdminCalendar() {
                     <span style={{ fontFamily: 'var(--font-d)', fontSize: '17px', color: 'var(--cyan)', letterSpacing: '.05em', minWidth: '120px' }}>
                       {new Date(ev.date + 'T12:00:00').toLocaleDateString('de-AT', { day: '2-digit', month: '2-digit', year: 'numeric' })}
                     </span>
-                    <span style={{ flex: 1, fontSize: '14px', color: 'var(--text)' }}>{ev.title}</span>
+                    <span style={{ flex: 1, fontSize: '14px', color: 'var(--text)' }}>
+                      {ev.title}
+                      {ev.location && <span style={{ display: 'block', fontSize: '12px', color: 'var(--dim)', marginTop: '2px' }}>📍 {ev.location}</span>}
+                    </span>
                     <button
                       onClick={() => startEdit(ev)}
                       style={iconBtn()}
