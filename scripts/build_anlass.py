@@ -183,6 +183,9 @@ P['club'] = dict(
               ('Bar', ['Gespielt wird auf der Anlage in der Bar', 'Auf Anfrage auch auf meiner eigenen Anlage', 'Set-Vorbereitung', 'Live Übergänge und Mixing', 'Exklusive Übergänge und Mashups', 'Event-Promotion auf meinen Kanälen', 'Plakaterstellung']),
               ('Tanzlokale', ['Gespielt wird auf der Anlage in der Bar', 'Auf Anfrage auch auf meiner eigenen Anlage', 'Set-Vorbereitung', 'Live Übergänge und Mixing', 'Exklusive Übergänge und Mashups', 'Event-Promotion auf meinen Kanälen'])],
  reviews=['vejzovic'], video=('/v3/media/highlights.mp4', '/v3/media/highlights-poster.jpg', 'Eindrücke aus Clubs, Bars und Festzelten'),
+ mixes=[('Party Mix 3', 'https://soundcloud.com/raphael-taxer/party-mix'),
+        ('Party Mix 2', 'https://soundcloud.com/raphael-taxer/01-rec-2026-11-03'),
+        ('Party Mix 1', 'https://soundcloud.com/raphael-taxer/raphx-hit-mix-vol-1-club')],
  rev_title='Das sagen glückliche <em>Kunden &amp; Gäste.</em>',
  guests=['Es war echt eine super Stimmung, vor allem bei Macarena, Cotton eye Joe und den weiteren Songs die in dieser Zeit gespielt wurden.',
          'Mir hat es sehr gut gefallen, es war sehr abwechslungsreiche Musik. Stimmungsmacher, bekannte Lieder zum Mitsingen und etwas ruhigere zwischendurch. Es war auf jedenfall nie langweilig und für jeden was dabei.',
@@ -257,9 +260,13 @@ def page(slug, d):
     if d.get('clips'):
         v = d['video']
         cl = ''.join(f'<button type="button" class="clip{" wide" if w > h else ""} rv" data-src="/v3/media/{n}.mp4" data-poster="/v3/media/{n}-poster.jpg" aria-label="Video mit Ton abspielen: {E(a)}"><video src="/v3/media/{n}.mp4" poster="/v3/media/{n}-poster.jpg" width="{w}" height="{h}" muted loop playsinline preload="none" aria-hidden="true" data-auto></video><span class="clip-p" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span></button>' for n, w, h, a in d['clips'])
+        SC = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M1 14.6c0-.2.1-.3.2-.3s.2.1.2.3l.3 2.1-.3 2c0 .2-.1.3-.2.3s-.2-.1-.2-.3L.8 16.7zm1.6-1.2c0-.2.1-.3.3-.3.1 0 .2.1.2.3l.4 3.3-.4 3.2c0 .2-.1.3-.2.3-.2 0-.3-.1-.3-.3l-.3-3.2zm1.7-.6c0-.2.1-.4.3-.4s.3.2.3.4l.3 3.9-.3 3.7c0 .2-.1.4-.3.4s-.3-.2-.3-.4l-.3-3.7zm1.7-.3c0-.3.2-.4.4-.4s.4.2.4.4l.3 4.2-.3 3.9c0 .2-.2.4-.4.4s-.4-.2-.4-.4l-.3-3.9zm1.8-.6c0-.3.2-.5.5-.5.2 0 .4.2.4.5l.3 4.8-.3 4c0 .3-.2.5-.4.5-.3 0-.5-.2-.5-.5l-.2-4zm1.8-1.6c0-.3.2-.5.5-.5s.5.2.5.5l.3 6.4-.3 4c0 .3-.2.5-.5.5s-.5-.2-.5-.5l-.2-4zm1.9-.8c.3 0 .6.3.6.6l.2 7.2-.2 3.9c0 .3-.3.6-.6.6s-.5-.3-.6-.6l-.2-3.9.2-7.2c0-.3.3-.6.6-.6zm2-.6c.3 0 .6.3.7.7l.2 7.8-.2 3.8c0 .4-.3.7-.7.7s-.6-.3-.7-.7l-.2-3.8.2-7.8c0-.4.3-.7.7-.7zm1.4 12.2V8.6c0-.3.2-.5.5-.6.6-.2 1.3-.4 2-.4 3 0 5.4 2.3 5.7 5.2.4-.2.8-.3 1.3-.3 1.8 0 3.3 1.5 3.3 3.4s-1.5 3.3-3.3 3.3h-8.9c-.3 0-.6-.3-.6-.6z"/></svg>'
+        mx = ''
+        if d.get('mixes'):
+            mx = '<div class="mixes rv"><p>Höre dir gerne auch die passenden Mixes dazu auf SoundCloud an.</p><div class="mix-l">' + ''.join(f'<a class="mix" href="{u}" target="_blank" rel="noopener">{SC}<span><b>{E(n)}</b><small>Auf SoundCloud anhören</small></span></a>' for n, u in d['mixes']) + '</div></div>'
         video_dlg = '<div class="vp" id="vp" role="dialog" aria-modal="true" aria-label="Video" hidden><button type="button" class="vp-x" aria-label="Video schließen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button><video controls playsinline></video></div>'
         video = f'''<section class="sec vid"><h2 class="rv">So klingt es live.</h2><p class="sub2 rv">{E(v[2])}.</p>
- <div class="clips">{cl}</div></section>{video_dlg}'''
+ <div class="clips">{cl}</div>{mx}</section>{video_dlg}'''
     elif d.get('video'):
         v = d['video']
         video = f'''<section class="sec vid"><h2 class="rv">So klingt es live.</h2><p class="sub2 rv">{E(v[2])}.</p>

@@ -127,6 +127,13 @@ h2.rv.in{filter:none}
 .clip:focus-visible{outline:2px solid var(--a1);outline-offset:3px}
 .vp{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:56px 16px 24px;background:rgba(0,0,0,.92);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
 .vp[hidden]{display:none}
+.mixes{margin-top:clamp(36px,4vw,52px);text-align:center}
+.mixes>p{color:var(--mut2);font-size:17px}
+.mix-l{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:18px}
+.mix{display:inline-flex;align-items:center;gap:12px;padding:12px 20px 12px 14px;border-radius:999px;background:var(--tile);border:1px solid var(--ln);color:#fff;text-decoration:none;text-align:left;transition:border-color .25s,transform .25s}
+.mix svg{width:30px;height:30px;color:#ff5500;flex:none}
+.mix b{display:block;font-size:16px}.mix small{display:block;color:var(--mut2);font-size:13px}
+.mix:hover,.mix:focus-visible{border-color:#ff5500;transform:translateY(-2px)}
 .vp video{max-width:min(100%,1200px);max-height:calc(100svh - 80px);width:auto;height:auto;border-radius:18px;background:#000}
 .vp-x{position:absolute;top:12px;right:12px;width:44px;height:44px;display:grid;place-items:center;border-radius:50%;border:0;background:rgba(255,255,255,.14);color:#fff;cursor:pointer}
 .vp-x svg{width:22px;height:22px}
