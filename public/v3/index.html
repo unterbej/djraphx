@@ -958,7 +958,8 @@ Ich kann DJ RAPHX uneingeschränkt weiterempfehlen und würde ihn jederzeit wied
 
 <style>
 .me{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(36px,6vw,80px);align-items:center}
-.me>img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:28px;background:#000}
+/* Hochformat schneidet die schwarze Fläche seitlich weg (Raphael wirkt größer); inset unten entfernt die helle Kante am Bildrand */
+.me>img{width:100%;aspect-ratio:3/4;object-fit:cover;object-position:50% 0;border-radius:28px;background:#000;clip-path:inset(0 0 3px 0 round 28px)}
 .me-t p{color:var(--mut2);font-size:clamp(17px,1.5vw,19px);margin-top:18px}
 .me-t p:first-of-type{color:var(--ink);font-size:clamp(21px,2vw,24px);font-weight:600;line-height:1.3;letter-spacing:-.02em;margin-top:22px}
 .me-f{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:30px;padding-top:24px;border-top:1px solid var(--ln)}
