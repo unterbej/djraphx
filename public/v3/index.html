@@ -600,7 +600,7 @@ section[style*="--tile2"]{background:linear-gradient(#000,var(--tile2) 180px,var
 .hero .lead{font-size:clamp(16px,1.3vw,18.5px);line-height:1.45;color:var(--mut2);max-width:31em;margin:20px 0 0;letter-spacing:-.01em}
 .hero .lead2{margin-top:8px;color:var(--ink)}
 .hero-cta{display:flex;flex-wrap:wrap;align-items:center;gap:14px 28px;margin-top:26px}
-.hero-proof{display:flex;align-items:center;gap:8px;margin-top:18px;color:var(--mut);font-size:14px;letter-spacing:-.01em}
+.hero-proof{display:flex;align-items:center;gap:8px;margin-top:18px;color:#d2d2d7;font-size:14px;letter-spacing:-.01em}
 .hero-proof span{display:flex;color:#ffc83d}
 .hero-proof svg{width:15px;height:15px}
 .hero-art{position:relative;align-self:end;justify-self:center;width:118%;max-width:760px;margin-right:-9%;aspect-ratio:1000/1180}
@@ -611,6 +611,7 @@ section[style*="--tile2"]{background:linear-gradient(#000,var(--tile2) 180px,var
 .hero-bg.on video{opacity:.6}
 .hero-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.88) 0%,rgba(0,0,0,.66) 40%,rgba(0,0,0,.3) 72%,rgba(0,0,0,.45) 100%),linear-gradient(to top,#000 0%,transparent 30%),linear-gradient(to bottom,#000 0%,transparent 18%)}
 .hero-art{z-index:1}
+@media (min-width:900px){.hero-txt{align-self:start;padding-top:clamp(36px,4.5vw,68px)}}
 @media (max-width:899px){.hero-bg{display:none}}
 @media (min-width:900px){.hero .hero-art img{-webkit-mask-image:radial-gradient(ellipse 62% 70% at 50% 46%,#000 52%,transparent 100%);mask-image:radial-gradient(ellipse 62% 70% at 50% 46%,#000 52%,transparent 100%);-webkit-mask-composite:source-over;mask-composite:add}}
 /* Dezente Lichtreflexe hinter dem Porträt */
@@ -646,7 +647,7 @@ section[style*="--tile2"]{background:linear-gradient(#000,var(--tile2) 180px,var
  <div class="hero-txt">
   <h1 id="h1"><span class="h1-k ld"><b class="gt">DJ RAPHX.</b> Euer DJ für die besten Partys in&nbsp;Kärnten.</span><span class="h1-a ld ld2">Euer Abend.<br>Eure Musik.<br><em class="gt">Volle Tanzfläche.</em></span></h1>
   <p class="lead ld ld3">Für mich gibt’s nichts Besseres, als wenn die Tanzfläche voll ist und alle gemeinsam feiern. Mit euren Lieblingssongs, spontanen Musikwünschen und dem richtigen Gespür für den Moment.</p>
-  <p class="lead lead2 ld ld3">Von der emotionalen Hochzeit bis zum ausverkauften Festzelt. Ich bringe die passenden Songs zu eurer Feier.</p>
+  <p class="lead lead2 ld ld3">Von der emotionalen Hochzeit bis zum ausverkauften Festzelt.</p>
   <div class="hero-cta ld ld4">
    <a class="pill" href="#anfrage">Termin anfragen</a>
    <a class="hero-live" href="#film"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>Live erleben</a>
