@@ -1351,7 +1351,10 @@ const MN=['Jänner','Februar','März','April','Mai','Juni','Juli','August','Sept
 const MS=['Jän.','Feb.','März','Apr.','Mai','Juni','Juli','Aug.','Sep.','Okt.','Nov.','Dez.'];
 const WD=['So','Mo','Di','Mi','Do','Fr','Sa'],WL=['Sonntag','Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Samstag'];
 const p2=n=>String(n).padStart(2,'0'),isoD=(y,m,d)=>`${y}-${p2(m+1)}-${p2(d)}`;
-const isBk=t=>/ausgebucht|freigehalten|reserviert|privat/i.test(t);
+const isBkT=t=>/ausgebucht|freigehalten|reserviert|privat/i.test(t);
+/* Öffentlich ja/nein kommt aus dem Admin-Häkchen (PUB), sonst wie früher am Titel erkennen */
+let PUB={};
+const isBk=k=>k in PUB?!PUB[k]:isBkT(EV[k]||'');
 const splitT=t=>{const i=t.indexOf(' – ');return i<0?[t,'']:[t.slice(0,i),t.slice(i+3)]};
 const dOf=k=>{const [y,m,d]=k.split('-').map(Number);return new Date(y,m-1,d)};
 const longD=k=>{const x=dOf(k);return `${WD[x.getDay()]}, ${x.getDate()}. ${MN[x.getMonth()]} ${x.getFullYear()}`};
@@ -1365,7 +1368,7 @@ function datesTxt(ds){
 function pastTxt(ds){const xs=ds.map(dOf),a=xs[0],b=xs[xs.length-1],sm=xs.every(x=>x.getMonth()===a.getMonth()&&x.getFullYear()===a.getFullYear());if(xs.length<2)return `${a.getDate()}. ${MS[a.getMonth()]} ${a.getFullYear()}`;if(sm)return (xs.length<3?und(xs.map(x=>x.getDate()+'.')):`${a.getDate()}. bis ${b.getDate()}.`)+` ${MS[a.getMonth()]} ${a.getFullYear()}`;return xs.length<3?und(xs.map(x=>`${x.getDate()}. ${MS[x.getMonth()]}`))+' '+b.getFullYear():`${a.getDate()}. ${MS[a.getMonth()]} bis ${b.getDate()}. ${MS[b.getMonth()]} ${b.getFullYear()}`}
 let evAll=false;
 function evRender(){
- const t=today(),pub=Object.entries(EV).filter(([,v])=>!isBk(v)).sort(([a],[b])=>a.localeCompare(b));
+ const t=today(),pub=Object.entries(EV).filter(([k])=>!isBk(k)).sort(([a],[b])=>a.localeCompare(b));
  const up=grp(pub.filter(([k])=>k>=t)),past=grp(pub.filter(([k])=>k<t)).reverse();
  const shown=evAll?up:up.slice(0,5);
  $('#ev-list').innerHTML=shown.length?shown.map((g,i)=>{const [a,b]=splitT(g.t),x=dOf(g.d[0]);return `<li class="ev${i===0?' nx':''}"><div class="ev-d" aria-hidden="true"><b>${x.getDate()}</b><small>${MS[x.getMonth()]}</small></div><div><h4>${esc(a)}</h4>${b?`<p>${esc(b)}</p>`:''}${g.l?`<p class="ev-p">${locA(g.d[0]).trim()}</p>`:''}<p class="ev-w">${datesTxt(g.d)}</p></div></li>`}).join(''):'<li class="ev-empty">Gerade ist keine öffentliche Veranstaltung eingetragen. Neue Termine findest du hier und auf Instagram.</li>';
@@ -1386,8 +1389,8 @@ function calRender(focus){
  let h=['Mo','Di','Mi','Do','Fr','Sa','So'].map(x=>`<span class="cal-dn" aria-hidden="true">${x}</span>`).join('')+'<span></span>'.repeat(lead);
  for(let d=1;d<=n;d++){
   const k=isoD(cal.y,cal.m,d),e=EV[k],c=['cal-day'];
-  if(k<t)c.push('past');if(k===t)c.push('today');if(e)c.push(isBk(e)?'bk':'pe');
-  const lab=`${WL[new Date(cal.y,cal.m,d).getDay()]}, ${d}. ${MN[cal.m]} ${cal.y}`+(e?(isBk(e)?', schon gebucht':', '+splitT(e).concat(LOC[k]||'').filter(Boolean).join(', ')):(k<t?'':', noch nichts eingetragen'))+(k===t?', heute':'');
+  if(k<t)c.push('past');if(k===t)c.push('today');if(e)c.push(isBk(k)?'bk':'pe');
+  const lab=`${WL[new Date(cal.y,cal.m,d).getDay()]}, ${d}. ${MN[cal.m]} ${cal.y}`+(e?(isBk(k)?', schon gebucht':', '+splitT(e).concat(LOC[k]||'').filter(Boolean).join(', ')):(k<t?'':', noch nichts eingetragen'))+(k===t?', heute':'');
   h+=`<button type="button" class="${c.join(' ')}" data-d="${k}" tabindex="${k===cal.foc?0:-1}" aria-pressed="${k===cal.sel}" aria-label="${esc(lab)}">${d}</button>`;
  }
  $('#cal-g').innerHTML=h;
@@ -1398,7 +1401,7 @@ function calInfo(){
  const k=cal.sel,box=$('#cal-info');
  if(!k){box.innerHTML='<p>Tippe auf einen Tag, um zu sehen, ob er noch frei ist.</p>';return}
  const e=EV[k],pastD=k<today();let h=`<div><b>${longD(k)}</b>`;
- if(e&&!isBk(e)){const [a,b]=splitT(e);h+=`<p>${pastD?'Hier habe ich aufgelegt':'Hier lege ich auf'}: ${esc(a)}${b?', '+esc(b):''}.</p>${LOC[k]?`<p>${locA(k).trim()}</p>`:''}</div>`}
+ if(e&&!isBk(k)){const [a,b]=splitT(e);h+=`<p>${pastD?'Hier habe ich aufgelegt':'Hier lege ich auf'}: ${esc(a)}${b?', '+esc(b):''}.</p>${LOC[k]?`<p>${locA(k).trim()}</p>`:''}</div>`}
  else if(pastD)h+='<p>Dieser Tag liegt schon zurück.</p></div>';
  else if(e)h+='<p>An diesem Tag bin ich schon gebucht.</p></div>';
  else h+='<p>Für diesen Tag ist noch nichts eingetragen.</p></div><button type="button" class="pill" id="cal-ask">Diesen Tag anfragen</button>';
@@ -1419,11 +1422,11 @@ $('#cal-g').addEventListener('keydown',e=>{
 function availHint(){
  const el=$('#sv-avail');if(!el)return;const e=S.date&&EV[S.date];
  el.classList.toggle('warn',!!e);
- el.textContent=!S.date?'':!e?'Laut Kalender ist an diesem Tag noch nichts eingetragen.':isBk(e)?'Laut Kalender bin ich an diesem Tag schon gebucht. Frag gern trotzdem an.':'An diesem Tag lege ich bei einer Veranstaltung auf. Frag gern trotzdem an.';
+ el.textContent=!S.date?'':!e?'Laut Kalender ist an diesem Tag noch nichts eingetragen.':isBk(S.date)?'Laut Kalender bin ich an diesem Tag schon gebucht. Frag gern trotzdem an.':'An diesem Tag lege ich bei einer Veranstaltung auf. Frag gern trotzdem an.';
 }
 function calInit(){const n=new Date();cal.y=n.getFullYear();cal.m=n.getMonth();evRender();calRender();calInfo()}
 calInit();
-fetch('/api/calendar?mit=location').then(r=>r.ok?r.json():null).then(j=>{if(j&&typeof j==='object'&&!Array.isArray(j)&&Object.keys(j).length){const ev={},lo={};for(const [k,v] of Object.entries(j)){if(v&&typeof v==='object'){ev[k]=String(v.t||'');if(v.l)lo[k]=String(v.l)}else ev[k]=String(v)}EV=ev;LOC=lo;evRender();calRender();calInfo();availHint()}}).catch(()=>{});
+fetch('/api/calendar?mit=location').then(r=>r.ok?r.json():null).then(j=>{if(j&&typeof j==='object'&&!Array.isArray(j)&&Object.keys(j).length){const ev={},lo={},pu={};for(const [k,v] of Object.entries(j)){if(v&&typeof v==='object'){ev[k]=String(v.t||'');if(v.l)lo[k]=String(v.l);if(typeof v.o==='boolean')pu[k]=v.o}else ev[k]=String(v)}EV=ev;LOC=lo;PUB=pu;evRender();calRender();calInfo();availHint()}}).catch(()=>{});
 const start=d=>{if(d&&typeof d==='object'&&'step' in d)S=Object.assign(fresh(),d);render()};
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
 

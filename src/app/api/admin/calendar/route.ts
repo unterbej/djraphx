@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { isAdminAuthenticated } from '@/lib/auth';
 import { dbAll, dbRun } from '@/lib/db';
+import { istOeffentlich, alsFlag } from '@/lib/kalender-oeffentlich';
 
 const clean = (v: unknown) => (typeof v === 'string' ? v.trim().slice(0, 200) : '');
 
@@ -8,24 +9,24 @@ export async function GET() {
   if (!(await isAdminAuthenticated())) {
     return NextResponse.json({ error: 'Nicht autorisiert' }, { status: 401 });
   }
-  const events = await dbAll<{ id: number; date: string; title: string; location: string }>(
-    `SELECT id, date, title, COALESCE(location, '') AS location FROM calendar_events ORDER BY date ASC`
+  const events = await dbAll<{ id: number; date: string; title: string; location: string; oeffentlich: number | null }>(
+    `SELECT id, date, title, COALESCE(location, '') AS location, oeffentlich FROM calendar_events ORDER BY date ASC`
   );
-  return NextResponse.json(events);
+  return NextResponse.json(events.map((e) => ({ ...e, oeffentlich: istOeffentlich(e) })));
 }
 
 export async function POST(req: NextRequest) {
   if (!(await isAdminAuthenticated())) {
     return NextResponse.json({ error: 'Nicht autorisiert' }, { status: 401 });
   }
-  const { date, title, location } = await req.json();
+  const { date, title, location, oeffentlich } = await req.json();
   if (!date || !title) {
     return NextResponse.json({ error: 'Datum und Titel erforderlich' }, { status: 400 });
   }
   try {
     const result = await dbRun(
-      `INSERT INTO calendar_events (date, title, location) VALUES (?, ?, ?)`,
-      [date, title, clean(location)]
+      `INSERT INTO calendar_events (date, title, location, oeffentlich) VALUES (?, ?, ?, ?)`,
+      [date, title, clean(location), alsFlag(oeffentlich)]
     );
     return NextResponse.json({ success: true, id: Number(result.lastInsertRowid) });
   } catch {
@@ -37,8 +38,8 @@ export async function PUT(req: NextRequest) {
   if (!(await isAdminAuthenticated())) {
     return NextResponse.json({ error: 'Nicht autorisiert' }, { status: 401 });
   }
-  const { id, date, title, location } = await req.json();
-  await dbRun(`UPDATE calendar_events SET date = ?, title = ?, location = ? WHERE id = ?`, [date, title, clean(location), id]);
+  const { id, date, title, location, oeffentlich } = await req.json();
+  await dbRun(`UPDATE calendar_events SET date = ?, title = ?, location = ?, oeffentlich = ? WHERE id = ?`, [date, title, clean(location), alsFlag(oeffentlich), id]);
   return NextResponse.json({ success: true });
 }
 

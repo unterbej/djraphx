@@ -2,8 +2,9 @@
 
 import { useEffect, useState } from 'react';
 import { IcoPlus, IcoEdit, IcoTrash, IcoSave, IcoClose } from './icons';
+import { PRIVAT_TITEL } from '@/lib/kalender-oeffentlich';
 
-interface CalEvent { id: number; date: string; title: string; location?: string; }
+interface CalEvent { id: number; date: string; title: string; location?: string; oeffentlich?: boolean; }
 
 export default function AdminCalendar() {
   const [events, setEvents] = useState<CalEvent[]>([]);
@@ -11,11 +12,15 @@ export default function AdminCalendar() {
   const [newDate, setNewDate] = useState('');
   const [newTitle, setNewTitle] = useState('');
   const [newLocation, setNewLocation] = useState('');
+  // null = noch nicht angeklickt: dann am Titel erkennen („Privat …“ = nicht öffentlich)
+  const [newPub, setNewPub] = useState<boolean | null>(null);
+  const newPubShown = newPub ?? !PRIVAT_TITEL.test(newTitle);
   const [adding, setAdding] = useState(false);
   const [editId, setEditId] = useState<number | null>(null);
   const [editDate, setEditDate] = useState('');
   const [editTitle, setEditTitle] = useState('');
   const [editLocation, setEditLocation] = useState('');
+  const [editPub, setEditPub] = useState(true);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState('');
 
@@ -34,21 +39,21 @@ export default function AdminCalendar() {
     setAdding(true); setError('');
     const res = await fetch('/api/admin/calendar', {
       method: 'POST', headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ date: newDate, title: newTitle, location: newLocation }),
+      body: JSON.stringify({ date: newDate, title: newTitle, location: newLocation, oeffentlich: newPubShown }),
     });
-    if (res.ok) { setNewDate(''); setNewTitle(''); setNewLocation(''); load(); }
+    if (res.ok) { setNewDate(''); setNewTitle(''); setNewLocation(''); setNewPub(null); load(); }
     else { const d = await res.json(); setError(d.error || 'Fehler'); }
     setAdding(false);
   };
 
-  const startEdit = (ev: CalEvent) => { setEditId(ev.id); setEditDate(ev.date); setEditTitle(ev.title); setEditLocation(ev.location || ''); };
+  const startEdit = (ev: CalEvent) => { setEditId(ev.id); setEditDate(ev.date); setEditTitle(ev.title); setEditLocation(ev.location || ''); setEditPub(ev.oeffentlich !== false); };
 
   const saveEdit = async () => {
     if (!editDate || !editTitle.trim()) return;
     setSaving(true);
     await fetch('/api/admin/calendar', {
       method: 'PUT', headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ id: editId, date: editDate, title: editTitle, location: editLocation }),
+      body: JSON.stringify({ id: editId, date: editDate, title: editTitle, location: editLocation, oeffentlich: editPub }),
     });
     setEditId(null); setSaving(false); load();
   };
@@ -64,6 +69,9 @@ export default function AdminCalendar() {
     });
     load();
   };
+
+  const pubLabel: React.CSSProperties = { display: 'flex', alignItems: 'center', gap: '8px', fontSize: '13px', color: 'var(--text)', cursor: 'pointer', minHeight: '46px', whiteSpace: 'nowrap' };
+  const pubBox: React.CSSProperties = { width: '18px', height: '18px', accentColor: '#0EA5FF', cursor: 'pointer' };
 
   const card = { background: 'linear-gradient(180deg,rgba(255,255,255,.025),rgba(255,255,255,.005))', border: '1px solid var(--border)', borderRadius: '14px' };
   const iconBtn = (color = 'var(--dim)', borderColor = 'var(--border)'): React.CSSProperties => ({
@@ -97,12 +105,16 @@ export default function AdminCalendar() {
             <label>Location <span style={{ color: 'var(--muted)', textTransform: 'none', letterSpacing: 0 }}>(optional)</span></label>
             <input type="text" list="cal-locations" value={newLocation} onChange={e => setNewLocation(e.target.value)} placeholder="z.B. Senita's Treff, Feffernitz" style={{ color: 'var(--text)' }} />
           </div>
+          <label style={pubLabel}>
+            <input type="checkbox" checked={newPubShown} onChange={e => setNewPub(e.target.checked)} style={pubBox} />
+            Öffentliche Veranstaltung
+          </label>
           <button onClick={addEvent} disabled={adding} className="btn btn-primary btn-sm" style={{ fontFamily: 'inherit', height: '46px', display: 'flex', alignItems: 'center', gap: '7px' }}>
             <IcoPlus size={14} /> {adding ? 'Hinzufügen …' : 'Hinzufügen'}
           </button>
         </div>
         <datalist id="cal-locations">{knownLocations.map(l => <option key={l} value={l} />)}</datalist>
-        <p style={{ color: 'var(--muted)', fontSize: '12px', marginTop: '10px' }}>Die Location erscheint auf der Webseite beim Termin. Bei privaten Terminen (z.B. „Privat ausgebucht“) wird sie nicht angezeigt.</p>
+        <p style={{ color: 'var(--muted)', fontSize: '12px', marginTop: '10px' }}>Öffentliche Veranstaltungen erscheinen auf der Webseite blau, mit Titel und Location. Alle anderen Termine zeigen nur „schon gebucht“ – Titel und Location bleiben intern.</p>
         {error && <p style={{ color: '#ff7a93', fontSize: '13px', marginTop: '8px' }}>{error}</p>}
       </div>
 
@@ -126,6 +138,10 @@ export default function AdminCalendar() {
                     <input type="date" value={editDate} onChange={e => setEditDate(e.target.value)} style={{ background: 'rgba(255,255,255,.05)', border: '1px solid var(--border2)', color: 'var(--text)', padding: '8px 12px', borderRadius: '8px', fontFamily: 'inherit', fontSize: '13px', width: '160px' }} />
                     <input type="text" value={editTitle} onChange={e => setEditTitle(e.target.value)} placeholder="Titel" style={{ background: 'rgba(255,255,255,.05)', border: '1px solid var(--border2)', color: 'var(--text)', padding: '8px 12px', borderRadius: '8px', fontFamily: 'inherit', fontSize: '13px', flex: 1, minWidth: '160px' }} />
                     <input type="text" list="cal-locations" value={editLocation} onChange={e => setEditLocation(e.target.value)} placeholder="Location (optional)" aria-label="Location" style={{ background: 'rgba(255,255,255,.05)', border: '1px solid var(--border2)', color: 'var(--text)', padding: '8px 12px', borderRadius: '8px', fontFamily: 'inherit', fontSize: '13px', flex: 1, minWidth: '160px' }} />
+                    <label style={pubLabel}>
+                      <input type="checkbox" checked={editPub} onChange={e => setEditPub(e.target.checked)} style={pubBox} />
+                      Öffentlich
+                    </label>
                     <button onClick={saveEdit} disabled={saving} style={{ ...iconBtn('var(--cyan)', 'var(--border2)'), background: 'rgba(14,165,255,.08)' }}>
                       <IcoSave /> {saving ? 'Speichern …' : 'Speichern'}
                     </button>
@@ -140,6 +156,9 @@ export default function AdminCalendar() {
                     </span>
                     <span style={{ flex: 1, fontSize: '14px', color: 'var(--text)' }}>
                       {ev.title}
+                      <span style={{ marginLeft: '8px', padding: '2px 8px', borderRadius: '999px', fontSize: '10px', letterSpacing: '.08em', textTransform: 'uppercase', verticalAlign: 'middle', ...(ev.oeffentlich ? { background: 'rgba(14,165,255,.12)', color: 'var(--cyan)', border: '1px solid rgba(14,165,255,.35)' } : { background: 'rgba(255,255,255,.05)', color: 'var(--muted)', border: '1px solid var(--border)' }) }}>
+                        {ev.oeffentlich ? 'Öffentlich' : 'Privat'}
+                      </span>
                       {ev.location && <span style={{ display: 'block', fontSize: '12px', color: 'var(--dim)', marginTop: '2px' }}>📍 {ev.location}</span>}
                     </span>
                     <button

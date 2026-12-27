@@ -53,12 +53,19 @@ export async function ensureInit(): Promise<void> {
     date TEXT NOT NULL UNIQUE,
     title TEXT NOT NULL,
     created_at TEXT DEFAULT (datetime('now')),
-    location TEXT DEFAULT ''
+    location TEXT DEFAULT '',
+    oeffentlich INTEGER
   )`);
 
   // Migration: Location für Kalender-Termine
   try {
     await db.execute(`ALTER TABLE calendar_events ADD COLUMN location TEXT DEFAULT ''`);
+  } catch {
+    // column already exists
+  }
+  // Migration: öffentliche Veranstaltung ja/nein (NULL = wie bisher am Titel erkennen)
+  try {
+    await db.execute(`ALTER TABLE calendar_events ADD COLUMN oeffentlich INTEGER`);
   } catch {
     // column already exists
   }
