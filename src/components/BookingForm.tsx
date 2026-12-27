@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import { herkunftFuerAnfrage } from '@/lib/herkunft';
 
 export default function BookingForm() {
   const [fields, setFields] = useState({ name: '', email: '', phone: '', eventDate: '', eventType: '', message: '' });
@@ -32,7 +33,7 @@ export default function BookingForm() {
       const res = await fetch('/api/booking', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(fields),
+        body: JSON.stringify({ ...fields, herkunft: herkunftFuerAnfrage('alt') }),
       });
       if (res.ok) {
         setSuccess(true);

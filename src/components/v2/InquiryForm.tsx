@@ -4,6 +4,7 @@ import { useSearchParams } from 'next/navigation';
 import { useState, useSyncExternalStore } from 'react';
 import { PACKAGES } from '@/lib/v2/site';
 import { CTX_KEY } from './CtaLink';
+import { herkunftFuerAnfrage } from '@/lib/herkunft';
 
 const EVENT_TYPES = ['Hochzeit', 'Geburtstag', 'Firmenevent', 'Club-Auftritt', 'Öffentliches Event', 'Sonstiges'];
 
@@ -61,7 +62,7 @@ function Form({ eventType, ort, paket: initialPaket }: { eventType: string; ort:
       const res = await fetch('/api/booking', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ name: f.name, email: f.email, phone: f.phone, eventDate: f.eventDate, eventType: f.eventType, message: [prefix, f.message].filter(Boolean).join('\n') }),
+        body: JSON.stringify({ name: f.name, email: f.email, phone: f.phone, eventDate: f.eventDate, eventType: f.eventType, message: [prefix, f.message].filter(Boolean).join('\n'), herkunft: herkunftFuerAnfrage('v2') }),
       });
       if (res.ok) { setSuccess(true); try { sessionStorage.removeItem(CTX_KEY); } catch { /* ignorieren */ } }
       else if (res.status === 409) setErrors({ eventDate: 'Dieser Tag ist leider schon vergeben. Probier einen anderen?' });

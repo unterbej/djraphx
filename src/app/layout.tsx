@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import { dbAll } from "@/lib/db";
+import { HERKUNFT_SKRIPT } from "@/lib/herkunft";
 
 export const metadata: Metadata = {
   title: "DJ RAPHX – DJ Kärnten | Hochzeits-DJ & Event-DJ buchen",
@@ -107,6 +108,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+        <script dangerouslySetInnerHTML={{ __html: HERKUNFT_SKRIPT }} />
         <meta name="theme-color" content="#05060d" />
         <meta name="geo.region" content="AT-2" />
         <meta name="geo.placename" content="Feffernitz, Kärnten" />

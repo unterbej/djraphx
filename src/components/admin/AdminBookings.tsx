@@ -14,7 +14,13 @@ interface Booking {
   status: string;
   created_at: string;
   notes: string;
+  quelle?: string;
+  formular?: string;
+  herkunft?: string;
 }
+
+// created_at kommt aus SQLite als UTC ohne Zeitzone ("2026-12-21 15:23:46")
+const eingang = (s: string) => new Date(/[zZ]|[+-]\d\d:?\d\d$/.test(s) ? s : s.replace(' ', 'T') + 'Z');
 
 const STATUS_COLORS: Record<string, string> = {
   new: '#0EA5FF',
@@ -150,6 +156,7 @@ export default function AdminBookings() {
               <div style={{flex:1,minWidth:'200px'}}>
                 <div style={{fontWeight:600,fontSize:'15px',marginBottom:'3px'}}>{b.name}</div>
                 <div style={{fontSize:'13px',color:'var(--dim)'}}>{b.email} {b.phone && `· ${b.phone}`}</div>
+                {b.quelle && <div style={{fontSize:'11px',color:'var(--cyan)',marginTop:'4px'}}>Woher: {b.quelle}{b.formular ? ` · ${b.formular}` : ''}</div>}
               </div>
               <div style={{minWidth:'120px'}}>
                 <div style={{fontSize:'13px',color:'var(--text)',fontWeight:500}}>{new Date(b.event_date).toLocaleDateString('de-AT', {day:'2-digit',month:'2-digit',year:'numeric'})}</div>
@@ -171,7 +178,7 @@ export default function AdminBookings() {
                 </span>
               </div>
               <div style={{fontSize:'11px',color:'var(--muted)',minWidth:'80px',textAlign:'right'}}>
-                {new Date(b.created_at).toLocaleDateString('de-AT')}
+                {eingang(b.created_at).toLocaleDateString('de-AT')}
               </div>
             </div>
           ))}
@@ -192,7 +199,10 @@ export default function AdminBookings() {
                 ['Telefon', selected.phone || '—'],
                 ['Event-Datum', new Date(selected.event_date).toLocaleDateString('de-AT', {weekday:'long',day:'2-digit',month:'long',year:'numeric'})],
                 ['Eventtyp', selected.event_type],
-                ['Eingegangen', new Date(selected.created_at).toLocaleString('de-AT')],
+                ['Eingegangen', eingang(selected.created_at).toLocaleString('de-AT', {timeZone:'Europe/Vienna'})],
+                ['Woher', selected.quelle || 'Nicht erfasst (vor dem 27.12.2026)'],
+                ['Formular', selected.formular || '—'],
+                ...(selected.herkunft ? [['Details', selected.herkunft]] : []),
               ].map(([l, v]) => (
                 <div key={l} style={{background:'rgba(255,255,255,.02)',borderRadius:'10px',padding:'12px 16px',border:'1px solid rgba(255,255,255,.05)'}}>
                   <div style={{fontSize:'10px',letterSpacing:'.22em',textTransform:'uppercase',color:'var(--muted)',marginBottom:'4px'}}>{l}</div>

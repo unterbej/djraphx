@@ -39,6 +39,15 @@ export async function ensureInit(): Promise<void> {
     notes TEXT DEFAULT ''
   )`);
 
+  // Migration: Herkunft der Anfrage (Quelle, Formular, Details)
+  for (const col of ['quelle', 'formular', 'herkunft']) {
+    try {
+      await db.execute(`ALTER TABLE bookings ADD COLUMN ${col} TEXT DEFAULT ''`);
+    } catch {
+      // column already exists
+    }
+  }
+
   await db.execute(`CREATE TABLE IF NOT EXISTS calendar_events (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     date TEXT NOT NULL UNIQUE,

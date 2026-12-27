@@ -1,10 +1,11 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { dbRun, dbGet } from '@/lib/db';
+import { werteHerkunftAus } from '@/lib/herkunft-server';
 
 export async function POST(req: NextRequest) {
   try {
     const body = await req.json();
-    const { name, email, phone, eventDate, eventType, message } = body;
+    const { name, email, phone, eventDate, eventType, message, herkunft } = body;
 
     if (!name || !email || !eventDate || !eventType) {
       return NextResponse.json({ error: 'Fehlende Pflichtfelder' }, { status: 400 });
@@ -31,9 +32,10 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: 'Dieser Termin ist bereits ausgebucht' }, { status: 409 });
     }
 
+    const h = werteHerkunftAus(herkunft);
     const result = await dbRun(
-      `INSERT INTO bookings (name, email, phone, event_date, event_type, message) VALUES (?, ?, ?, ?, ?, ?)`,
-      [name, email, phone || '', eventDate, eventType, message || '']
+      `INSERT INTO bookings (name, email, phone, event_date, event_type, message, quelle, formular, herkunft) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+      [name, email, phone || '', eventDate, eventType, message || '', h.quelle, h.formular, h.details]
     );
 
     return NextResponse.json({ success: true, id: Number(result.lastInsertRowid) });
