@@ -764,10 +764,10 @@ img,video{display:block;max-width:100%;height:auto}
 <section class="sec" id="zahlen">
  <h2 class="rv">DJ RAPHX in Zahlen.</h2>
  <div class="facts">
-  <div class="fact rv"><b class="gt">30</b><span>Auftritte im Jahr 2026</span></div>
+  <div class="fact rv"><b class="gt">1.200 h</b><span>hinter dem DJ-Pult</span></div>
+  <div class="fact rv"><b class="gt">5.000+</b><span>Songs im Musikrepertoire</span></div>
+  <div class="fact rv"><b class="gt">40+</b><span>unvergessliche Events 2026</span></div>
   <div class="fact rv"><b class="gt">5,0</b><span>Sterne aus 5 Bewertungen</span></div>
-  <div class="fact rv"><b class="gt">24 h</b><span>bis zu meiner Antwort</span></div>
-  <div class="fact rv"><b class="gt">8 h</b><span>Spielzeit im Hochzeitspaket</span></div>
  </div>
 </section>
 
@@ -1157,8 +1157,8 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.targ
 /* „DJ RAPHX in Zahlen“: Zahlen zählen beim Hineinscrollen von 0 bis zum Endwert hoch. Im HTML steht der Endwert (ohne JS bleibt er stehen). */
 (()=>{
  const els=[...document.querySelectorAll('#zahlen .fact b')];if(RM||!els.length)return;
- const parts=b=>{const m=b.dataset.fin.match(/^(\D*)(\d+)(?:,(\d+))?(.*)$/);return m&&{pre:m[1],dec:m[3]?m[3].length:0,to:parseFloat(m[2]+'.'+(m[3]||0)),suf:m[4]}};
- const fmt=(q,v)=>q.pre+v.toFixed(q.dec).replace('.',',')+q.suf;
+ const parts=b=>{const m=b.dataset.fin.match(/^(\D*)(\d{1,3}(?:\.\d{3})+|\d+)(?:,(\d+))?(.*)$/);return m&&{pre:m[1],dec:m[3]?m[3].length:0,to:parseFloat(m[2].replace(/\./g,'')+'.'+(m[3]||0)),suf:m[4],tsd:m[2].includes('.')}};
+ const fmt=(q,v)=>{let [g,d]=v.toFixed(q.dec).split('.');if(q.tsd)g=g.replace(/\B(?=(\d{3})+$)/g,'.');return q.pre+g+(d?','+d:'')+q.suf};
  const run=b=>{
   const q=parts(b);if(!q){b.textContent=b.dataset.fin;return}
   const dur=1600,t0=performance.now();
