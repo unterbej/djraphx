@@ -173,7 +173,11 @@ P['club'] = dict(
  flow=[('22:00', 'Warm-up', 'Groove und Spannung aufbauen, während sich der Club füllt.'), ('00:00', 'Peak Time', 'Die Tanzfläche ist voll, die Energie ganz oben.'),
        ('02:00', 'Mashup-Block', 'Eigene Übergänge und Überraschungen.'), ('04:00', 'Closing', 'Der letzte Track, der allen im Kopf bleibt.')],
  tech=['Gespielt wird auf der Anlage im Club', 'Eigene Set-Vorbereitung', 'Exklusive Übergänge und Mashups', 'Event-Promotion auf meinen Kanälen'],
- reviews=['vejzovic', 'lagger'], video=('/v3/media/highlights.mp4', '/v3/media/highlights-poster.jpg', 'Eindrücke von meinen Auftritten 2026'),
+ reviews=['vejzovic', 'lagger'], video=('/v3/media/highlights.mp4', '/v3/media/highlights-poster.jpg', 'Eindrücke aus Clubs, Bars und Festzelten'),
+ clips=[('club-zelt', 960, 540, 'Volles Festzelt mit Nebelfontänen vor der Bühne von DJ RAPHX'),
+        ('club-bar-1', 540, 960, 'Volle Bar mit feiernden Gästen'),
+        ('club-buehne', 540, 960, 'Blick vom DJ-Pult auf die tanzende Menge'),
+        ('club-bar-2', 540, 960, 'Feiernde Gäste unter bunten Discolichtern in einer Bar')],
  faq=[('Bringst du eigene Technik mit?', 'Im Club spiele ich auf der vorhandenen Anlage. Für Events ohne Anlage gibt es meine anderen Pakete mit eigener Technik.'),
       ('Welche Musik spielst du im Club?', 'Open Format: House, EDM, Charts-Remixes, Throwbacks und eigene Mashups, abgestimmt auf euer Publikum.'),
       ('Wo kann ich dich live hören?', 'Regelmäßig im Senita\'s Treff in Feffernitz, in der Golden Goose Bar in Klagenfurt und im Schankbaron in Velden. Alle Termine stehen im Kalender auf der Startseite.'),
@@ -210,8 +214,20 @@ def page(slug, d):
     passend = all(kw.lower() in (r['ctx'] + r['text']).lower() for r in revs)
     rev_note = '' if passend else '<p class="sub2 rv">Stimmen von Kunden aus anderen Feiern. Alle Bewertungen sind echt und unverändert.</p>'
     rev_html = ''.join(f'<figure class="q rv"><div class="stars" aria-label="5 von 5 Sternen">{STAR*5}</div><blockquote>{r["text"]}</blockquote><figcaption><b>{r["name"]}</b><span>{r["ctx"]}</span></figcaption></figure>' for r in revs)
+    music = '' if d.get('clips') else f'''
+<section class="sec band">
+ <h2 class="rv">So klingt euer Abend.</h2>
+ <p class="sub2 rv">Jede Phase bekommt ihre eigene Musik. Eure Wünsche plane ich vorab ein.</p>
+ <div class="music">{''.join(f'<article class="ph rv"><span class="ph-n">{i+1:02d}</span><h3>{E(a)}</h3><p>{E(b)}</p><ul>{"".join(f"<li>{E(c)}</li>" for c in cs)}</ul></article>' for i, (a, b, cs) in enumerate(d['music']))}</div>
+</section>
+'''
     video = ''
-    if d.get('video'):
+    if d.get('clips'):
+        v = d['video']
+        cl = ''.join(f'<div class="clip{" wide" if w > h else ""} rv"><video src="/v3/media/{n}.mp4" poster="/v3/media/{n}-poster.jpg" width="{w}" height="{h}" muted loop playsinline preload="none" aria-label="{E(a)}" data-auto></video></div>' for n, w, h, a in d['clips'])
+        video = f'''<section class="sec vid"><h2 class="rv">So klingt es live.</h2><p class="sub2 rv">{E(v[2])}.</p>
+ <div class="clips">{cl}</div></section>'''
+    elif d.get('video'):
         v = d['video']
         video = f'''<section class="sec vid"><h2 class="rv">So klingt es live.</h2><p class="sub2 rv">{E(v[2])}.</p>
  <div class="vid-f rv"><video src="{v[0]}" poster="{v[1]}" muted loop playsinline preload="none" controls aria-label="{E(v[2])}" data-auto></video></div></section>'''
@@ -260,12 +276,7 @@ def page(slug, d):
  <div class="cards">{''.join(f'<article class="card rv"><h3>{E(a)}</h3><p>{E(b)}</p></article>' for a, b in d['cards'])}</div>
 </section>
 
-<section class="sec band">
- <h2 class="rv">So klingt euer Abend.</h2>
- <p class="sub2 rv">Jede Phase bekommt ihre eigene Musik. Eure Wünsche plane ich vorab ein.</p>
- <div class="music">{''.join(f'<article class="ph rv"><span class="ph-n">{i+1:02d}</span><h3>{E(a)}</h3><p>{E(b)}</p><ul>{"".join(f"<li>{E(c)}</li>" for c in cs)}</ul></article>' for i, (a, b, cs) in enumerate(d['music']))}</div>
-</section>
-{video}
+{music}{video}
 <section class="sec">
  <h2 class="rv">Ein möglicher Ablauf.</h2>
  <p class="sub2 rv">Ein Beispiel. Euren genauen Zeitplan legen wir im Kennenlerngespräch gemeinsam fest.</p>
