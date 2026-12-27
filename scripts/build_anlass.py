@@ -193,10 +193,18 @@ P['club'] = dict(
         ('club-bar-1', 540, 960, 'Volle Bar mit feiernden Gästen'),
         ('club-buehne', 540, 960, 'Blick vom DJ-Pult auf die tanzende Menge'),
         ('club-bar-2', 540, 960, 'Feiernde Gäste unter bunten Discolichtern in einer Bar')],
- faq=[('Bringst du eigene Technik mit?', 'Im Club spiele ich auf der vorhandenen Anlage. Für Events ohne Anlage gibt es meine anderen Pakete mit eigener Technik.'),
-      ('Welche Musik spielst du im Club?', 'Open Format: House, EDM, Charts-Remixes, Throwbacks und eigene Mashups, abgestimmt auf euer Publikum.'),
-      ('Wo kann ich dich live hören?', 'Regelmäßig im Senita\'s Treff in Feffernitz, in der Golden Goose Bar in Klagenfurt und im Schankbaron in Velden. Alle Termine stehen im Kalender auf der Startseite.'),
-      ('Machst du Werbung für den Abend?', 'Ja, Event-Promotion ist im Club & Bar Paket enthalten.')])
+ faq=[('Welche Musik spielst du?', 'Ich spiele Open Format mit einem Mix aus House, EDM, Charts, Throwbacks und Partyklassikern der 2000er bis heute. Die Musikauswahl passe ich an euer Publikum und euer Clubkonzept an.'),
+       ('Kann man dich auch für einzelne Phasen buchen?', 'Ja, ihr könnt mich für das Warmup, die Mid Time, die Peak Time, das Closing oder die gesamte Nacht buchen.'),
+       ('Spielst du auch auf Mottoveranstaltungen?', 'Ja, ob 2000er Party, Ladies Night, Après Ski oder Halloween. Ich stimme mein Set individuell auf euer Motto ab.'),
+       ('Welche Technik benötigst du vor Ort?', 'Ich spiele auf der vorhandenen Soundanlage eures Clubs. Die technischen Voraussetzungen und das benötigte DJ Equipment klären wir vorab gemeinsam.'),
+       ('Spielst du auch gemeinsam mit anderen DJs?', 'Ja, ich füge mich flexibel in euer bestehendes Lineup ein und stimme mich mit den anderen DJs ab.'),
+       ('Gehst du auf Musikwünsche der Gäste ein?', 'Ja, sofern die Wünsche zum musikalischen Konzept und zur aktuellen Stimmung auf der Tanzfläche passen.'),
+       ('Unterstützt du uns bei der Bewerbung des Events?', 'Ja, ich bewerbe euren Clubabend auf meinen Social Media Kanälen und unterstütze euch dabei, mehr Aufmerksamkeit für eure Veranstaltung zu gewinnen.'),
+       ('Kann man dich regelmäßig als Resident DJ buchen?', 'Grundsätzlich ja. Gerne besprechen wir die Möglichkeiten einer regelmäßigen Zusammenarbeit und vereinbaren passende Termine.'),
+       ('Wie lange kannst du spielen?', 'Von einzelnen Sets bis zur gesamten Clubnacht ist alles möglich. Die Spielzeit vereinbaren wir individuell.'),
+       ('Was kostet eine Clubbuchung?', 'Die Gage richtet sich nach Spielzeit, Veranstaltungsort, Termin und Aufwand. Nach eurer Anfrage erhaltet ihr ein individuelles Angebot.'),
+       ('Spielst du auch außerhalb von Kärnten?', 'Ja, ich bin österreichweit buchbar und komme gerne auch für einzelne Clubnächte oder regelmäßige Veranstaltungen zu euch.'),
+       ('Wie kurzfristig können wir dich buchen?', 'Auch kurzfristige Buchungen sind möglich, sofern der gewünschte Termin noch frei ist. Bei spontanen Anfragen erreicht ihr mich am schnellsten über WhatsApp.')])
 
 STAR = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5-4.8-4.6 6.6-.9z"/></svg>'
 CHK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M5 12.5l4.5 4.5L19 7.5"/></svg>'
