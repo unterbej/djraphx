@@ -121,46 +121,11 @@
     "@type": "OfferCatalog",
     "name": "DJ-Pakete",
     "itemListElement": [
-     {
-      "@type": "Offer",
-      "itemOffered": {
-       "@type": "Service",
-       "name": "Hochzeitspaket",
-       "description": "Bis zu 8 Stunden Musik vom Empfang bis zum Hochzeitstanz und zur Party, mit Soundanlage, Lichttechnik, Mikrofon für Reden, Vorgespräch und Musikwunschliste."
-      }
-     },
-     {
-      "@type": "Offer",
-      "itemOffered": {
-       "@type": "Service",
-       "name": "Basic",
-       "description": "4 bis 6 Stunden für Geburtstage und kleinere Feiern bis 100 Gäste, mit Soundanlage und Basic-Lichttechnik."
-      }
-     },
-     {
-      "@type": "Offer",
-      "itemOffered": {
-       "@type": "Service",
-       "name": "Standard",
-       "description": "6 bis 8 Stunden für Geburtstage, Firmenfeiern und Events bis 200 Gäste, mit moderner Lichttechnik und Mikrofon."
-      }
-     },
-     {
-      "@type": "Offer",
-      "itemOffered": {
-       "@type": "Service",
-       "name": "Premium",
-       "description": "Für große Veranstaltungen ab 200 Gästen, mit Showtechnik-Partner, Funkmikrofonen, Nebel und Showeffekten."
-      }
-     },
-     {
-      "@type": "Offer",
-      "itemOffered": {
-       "@type": "Service",
-       "name": "Club",
-       "description": "Open-Format-Sets für Club-Auftritte und Nacht-Events auf der Technik im Club."
-      }
-     }
+     {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Hochzeitspaket", "description": "Bis zu 8 Stunden Musik vom Empfang bis zum Hochzeitstanz und zur Party, mit Soundanlage, Lichttechnik, Mikrofon für Reden, Vorgespräch und Musikwunschliste."}},
+     {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Geburtstagspaket", "description": "4 bis 6 Stunden für Geburtstage und private Feiern, mit Soundanlage, Lichttechnik und persönlicher Musikplanung."}},
+     {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Firmenfeierpaket", "description": "6 bis 8 Stunden für Firmen- und Weihnachtsfeiern bis 200 Gäste, mit Soundanlage, Lichttechnik, Mikrofon und persönlicher Musikplanung."}},
+     {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Club & Bar Paket", "description": "Open-Format-Sets für Clubs, Bars und Nacht-Events auf der Anlage vor Ort, mit eigener Set-Vorbereitung, Mashups und Event-Promotion."}},
+     {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Paket Öffentliche Veranstaltung", "description": "Für Bälle, Zeltfeste und Stadtfeste ab 200 Gästen, mit großer Soundanlage, Lichttechnik, Funkmikrofonen, Nebel und Showeffekten."}}
     ]
    }
   },
@@ -760,8 +725,8 @@ section[style*="--tile2"]{background:linear-gradient(#000,var(--tile2) 180px,var
 
 <style>
 .why{padding-block:clamp(80px,10vw,140px)}
-.why-w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,3vw,48px);align-items:start;margin-top:clamp(36px,4.5vw,56px)}
-.why-pic{position:sticky;top:80px;margin:0 0 0 -4%;aspect-ratio:1080/1200}
+.why-w{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,3vw,48px);align-items:start;margin-top:clamp(36px,4.5vw,56px)}
+.why-pic{position:sticky;top:80px;margin:0 -4% 0 0;aspect-ratio:1080/1200;order:2}
 .why-pic::before{content:"";position:absolute;left:50%;top:12%;width:115%;height:70%;translate:-50% 0;background:radial-gradient(closest-side at 40% 50%,rgba(0,212,255,.35),transparent 70%),radial-gradient(closest-side at 62% 45%,rgba(120,87,255,.45),transparent 72%);filter:blur(34px);animation:licht 12s ease-in-out infinite alternate}
 .why-pic img{position:relative;width:100%;height:100%;object-fit:cover;object-position:50% 100%;-webkit-mask-image:linear-gradient(to right,transparent,#000 12%,#000 88%,transparent),linear-gradient(to bottom,transparent,#000 10%,#000 84%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(to right,transparent,#000 12%,#000 88%,transparent),linear-gradient(to bottom,transparent,#000 10%,#000 84%,transparent);mask-composite:intersect}
 .why-g{list-style:none;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
@@ -772,7 +737,7 @@ section[style*="--tile2"]{background:linear-gradient(#000,var(--tile2) 180px,var
 .why-i{display:grid;place-items:center;width:52px;height:52px;border-radius:16px;font-size:26px;line-height:1;background:linear-gradient(135deg,rgba(0,212,255,.16),rgba(120,87,255,.2));border:1px solid rgba(255,255,255,.08)}
 .why-c h3{font-size:20px;letter-spacing:-.02em;margin-top:20px}
 .why-c p{color:var(--mut2);font-size:16px;line-height:1.45;margin-top:8px}
-@media (max-width:1068px){.why-w{grid-template-columns:1fr}.why-pic{position:relative;top:auto;width:min(100%,460px);justify-self:center;margin:0 0 -40px}}
+@media (max-width:1068px){.why-w{grid-template-columns:1fr}.why-pic{position:relative;top:auto;width:min(100%,460px);justify-self:center;margin:0 0 -40px;order:0}}
 @media (max-width:560px){.why-g{grid-template-columns:1fr;gap:12px}.why-c{display:grid;grid-template-columns:52px 1fr;column-gap:16px;padding:20px}.why-i{grid-row:span 2}.why-c h3{margin-top:2px;font-size:18px}.why-c p{margin-top:4px;font-size:15px}}
 </style>
 <section class="sec why" id="warum" aria-labelledby="warum-h">
@@ -993,6 +958,8 @@ Ich kann DJ RAPHX uneingeschränkt weiterempfehlen und würde ihn jederzeit wied
 .pk li svg{width:16px;height:16px;margin-top:2px;color:var(--link)}
 .pk-note{color:var(--mut);font-size:12px;margin-top:auto;padding-top:20px}
 .cmp-foot{color:var(--mut);font-size:14px;margin-top:28px;max-width:60em}
+/* Karten nebeneinander: Titel, Text und Buttons stehen auf gleicher Höhe, auch wenn ein Titel zweizeilig ist */
+@media (min-width:1069px){@supports (grid-template-rows:subgrid){.cmp{grid-template-rows:repeat(6,auto) 1fr}.pk{display:grid;grid-template-rows:subgrid;grid-row:span 7;row-gap:0;align-content:start}.pk-sub{min-height:0}.pk h3{align-self:center;font-size:clamp(22px,2vw,28px);line-height:1.1}}}
 @media (max-width:1068px){.cmp{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:min(78%,300px);overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(var(--g)*-1);padding:2px var(--g) 8px;scroll-padding-inline:var(--g);scrollbar-width:none}.pk{scroll-snap-align:start}}
 </style>
 <section class="sec" id="pakete">
@@ -1302,11 +1269,11 @@ $$('.tile-btn').forEach(b=>b.addEventListener('click',()=>openFull(b.dataset.ful
 
 /* Pakete */
 const PK=[
- {id:'Hochzeitspaket',name:'Hochzeit',type:'Hochzeit',tag:'Am häufigsten gebucht',sub:'Von der Trauung bis zur Partynacht',spec:[['Spielzeit','bis zu 8 Stunden'],['Technik','Sound und Licht']],f:['Professionelle Soundanlage','Stimmungsvolle Lichttechnik','Persönliches Vorgespräch und Musikwunschliste','Musik vom Empfang bis zum Hochzeitstanz','Mikrofon für Reden und Ansagen','Aufbau und Abbau inklusive']},
- {id:'Basic Paket',name:'Basic',sub:'Für Geburtstage und kleinere Feiern',spec:[['Spielzeit','4 bis 6 Stunden'],['Gäste','bis 100']],f:['Professionelle Soundanlage','Basic-Lichttechnik','Vorgespräch und Musikwünsche','Aufbau und Abbau inklusive']},
- {id:'Standardpaket',name:'Standard',sub:'Für Geburtstage, Firmenfeiern und Events',spec:[['Spielzeit','6 bis 8 Stunden'],['Gäste','bis 200']],f:['Professionelle Soundanlage','Moderne Lichttechnik','Mikrofon für Reden und Ansagen','Persönliche Musikplanung','Vorgespräch und Musikwünsche','Aufbau und Abbau inklusive']},
- {id:'Premium Paket',name:'Premium',sub:'Für große Veranstaltungen',spec:[['Gäste','ab 200'],['Technik','Showtechnik']],f:['Große professionelle Soundanlage','Professionelle Lichttechnik','Funkmikrofone','Nebelmaschine und Showeffekte','Persönliche Musikplanung','Aufbau und Abbau inklusive']},
- {id:'Club Paket',name:'Club',type:'Club',sub:'Für Club-Auftritte und Nacht-Events',spec:[['Spielzeit','nach Anfrage'],['Technik','Anlage vor Ort']],f:['Open Format','Eigene Set-Vorbereitung','Exklusive Übergänge und Mashups','Energieaufbau über den Abend','Event-Promotion'],note:'Ohne eigene Technik, gespielt wird auf der Anlage im Club.'}
+ {"id": "Hochzeitspaket", "name": "Hochzeit", "type": "Hochzeit", "tag": "Am häufigsten gebucht", "sub": "Von der Trauung bis zur Partynacht", "spec": [["Spielzeit", "bis zu 8 Stunden"], ["Technik", "Sound und Licht"]], "f": ["Professionelle Soundanlage", "Stimmungsvolle Lichttechnik", "Persönliches Vorgespräch und Musikwunschliste", "Musik vom Empfang bis zum Hochzeitstanz", "Mikrofon für Reden und Ansagen", "Aufbau und Abbau inklusive"]},
+ {"id": "Geburtstagspaket", "name": "Geburtstag", "type": "Geburtstag", "sub": "Für Geburtstage und private Feiern", "spec": [["Spielzeit", "4 bis 6 Stunden"], ["Technik", "Sound und Licht"]], "f": ["Professionelle Soundanlage", "Lichttechnik für die Tanzfläche", "Vorgespräch und Musikwünsche", "Persönliche Musikplanung", "Aufbau und Abbau inklusive"]},
+ {"id": "Firmenfeierpaket", "name": "Firmenfeier", "type": "Firmenfeier", "sub": "Für Firmen- und Weihnachtsfeiern", "spec": [["Spielzeit", "6 bis 8 Stunden"], ["Gäste", "bis 200"]], "f": ["Professionelle Soundanlage", "Moderne Lichttechnik", "Mikrofon für Reden und Ansagen", "Persönliche Musikplanung", "Vorgespräch und Musikwünsche", "Aufbau und Abbau inklusive"]},
+ {"id": "Club & Bar Paket", "name": "Club & Bar", "type": "Club", "sub": "Für Clubs, Bars und Nacht-Events", "spec": [["Spielzeit", "nach Anfrage"], ["Technik", "Anlage vor Ort"]], "f": ["Open Format", "Eigene Set-Vorbereitung", "Exklusive Übergänge und Mashups", "Energieaufbau über den Abend", "Event-Promotion"], "note": "Ohne eigene Technik, gespielt wird auf der Anlage vor Ort."},
+ {"id": "Paket Öffentliche Veranstaltung", "name": "Öffentliche Veranstaltung", "type": "Ball oder Zeltfest", "sub": "Für Bälle, Zeltfeste und Stadtfeste", "spec": [["Gäste", "ab 200"], ["Technik", "Showtechnik"]], "f": ["Große professionelle Soundanlage", "Professionelle Lichttechnik", "Funkmikrofone", "Nebelmaschine und Showeffekte", "Persönliche Musikplanung", "Aufbau und Abbau inklusive"]}
 ];
 const CHK='<svg aria-hidden="true"><use href="#i-chk"/></svg>';
 $('#cmp').innerHTML=PK.map(p=>`<article class="pk${p.tag?' top':''} rv"><p class="pk-tag ${p.tag?'gt':''}">${p.tag||''}</p><h3>${p.name}</h3><p class="pk-sub">${p.sub}</p><button class="pill" type="button" data-pkg="${p.id}" data-type="${p.type||''}">Anfragen</button><dl>${p.spec.map(s=>`<div><dt>${s[0]}</dt><dd>${s[1]}</dd></div>`).join('')}</dl><ul>${p.f.map(x=>`<li>${CHK}<span>${x}</span></li>`).join('')}</ul>${p.note?`<p class="pk-note">${p.note}</p>`:''}</article>`).join('');
@@ -1344,11 +1311,12 @@ const fmtDate=v=>{const [y,m,d]=(v||'').split('-');return y&&m&&d?`${d}.${m}.${y
 const today=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
 const rec=()=>{
  if(S.pkg)return S.pkg;
- if(S.type==='Club')return 'Club Paket';
+ if(S.type==='Club')return 'Club & Bar Paket';
  if(S.type==='Hochzeit')return 'Hochzeitspaket';
- if(S.guests==='mehr als 200')return 'Premium Paket';
- if((S.guests==='bis 50'||S.guests==='50 bis 100')&&!/6 bis 8|länger/.test(S.hours))return 'Basic Paket';
- return 'Standardpaket';
+ if(S.type==='Ball oder Zeltfest'||S.guests==='mehr als 200')return 'Paket Öffentliche Veranstaltung';
+ if(S.type==='Firmenfeier'||S.type==='Weihnachtsfeier')return 'Firmenfeierpaket';
+ if(S.type==='Geburtstag')return 'Geburtstagspaket';
+ return (S.guests==='bis 50'||S.guests==='50 bis 100')?'Geburtstagspaket':'Firmenfeierpaket';
 };
 const val=k=>k==='date'?(S.dateOpen?'noch offen':fmtDate(S.date)):Array.isArray(S[k])?S[k].join(', '):S[k].trim();
 const okStep=i=>{const q=Q[i];if(!q)return true;
