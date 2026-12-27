@@ -156,14 +156,17 @@ P['zeltfest'] = dict(
       ('Kannst du auch Ansagen machen?', 'Ja, mit Funkmikrofon für Ansagen, Verlosungen oder Programmpunkte.')])
 
 P['club'] = dict(
- emoji='🎧', name='Club', anlass='Club', paket='Club & Bar Paket', a1='#39ff88', a2='#ff2bd6', serif=False, neon=True,
- title='Club-DJ in Kärnten | DJ RAPHX', desc='Club-DJ in Kärnten: Open Format mit eigenen Übergängen und Mashups, Energieaufbau über die ganze Nacht. Regelmäßig im Senita\'s Treff, in der Golden Goose Bar und im Schankbaron.',
- eyebrow='Club-DJ in Kärnten', h1='Licht aus. <em>Bass an.</em>',
- lead='Im Club zählt jede Minute. Ich spiele Open Format mit eigenen Übergängen und Mashups und baue die Energie über die Nacht auf, bis zum letzten Track.',
- media=('img', '/v3/img/club.webp', 1000, 1250, 'Volle Tanzfläche im Club unter grünen Lasern', '50% 70%', True),
- cards=[('Open Format', 'House, EDM, Charts und Throwbacks, abgestimmt auf euer Publikum und eure Nacht.'),
-        ('Eigene Mashups', 'Vorbereitete Übergänge und Mashups, die ihr so nicht im Radio hört.'),
-        ('Mit Promotion', 'Ich bewerbe den Abend auf meinen Kanälen, damit euer Club voll wird.')],
+ emoji='🎧', name='Club', anlass='Club', paket='Club & Bar Paket', a1='#3d8bff', a2='#b14dff', serif=False, neon=True,
+ title='Club- und Bar-DJ in Kärnten | DJ RAPHX', desc='Club- und Bar-DJ in Kärnten: Open Format mit eigenen Übergängen und Mashups, Energieaufbau über die ganze Nacht. Regelmäßig im Senita\'s Treff, in der Golden Goose Bar und im Schankbaron.',
+ eyebrow='Club-DJ in Kärnten', eyebrow2='Bar-DJ in Kärnten', h1='Im Club oder in&nbsp;der&nbsp;Bar <em>zählt jede Minute.</em>',
+ lead='Ich spiele Open Format mit eigenen Übergängen und Mashups und baue die Energie über die Nacht bis zum letzten Track auf.',
+ media=('img', '/v3/img/club-bar.jpg', 1000, 1250, 'Tanzende Menge mit erhobenen Händen unter blauen und violetten Lasern', '50% 60%', True),
+ cards=[('Open Format', 'Von House und EDM über aktuelle Charts bis zu legendären Throwbacks. Abgestimmt auf eure Crowd.'),
+        ('Eigene Mashups', 'Selbst produzierte Mashups und kreative Übergänge, die meinem Sound eine eigene Handschrift geben.'),
+        ('Live-Mixing', 'Jeder Übergang wird live gemixt. So kann ich jederzeit spontan auf die Stimmung im Club reagieren.'),
+        ('Crowd Reading', 'Ich beobachte die Tanzfläche und weiß, wann es Zeit für den nächsten Drop oder einen bekannten Klassiker ist.'),
+        ('Social Media Promotion', 'Ich bewerbe euren Clubabend auf meinen Social-Media-Kanälen und unterstütze euch bei der Ankündigung.'),
+        ('Professionelle Zusammenarbeit', 'Klare Absprachen, pünktliche Anreise und eine unkomplizierte Abstimmung mit eurem Team.')],
  music=[('Warm-up', 'Der Raum füllt sich, der Groove kommt.', ['Deep House', 'Nu Disco']),
         ('Peak Time', 'Volle Energie.', ['House', 'EDM', 'Charts-Remixes']),
         ('Late Night', 'Für die, die bis zum Schluss bleiben.', ['Mashups', 'Throwbacks', 'Hands-up'])],
@@ -243,7 +246,7 @@ def page(slug, d):
 <main>
 <section class="hero">
  <div class="hero-t">
-  <p class="eyebrow ld"><span>{d['emoji']}</span>{E(d['eyebrow'])}</p>
+  <p class="eyebrows ld"><span class="eyebrow"><span>{d['emoji']}</span>{E(d['eyebrow'])}</span>{f'<span class="eyebrow"><span>🍸</span>{E(d["eyebrow2"])}</span>' if d.get('eyebrow2') else ''}</p>
   <h1 class="ld ld2">{d['h1']}</h1>
   <p class="lead ld ld3">{E(d['lead'])}</p>
   <div class="cta ld ld4"><a class="pill glow" href="#check">Verfügbarkeit prüfen</a><a class="pill ol" href="/?{q}#anfrage">Jetzt anfragen</a></div>
