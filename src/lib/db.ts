@@ -48,13 +48,16 @@ export async function ensureInit(): Promise<void> {
     }
   }
 
+  // Mehrere Termine pro Tag erlaubt (date ist nicht mehr UNIQUE), mit optionaler Uhrzeit von/bis.
   await db.execute(`CREATE TABLE IF NOT EXISTS calendar_events (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
-    date TEXT NOT NULL UNIQUE,
+    date TEXT NOT NULL,
     title TEXT NOT NULL,
     created_at TEXT DEFAULT (datetime('now')),
     location TEXT DEFAULT '',
-    oeffentlich INTEGER
+    oeffentlich INTEGER,
+    zeit TEXT DEFAULT '',
+    zeit_bis TEXT DEFAULT ''
   )`);
 
   // Migration: Location für Kalender-Termine
@@ -69,6 +72,39 @@ export async function ensureInit(): Promise<void> {
   } catch {
     // column already exists
   }
+  // Migration: Uhrzeit von/bis
+  for (const col of ['zeit', 'zeit_bis']) {
+    try {
+      await db.execute(`ALTER TABLE calendar_events ADD COLUMN ${col} TEXT DEFAULT ''`);
+    } catch {
+      // column already exists
+    }
+  }
+  // Migration: UNIQUE auf date entfernen, damit mehrere Termine an einem Tag möglich sind.
+  // SQLite kann das nur über Neuaufbau der Tabelle; läuft als eine Transaktion, IDs bleiben gleich.
+  // Vorher wird eine Sicherungskopie (calendar_events_sicherung) angelegt.
+  const calSql = await db.execute(`SELECT sql FROM sqlite_master WHERE type = 'table' AND name = 'calendar_events'`);
+  if (/date\s+TEXT\s+NOT\s+NULL\s+UNIQUE/i.test(String(calSql.rows[0]?.[0] ?? ''))) {
+    await db.batch([
+      `CREATE TABLE IF NOT EXISTS calendar_events_sicherung AS SELECT * FROM calendar_events`,
+      `DROP TABLE IF EXISTS calendar_events_neu`,
+      `CREATE TABLE calendar_events_neu (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        date TEXT NOT NULL,
+        title TEXT NOT NULL,
+        created_at TEXT DEFAULT (datetime('now')),
+        location TEXT DEFAULT '',
+        oeffentlich INTEGER,
+        zeit TEXT DEFAULT '',
+        zeit_bis TEXT DEFAULT ''
+      )`,
+      `INSERT INTO calendar_events_neu (id, date, title, created_at, location, oeffentlich, zeit, zeit_bis)
+        SELECT id, date, title, created_at, COALESCE(location, ''), oeffentlich, COALESCE(zeit, ''), COALESCE(zeit_bis, '') FROM calendar_events`,
+      `DROP TABLE calendar_events`,
+      `ALTER TABLE calendar_events_neu RENAME TO calendar_events`,
+    ], 'write');
+  }
+  await db.execute(`CREATE INDEX IF NOT EXISTS idx_calendar_events_date ON calendar_events (date)`);
 
   await db.execute(`CREATE TABLE IF NOT EXISTS cms_content (
     id INTEGER PRIMARY KEY AUTOINCREMENT,

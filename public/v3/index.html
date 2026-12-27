@@ -1345,21 +1345,25 @@ $$('#cmp [data-pkg]').forEach(b=>b.addEventListener('click',()=>{
 }));
 /* Veranstaltungskalender: live aus /api/calendar, als Reserve der Stand vom 27.12.2026 */
 let EV={"2026-03-28": "Disco Hits & Schlager Party – Senita's Treff", "2026-04-18": "Bravo Hits Party – Senita's Treff", "2026-05-09": "Single's Party – Senita's Treff", "2026-05-15": "Tanzkurs Zechgemeinschaft – Feffernitz", "2026-05-16": "Bravo Hits Party 2.0 – Senita's Treff", "2026-05-24": "Privat ausgebucht", "2026-06-06": "DJ Night – Senita's Treff", "2026-07-03": "Feffernitzer Jahreskirchtag – Feffernitz", "2026-07-18": "Privat ausgebucht", "2026-07-25": "Privat ausgebucht", "2026-08-01": "Privat ausgebucht", "2026-08-14": "Privat ausgebucht", "2026-08-15": "10 Jahre Senita – Senita's Treff", "2026-09-12": "Privat ausgebucht", "2026-09-16": "Privat ausgebucht", "2026-09-19": "Privat ausgebucht", "2026-09-26": "St. Veiter Wiesenmarkt – St. Veit an der Glan", "2026-09-30": "St. Veiter Wiesenmarkt – St. Veit an der Glan", "2026-10-02": "St. Veiter Wiesenmarkt – St. Veit an der Glan", "2026-10-03": "St. Veiter Wiesenmarkt – St. Veit an der Glan", "2026-10-17": "Event – Senita's Treff", "2026-10-24": "Privat ausgebucht", "2026-10-30": "Privat ausgebucht", "2026-10-31": "Halloween Party – Golden Goose Bar, Klagenfurt", "2026-11-07": "Event – Senita's Treff", "2026-11-14": "Event – Senita's Treff", "2026-11-20": "Krampuskränzchen – Zum Schankbaron, Velden", "2026-11-21": "Privat ausgebucht", "2026-11-27": "Privat ausgebucht", "2026-11-28": "Privat ausgebucht", "2026-12-12": "Event – Senita's Treff", "2026-12-25": "Xmas Party – Senita's Treff", "2026-12-26": "Privat ausgebucht", "2026-12-31": "Privat ausgebucht", "2027-01-10": "Faschingssitzung – Feistritz an der Drau", "2027-01-15": "Faschingssitzung – Feistritz an der Drau", "2027-01-16": "Faschingssitzung – Feistritz an der Drau", "2027-01-22": "Faschingssitzung – Feistritz an der Drau", "2027-01-23": "Faschingssitzung – Feistritz an der Drau", "2027-01-24": "Faschingssitzung – Feistritz an der Drau", "2027-01-29": "Faschingssitzung – Feistritz an der Drau", "2027-01-30": "Faschingssitzung – Feistritz an der Drau", "2027-02-06": "Termin wird freigehalten", "2027-04-16": "BAFEP Maturaball – Klagenfurt", "2027-06-05": "Privat ausgebucht", "2027-07-02": "Feffernitzer Jahreskirchtag – Feffernitz", "2027-07-04": "Feffernitzer Jahreskirchtag – Feffernitz"};
-let LOC={};
-const locA=k=>{const l=LOC[k];return l?` <a class="ev-loc" href="https://www.google.com/maps/search/?api=1&amp;query=${encodeURIComponent(l)}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z"/></svg>${esc(l)}</a>`:''};
+/* ROWS: alle Termine (auch mehrere pro Tag) mit Uhrzeit z/zb und Location l; o = öffentlich */
+let ROWS=[];
+const locA=l=>{return l?` <a class="ev-loc" href="https://www.google.com/maps/search/?api=1&amp;query=${encodeURIComponent(l)}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z"/></svg>${esc(l)}</a>`:''};
 const MN=['Jänner','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'];
 const MS=['Jän.','Feb.','März','Apr.','Mai','Juni','Juli','Aug.','Sep.','Okt.','Nov.','Dez.'];
 const WD=['So','Mo','Di','Mi','Do','Fr','Sa'],WL=['Sonntag','Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Samstag'];
 const p2=n=>String(n).padStart(2,'0'),isoD=(y,m,d)=>`${y}-${p2(m+1)}-${p2(d)}`;
 const isBkT=t=>/ausgebucht|freigehalten|reserviert|privat/i.test(t);
-/* Öffentlich ja/nein kommt aus dem Admin-Häkchen (PUB), sonst wie früher am Titel erkennen */
-let PUB={};
-const isBk=k=>k in PUB?!PUB[k]:isBkT(EV[k]||'');
+/* Öffentlich ja/nein kommt aus dem Admin-Häkchen, sonst wie früher am Titel erkennen. Ein Tag ist blau, sobald dort eine öffentliche Veranstaltung ist. */
+const pubOf=k=>ROWS.filter(r=>r.d===k&&r.o);
+const isBk=k=>!pubOf(k).length;
+const zTxt=r=>r.z&&r.zb?`${r.z}–${r.zb} Uhr`:r.z?`ab ${r.z} Uhr`:r.zb?`bis ${r.zb} Uhr`:'';
+function setRows(rs){ROWS=rs.slice().sort((a,b)=>a.d.localeCompare(b.d)||(a.z||'').localeCompare(b.z||''));EV={};for(const r of ROWS)EV[r.d]=EV[r.d]?EV[r.d]+' / '+r.t:r.t}
+setRows(Object.entries(EV).map(([d,t])=>({d,t,l:'',o:!isBkT(t),z:'',zb:''})));
 const splitT=t=>{const i=t.indexOf(' – ');return i<0?[t,'']:[t.slice(0,i),t.slice(i+3)]};
 const dOf=k=>{const [y,m,d]=k.split('-').map(Number);return new Date(y,m-1,d)};
 const longD=k=>{const x=dOf(k);return `${WD[x.getDay()]}, ${x.getDate()}. ${MN[x.getMonth()]} ${x.getFullYear()}`};
 const und=a=>a.length<2?a[0]:a.slice(0,-1).join(', ')+' und '+a[a.length-1];
-function grp(l){const g=[];for(const [k,t] of l){const L=g[g.length-1],lo=LOC[k]||'';if(L&&L.t===t&&L.l===lo)L.d.push(k);else g.push({t,l:lo,d:[k]})}return g}
+function grp(l){const g=[];for(const r of l){const L=g[g.length-1];if(L&&L.t===r.t&&L.l===r.l&&L.z===r.z&&L.zb===r.zb&&!L.d.includes(r.d))L.d.push(r.d);else g.push({t:r.t,l:r.l,z:r.z,zb:r.zb,d:[r.d]})}return g}
 function datesTxt(ds){
  if(ds.length===1)return longD(ds[0]);
  const xs=ds.map(dOf),same=xs.every(x=>x.getMonth()===xs[0].getMonth()&&x.getFullYear()===xs[0].getFullYear());
@@ -1368,10 +1372,10 @@ function datesTxt(ds){
 function pastTxt(ds){const xs=ds.map(dOf),a=xs[0],b=xs[xs.length-1],sm=xs.every(x=>x.getMonth()===a.getMonth()&&x.getFullYear()===a.getFullYear());if(xs.length<2)return `${a.getDate()}. ${MS[a.getMonth()]} ${a.getFullYear()}`;if(sm)return (xs.length<3?und(xs.map(x=>x.getDate()+'.')):`${a.getDate()}. bis ${b.getDate()}.`)+` ${MS[a.getMonth()]} ${a.getFullYear()}`;return xs.length<3?und(xs.map(x=>`${x.getDate()}. ${MS[x.getMonth()]}`))+' '+b.getFullYear():`${a.getDate()}. ${MS[a.getMonth()]} bis ${b.getDate()}. ${MS[b.getMonth()]} ${b.getFullYear()}`}
 let evAll=false;
 function evRender(){
- const t=today(),pub=Object.entries(EV).filter(([k])=>!isBk(k)).sort(([a],[b])=>a.localeCompare(b));
- const up=grp(pub.filter(([k])=>k>=t)),past=grp(pub.filter(([k])=>k<t)).reverse();
+ const t=today(),pub=ROWS.filter(r=>r.o);
+ const up=grp(pub.filter(r=>r.d>=t)),past=grp(pub.filter(r=>r.d<t)).reverse();
  const shown=evAll?up:up.slice(0,5);
- $('#ev-list').innerHTML=shown.length?shown.map((g,i)=>{const [a,b]=splitT(g.t),x=dOf(g.d[0]);return `<li class="ev${i===0?' nx':''}"><div class="ev-d" aria-hidden="true"><b>${x.getDate()}</b><small>${MS[x.getMonth()]}</small></div><div><h4>${esc(a)}</h4>${b?`<p>${esc(b)}</p>`:''}${g.l?`<p class="ev-p">${locA(g.d[0]).trim()}</p>`:''}<p class="ev-w">${datesTxt(g.d)}</p></div></li>`}).join(''):'<li class="ev-empty">Gerade ist keine öffentliche Veranstaltung eingetragen. Neue Termine findest du hier und auf Instagram.</li>';
+ $('#ev-list').innerHTML=shown.length?shown.map((g,i)=>{const [a,b]=splitT(g.t),x=dOf(g.d[0]);return `<li class="ev${i===0?' nx':''}"><div class="ev-d" aria-hidden="true"><b>${x.getDate()}</b><small>${MS[x.getMonth()]}</small></div><div><h4>${esc(a)}</h4>${b?`<p>${esc(b)}</p>`:''}${g.l?`<p class="ev-p">${locA(g.l).trim()}</p>`:''}<p class="ev-w">${datesTxt(g.d)}${zTxt(g)?', '+zTxt(g):''}</p></div></li>`}).join(''):'<li class="ev-empty">Gerade ist keine öffentliche Veranstaltung eingetragen. Neue Termine findest du hier und auf Instagram.</li>';
  const all=$('#ev-all');all.hidden=up.length<=5||evAll;
  $('#ev-past-list').innerHTML=past.map(g=>{const [a,b]=splitT(g.t);return `<li><time datetime="${g.d[0]}">${pastTxt(g.d)}</time><span>${esc(a)}${b?', '+esc(b):''}${g.l&&!(b&&g.l.includes(b))?' · '+esc(g.l):''}</span></li>`}).join('');
  $('#ev-past').hidden=!past.length;
@@ -1390,7 +1394,7 @@ function calRender(focus){
  for(let d=1;d<=n;d++){
   const k=isoD(cal.y,cal.m,d),e=EV[k],c=['cal-day'];
   if(k<t)c.push('past');if(k===t)c.push('today');if(e)c.push(isBk(k)?'bk':'pe');
-  const lab=`${WL[new Date(cal.y,cal.m,d).getDay()]}, ${d}. ${MN[cal.m]} ${cal.y}`+(e?(isBk(k)?', schon gebucht':', '+splitT(e).concat(LOC[k]||'').filter(Boolean).join(', ')):(k<t?'':', noch nichts eingetragen'))+(k===t?', heute':'');
+  const lab=`${WL[new Date(cal.y,cal.m,d).getDay()]}, ${d}. ${MN[cal.m]} ${cal.y}`+(e?(isBk(k)?', schon gebucht':', '+pubOf(k).map(r=>splitT(r.t).concat(zTxt(r),r.l).filter(Boolean).join(', ')).join('; ')):(k<t?'':', noch nichts eingetragen'))+(k===t?', heute':'');
   h+=`<button type="button" class="${c.join(' ')}" data-d="${k}" tabindex="${k===cal.foc?0:-1}" aria-pressed="${k===cal.sel}" aria-label="${esc(lab)}">${d}</button>`;
  }
  $('#cal-g').innerHTML=h;
@@ -1401,7 +1405,7 @@ function calInfo(){
  const k=cal.sel,box=$('#cal-info');
  if(!k){box.innerHTML='<p>Tippe auf einen Tag, um zu sehen, ob er noch frei ist.</p>';return}
  const e=EV[k],pastD=k<today();let h=`<div><b>${longD(k)}</b>`;
- if(e&&!isBk(k)){const [a,b]=splitT(e);h+=`<p>${pastD?'Hier habe ich aufgelegt':'Hier lege ich auf'}: ${esc(a)}${b?', '+esc(b):''}.</p>${LOC[k]?`<p>${locA(k).trim()}</p>`:''}</div>`}
+ if(e&&!isBk(k)){const ps=pubOf(k);h+=`<p>${pastD?'Hier habe ich aufgelegt':'Hier lege ich auf'}:</p>`+ps.map(r=>{const [a,b]=splitT(r.t);return `<p><strong>${esc(a)}</strong>${b?', '+esc(b):''}${zTxt(r)?', '+zTxt(r):''}${r.l?'<br>'+locA(r.l).trim():''}</p>`}).join('')+'</div>'}
  else if(pastD)h+='<p>Dieser Tag liegt schon zurück.</p></div>';
  else if(e)h+='<p>An diesem Tag bin ich schon gebucht.</p></div>';
  else h+='<p>Für diesen Tag ist noch nichts eingetragen.</p></div><button type="button" class="pill" id="cal-ask">Diesen Tag anfragen</button>';
@@ -1426,7 +1430,7 @@ function availHint(){
 }
 function calInit(){const n=new Date();cal.y=n.getFullYear();cal.m=n.getMonth();evRender();calRender();calInfo()}
 calInit();
-fetch('/api/calendar?mit=location').then(r=>r.ok?r.json():null).then(j=>{if(j&&typeof j==='object'&&!Array.isArray(j)&&Object.keys(j).length){const ev={},lo={},pu={};for(const [k,v] of Object.entries(j)){if(v&&typeof v==='object'){ev[k]=String(v.t||'');if(v.l)lo[k]=String(v.l);if(typeof v.o==='boolean')pu[k]=v.o}else ev[k]=String(v)}EV=ev;LOC=lo;PUB=pu;evRender();calRender();calInfo();availHint()}}).catch(()=>{});
+fetch('/api/calendar?format=liste').then(r=>r.ok?r.json():null).then(j=>{if(Array.isArray(j)&&j.length){setRows(j.filter(v=>v&&typeof v.d==='string').map(v=>({d:v.d,t:String(v.t||''),l:String(v.l||''),o:!!v.o,z:String(v.z||''),zb:String(v.zb||'')})));evRender();calRender();calInfo();availHint()}}).catch(()=>{});
 const start=d=>{if(d&&typeof d==='object'&&'step' in d)S=Object.assign(fresh(),d);render()};
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
 
