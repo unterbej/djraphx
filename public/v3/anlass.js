@@ -16,6 +16,11 @@ $$('.rv').forEach(el=>RM?el.classList.add('in'):io.observe(el));
 const vio=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(RM)return;if(e.isIntersecting){if(v.preload==='none')v.preload='metadata';v.play().catch(()=>{})}else v.pause()}),{threshold:.35});
 $$('video[data-auto]').forEach(v=>vio.observe(v));
 
+/* Technik-Reiter */
+$$('.tt').forEach(tl=>{const bs=[...tl.querySelectorAll('[role=tab]')];
+ const sel=b=>bs.forEach(x=>{const on=x===b;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;$('#'+x.getAttribute('aria-controls')).hidden=!on});
+ bs.forEach((b,i)=>{b.addEventListener('click',()=>sel(b));b.addEventListener('keydown',e=>{const d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(d){const n=bs[(i+d+bs.length)%bs.length];sel(n);n.focus()}})});});
+
 /* Clips anklicken: großer Player mit Ton */
 const vp=$('#vp');
 if(vp){const pv=vp.querySelector('video');let last=null;

@@ -179,7 +179,16 @@ P['club'] = dict(
  flow_box=('Auch für einzelne Phasen buchbar.', 'Ob Warm-up, Peak-Time, Closing oder die ganze Nacht, ihr entscheidet, wann ich übernehme. Ich passe mein Set individuell an eure Veranstaltung, eure Crowd und das bestehende Line-up an.'),
  flow_note='Jede Nacht ist anders. Ich passe den musikalischen Ablauf flexibel an eure Crowd und die Stimmung auf der Tanzfläche an.',
  tech=['Gespielt wird auf der Anlage im Club', 'Eigene Set-Vorbereitung', 'Exklusive Übergänge und Mashups', 'Event-Promotion auf meinen Kanälen'],
- reviews=['vejzovic', 'lagger'], video=('/v3/media/highlights.mp4', '/v3/media/highlights-poster.jpg', 'Eindrücke aus Clubs, Bars und Festzelten'),
+ tech_groups=[('Club', ['Gespielt wird auf der Anlage im Club', 'Live Übergänge und Mixing', 'Exklusive Übergänge und Mashups', 'Event-Promotion auf meinen Kanälen']),
+              ('Bar', ['Gespielt wird auf der Anlage in der Bar', 'Auf Anfrage auch auf meiner eigenen Anlage', 'Set-Vorbereitung', 'Live Übergänge und Mixing', 'Exklusive Übergänge und Mashups', 'Event-Promotion auf meinen Kanälen', 'Plakaterstellung']),
+              ('Tanzlokale', ['Gespielt wird auf der Anlage in der Bar', 'Auf Anfrage auch auf meiner eigenen Anlage', 'Set-Vorbereitung', 'Live Übergänge und Mixing', 'Exklusive Übergänge und Mashups', 'Event-Promotion auf meinen Kanälen'])],
+ reviews=['vejzovic'], video=('/v3/media/highlights.mp4', '/v3/media/highlights-poster.jpg', 'Eindrücke aus Clubs, Bars und Festzelten'),
+ rev_title='Das sagen glückliche <em>Kunden &amp; Gäste.</em>',
+ guests=['Es war echt eine super Stimmung, vor allem bei Macarena, Cotton eye Joe und den weiteren Songs die in dieser Zeit gespielt wurden.',
+         'Mir hat es sehr gut gefallen, es war sehr abwechslungsreiche Musik. Stimmungsmacher, bekannte Lieder zum Mitsingen und etwas ruhigere zwischendurch. Es war auf jedenfall nie langweilig und für jeden was dabei.',
+         'Sehr gute Lieder, auch zum Tanzen, bekannte Lieder zum Mitsingen, es war von allem was dabei, von älteren zu den neueren. Lautstärke hat gepasst, coole Party & super Musik.',
+         'Es war eine tolle Stimmung und gute Musik die für Jung und alt gepasst hat.',
+         'Die Songs haben immer perfekt zur Stimmung gepasst.'],
  clips=[('club-zelt', 960, 540, 'Volles Festzelt mit Nebelfontänen vor der Bühne von DJ RAPHX'),
         ('club-bar-1', 540, 960, 'Volle Bar mit feiernden Gästen'),
         ('club-buehne', 540, 960, 'Blick vom DJ-Pult auf die tanzende Menge'),
@@ -219,7 +228,16 @@ def page(slug, d):
     kw = {'hochzeit': 'Hochzeit', 'firmenfeier': 'Firm', 'weihnachtsfeier': 'Weihnacht', 'geburtstag': 'Geburtstag', 'maturaball': 'Ball', 'zeltfest': 'Zelt', 'club': 'Lokal'}[slug]
     passend = all(kw.lower() in (r['ctx'] + r['text']).lower() for r in revs)
     rev_note = '' if passend else '<p class="sub2 rv">Stimmen von Kunden aus anderen Feiern. Alle Bewertungen sind echt und unverändert.</p>'
-    rev_html = ''.join(f'<figure class="q rv"><div class="stars" aria-label="5 von 5 Sternen">{STAR*5}</div><blockquote>{r["text"]}</blockquote><figcaption><b>{r["name"]}</b><span>{r["ctx"]}</span></figcaption></figure>' for r in revs)
+    rev_html = ''.join(f'<figure class="q rv"><div class="stars" aria-label="5 von 5 Sternen">{STAR*5}</div><blockquote>{r["text"]}</blockquote><figcaption><b>{r["name"]}</b><span>{r["ctx"]}</span></figcaption></figure>' for r in revs) + ''.join(f'<figure class="q rv"><div class="stars" aria-label="5 von 5 Sternen">{STAR*5}</div><blockquote>{E(g)}</blockquote><figcaption><b>Anonym</b></figcaption></figure>' for g in d.get('guests', []))
+    if d.get('guests'):
+        rev_note = ''
+    if d.get('tech_groups'):
+        tg = d['tech_groups']
+        tabs = ''.join(f'<button type="button" role="tab" id="tt-{i}" aria-controls="tl-{i}" aria-selected="{"true" if i == 0 else "false"}"{"" if i == 0 else " tabindex=\"-1\""}>{E(n)}</button>' for i, (n, _) in enumerate(tg))
+        lists = ''.join(f'<ul role="tabpanel" id="tl-{i}" aria-labelledby="tt-{i}"{"" if i == 0 else " hidden"}>{"".join(f"<li>{CHK}<span>{E(t)}</span></li>" for t in items)}</ul>' for i, (_, items) in enumerate(tg))
+        tech_html = f'<div class="tech rv"><h3>Das bringe ich mit</h3><div class="tt" role="tablist" aria-label="Art der Location">{tabs}</div>{lists}</div>'
+    else:
+        tech_html = f'<div class="tech rv"><h3>Das bringe ich mit</h3><ul>{"".join(f"<li>{CHK}<span>{E(t)}</span></li>" for t in d["tech"])}</ul></div>'
     music = '' if d.get('clips') else f'''
 <section class="sec band">
  <h2 class="rv">So klingt euer Abend.</h2>
@@ -293,7 +311,7 @@ def page(slug, d):
 <section class="sec band">
  <h2 class="rv">Technik und Paket.</h2>
  <div class="tp">
-  <div class="tech rv"><h3>Das bringe ich mit</h3><ul>{''.join(f'<li>{CHK}<span>{E(t)}</span></li>' for t in d['tech'])}</ul></div>
+  {tech_html}
   <article class="pk rv"><p class="pk-tag">Passendes Paket</p><h3>{E(pk[0])}</h3><p class="pk-sub">{E(pk[1])}</p>
    <dl>{''.join(f'<div><dt>{a}</dt><dd>{b}</dd></div>' for a, b in pk[2])}</dl>
    <ul>{''.join(f'<li>{CHK}<span>{E(x)}</span></li>' for x in pk[3])}</ul>
@@ -303,7 +321,7 @@ def page(slug, d):
 </section>
 
 <section class="sec">
- <h2 class="rv">Was meine Kunden sagen.</h2>
+ <h2 class="rv">{d.get('rev_title', 'Was meine Kunden sagen.')}</h2>
  {rev_note}
  <div class="quotes">{rev_html}</div>
 </section>
