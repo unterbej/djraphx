@@ -424,11 +424,22 @@ export async function ensureInit(): Promise<void> {
     ['2026-12-31', 'Privat ausgebucht'],
   ];
 
-  for (const [date, title] of defaultEvents) {
-    await db.execute({
-      sql: `INSERT OR IGNORE INTO calendar_events (date, title) VALUES (?, ?)`,
-      args: [date, title],
-    });
+  // Die Standard-Termine nur ein einziges Mal anlegen. Früher liefen sie bei jedem Serverstart mit
+  // INSERT OR IGNORE: Im Admin gelöschte (oder verschobene) Termine tauchten dadurch wieder auf.
+  await db.execute(`CREATE TABLE IF NOT EXISTS seed_flags (key TEXT PRIMARY KEY, created_at TEXT DEFAULT (datetime('now')))`);
+  const calSeeded = await db.execute({ sql: `SELECT 1 FROM seed_flags WHERE key = ?`, args: ['calendar_defaults'] });
+  if (calSeeded.rows.length === 0) {
+    const calCount = await db.execute(`SELECT COUNT(*) as cnt FROM calendar_events`);
+    // Bestehende Datenbank (schon Termine drin): nichts mehr nachtragen, nur den Merker setzen.
+    if (Number(calCount.rows[0][0]) === 0) {
+      for (const [date, title] of defaultEvents) {
+        await db.execute({
+          sql: `INSERT OR IGNORE INTO calendar_events (date, title) VALUES (?, ?)`,
+          args: [date, title],
+        });
+      }
+    }
+    await db.execute({ sql: `INSERT OR IGNORE INTO seed_flags (key) VALUES (?)`, args: ['calendar_defaults'] });
   }
 
   // Default CMS content
