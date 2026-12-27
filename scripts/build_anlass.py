@@ -170,8 +170,13 @@ P['club'] = dict(
  music=[('Warm-up', 'Der Raum füllt sich, der Groove kommt.', ['Deep House', 'Nu Disco']),
         ('Peak Time', 'Volle Energie.', ['House', 'EDM', 'Charts-Remixes']),
         ('Late Night', 'Für die, die bis zum Schluss bleiben.', ['Mashups', 'Throwbacks', 'Hands-up'])],
- flow=[('22:00', 'Warm-up', 'Groove und Spannung aufbauen, während sich der Club füllt.'), ('00:00', 'Peak Time', 'Die Tanzfläche ist voll, die Energie ganz oben.'),
-       ('02:00', 'Mashup-Block', 'Eigene Übergänge und Überraschungen.'), ('04:00', 'Closing', 'Der letzte Track, der allen im Kopf bleibt.')],
+ flow=[('20:00 – 21:30', 'Warm-up', 'House und bekannte Klassiker, um die Crowd aufzuwärmen und die ersten Gäste auf die Tanzfläche zu holen.'),
+       ('21:30 – 22:30', 'Mid-Time', 'All-Time-Partyhits, die jeder kennt und bei denen die ersten Gäste lautstark mitsingen.'),
+       ('22:30 – 23:30', 'Peak-Time', 'Die größten Partykracher der 2000er bis 2020er, kombiniert mit zeitlosen Partyklassikern.'),
+       ('23:30 – 00:30', 'Mid-Time', 'Beliebte All-Time-Partyhits zum Mitsingen und Mittanzen, bevor die nächste Runde startet.'),
+       ('00:30 – 02:30', 'Peak-Time', 'Partyklassiker der letzten drei Jahrzehnte, eigene Mashups und energiegeladene Drops.'),
+       ('02:30 – 03:00', 'Closing', 'Die krassesten Partyhits der Nacht. Noch einmal alles geben, bevor der letzte Track läuft.')],
+ flow_note='Jede Nacht ist anders. Ich passe den musikalischen Ablauf flexibel an eure Crowd und die Stimmung auf der Tanzfläche an.',
  tech=['Gespielt wird auf der Anlage im Club', 'Eigene Set-Vorbereitung', 'Exklusive Übergänge und Mashups', 'Event-Promotion auf meinen Kanälen'],
  reviews=['vejzovic', 'lagger'], video=('/v3/media/highlights.mp4', '/v3/media/highlights-poster.jpg', 'Eindrücke aus Clubs, Bars und Festzelten'),
  clips=[('club-zelt', 960, 540, 'Volles Festzelt mit Nebelfontänen vor der Bühne von DJ RAPHX'),
@@ -280,8 +285,8 @@ def page(slug, d):
 {music}{video}
 <section class="sec">
  <h2 class="rv">Ein möglicher Ablauf.</h2>
- <p class="sub2 rv">Ein Beispiel. Euren genauen Zeitplan legen wir im Kennenlerngespräch gemeinsam fest.</p>
- <ol class="flow">{''.join(f'<li class="rv"><time>{a}</time><div><h3>{E(b)}</h3><p>{E(c)}</p></div></li>' for a, b, c in d['flow'])}</ol>
+ <p class="sub2 rv">{E(d.get('flow_note', 'Ein Beispiel. Euren genauen Zeitplan legen wir im Kennenlerngespräch gemeinsam fest.'))}</p>
+ <ol class="flow{' rng' if any(' – ' in x[0] for x in d['flow']) else ''}">{''.join(f'<li class="rv"><time>{"".join(f"<span>{t}</span>" if i == 0 else f"<i> – </i><span>{t}</span>" for i, t in enumerate(E(a).split(" – ")))}</time><div><h3>{E(b)}</h3><p>{E(c)}</p></div></li>' for a, b, c in d['flow'])}</ol>
 </section>
 
 <section class="sec band">
