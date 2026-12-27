@@ -18,7 +18,7 @@ PK = {
 NAV = [('hochzeit', '💍', 'Hochzeit', 'Elegant und emotional'), ('firmenfeier', '🏢', 'Firmenfeier', 'Hochwertig und professionell'),
        ('weihnachtsfeier', '🎄', 'Weihnachtsfeier', 'Festlich und gemütlich'), ('geburtstag', '🎂', 'Geburtstag', 'Persönlich und ausgelassen'),
        ('maturaball', '🎓', 'Maturaball', 'Modern und energiegeladen'), ('zeltfest', '🎪', 'Zeltfest', 'Große Bühne, volle Stimmung'),
-       ('club', '🎧', 'Club', 'Elektronisch und neon')]
+       ('club', '🎧', 'Club & Bar', 'Open Format bis zum letzten Track')]
 
 P = {}
 P['hochzeit'] = dict(
