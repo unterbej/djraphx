@@ -185,7 +185,7 @@ def header(cur, q):
     return f'''<header class="gn" id="gn"><div class="gn-in">
  <a class="gn-logo" href="/" aria-label="DJ RAPHX, zur Startseite"><img src="/v3/img/logo.png" alt="DJ RAPHX" width="410" height="131"></a>
  <nav id="gnav" aria-label="Hauptmenü">
-  <div class="dd"><a class="dd-t on" href="/#anlaesse">Erlebnisse</a><div class="dd-m">{items}</div></div>
+  <div class="dd"><a class="dd-t on" href="/#spezialgebiete">Erlebnisse</a><div class="dd-m">{items}</div></div>
   <a href="/#ablauf">Leistungen</a><a href="/#pakete">Pakete</a><a href="/#ueber-mich">Über mich</a><a href="/#termine">Termine</a>
  </nav>
  <a class="pill gn-cta" href="/?{q}#anfrage">Jetzt anfragen</a>
