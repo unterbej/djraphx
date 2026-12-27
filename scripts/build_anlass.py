@@ -160,7 +160,7 @@ P['club'] = dict(
  title='Club- und Bar-DJ in Kärnten | DJ RAPHX', desc='Club- und Bar-DJ in Kärnten: Open Format mit eigenen Übergängen und Mashups, Energieaufbau über die ganze Nacht. Regelmäßig im Senita\'s Treff, in der Golden Goose Bar und im Schankbaron.',
  eyebrow='Club-DJ in Kärnten', eyebrow2='Bar-DJ in Kärnten', h1='Im Club oder in&nbsp;der&nbsp;Bar <em>zählt jede Minute.</em>',
  lead='Ich spiele Open Format mit eigenen Übergängen und Mashups und baue die Energie über die Nacht bis zum letzten Track auf.',
- media=('img', '/v3/img/club-bar.jpg', 1000, 1250, 'Tanzende Menge mit erhobenen Händen unter blauen und violetten Lasern', '50% 60%', True),
+ media=('img', '/v3/img/club-bar.jpg', 1000, 1250, 'Tanzende Menge mit erhobenen Händen unter blauen und violetten Lasern', '50% 60%', False),
  cards=[('Open Format', 'Von House und EDM über aktuelle Charts bis zu legendären Throwbacks. Abgestimmt auf eure Crowd.'),
         ('Eigene Mashups', 'Selbst produzierte Mashups und kreative Übergänge, die meinem Sound eine eigene Handschrift geben.'),
         ('Live-Mixing', 'Jeder Übergang wird live gemixt. So kann ich jederzeit spontan auf die Stimmung im Club reagieren.'),
@@ -246,7 +246,7 @@ def page(slug, d):
 <main>
 <section class="hero">
  <div class="hero-t">
-  <p class="eyebrows ld"><span class="eyebrow"><span>{d['emoji']}</span>{E(d['eyebrow'])}</span>{f'<span class="eyebrow"><span>🍸</span>{E(d["eyebrow2"])}</span>' if d.get('eyebrow2') else ''}</p>
+  <p class="eyebrows ld"><span class="eyebrow{' no-ic' if d.get('eyebrow2') else ''}">{'' if d.get('eyebrow2') else f"<span>{d['emoji']}</span>"}{E(d['eyebrow'])}</span>{f'<span class="eyebrow no-ic">{E(d["eyebrow2"])}</span>' if d.get('eyebrow2') else ''}</p>
   <h1 class="ld ld2">{d['h1']}</h1>
   <p class="lead ld ld3">{E(d['lead'])}</p>
   <div class="cta ld ld4"><a class="pill glow" href="#check">Verfügbarkeit prüfen</a><a class="pill ol" href="/?{q}#anfrage">Jetzt anfragen</a></div>

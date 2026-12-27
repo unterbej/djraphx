@@ -77,6 +77,7 @@ h1 em{background:var(--acc);-webkit-background-clip:text;background-clip:text;co
 .eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:15px;font-weight:600;color:var(--mut2);padding:7px 14px 7px 10px;border-radius:980px;background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1)}
 .eyebrow span{font-size:18px}
 .eyebrows{display:flex;flex-wrap:wrap;gap:10px}
+.eyebrow.no-ic{padding:7px 16px}
 .hero .eyebrows+h1,.eyebrows+h1{margin-top:22px}
 .hero .eyebrows:has(.eyebrow+.eyebrow)+h1{font-size:clamp(40px,5vw,72px)}
 .hero h1{font-size:clamp(44px,6.6vw,92px);line-height:1.02;letter-spacing:-.04em;margin-top:22px}
