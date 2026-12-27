@@ -176,6 +176,7 @@ P['club'] = dict(
        ('23:30 – 00:30', 'Mid-Time', 'Beliebte All-Time-Partyhits zum Mitsingen und Mittanzen, bevor die nächste Runde startet.'),
        ('00:30 – 02:30', 'Peak-Time', 'Partyklassiker der letzten drei Jahrzehnte, eigene Mashups und energiegeladene Drops.'),
        ('02:30 – 03:00', 'Closing', 'Die krassesten Partyhits der Nacht. Noch einmal alles geben, bevor der letzte Track läuft.')],
+ flow_box=('Auch für einzelne Phasen buchbar.', 'Ob Warm-up, Peak-Time, Closing oder die ganze Nacht, ihr entscheidet, wann ich übernehme. Ich passe mein Set individuell an eure Veranstaltung, eure Crowd und das bestehende Line-up an.'),
  flow_note='Jede Nacht ist anders. Ich passe den musikalischen Ablauf flexibel an eure Crowd und die Stimmung auf der Tanzfläche an.',
  tech=['Gespielt wird auf der Anlage im Club', 'Eigene Set-Vorbereitung', 'Exklusive Übergänge und Mashups', 'Event-Promotion auf meinen Kanälen'],
  reviews=['vejzovic', 'lagger'], video=('/v3/media/highlights.mp4', '/v3/media/highlights-poster.jpg', 'Eindrücke aus Clubs, Bars und Festzelten'),
@@ -286,7 +287,7 @@ def page(slug, d):
 <section class="sec">
  <h2 class="rv">Ein möglicher Ablauf.</h2>
  <p class="sub2 rv">{E(d.get('flow_note', 'Ein Beispiel. Euren genauen Zeitplan legen wir im Kennenlerngespräch gemeinsam fest.'))}</p>
- <ol class="flow{' rng' if any(' – ' in x[0] for x in d['flow']) else ''}">{''.join(f'<li class="rv"><time>{"".join(f"<span>{t}</span>" if i == 0 else f"<i> – </i><span>{t}</span>" for i, t in enumerate(E(a).split(" – ")))}</time><div><h3>{E(b)}</h3><p>{E(c)}</p></div></li>' for a, b, c in d['flow'])}</ol>
+ <ol class="flow{' rng' if any(' – ' in x[0] for x in d['flow']) else ''}">{''.join(f'<li class="rv"><time>{"".join(f"<span>{t}</span>" if i == 0 else f"<i> – </i><span>{t}</span>" for i, t in enumerate(E(a).split(" – ")))}</time><div><h3>{E(b)}</h3><p>{E(c)}</p></div></li>' for a, b, c in d['flow'])}</ol>{f'<div class="flow-box rv"><b>{E(d["flow_box"][0])}</b><p>{E(d["flow_box"][1])}</p></div>' if d.get('flow_box') else ''}
 </section>
 
 <section class="sec band">
