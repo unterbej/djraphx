@@ -617,10 +617,10 @@ img,video{display:block;max-width:100%;height:auto}
 .hero-proof{display:flex;justify-content:center;align-items:center;gap:8px;margin-top:22px;color:var(--mut);font-size:14px;letter-spacing:-.01em}
 .hero-proof span{display:flex;color:#ffc83d}
 .hero-proof svg{width:15px;height:15px}
-.hero-art{position:relative;margin:clamp(16px,2.5vw,32px) auto 0;width:min(100%,680px);aspect-ratio:864/952}
+.hero-art{position:relative;margin:clamp(16px,2.5vw,32px) auto 0;width:min(100%,680px);aspect-ratio:1000/1258}
 .hero-art::before{content:"";position:absolute;left:50%;top:22%;width:120%;height:70%;translate:-50% 0;background:radial-gradient(closest-side,rgba(61,107,255,.6),rgba(124,58,255,.25) 55%,transparent);filter:blur(30px)}
 .hero-art::after{content:"";position:absolute;left:-10%;right:-10%;bottom:0;height:34%;background:linear-gradient(to top,#000 18%,transparent)}
-.hero-art img{position:relative;width:100%;height:100%}
+.hero-art img{position:relative;width:100%;height:100%;object-fit:cover;-webkit-mask-image:linear-gradient(to right,transparent,#000 14%,#000 86%,transparent),linear-gradient(to bottom,transparent,#000 10%);-webkit-mask-composite:source-in;mask-image:linear-gradient(to right,transparent,#000 14%,#000 86%,transparent),linear-gradient(to bottom,transparent,#000 10%);mask-composite:intersect}
 .hero .ld{animation:up 1.1s cubic-bezier(.2,.7,.2,1) both}
 .hero .ld2{animation-delay:.12s}.hero .ld3{animation-delay:.24s}.hero .ld4{animation-delay:.36s}
 .hero-art.ld{animation:art 1.6s cubic-bezier(.2,.7,.2,1) .2s both}
@@ -635,7 +635,7 @@ img,video{display:block;max-width:100%;height:auto}
   <a class="more" href="#film">Film ansehen</a>
  </div>
  <p class="hero-proof ld ld4"><span aria-label="5 von 5 Sternen"><svg aria-hidden="true"><use href="#i-star"/></svg><svg aria-hidden="true"><use href="#i-star"/></svg><svg aria-hidden="true"><use href="#i-star"/></svg><svg aria-hidden="true"><use href="#i-star"/></svg><svg aria-hidden="true"><use href="#i-star"/></svg></span>5,0 aus 5 Bewertungen</p>
- <div class="hero-art ld"><img src="/v3/img/hero-raphael.webp" alt="Raphael Taxer, DJ RAPHX, mit Kopfhörern um den Hals" width="864" height="952" fetchpriority="high"></div>
+ <div class="hero-art ld"><img src="/v3/img/hero-raphael-2.jpg" alt="Raphael Taxer, DJ RAPHX, lächelnd im schwarzen DJ-RAPHX-Shirt vor schwarzem Hintergrund" width="1000" height="1258" fetchpriority="high"></div>
 </section>
 
 <style>
