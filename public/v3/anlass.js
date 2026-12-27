@@ -16,6 +16,15 @@ $$('.rv').forEach(el=>RM?el.classList.add('in'):io.observe(el));
 const vio=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(RM)return;if(e.isIntersecting){if(v.preload==='none')v.preload='metadata';v.play().catch(()=>{})}else v.pause()}),{threshold:.35});
 $$('video[data-auto]').forEach(v=>vio.observe(v));
 
+/* Clips anklicken: großer Player mit Ton */
+const vp=$('#vp');
+if(vp){const pv=vp.querySelector('video');let last=null;
+ const close=()=>{pv.pause();pv.removeAttribute('src');pv.load();vp.hidden=true;B.style.overflow='';if(last)last.focus()};
+ $$('.clip[data-src]').forEach(c=>c.addEventListener('click',()=>{last=c;pv.src=c.dataset.src;pv.poster=c.dataset.poster;pv.muted=false;vp.hidden=false;B.style.overflow='hidden';vp.querySelector('.vp-x').focus();pv.play().catch(()=>{})}));
+ vp.querySelector('.vp-x').addEventListener('click',close);
+ vp.addEventListener('click',e=>{if(e.target===vp)close()});
+ addEventListener('keydown',e=>{if(e.key==='Escape'&&!vp.hidden)close()});}
+
 /* Glaseffekt und dezenter Parallax */
 const px=$$('.frame img, .frame video');let t=false;
 const tick=()=>{t=false;gn.classList.toggle('sc',scrollY>8);if(RM)return;const h=innerHeight;px.forEach(el=>{const r=el.parentElement.getBoundingClientRect();if(r.bottom<0||r.top>h)return;el.style.setProperty('--py',(((r.top+r.height/2-h/2)/h)*-30).toFixed(1)+'px')})};

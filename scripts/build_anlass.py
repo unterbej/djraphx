@@ -224,9 +224,10 @@ def page(slug, d):
     video = ''
     if d.get('clips'):
         v = d['video']
-        cl = ''.join(f'<div class="clip{" wide" if w > h else ""} rv"><video src="/v3/media/{n}.mp4" poster="/v3/media/{n}-poster.jpg" width="{w}" height="{h}" muted loop playsinline preload="none" aria-label="{E(a)}" data-auto></video></div>' for n, w, h, a in d['clips'])
+        cl = ''.join(f'<button type="button" class="clip{" wide" if w > h else ""} rv" data-src="/v3/media/{n}.mp4" data-poster="/v3/media/{n}-poster.jpg" aria-label="Video mit Ton abspielen: {E(a)}"><video src="/v3/media/{n}.mp4" poster="/v3/media/{n}-poster.jpg" width="{w}" height="{h}" muted loop playsinline preload="none" aria-hidden="true" data-auto></video><span class="clip-p" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span></button>' for n, w, h, a in d['clips'])
+        video_dlg = '<div class="vp" id="vp" role="dialog" aria-modal="true" aria-label="Video" hidden><button type="button" class="vp-x" aria-label="Video schließen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button><video controls playsinline></video></div>'
         video = f'''<section class="sec vid"><h2 class="rv">So klingt es live.</h2><p class="sub2 rv">{E(v[2])}.</p>
- <div class="clips">{cl}</div></section>'''
+ <div class="clips">{cl}</div></section>{video_dlg}'''
     elif d.get('video'):
         v = d['video']
         video = f'''<section class="sec vid"><h2 class="rv">So klingt es live.</h2><p class="sub2 rv">{E(v[2])}.</p>
