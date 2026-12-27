@@ -9,7 +9,7 @@ E = html.escape
 
 PK = {
  'Hochzeitspaket': ('Hochzeit', 'Von der Trauung bis zur Partynacht', [('Spielzeit', 'bis zu 8 Stunden'), ('Technik', 'Sound und Licht')], ['Professionelle Soundanlage', 'Stimmungsvolle Lichttechnik', 'Persönliches Vorgespräch und Musikwunschliste', 'Musik vom Empfang bis zum Hochzeitstanz', 'Mikrofon für Reden und Ansagen', 'Aufbau und Abbau inklusive']),
- 'Geburtstagspaket': ('Geburtstag', 'Für Geburtstage und private Feiern', [('Spielzeit', '4 bis 6 Stunden'), ('Technik', 'Sound und Licht')], ['Professionelle Soundanlage', 'Lichttechnik für die Tanzfläche', 'Vorgespräch und Musikwünsche', 'Persönliche Musikplanung', 'Aufbau und Abbau inklusive']),
+ 'Geburtstagspaket': ('Geburtstag', 'Für Geburtstage und private Feiern', [('Spielzeit', '4 bis 6 Stunden'), ('Gäste', 'bis 100')], ['Professionelle Soundanlage', 'Lichttechnik für die Tanzfläche', 'Vorgespräch und Musikwünsche', 'Persönliche Musikplanung', 'Aufbau und Abbau inklusive']),
  'Firmenfeierpaket': ('Firmenfeier', 'Für Firmen- und Weihnachtsfeiern', [('Spielzeit', '6 bis 8 Stunden'), ('Gäste', 'bis 200')], ['Professionelle Soundanlage', 'Moderne Lichttechnik', 'Mikrofon für Reden und Ansagen', 'Persönliche Musikplanung', 'Vorgespräch und Musikwünsche', 'Aufbau und Abbau inklusive']),
  'Club & Bar Paket': ('Club & Bar', 'Für Clubs, Bars und Nacht-Events', [('Spielzeit', 'nach Anfrage'), ('Technik', 'Anlage vor Ort')], ['Open Format', 'Eigene Set-Vorbereitung', 'Exklusive Übergänge und Mashups', 'Energieaufbau über den Abend', 'Event-Promotion']),
  'Paket Öffentliche Veranstaltung': ('Öffentliche Veranstaltung', 'Für Bälle, Zeltfeste und Stadtfeste', [('Gäste', 'ab 200'), ('Technik', 'Showtechnik')], ['Große professionelle Soundanlage', 'Professionelle Lichttechnik', 'Funkmikrofone', 'Nebelmaschine und Showeffekte', 'Persönliche Musikplanung', 'Aufbau und Abbau inklusive']),
@@ -107,7 +107,7 @@ P['geburtstag'] = dict(
  tech=['Professionelle Soundanlage', 'Lichttechnik für die Tanzfläche', 'Persönliche Musikplanung', '4 bis 6 Stunden Spielzeit, Verlängerung möglich', 'Aufbau und Abbau inklusive'],
  reviews=['kapeller', 'reiter', 'pesentheiner'], video=('/v3/media/highlights.mp4', '/v3/media/highlights-poster.jpg', 'Eindrücke von meinen Auftritten 2026'),
  faq=[('Nimmst du Musikwünsche der Gäste an?', 'Ja, spontane Musikwünsche nehme ich am Abend gerne an. Deine eigenen Wünsche plane ich vorab ein.'),
-      ('Welches Paket passt für meinen Geburtstag?', 'Das Geburtstagspaket mit 4 bis 6 Stunden Spielzeit. Im Vorgespräch stimme ich es auf eure Feier und die Gästezahl ab.'),
+      ('Welches Paket passt für meinen Geburtstag?', 'Das Geburtstagspaket mit 4 bis 6 Stunden Spielzeit für bis zu 100 Gäste. Im Vorgespräch stimme ich es auf eure Feier und die Gästezahl ab.'),
       ('Spielst du auch in kleinen Locations?', 'Ja, ich stimme Anlage und Lautstärke auf den Raum ab, ob Gasthaus, Keller oder Garten.'),
       ('Wie schnell bekomme ich eine Antwort?', 'Innerhalb von 24 Stunden. Am schnellsten per WhatsApp unter +43 660 5459207.')])
 
