@@ -1027,6 +1027,13 @@ Ich kann DJ RAPHX uneingeschränkt weiterempfehlen und würde ihn jederzeit wied
 .pk li{display:grid;grid-template-columns:18px minmax(0,1fr);gap:8px;align-items:start}
 .pk li svg{width:16px;height:16px;margin-top:2px;color:var(--link)}
 .pk-note{color:var(--mut);font-size:12px;margin-top:auto;padding-top:20px}
+.pk-tg{white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;gap:6px;margin:20px auto 0;padding:8px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.04);color:var(--link);font:inherit;font-size:14px;cursor:pointer;transition:background .25s,border-color .25s}
+.pk-tg:hover{background:rgba(0,122,255,.12);border-color:rgba(61,165,255,.5)}
+.pk-tg svg{width:16px;height:16px;transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.cmp.open .pk-tg svg{transform:rotate(180deg)}
+.pk-more{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s cubic-bezier(.2,.7,.2,1)}
+.pk-more>div{overflow:hidden;min-height:0;display:flex;flex-direction:column}
+.cmp.open .pk-more{grid-template-rows:1fr}
 .cmp-foot{color:var(--mut);font-size:14px;margin-top:28px;max-width:60em}
 /* Karten nebeneinander: Titel, Text und Buttons stehen auf gleicher Höhe, auch wenn ein Titel zweizeilig ist */
 @media (min-width:1069px){@supports (grid-template-rows:subgrid){.cmp{grid-template-rows:repeat(6,auto) 1fr}.pk{display:grid;grid-template-rows:subgrid;grid-row:span 7;row-gap:0;align-content:start}.pk-sub{min-height:0}.pk h3{align-self:center;font-size:clamp(22px,2vw,28px);line-height:1.1}}}
@@ -1346,7 +1353,10 @@ const PK=[
  {"id": "Paket Öffentliche Veranstaltung", "name": "Öffentliche Veranstaltung", "type": "Ball oder Zeltfest", "sub": "Für Bälle, Zeltfeste und Stadtfeste", "spec": [["Gäste", "ab 200"], ["Technik", "Showtechnik"]], "f": ["Große professionelle Soundanlage", "Professionelle Lichttechnik", "Funkmikrofone", "Nebelmaschine und Showeffekte", "Persönliche Musikplanung", "Aufbau und Abbau inklusive"]}
 ];
 const CHK='<svg aria-hidden="true"><use href="#i-chk"/></svg>';
-$('#cmp').innerHTML=PK.map(p=>`<article class="pk${p.tag?' top':''} rv"><p class="pk-tag ${p.tag?'gt':''}">${p.tag||''}</p><h3>${p.name}</h3><p class="pk-sub">${p.sub}</p><button class="pill" type="button" data-pkg="${p.id}" data-type="${p.type||''}">Anfragen</button><dl>${p.spec.map(s=>`<div><dt>${s[0]}</dt><dd>${s[1]}</dd></div>`).join('')}</dl><ul>${p.f.map(x=>`<li>${CHK}<span>${x}</span></li>`).join('')}</ul>${p.note?`<p class="pk-note">${p.note}</p>`:''}</article>`).join('');
+$('#cmp').innerHTML=PK.map(p=>`<article class="pk${p.tag?' top':''} rv"><p class="pk-tag ${p.tag?'gt':''}">${p.tag||''}</p><h3>${p.name}</h3><p class="pk-sub">${p.sub}</p><button class="pill" type="button" data-pkg="${p.id}" data-type="${p.type||''}">Anfragen</button><dl>${p.spec.map(s=>`<div><dt>${s[0]}</dt><dd>${s[1]}</dd></div>`).join('')}</dl><button class="pk-tg" type="button" aria-expanded="false" aria-controls="cmp"><span>Leistungen</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="pk-more"><div><ul>${p.f.map(x=>`<li>${CHK}<span>${x}</span></li>`).join('')}</ul>${p.note?`<p class="pk-note">${p.note}</p>`:''}</div></div></article>`).join('');
+/* Leistungen auf- und zuklappen (alle Pakete gemeinsam, damit die Karten gleich hoch bleiben) */
+const cmpEl=$('#cmp');
+cmpEl.addEventListener('click',e=>{const b=e.target.closest('.pk-tg');if(!b)return;const open=!cmpEl.classList.contains('open');cmpEl.classList.toggle('open',open);$$('#cmp .pk-tg').forEach(t=>{t.setAttribute('aria-expanded',open);t.querySelector('span').textContent=open?'Weniger':'Leistungen'})});
 $$('#cmp .rv').forEach(el=>RM?el.classList.add('in'):io.observe(el));
 
 /* Häufige Fragen: Text aus den strukturierten Daten, damit beide gleich bleiben */
