@@ -26,7 +26,7 @@ P['hochzeit'] = dict(
  title='Hochzeits-DJ in Kärnten | DJ RAPHX', desc='Hochzeits-DJ in Kärnten: Musik vom Empfang über den Hochzeitstanz bis zur Partynacht, mit Mikrofon für Reden und eurer Musikwunschliste. Jetzt Verfügbarkeit prüfen.',
  eyebrow='Hochzeits-DJ in Kärnten', h1='Euer schönster Tag. <em>Eure Musik.</em>',
  lead='Vom ersten Glas beim Empfang über euren Hochzeitstanz bis zum letzten Song der Nacht. Ich plane die Musik mit euch und spüre am Abend, was eure Gäste bewegt.',
- media=('img', '/v3/img/hochzeit.webp', 1000, 1250, 'Brautpaar beim ersten Tanz im Bühnennebel', '50% 25%', True),
+ media=('img', '/v3/img/hochzeit-fest.jpg', 800, 533, 'Brautpaar tanzt im Garten unter Lichterketten, Gäste filmen mit dem Handy', '45% 50%', True),
  cards=[('Persönlich geplant', 'Im Vorgespräch lernen wir uns kennen. Ihr bekommt eine Musikwunschliste, auch für Lieder, die auf keinen Fall laufen sollen.'),
         ('Die großen Momente', 'Einzug, Hochzeitstanz, Torte, Mitternachtseinlage: Ich stimme jeden Moment mit euch und eurem Zeitplan ab.'),
         ('Ein Ansprechpartner', 'Ich stimme mich mit Location und Trauzeugen ab, damit Reden, Spiele und Musik nahtlos ineinandergreifen.')],
