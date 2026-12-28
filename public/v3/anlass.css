@@ -224,3 +224,10 @@ h2.rv.in{filter:none}
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.rv{opacity:1;transform:none;filter:none!important}}
 .band .mixes{text-align:left}.band .mix-l{justify-content:flex-start}
+/* Hochzeit: dezentere, edlere Palette (Champagner/Roségold), Sterne in Champagner, weniger Schein */
+body.p-hochzeit{--ink:#F5F5F7;--mut2:#B5B5BD}
+.p-hochzeit .stars{color:#F5D6A8}
+.p-hochzeit .frame{box-shadow:0 0 0 1px rgba(255,255,255,.08),0 40px 120px -40px color-mix(in srgb,var(--a2) 49%,transparent)}
+.p-hochzeit .frame::after{background:linear-gradient(160deg,transparent 55%,color-mix(in srgb,var(--a2) 20%,transparent))}
+.p-hochzeit .hero::before{opacity:.7}
+.p-hochzeit .hero h1{font-size:clamp(38px,4.6vw,66px)}

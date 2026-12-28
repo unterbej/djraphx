@@ -22,11 +22,11 @@ NAV = [('hochzeit', '💍', 'Hochzeit', 'Elegant und emotional'), ('firmenfeier'
 
 P = {}
 P['hochzeit'] = dict(
- emoji='💍', name='Hochzeit', anlass='Hochzeit', paket='Hochzeitspaket', a1='#f3d3a5', a2='#e79bb0', serif=True,
+ emoji='💍', name='Hochzeit', anlass='Hochzeit', paket='Hochzeitspaket', a1='#F5D6A8', a2='#E8AAA5', serif=True, no_emoji=True,
  title='Hochzeits-DJ in Kärnten | DJ RAPHX', desc='Hochzeits-DJ in Kärnten: Musik vom Empfang über den Hochzeitstanz bis zur Partynacht, mit Mikrofon für Reden und eurer Musikwunschliste. Jetzt Verfügbarkeit prüfen.',
- eyebrow='Hochzeits-DJ in Kärnten', h1='Euer schönster Tag. <em>Eure Musik.</em>',
- lead='Vom ersten Glas beim Empfang über euren Hochzeitstanz bis zum letzten Song der Nacht. Ich plane die Musik mit euch und spüre am Abend, was eure Gäste bewegt.',
- media=('img', '/v3/img/hochzeit-fest.jpg', 800, 533, 'Brautpaar tanzt im Garten unter Lichterketten, Gäste filmen mit dem Handy', '45% 50%', True),
+ eyebrow='Hochzeits-DJ in Kärnten', h1='Euer Moment. Eure&nbsp;Geschichte. <em>Eure Musik.</em>',
+ lead='Vom ersten gemeinsamen Tanz bis zur ausgelassenen Party mit euren Lieblingsmenschen. Ich begleite eure Hochzeit mit der Musik, die zu euch passt und Erinnerungen schafft, die bleiben.',
+ media=('img', '/v3/img/hochzeit-paar.jpg', 760, 950, 'Brautpaar tanzt im Garten unter Lichterketten', '50% 60%', True),
  cards=[('Persönliche Planung', 'In einem gemeinsamen Vorgespräch besprechen wir eure Wünsche, den Ablauf und die musikalischen Highlights eurer Hochzeit.'),
         ('Eure Lieblingsmusik', 'Von euren persönlichen Lieblingssongs bis zu musikalischen No-Gos. Ihr bestimmt, was an eurem großen Tag gespielt wird.'),
         ('Emotionale Momente', 'Ob Trauung, Tortenanschnitt oder Hochzeitstanz. Ich begleite eure besonderen Momente mit der passenden Musik.'),
@@ -325,12 +325,12 @@ def page(slug, d):
 <link rel="stylesheet" href="/v3/anlass.css?v=1">
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
 </head>
-<body class="an{serif}{neon}" style="--a1:{d['a1']};--a2:{d['a2']}" data-anlass="{E(d['anlass'])}" data-paket="{E(d['paket'])}" data-name="{E(d['name'])}">
+<body class="an p-{slug}{serif}{neon}" style="--a1:{d['a1']};--a2:{d['a2']}" data-anlass="{E(d['anlass'])}" data-paket="{E(d['paket'])}" data-name="{E(d['name'])}">
 {header(slug, q)}
 <main>
 <section class="hero">
  <div class="hero-t">
-  <p class="eyebrows ld"><span class="eyebrow{' no-ic' if d.get('eyebrow2') else ''}">{'' if d.get('eyebrow2') else f"<span>{d['emoji']}</span>"}{E(d['eyebrow'])}</span>{f'<span class="eyebrow no-ic">{E(d["eyebrow2"])}</span>' if d.get('eyebrow2') else ''}</p>
+  <p class="eyebrows ld"><span class="eyebrow{' no-ic' if d.get('eyebrow2') or d.get('no_emoji') else ''}">{'' if d.get('eyebrow2') or d.get('no_emoji') else f"<span>{d['emoji']}</span>"}{E(d['eyebrow'])}</span>{f'<span class="eyebrow no-ic">{E(d["eyebrow2"])}</span>' if d.get('eyebrow2') else ''}</p>
   <h1 class="ld ld2">{d['h1']}</h1>
   <p class="lead ld ld3">{E(d['lead'])}</p>
   <div class="cta ld ld4"><a class="pill glow" href="#check">Verfügbarkeit prüfen</a><a class="pill ol" href="/?{q}#anfrage">Jetzt anfragen</a></div>
