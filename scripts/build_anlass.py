@@ -119,7 +119,7 @@ P['geburtstag'] = dict(
  title='DJ für Geburtstage in Kärnten | DJ RAPHX', desc='DJ für Geburtstage in Kärnten: vom 18er bis zum 60er, mit euren Lieblingssongs und Wunschliedern der Gäste. Persönlich geplant, Aufbau und Abbau inklusive.',
  eyebrow='DJ für Geburtstage in Kärnten', h1='Dein Fest. <em>Deine Lieblingssongs.</em>',
  lead='Ob 18er, 30er oder 50er: Ich spiele die Musik, die zu dir und deinen Gästen passt. Mit deinen Lieblingssongs und offen für spontane Wünsche am Abend.',
- media=('img', '/v3/img/geburtstag.webp', 800, 1422, 'Gäste tanzen mit erhobenen Armen unter bunten Partylichtern', '50% 40%', False),
+ media=('img', '/v3/img/geburtstag-18.jpg', 852, 1066, 'Festlich gedeckter Tisch mit goldenen 18er-Luftballons', '50% 35%', True),
  cards=[('Ganz persönlich', 'Wir sprechen vorab über dich, deine Gäste und deine Lieblingsmusik. So wird es dein Abend.'),
         ('Wunschlieder', 'Spontane Musikwünsche der Gäste nehme ich gerne an, solange sie zur Stimmung passen.'),
         ('Unkompliziert', 'Ich baue auf, lege auf und baue wieder ab. Du kümmerst dich nur ums Feiern.')],
