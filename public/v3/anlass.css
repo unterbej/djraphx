@@ -134,6 +134,7 @@ h2.rv.in{filter:none}
 .mix svg{width:30px;height:30px;color:#ff5500;flex:none}
 .mix b{display:block;font-size:16px}.mix small{display:block;color:var(--mut2);font-size:13px}
 .mix:hover,.mix:focus-visible{border-color:#ff5500;transform:translateY(-2px)}
+.mix.soon{padding:12px 22px;cursor:default}.mix.soon:hover{border-color:var(--ln);transform:none}.mix.soon small{color:var(--a1)}
 .vp video{max-width:min(100%,1200px);max-height:calc(100svh - 80px);width:auto;height:auto;border-radius:18px;background:#000}
 .vp-x{position:absolute;top:12px;right:12px;width:44px;height:44px;display:grid;place-items:center;border-radius:50%;border:0;background:rgba(255,255,255,.14);color:#fff;cursor:pointer}
 .vp-x svg{width:22px;height:22px}
@@ -222,3 +223,4 @@ h2.rv.in{filter:none}
  .cta .pill{flex:1 1 auto}
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.rv{opacity:1;transform:none;filter:none!important}}
+.band .mixes{text-align:left}.band .mix-l{justify-content:flex-start}

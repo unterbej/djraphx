@@ -27,23 +27,48 @@ P['hochzeit'] = dict(
  eyebrow='Hochzeits-DJ in Kärnten', h1='Euer schönster Tag. <em>Eure Musik.</em>',
  lead='Vom ersten Glas beim Empfang über euren Hochzeitstanz bis zum letzten Song der Nacht. Ich plane die Musik mit euch und spüre am Abend, was eure Gäste bewegt.',
  media=('img', '/v3/img/hochzeit-fest.jpg', 800, 533, 'Brautpaar tanzt im Garten unter Lichterketten, Gäste filmen mit dem Handy', '45% 50%', True),
- cards=[('Persönlich geplant', 'Im Vorgespräch lernen wir uns kennen. Ihr bekommt eine Musikwunschliste, auch für Lieder, die auf keinen Fall laufen sollen.'),
-        ('Die großen Momente', 'Einzug, Hochzeitstanz, Torte, Mitternachtseinlage: Ich stimme jeden Moment mit euch und eurem Zeitplan ab.'),
-        ('Ein Ansprechpartner', 'Ich stimme mich mit Location und Trauzeugen ab, damit Reden, Spiele und Musik nahtlos ineinandergreifen.')],
+ cards=[('Persönliche Planung', 'In einem gemeinsamen Vorgespräch besprechen wir eure Wünsche, den Ablauf und die musikalischen Highlights eurer Hochzeit.'),
+        ('Eure Lieblingsmusik', 'Von euren persönlichen Lieblingssongs bis zu musikalischen No-Gos. Ihr bestimmt, was an eurem großen Tag gespielt wird.'),
+        ('Emotionale Momente', 'Ob Trauung, Tortenanschnitt oder Hochzeitstanz. Ich begleite eure besonderen Momente mit der passenden Musik.'),
+        ('Musik für alle Generationen', 'Von zeitlosen Klassikern bis zu aktuellen Hits. Ich bringe Jung und Alt gemeinsam auf die Tanzfläche.'),
+        ('Professionelle Technik', 'Hochwertiger Sound, stimmungsvolle Beleuchtung und ein Mikrofon für Reden. Auf- und Abbau sind inklusive.'),
+        ('Reibungsloser Ablauf', 'Ich stimme mich mit euren Trauzeugen, der Location und weiteren Dienstleistern ab, damit ihr euren Tag entspannt genießen könnt.')],
  music=[('Empfang', 'Leichte, warme Stimmung zum Ankommen und Anstoßen.', ['Lounge', 'Akustik-Pop', 'Sanfte Klassiker']),
         ('Abendessen', 'Dezent im Hintergrund, damit ihr euch gut unterhalten könnt.', ['Evergreens', 'Soul', 'Jazz-Pop']),
         ('Hochzeitstanz', 'Euer Lied, genau im richtigen Moment und mit passendem Licht.', ['Euer Song', 'Auf Wunsch als Mix']),
         ('Party', 'Danach wird gefeiert, für jede Generation etwas dabei.', ['Charts', 'Disco-Hits', 'Schlager', '90er und 2000er'])],
- flow=[('17:00', 'Sektempfang', 'Lockere Musik zum Ankommen, Fotos und Gratulieren.'), ('18:30', 'Abendessen', 'Dezente Dinnermusik, Mikrofon für die ersten Reden.'),
-       ('20:30', 'Reden und Spiele', 'Ich übernehme Ansagen und spiele passende Musik zu euren Programmpunkten.'), ('21:00', 'Hochzeitstanz', 'Euer Lied, danach öffne ich die Tanzfläche für alle.'),
-       ('21:15', 'Party', 'Die Tanzfläche füllt sich, ich lese die Stimmung und baue Energie auf.'), ('00:00', 'Mitternachtseinlage', 'Torte, Brautstraußwurf oder eine Überraschung, mit passender Musik.'),
-       ('01:00', 'Ausklang', 'Die letzten Lieblingssongs, bevor es nach Hause geht.')],
- tech=['Professionelle Soundanlage, abgestimmt auf eure Location', 'Stimmungsvolle Lichttechnik für Dinner und Tanzfläche', 'Mikrofon für Reden und Ansagen', 'Auf Wunsch Musik für die Trauung', 'Aufbau vor dem Empfang, Abbau nach der Feier'],
- reviews=['kapeller', 'pesentheiner', 'reiter'],
- faq=[('Spielst du auch bei der Trauung?', 'Ja, auf Wunsch übernehme ich auch die Musik bei der Trauung, zum Beispiel für Einzug, Ringtausch und Auszug. Das klären wir im Vorgespräch.'),
-      ('Können wir Lieder ausschließen?', 'Ja. Auf der Musikwunschliste tragt ihr eure Lieblingssongs und auch eure No-Gos ein. Daran halte ich mich.'),
-      ('Wie lange spielst du auf einer Hochzeit?', 'Im Hochzeitspaket bis zu 8 Stunden. Verlängerungsstunden sind möglich.'),
-      ('Gibt es ein Mikrofon für Reden?', 'Ja, ein Mikrofon für Reden und Ansagen ist im Hochzeitspaket dabei.')])
+ mixes_soon=['Background Musik', 'Party Mix', 'Classic Mix'],
+ flow=[('12:00 – 13:00', 'Empfang der Gäste', 'Sanfte Akustikmusik und romantische Songs zum Ankommen.'),
+        ('13:00 – 14:00', 'Trauung', 'Eure persönlichen Lieblingslieder für Einzug, Ringtausch und Auszug.'),
+        ('14:00 – 16:00', 'Agape & Gratulationen', 'Entspannte Lounge-Musik, Akustik-Cover und sommerliche Sounds.'),
+        ('16:00 – 18:00', 'Kaffee & Hochzeitstorte', 'Dezente Hintergrundmusik und euer Wunschsong zum Tortenanschnitt.'),
+        ('18:00 – 20:00', 'Hochzeitsessen', 'Stilvolle Dinner-Musik und musikalische Begleitung von Reden und Einlagen.'),
+        ('20:00 – 20:30', 'Eröffnungstanz', 'Euer gemeinsamer Moment mit einem Lied, das euch verbindet.'),
+        ('20:30 – 22:00', 'Party Warmup', 'Tanzbare Klassiker und bekannte Hits für alle Generationen.'),
+        ('22:00 – 00:00', 'Hochzeitsparty', 'Partyklassiker, Charts und eure persönlichen Lieblingssongs.'),
+        ('00:00 – 00:30', 'Mitternachtseinlage', 'Musikalische Begleitung von Überraschungen, Spielen und Hochzeitstraditionen.'),
+        ('00:30 – 02:30', 'Peak Time', 'Die größten Partyhits, bekannte Mitsingklassiker und eigene Mashups.'),
+        ('02:30 – 03:00', 'Closing', 'Noch einmal gemeinsam feiern und mit eurem persönlichen Abschlusssong die Nacht ausklingen lassen.')],
+ flow_box=('Eure Hochzeit. Euer Zeitplan.', 'Jede Hochzeit ist einzigartig. Ihr könnt mich für den gesamten Tag oder für einzelne Abschnitte buchen. Gemeinsam gestalten wir den musikalischen Ablauf ganz nach euren Vorstellungen.'),
+ tech=['Professionelle Soundanlage, abgestimmt auf eure Location', 'Stimmungsvolle Lichttechnik für Dinner und Tanzfläche', 'Mikrofon für Reden, Spiele und persönliche Worte', 'Auf Wunsch musikalische Begleitung der Trauung', 'Persönliches Kennenlerngespräch', 'Individuelle Planung des musikalischen Ablaufs', 'Persönliche Musikwunschliste und No-Go-Liste', 'Musikalische Begleitung besonderer Programmpunkte', 'Spontane Musikwünsche eurer Gäste', 'Live-Mixing und eigene Mashups', 'Musik für alle Generationen', 'Abstimmung mit Trauzeugen und Dienstleistern', 'Vorabbesichtigung der Location nach Absprache', 'Flexible Verlängerung der Spielzeit nach Vereinbarung', 'Dezenter und eleganter DJ-Aufbau', 'Aufbau, Soundcheck und Abbau inklusive'],
+ reviews=[],
+ faq_title='Häufige Fragen rund um eure Hochzeit.',
+ faq=[('Wie früh sollten wir dich buchen?', 'Am besten, sobald euer Hochzeitsdatum feststeht. Besonders Samstage in den Sommermonaten sind sehr gefragt. Auch kurzfristige Anfragen sind jederzeit willkommen.'),
+        ('Können wir dich auch nur für die Abendparty buchen?', 'Natürlich. Ihr entscheidet, ob ich euch bereits bei der Trauung, beim Empfang, beim Abendessen oder erst ab dem Eröffnungstanz begleite.'),
+        ('Gibt es ein persönliches Kennenlerngespräch?', 'Ja, wir besprechen gemeinsam eure Vorstellungen, den Tagesablauf, eure Musikwünsche und alle besonderen Programmpunkte.'),
+        ('Können wir unsere Musikwünsche vorab bekannt geben?', 'Selbstverständlich. Ihr könnt mir eure Lieblingssongs, Spotify-Playlists und auch Lieder schicken, die ihr auf keinen Fall hören möchtet.'),
+        ('Nimmst du Musikwünsche unserer Gäste entgegen?', 'Sehr gerne. Ich integriere die Wünsche eurer Gäste passend zur Stimmung und berücksichtige dabei eure musikalischen Vorgaben.'),
+        ('Spielst du Musik für alle Generationen?', 'Ja, von zeitlosen Klassikern über Austropop und Schlager bis hin zu aktuellen Charts und Partyhits. Die Musikauswahl stimme ich individuell auf eure Hochzeitsgesellschaft ab.'),
+        ('Begleitest du auch unsere Trauung musikalisch?', 'Ja, auf Wunsch übernehme ich die musikalische Begleitung eurer Trauung vom Einzug über den Ringtausch bis zum gemeinsamen Auszug.'),
+        ('Können wir unseren Hochzeitstanz individuell gestalten?', 'Natürlich. Ob romantischer Walzer, euer gemeinsames Lieblingslied oder ein individueller Hochzeitsmix, wir besprechen eure Wünsche im Vorfeld.'),
+        ('Unterstützt du unsere Trauzeugen bei Überraschungen?', 'Ja, eure Trauzeugen können sich vorab direkt bei mir melden. So können wir Spiele, Überraschungen und musikalische Einlagen gemeinsam vorbereiten, ohne euch etwas zu verraten.'),
+        ('Bringst du deine eigene Technik mit?', 'Ja, ich bringe eine auf eure Location abgestimmte Soundanlage, Lichttechnik und ein Mikrofon für Reden und Ansagen mit.'),
+        ('Wann erfolgt der Aufbau?', 'Den Aufbau und Soundcheck plane ich so, dass alles vor Beginn meiner musikalischen Begleitung bereitsteht und eure Feier möglichst ungestört bleibt.'),
+        ('Was passiert, wenn sich unser Zeitplan verschiebt?', 'Kleine Verzögerungen gehören zu vielen Hochzeiten dazu. Ich passe die musikalische Begleitung flexibel an den tatsächlichen Ablauf an.'),
+        ('Können wir spontan verlängern?', 'Ja, sofern es die Vereinbarungen mit der Location und meine Verfügbarkeit zulassen. Die Kosten für zusätzliche Stunden besprechen wir bereits im Vorfeld.'),
+        ('Was kostet ein Hochzeits-DJ?', 'Der Preis richtet sich nach der Spielzeit, dem Veranstaltungsort, der benötigten Technik und euren individuellen Wünschen. Ihr erhaltet ein transparentes, persönliches Angebot.'),
+        ('Spielst du auch außerhalb von Kärnten?', 'Ja, ich begleite Hochzeiten in ganz Österreich und komme gerne zu eurer Wunschlocation.'),
+        ('Wie läuft die Buchung ab?', 'Ihr schickt mir eine unverbindliche Anfrage mit eurem Hochzeitsdatum und der Location. Anschließend prüfen wir die Verfügbarkeit, lernen uns kennen und besprechen alle weiteren Details.')])
 
 P['firmenfeier'] = dict(
  emoji='🏢', name='Firmenfeier', anlass='Firmenfeier', paket='Firmenfeierpaket', a1='#a9c7ff', a2='#3d6fff', serif=False,
@@ -249,11 +274,14 @@ def page(slug, d):
         tech_html = f'<div class="tech rv"><h3>Das bringe ich mit</h3><div class="tt" role="tablist" aria-label="Art der Location">{tabs}</div>{lists}</div>'
     else:
         tech_html = f'<div class="tech rv"><h3>Das bringe ich mit</h3><ul>{"".join(f"<li>{CHK}<span>{E(t)}</span></li>" for t in d["tech"])}</ul></div>'
+    mixes_soon = ''
+    if d.get('mixes_soon'):
+        mixes_soon = '<div class="mixes rv"><p>Höre dir dazu meine Mixes auf SoundCloud an.</p><div class="mix-l">' + ''.join(f'<span class="mix soon"><span><b>{E(n)}</b><small>folgt noch</small></span></span>' for n in d['mixes_soon']) + '</div></div>'
     music = '' if d.get('clips') else f'''
 <section class="sec band">
  <h2 class="rv">So klingt euer Abend.</h2>
  <p class="sub2 rv">Jede Phase bekommt ihre eigene Musik. Eure Wünsche plane ich vorab ein.</p>
- <div class="music">{''.join(f'<article class="ph rv"><span class="ph-n">{i+1:02d}</span><h3>{E(a)}</h3><p>{E(b)}</p><ul>{"".join(f"<li>{E(c)}</li>" for c in cs)}</ul></article>' for i, (a, b, cs) in enumerate(d['music']))}</div>
+ {mixes_soon if d.get('mixes_soon') else f'''<div class="music">{''.join(f'<article class="ph rv"><span class="ph-n">{i+1:02d}</span><h3>{E(a)}</h3><p>{E(b)}</p><ul>{"".join(f"<li>{E(c)}</li>" for c in cs)}</ul></article>' for i, (a, b, cs) in enumerate(d['music']))}</div>'''}
 </section>
 '''
     video = ''
@@ -338,7 +366,7 @@ def page(slug, d):
 <section class="sec">
  <h2 class="rv">{d.get('rev_title', 'Was meine Kunden sagen.')}</h2>
  {rev_note}
- <div class="quotes">{rev_html}</div>
+ {f'<div class="quotes">{rev_html}</div>' if rev_html else '<p class="sub2 rv">Bewertungen folgen.</p>'}
 </section>
 
 <section class="sec band" id="check">
@@ -352,7 +380,7 @@ def page(slug, d):
 </section>
 
 <section class="sec">
- <h2 class="rv">Häufige Fragen.</h2>
+ <h2 class="rv">{E(d.get('faq_title', 'Häufige Fragen.'))}</h2>
  <div class="faq rv">{''.join(f'<details><summary>{E(a)}</summary><p>{E(b)}</p></details>' for a, b in d['faq'])}</div>
 </section>
 
