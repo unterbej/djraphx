@@ -163,6 +163,9 @@ button{cursor:pointer}
 /* Hero: Partyfoto ganz dezent im Hintergrund, rechts hinter dem Porträt, an allen Rändern weich ausgeblendet */
 .hero::after{display:block!important;content:"";position:absolute;z-index:0;pointer-events:none;inset:0 0 0 38%;background:url(/v3neu/img/empfang.webp) center 30%/cover no-repeat;opacity:.16;filter:grayscale(.35) saturate(.8);-webkit-mask:linear-gradient(90deg,transparent,#000 35%,#000 80%,transparent),linear-gradient(transparent,#000 18%,#000 62%,transparent);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,transparent,#000 35%,#000 80%,transparent),linear-gradient(transparent,#000 18%,#000 62%,transparent);mask-composite:intersect}
 @media (max-width:900px){.hero::after{inset:0;opacity:.12;background-position:center top}}
+
+/* Auf Wunsch ausgeblendet (30.12.2026): „Ein Abend mit mir“, Video „Volles Zelt, volle Tanzfläche.“ und „Was feiert ihr?“. Im HTML bleiben sie, weil das Script sie anspricht. */
+#abend,#film,#h-anlaesse{display:none!important}
 </style>
 <section class="hero" id="start">
  <div class="hero-pw"><img class="hero-p" src="/v3neu/img/raphael-hero-2.png" width="660" height="1258" alt="Raphael Taxer, DJ RAPHX, im schwarzen DJ-RAPHX-Shirt" fetchpriority="high"></div>
