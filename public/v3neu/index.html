@@ -164,16 +164,25 @@ button{cursor:pointer}
 /* Auf Wunsch ausgeblendet (30.12.2026): „Ein Abend mit mir“, Video „Volles Zelt, volle Tanzfläche.“ und „Was feiert ihr?“. Im HTML bleiben sie, weil das Script sie anspricht. */
 #abend,#film,#h-anlaesse{display:none!important}
 
-/* Schallplatte hinter dem Porträt: Türkis links, Violett rechts, feine Rillen. Größe und Lage relativ zum Porträt (Höhe H):
+/* Kreis hinter dem Porträt mit Ringen, gestricheltem Rand und Lichtbalken. Größe und Lage relativ zum Porträt (Höhe H):
    Durchmesser 0,6 H, Mitte bei 0,42 H von oben. Das Porträt selbst bleibt unverändert. */
 .hero-pw{position:relative}
 .hero-pw .hero-p{position:relative;z-index:1}
 .vinyl{position:absolute;z-index:0;pointer-events:none;border-radius:50%;aspect-ratio:1;
 background:
- repeating-radial-gradient(circle,rgba(255,255,255,.07) 0 1px,rgba(0,0,0,0) 1px 4px),
- radial-gradient(circle,#05060a 0 17%,rgba(5,6,10,.9) 27%,rgba(5,6,10,0) 44%),
- conic-gradient(from 0deg,#0a0d18 0deg,#24185e 45deg,#7c4dff 80deg,#a78bfa 92deg,#5b3bd6 106deg,#1a1450 135deg,#0a0d18 165deg,#0a0d18 200deg,#0b3550 232deg,#1fb6d6 262deg,#5ee3f5 274deg,#1593c4 288deg,#0b3550 315deg,#0a0d18 345deg);
-box-shadow:0 0 0 1px rgba(140,170,255,.28),0 0 60px rgba(37,99,235,.18)}
+ radial-gradient(circle,transparent 0 53.6%,rgba(96,165,250,.35) 54% 54.5%,transparent 55%),
+ radial-gradient(circle,transparent 0 76.6%,rgba(96,165,250,.28) 77% 77.5%,transparent 78%),
+ radial-gradient(circle,rgba(59,130,246,.40),rgba(37,99,235,.22) 55%,rgba(34,211,238,.10) 100%);
+box-shadow:0 0 80px rgba(37,99,235,.16)}
+/* gestrichelter Außenring */
+.vinyl::before{content:"";position:absolute;inset:-5%;border-radius:50%;border:1.5px dashed rgba(147,197,253,.28)}
+/* senkrechte Lichtbalken links (zwei) und rechts (einer) */
+.vinyl::after{content:"";position:absolute;left:-6%;right:-6%;top:56%;height:38%;
+background:
+ linear-gradient(#22d3ee,#2563eb) 0 0/2.2% 100% no-repeat,
+ linear-gradient(#22d3ee,#2563eb) 4.6% 22%/2.2% 78% no-repeat,
+ linear-gradient(#22d3ee,#2563eb) 100% 0/2.2% 100% no-repeat;
+border-radius:2px;opacity:.85}
 @media (min-width:901px){
 .hero-pw{container-type:size}
 .vinyl{width:60cqh;left:50%;margin-left:-30cqh;top:12cqh}
