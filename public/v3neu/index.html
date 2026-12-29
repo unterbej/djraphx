@@ -164,16 +164,11 @@ button{cursor:pointer}
 /* Auf Wunsch ausgeblendet (30.12.2026): „Ein Abend mit mir“, Video „Volles Zelt, volle Tanzfläche.“ und „Was feiert ihr?“. Im HTML bleiben sie, weil das Script sie anspricht. */
 #abend,#film,#h-anlaesse{display:none!important}
 
-/* Kreis hinter dem Porträt mit Ringen, gestricheltem Rand und Lichtbalken. Größe und Lage relativ zum Porträt (Höhe H):
+/* Schallplatte (Bild) hinter dem Porträt mit gestricheltem Rand und Lichtbalken. Größe und Lage relativ zum Porträt (Höhe H):
    Durchmesser 0,6 H, Mitte bei 0,42 H von oben. Das Porträt selbst bleibt unverändert. */
 .hero-pw{position:relative}
 .hero-pw .hero-p{position:relative;z-index:1}
-.vinyl{position:absolute;z-index:0;pointer-events:none;border-radius:50%;aspect-ratio:1;
-background:
- radial-gradient(circle,transparent 0 53.6%,rgba(96,165,250,.35) 54% 54.5%,transparent 55%),
- radial-gradient(circle,transparent 0 76.6%,rgba(96,165,250,.28) 77% 77.5%,transparent 78%),
- radial-gradient(circle,rgba(59,130,246,.40),rgba(37,99,235,.22) 55%,rgba(34,211,238,.10) 100%);
-box-shadow:0 0 80px rgba(37,99,235,.16)}
+.vinyl{position:absolute;z-index:0;pointer-events:none;border-radius:50%;aspect-ratio:1;background:#000 url(/v3neu/img/schallplatte.jpg) center/cover no-repeat;box-shadow:0 0 0 1px rgba(140,170,255,.18),0 0 80px rgba(37,99,235,.2)}
 /* gestrichelter Außenring */
 .vinyl::before{content:"";position:absolute;inset:-5%;border-radius:50%;border:1.5px dashed rgba(147,197,253,.28)}
 /* senkrechte Lichtbalken links (zwei) und rechts (einer) */
