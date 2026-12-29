@@ -163,9 +163,28 @@ button{cursor:pointer}
 
 /* Auf Wunsch ausgeblendet (30.12.2026): „Ein Abend mit mir“, Video „Volles Zelt, volle Tanzfläche.“ und „Was feiert ihr?“. Im HTML bleiben sie, weil das Script sie anspricht. */
 #abend,#film,#h-anlaesse{display:none!important}
+
+/* Schallplatte hinter dem Porträt: Türkis links, Violett rechts, feine Rillen. Größe und Lage relativ zum Porträt (Höhe H):
+   Durchmesser 0,6 H, Mitte bei 0,42 H von oben. Das Porträt selbst bleibt unverändert. */
+.hero-pw{position:relative}
+.hero-pw .hero-p{position:relative;z-index:1}
+.vinyl{position:absolute;z-index:0;pointer-events:none;border-radius:50%;aspect-ratio:1;
+background:
+ repeating-radial-gradient(circle,rgba(255,255,255,.07) 0 1px,rgba(0,0,0,0) 1px 4px),
+ radial-gradient(circle,#05060a 0 17%,rgba(5,6,10,.9) 27%,rgba(5,6,10,0) 44%),
+ conic-gradient(from 0deg,#0a0d18 0deg,#24185e 45deg,#7c4dff 80deg,#a78bfa 92deg,#5b3bd6 106deg,#1a1450 135deg,#0a0d18 165deg,#0a0d18 200deg,#0b3550 232deg,#1fb6d6 262deg,#5ee3f5 274deg,#1593c4 288deg,#0b3550 315deg,#0a0d18 345deg);
+box-shadow:0 0 0 1px rgba(140,170,255,.28),0 0 60px rgba(37,99,235,.18)}
+@media (min-width:901px){
+.hero-pw{container-type:size}
+.vinyl{width:60cqh;left:50%;margin-left:-30cqh;top:12cqh}
+}
+@media (max-width:900px){
+.hero-pw{container-type:inline-size}
+.vinyl{--iw:min(72cqw,360px);width:calc(var(--iw) * 1.144);left:50%;margin-left:calc(var(--iw) * -.572);top:calc(14px + var(--iw) * .228)}
+}
 </style>
 <section class="hero" id="start">
- <div class="hero-pw"><img class="hero-p" src="/v3neu/img/raphael-hero-2.png" width="660" height="1258" alt="Raphael Taxer, DJ RAPHX, im schwarzen DJ-RAPHX-Shirt" fetchpriority="high"></div>
+ <div class="hero-pw"><div class="vinyl" aria-hidden="true"></div><img class="hero-p" src="/v3neu/img/raphael-hero-2.png" width="660" height="1258" alt="Raphael Taxer, DJ RAPHX, im schwarzen DJ-RAPHX-Shirt" fetchpriority="high"></div>
  <div class="hero-t">
   <h1>Dein DJ für die besten <span class="gr">Feiern in&nbsp;Kärnten</span></h1>
   <p class="vs">Verlässlichkeit, gutes Gespür für die Stimmung und volle Leidenschaft für Musik!</p>
