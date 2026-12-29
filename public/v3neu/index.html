@@ -841,7 +841,10 @@ $('#fq-s').oninput=e=>{const w=e.target.value.trim().toLowerCase();let n=0;$$('.
 const paint=()=>{events();cal()};paint();
 const start=d=>{if(d&&'typ' in d)A=Object.assign(neu(),d);ask()};
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
-if(LIVE)fetch('/api/calendar?format=liste').then(r=>r.ok?r.json():0).then(j=>{if(Array.isArray(j)&&j.length){EV=j;paint()}}).catch(()=>{});
+/* Live: die Termine dieser Seite (mit Plakaten) gelten, der Kalender ergänzt nur, was hier noch fehlt.
+   Gleicher Titel bis 1 Tag daneben zählt als derselbe Termin. */
+const tg=k=>dOf(k)/864e5,gleich=(a,b)=>Math.abs(tg(a.d)-tg(b.d))<=1&&(a.o?b.o&&nrm(a.t).slice(0,8)===nrm(b.t).slice(0,8):!b.o&&a.d===b.d);
+if(LIVE)fetch('/api/calendar?format=liste').then(r=>r.ok?r.json():0).then(j=>{if(Array.isArray(j)&&j.length){const neu=j.filter(x=>x&&x.d&&!EV.some(e=>gleich(e,{...x,t:x.t||'',o:!!x.o})));EV=EV.concat(neu.map(x=>({d:x.d,t:x.t||'',l:x.l||'',z:x.z||'',zb:x.zb||'',o:!!x.o}))).sort((a,b)=>(a.d+a.z).localeCompare(b.d+b.z));paint()}}).catch(()=>{});
 route(true);
 }
 </script>
