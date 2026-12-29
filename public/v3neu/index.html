@@ -210,6 +210,9 @@ button{cursor:pointer}
 .ab-r .sym{bottom:104px;right:96px}
 .ab-r::after{content:"";position:absolute;inset:auto 0 0;height:210px;background:linear-gradient(transparent,var(--bg) 82%)}
 .ab-r .sym{z-index:1}
+/* Foto kommt oben weich aus dem Schwarz, statt hart unter den Kennzahlen zu beginnen */
+.ab-r::before{content:"";position:absolute;inset:0 0 auto;height:min(34vh,300px);z-index:1;pointer-events:none;background:linear-gradient(var(--bg),rgba(3,3,5,.75) 40%,transparent)}
+.ab{margin-top:clamp(24px,4vw,64px)}
 .ab-t{position:absolute;left:var(--g);right:var(--g);bottom:30px;z-index:2}
 .ab-t div{height:2px;background:var(--ln)}
 .ab-t div i{display:block;height:100%;background:var(--light);width:0}
