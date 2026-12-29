@@ -146,9 +146,21 @@ button{cursor:pointer}
 .fact span{position:relative;display:block;color:#b4bdcc;margin-top:10px;font-size:16px}
 .gt{background:linear-gradient(90deg,#22d3ee,#2563eb);-webkit-background-clip:text;background-clip:text;color:transparent}
 @media (max-width:760px){.facts{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.fact{padding:20px 12px 18px}.fact b{font-size:clamp(30px,9vw,48px)}.fact span{font-size:14px}}
+
+/* Hero am Computer: Foto unabhängig von der Hero-Höhe (Höhe ergibt sich aus dem Text), Kopf auf Höhe der Überschrift */
+.hero-pw{order:2}
+@media (min-width:901px){
+.hero{--tp:clamp(0px,calc(8vh - 2px),94px);--ph:calc(max(min(calc(86svh - 108px),840px,60vw),520px) * 1.05);overflow-x:clip;overflow-y:visible;padding-bottom:0}
+.hero-t{padding-top:var(--tp)}
+.hero-pw{position:relative;align-self:stretch;min-height:100%}
+.hero-pw .hero-p{position:absolute;left:0;right:0;top:calc(var(--tp) - var(--ph) * .111);margin:0 auto;height:var(--ph);-webkit-mask:linear-gradient(#000 80%,transparent 100%);mask:linear-gradient(#000 80%,transparent 100%)}
+.hero::before{right:calc(var(--g) - 8vw);top:17%;width:min(64vw,880px);aspect-ratio:1.45;background:radial-gradient(ellipse at 50% 55%,rgba(37,99,235,.16),rgba(37,99,235,.063) 40%,transparent 66%)}
+.zahlen{position:relative;z-index:2}
+}
+.fact b{font-weight:700}
 </style>
 <section class="hero" id="start">
- <img class="hero-p" src="/v3neu/img/raphael-hero-2.png" width="660" height="1258" alt="Raphael Taxer, DJ RAPHX, im schwarzen DJ-RAPHX-Shirt" fetchpriority="high">
+ <div class="hero-pw"><img class="hero-p" src="/v3neu/img/raphael-hero-2.png" width="660" height="1258" alt="Raphael Taxer, DJ RAPHX, im schwarzen DJ-RAPHX-Shirt" fetchpriority="high"></div>
  <div class="hero-t">
   <h1>Dein DJ für die besten <span class="gr">Partys in&nbsp;Kärnten</span></h1>
   <p class="vs">Verlässlichkeit, Stimmungsgefühl und Leidenschaft sind garantiert!</p>
