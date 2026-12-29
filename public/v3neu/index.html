@@ -63,7 +63,8 @@ button{cursor:pointer}
 @media (min-width:1121px){.hd{gap:0}.hd nav{flex:1;margin:0;gap:0;justify-content:space-between}
 .hd nav::before{content:"";width:1px;height:20px;background:#4b5160;margin-left:clamp(14px,1.8vw,28px)}
 .hd nav a:not(:last-child){position:relative}
-.hd nav i{width:1px;height:20px;background:#4b5160}}
+.hd nav i{width:1px;height:20px;background:#4b5160}
+.hd nav a.wn{width:44px;height:44px;padding:0;justify-content:center;border-radius:50%}.hd nav a.wn svg{width:24px;height:24px}.hd nav a.wn span{display:none}}
 .hd nav i{flex:none}
 #mb{display:none;margin-left:auto;background:none;border:0;min-height:44px;padding:0;font-size:16px}
 @media (max-width:1120px){.hd{height:64px}.hd>a img{height:30px}#mb{display:block}
@@ -83,7 +84,7 @@ button{cursor:pointer}
 <header class="hd" id="hd">
  <a href="#start" aria-label="DJ RAPHX, zur Hauptseite"><img src="/v3neu/img/logo.webp" alt="DJ RAPHX" width="908" height="286"></a>
  <button id="mb" type="button" aria-expanded="false" aria-controls="nav">Menü</button>
- <nav id="nav" aria-label="Hauptmenü"><div class="dd" id="dd"><button type="button" id="dd-b" aria-expanded="false" aria-controls="dd-m">Anlässe<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><ul id="dd-m"><li><a href="#hochzeiten">Hochzeiten</a></li><li><a href="#firmenfeiern">Firmenfeiern &amp; Events</a></li><li><a href="#geburtstage">Geburtstage &amp; Privatpartys</a></li><li><a href="#club-bar">Club &amp; Bar</a></li><li><a href="#maturabaelle">Maturabälle</a></li><li><a href="#zeltfeste">Zeltfeste &amp; Öffentliche Events</a></li></ul></div><i aria-hidden="true"></i><a href="#bewertungen">Bewertungen</a><i aria-hidden="true"></i><a href="#pakete">Pakete</a><i aria-hidden="true"></i><a href="#raphael">Über Mich</a><i aria-hidden="true"></i><a href="#termine">Termine</a><i aria-hidden="true"></i><a href="#faq">FAQ</a><i aria-hidden="true"></i><a class="cta" href="#anfrage">Jetzt anfragen</a><i aria-hidden="true"></i><a class="wn" href="https://wa.me/436605459207" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#wa"/></svg>WhatsApp</a></nav>
+ <nav id="nav" aria-label="Hauptmenü"><div class="dd" id="dd"><button type="button" id="dd-b" aria-expanded="false" aria-controls="dd-m">Anlässe<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><ul id="dd-m"><li><a href="#hochzeiten">Hochzeiten</a></li><li><a href="#firmenfeiern">Firmenfeiern &amp; Events</a></li><li><a href="#geburtstage">Geburtstage &amp; Privatpartys</a></li><li><a href="#club-bar">Club &amp; Bar</a></li><li><a href="#maturabaelle">Maturabälle</a></li><li><a href="#zeltfeste">Zeltfeste &amp; Öffentliche Events</a></li></ul></div><i aria-hidden="true"></i><a href="#ablauf">Ablauf</a><i aria-hidden="true"></i><a href="#bewertungen">Bewertungen</a><i aria-hidden="true"></i><a href="#pakete">Pakete</a><i aria-hidden="true"></i><a href="#raphael">Über mich</a><i aria-hidden="true"></i><a href="#termine">Termine</a><i aria-hidden="true"></i><a href="#faq">FAQ</a><i aria-hidden="true"></i><a class="cta" href="#anfrage">Jetzt anfragen</a><i aria-hidden="true"></i><a class="wn" href="https://wa.me/436605459207" target="_blank" rel="noopener" aria-label="WhatsApp"><svg aria-hidden="true"><use href="#wa"/></svg><span>WhatsApp</span></a></nav>
 </header>
 
 <main>
@@ -669,7 +670,7 @@ nb.forEach((b,i)=>b.onclick=()=>scrollTo({top:scrollY+ab.getBoundingClientRect()
 const views=$$('.view'),home=$('#v-home'),y0=scrollY;let page='home';
 const NAVS=$$('#nav a[href^="#"]');
 const spy=()=>{const y=innerHeight*.35,on=id=>{const r=$(id).getBoundingClientRect();return r.top<y&&r.bottom>y},h=page==='home';
- NAVS.forEach(a=>{const k=a.getAttribute('href').slice(1);a.setAttribute('aria-current',h?(k==='pakete'||k==='raphael')&&on('#'+k):k===page)});
+ NAVS.forEach(a=>{const k=a.getAttribute('href').slice(1);a.setAttribute('aria-current',h?(k==='pakete'||k==='raphael'||k==='ablauf')&&on('#'+k):k===page)});
  ddb.setAttribute('aria-current',h?on('#h-anlaesse'):AN.some(a=>a[1]===page))};
 function route(first){const k=location.hash.slice(1),v=/^[a-z-]+$/.test(k)&&$('#v-'+k),was=page;page=v?k:'home';
  views.forEach(x=>x.hidden=x!==(v||home));
