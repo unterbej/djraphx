@@ -135,6 +135,17 @@ button{cursor:pointer}
 @media (min-width:1121px){.hd nav{justify-content:flex-end;gap:clamp(18px,2.3vw,38px)}.hd nav::before{display:none}.hd nav a.wn{display:none}.hd nav a.cta{margin-left:clamp(4px,1vw,14px)}}
 @media (max-width:1120px){.hd>a img{height:36px}.hd.open{background:var(--card);-webkit-backdrop-filter:none;backdrop-filter:none}.hd nav a.cta{justify-content:center}}
 @media (max-width:900px){.hero{min-height:0;padding:64px var(--g) 40px}.hero-t{padding-top:0}.hero-p{height:auto}.hero::before{right:auto;left:50%;transform:translateX(-50%);top:30px;width:min(120vw,560px)}}
+
+/* DJ RAPHX in Zahlen: Kacheln wie auf der bisherigen Seite, Zahlen zählen hoch */
+.vh-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.zahlen{padding:clamp(8px,1.6vw,20px) var(--g) clamp(48px,6vw,88px)}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.fact{position:relative;background:#161617;border:1px solid rgba(255,255,255,.06);border-radius:24px;padding:26px 24px 24px;text-align:center;overflow:hidden}
+.fact::before{content:"";position:absolute;inset:auto -20% -60% -20%;height:90%;background:radial-gradient(closest-side,rgba(0,122,255,.22),transparent);pointer-events:none}
+.fact b{position:relative;display:block;white-space:nowrap;font:600 clamp(36px,3.8vw,56px)/1 var(--d);letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.fact span{position:relative;display:block;color:#a1a1a6;margin-top:10px;font-size:16px}
+.gt{background:linear-gradient(90deg,#00d4ff 0%,#007aff 50%,#7857ff 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+@media (max-width:760px){.facts{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.fact{padding:20px 12px 18px}.fact b{font-size:clamp(30px,9vw,48px)}.fact span{font-size:14px}}
 </style>
 <section class="hero" id="start">
  <img class="hero-p" src="/v3neu/img/raphael-hero-2.jpg" width="660" height="1258" alt="Raphael Taxer, DJ RAPHX, im schwarzen DJ-RAPHX-Shirt" fetchpriority="high">
@@ -156,12 +167,15 @@ button{cursor:pointer}
 .kz .st{justify-content:center;margin-top:8px;color:#ffc83d}
 @media (max-width:760px){.kz{grid-template-columns:1fr 1fr}.kz li:nth-child(3){border-left:0}.kz li:nth-child(n+3){border-top:1px solid var(--ln)}}
 </style>
-<ul class="kz" aria-label="DJ RAPHX in Zahlen">
- <li><b>1.200+</b><span>Stunden am DJ-Pult</span></li>
- <li><b>5.000+</b><span>Songs im Repertoire</span></li>
- <li><b>100%</b><span>Zufriedenheit</span></li>
- <li><b>5,0&thinsp;/&thinsp;5</b><span class="st" role="img" aria-label="5 von 5 Sternen"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6L2.5 9.4l6.6-.8z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6L2.5 9.4l6.6-.8z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6L2.5 9.4l6.6-.8z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6L2.5 9.4l6.6-.8z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6L2.5 9.4l6.6-.8z"/></svg></span><span>Kundenbewertung</span></li>
-</ul>
+<section class="zahlen" id="zahlen" aria-labelledby="h-zahlen">
+ <h2 id="h-zahlen" class="vh-only">DJ RAPHX in Zahlen</h2>
+ <div class="facts">
+  <div class="fact"><b class="gt">1.200 h</b><span>hinter dem DJ-Pult</span></div>
+  <div class="fact"><b class="gt">5.000+</b><span>Songs im Musikrepertoire</span></div>
+  <div class="fact"><b class="gt">40+</b><span>unvergessliche Events 2026</span></div>
+  <div class="fact"><b class="gt">5,0</b><span>Sterne aus 5 Bewertungen</span></div>
+ </div>
+</section>
 
 
 <style>
@@ -871,6 +885,18 @@ const tg=k=>dOf(k)/864e5,gleich=(a,b)=>Math.abs(tg(a.d)-tg(b.d))<=1&&(a.o?b.o&&n
 if(LIVE)fetch('/api/calendar?format=liste').then(r=>r.ok?r.json():0).then(j=>{if(Array.isArray(j)&&j.length){const neu=j.filter(x=>x&&x.d&&!EV.some(e=>gleich(e,{...x,t:x.t||'',o:!!x.o})));EV=EV.concat(neu.map(x=>({d:x.d,t:x.t||'',l:x.l||'',z:x.z||'',zb:x.zb||'',o:!!x.o}))).sort((a,b)=>(a.d+a.z).localeCompare(b.d+b.z));paint()}}).catch(()=>{});
 route(true);
 }
+</script>
+<script>
+/* „DJ RAPHX in Zahlen“: Zahlen zählen beim Hineinscrollen von 0 bis zum Endwert hoch (wie auf der bisherigen Seite). */
+(()=>{
+ const els=[...document.querySelectorAll('#zahlen .fact b')];if(matchMedia('(prefers-reduced-motion: reduce)').matches||!els.length)return;
+ const parts=b=>{const m=b.dataset.fin.match(/^(\D*)(\d{1,3}(?:\.\d{3})+|\d+)(?:,(\d+))?(.*)$/);return m&&{pre:m[1],dec:m[3]?m[3].length:0,to:parseFloat(m[2].replace(/\./g,'')+'.'+(m[3]||0)),suf:m[4],tsd:m[2].includes('.')}};
+ const fmt=(q,v)=>{let [g,d]=v.toFixed(q.dec).split('.');if(q.tsd)g=g.replace(/\B(?=(\d{3})+$)/g,'.');return q.pre+g+(d?','+d:'')+q.suf};
+ const run=b=>{const q=parts(b);if(!q){b.textContent=b.dataset.fin;return}const dur=1600,t0=performance.now();const step=t=>{const p=Math.min(1,(t-t0)/dur),e=1-Math.pow(1-p,3);b.textContent=p<1?fmt(q,q.to*e):b.dataset.fin;if(p<1)requestAnimationFrame(step)};requestAnimationFrame(step)};
+ els.forEach(b=>{b.dataset.fin=b.textContent;b.setAttribute('aria-label',b.textContent);const q=parts(b);if(q)b.textContent=fmt(q,0)});
+ const zo=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){zo.unobserve(e.target);run(e.target)}}),{threshold:.6});
+ els.forEach(b=>zo.observe(b));
+})();
 </script>
 </body>
 </html>
