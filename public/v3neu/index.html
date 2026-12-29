@@ -113,28 +113,28 @@ button{cursor:pointer}
 @media (max-width:560px){.hero-a{gap:12px}.pb{flex:1 1 100%}.kd{gap:14px}.kd li{width:38px;height:38px;font-size:13px}.st svg{width:15px;height:15px}}
 
 /* Feinschliff Hero, Menü, Buttons, Farben */
-:root{--bg:#030305;--bg2:#090d16;--ln:#1c2433;--mut:#b4bdcc;--cyan:#22d3ee;--grad:linear-gradient(90deg,#00d4ff 0%,#007aff 50%,#7857ff 100%)}
+:root{--bg:#030305;--bg2:#090d16;--ln:#1c2433;--mut:#b4bdcc;--cyan:#22d3ee;--grad:linear-gradient(90deg,#22d3ee,#2563eb)}
 .hero h1 .gr{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none}
-.hero{min-height:0;padding:108px var(--g) 36px}
+.hero{min-height:0;padding:108px var(--g) 0}
 .hero-t{align-self:start;padding-top:clamp(28px,8vh,96px)}
 .hero h1{font-size:clamp(40px,4.9vw,72px);line-height:1.08}
 .hero-t p{color:#b4bdcc}
 .hero-t,.hero-p{position:relative;z-index:1}
-.hero-p{height:max(min(calc(86svh - 108px),840px,60vw),520px);margin-bottom:-36px;mix-blend-mode:screen;-webkit-mask:linear-gradient(#000 64%,transparent 98%);mask:linear-gradient(#000 64%,transparent 98%)}
-.hero::before{content:"";position:absolute;z-index:0;pointer-events:none;right:calc(var(--g) - 7vw);top:8%;width:min(60vw,820px);aspect-ratio:1;background:radial-gradient(circle at 50% 46%,rgba(37,99,235,.42),rgba(34,211,238,.13) 36%,transparent 66%);filter:blur(24px)}
-.hero::after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:radial-gradient(circle at 92% 6%,rgba(59,130,246,.2),transparent 20%),radial-gradient(circle at 63% 14%,rgba(34,211,238,.1),transparent 15%),radial-gradient(circle at 100% 58%,rgba(120,87,255,.1),transparent 24%)}
-.pb{background:linear-gradient(100deg,#22d3ee,#2563eb 72%);box-shadow:0 10px 30px -12px rgba(37,99,235,.8)}
-.pb:hover{background:linear-gradient(100deg,#45dcf1,#3b82f6 72%)}
+.hero-p{height:max(min(calc(86svh - 108px),840px,60vw),520px);margin-bottom:-70px;mix-blend-mode:normal;opacity:1;filter:none;-webkit-mask:linear-gradient(#000 80%,transparent 100%);mask:linear-gradient(#000 80%,transparent 100%)}
+.hero::before{content:"";position:absolute;z-index:0;pointer-events:none;right:calc(var(--g) - 4vw);top:12%;width:min(46vw,640px);aspect-ratio:1;background:radial-gradient(circle at 50% 50%,rgba(37,99,235,.13),rgba(37,99,235,.05) 40%,transparent 66%);filter:blur(24px)}
+.hero::after{display:none;content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:radial-gradient(circle at 92% 6%,rgba(59,130,246,.2),transparent 20%),radial-gradient(circle at 63% 14%,rgba(34,211,238,.1),transparent 15%),radial-gradient(circle at 100% 58%,rgba(120,87,255,.1),transparent 24%)}
+.pb{background:linear-gradient(90deg,#22d3ee,#2563eb);box-shadow:0 10px 30px -12px rgba(37,99,235,.4)}
+.pb:hover{background:linear-gradient(90deg,#45dcf1,#3b82f6)}
 .pb.g{background:transparent;border:1px solid rgba(255,255,255,.26);box-shadow:none}
 .pb.g:hover{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.45)}
 .hd.on{background:rgba(3,3,5,.7);-webkit-backdrop-filter:blur(16px) saturate(1.3);backdrop-filter:blur(16px) saturate(1.3)}
 .hd>a img{height:41px}
-.hd nav a.cta{display:inline-flex;align-items:center;gap:8px;background:linear-gradient(100deg,#22d3ee,#2563eb 72%)}
-.hd nav a.cta:hover{background:linear-gradient(100deg,#45dcf1,#3b82f6 72%)}
+.hd nav a.cta{display:inline-flex;align-items:center;gap:8px;background:linear-gradient(90deg,#22d3ee,#2563eb)}
+.hd nav a.cta:hover{background:linear-gradient(90deg,#45dcf1,#3b82f6)}
 .hd nav a.cta svg{width:18px;height:18px}
 @media (min-width:1121px){.hd nav{justify-content:flex-end;gap:clamp(18px,2.3vw,38px)}.hd nav::before{display:none}.hd nav a.wn{display:none}.hd nav a.cta{margin-left:clamp(4px,1vw,14px)}}
 @media (max-width:1120px){.hd>a img{height:36px}.hd.open{background:var(--card);-webkit-backdrop-filter:none;backdrop-filter:none}.hd nav a.cta{justify-content:center}}
-@media (max-width:900px){.hero{min-height:0;padding:64px var(--g) 40px}.hero-t{padding-top:0}.hero-p{height:auto}.hero::before{right:auto;left:50%;transform:translateX(-50%);top:30px;width:min(120vw,560px)}}
+@media (max-width:900px){.hero{min-height:0;padding:64px var(--g) 40px}.hero-t{padding-top:0}.hero{padding-bottom:40px}.hero-p{margin-bottom:-36px}.hero-p{height:auto}.hero::before{right:auto;left:50%;transform:translateX(-50%);top:30px;width:min(120vw,560px)}}
 
 /* DJ RAPHX in Zahlen: Kacheln wie auf der bisherigen Seite, Zahlen zählen hoch */
 .vh-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
@@ -144,11 +144,11 @@ button{cursor:pointer}
 .fact::before{content:"";position:absolute;inset:auto -20% -60% -20%;height:90%;background:radial-gradient(closest-side,rgba(0,122,255,.22),transparent);pointer-events:none}
 .fact b{position:relative;display:block;white-space:nowrap;font:600 clamp(36px,3.8vw,56px)/1 var(--d);letter-spacing:-.04em;font-variant-numeric:tabular-nums}
 .fact span{position:relative;display:block;color:#a1a1a6;margin-top:10px;font-size:16px}
-.gt{background:linear-gradient(90deg,#00d4ff 0%,#007aff 50%,#7857ff 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.gt{background:linear-gradient(90deg,#22d3ee,#2563eb);-webkit-background-clip:text;background-clip:text;color:transparent}
 @media (max-width:760px){.facts{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.fact{padding:20px 12px 18px}.fact b{font-size:clamp(30px,9vw,48px)}.fact span{font-size:14px}}
 </style>
 <section class="hero" id="start">
- <img class="hero-p" src="/v3neu/img/raphael-hero-2.jpg" width="660" height="1258" alt="Raphael Taxer, DJ RAPHX, im schwarzen DJ-RAPHX-Shirt" fetchpriority="high">
+ <img class="hero-p" src="/v3neu/img/raphael-hero-2.png" width="660" height="1258" alt="Raphael Taxer, DJ RAPHX, im schwarzen DJ-RAPHX-Shirt" fetchpriority="high">
  <div class="hero-t">
   <h1>Dein DJ für die besten <span class="gr">Partys in&nbsp;Kärnten</span></h1>
   <p class="vs">Verlässlichkeit, Stimmungsgefühl und Leidenschaft sind garantiert!</p>
