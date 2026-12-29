@@ -159,6 +159,10 @@ button{cursor:pointer}
 .hero::before{right:calc(var(--g) - 8vw);top:16%;width:min(64vw,880px);aspect-ratio:1.75;background:radial-gradient(ellipse closest-side at 50% 55%,rgba(37,99,235,.16),rgba(37,99,235,.063) 40%,transparent 66%)}
 }
 .fact b{font-weight:700}
+
+/* Hero: Partyfoto ganz dezent im Hintergrund, rechts hinter dem Porträt, an allen Rändern weich ausgeblendet */
+.hero::after{display:block!important;content:"";position:absolute;z-index:0;pointer-events:none;inset:0 0 0 38%;background:url(/v3neu/img/empfang.webp) center 30%/cover no-repeat;opacity:.16;filter:grayscale(.35) saturate(.8);-webkit-mask:linear-gradient(90deg,transparent,#000 35%,#000 80%,transparent),linear-gradient(transparent,#000 18%,#000 62%,transparent);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,transparent,#000 35%,#000 80%,transparent),linear-gradient(transparent,#000 18%,#000 62%,transparent);mask-composite:intersect}
+@media (max-width:900px){.hero::after{inset:0;opacity:.12;background-position:center top}}
 </style>
 <section class="hero" id="start">
  <div class="hero-pw"><img class="hero-p" src="/v3neu/img/raphael-hero-2.png" width="660" height="1258" alt="Raphael Taxer, DJ RAPHX, im schwarzen DJ-RAPHX-Shirt" fetchpriority="high"></div>
