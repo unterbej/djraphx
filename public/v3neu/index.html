@@ -1,0 +1,832 @@
+<!DOCTYPE html>
+<html lang="de-AT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DJ RAPHX Website 3.0</title>
+<meta name="claude:search" content="Website eines Event-DJs aus Kärnten, edel und ruhig: schwarzer Grund, Graphit-Karten, kräftiges Blau als Akzent, große Fotos. Eine Uhr läuft beim Scrollen von 18:00 bis 02:00 durch einen Festabend. Dazu Anlässe, Film, Kundenbewertungen, Pakete, Termine mit Kalender und eine Anfrage als kurze Umfrage. Eigene Unterseiten für jeden Anlass, Bewertungen, Über mich, Termine mit Plakaten und FAQ.">
+<meta name="description" content="DJ RAPHX ist Event-DJ aus Feffernitz in Kärnten: Hochzeiten, Firmen- und Weihnachtsfeiern, Geburtstage, Maturabälle, Zeltfeste, Clubs und Bars. Persönlich geplant, Antwort innerhalb von 24 Stunden.">
+<link rel="canonical" href="https://www.djraphx.at/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="de_AT">
+<meta property="og:title" content="DJ RAPHX, Event-DJ für ganz Kärnten">
+<meta property="og:description" content="Hochzeiten, Firmenfeiern, Geburtstage, Zeltfeste und Clubs. Persönlich geplant und live gemischt.">
+<meta property="og:image" content="https://www.djraphx.at/og-image.jpg">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="/v3neu/img/icon.png">
+<link rel="preload" href="/v3neu/fonts/plus-jakarta-sans.woff2" as="font" type="font/woff2" crossorigin>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"EntertainmentBusiness","@id":"https://www.djraphx.at/#business","name":"DJ RAPHX","alternateName":["DJ RaphX","DJ Raphael Taxer"],"description":"Event-DJ aus Feffernitz in Kärnten für Hochzeiten, Firmenfeiern, Weihnachtsfeiern, Geburtstage, Maturabälle, Zeltfeste, Clubs und Bars.","url":"https://www.djraphx.at/","image":"https://www.djraphx.at/og-image.jpg","telephone":"+43 660 5459207","email":"dj.raphx@icloud.com","address":{"@type":"PostalAddress","streetAddress":"Lina-Domenig Straße 118","postalCode":"9710","addressLocality":"Feffernitz","addressRegion":"Kärnten","addressCountry":"AT"},"areaServed":["Kärnten","Villach","Klagenfurt am Wörthersee","Velden am Wörthersee","Spittal an der Drau","St. Veit an der Glan","Österreich"],"founder":{"@type":"Person","name":"Raphael Taxer","jobTitle":"DJ"},"sameAs":["https://www.instagram.com/dj_raphx/","https://www.facebook.com/raphael.taxer.7/","https://www.tiktok.com/@dj_raphx"]}</script>
+<style>
+@font-face{font-family:"Plus Jakarta Sans";src:url(/v3neu/fonts/plus-jakarta-sans.woff2) format("woff2");font-weight:200 800;font-display:swap}
+@font-face{font-family:"DM Sans";src:url(/v3neu/fonts/dm-sans.woff2) format("woff2");font-weight:100 1000;font-display:swap}
+/* Farben und Schriften nach Raphaels Vorgabe: Schwarz, Graphit-Karten, Royal Blue als einziger Akzent. WhatsApp bleibt grün. */
+:root{--bg:#000;--bg2:#0a0b0f;--card:#111318;--ln:#222631;--blue:#2563eb;--blue2:#3b82f6;--ink:#fff;--mut:#9ca3af;--light:var(--blue);--wa:#25d366;--wag:#2c7a41;--wag2:#35904d;--g:max(clamp(20px,5vw,80px),calc((100vw - 1320px)/2));--d:"Plus Jakarta Sans",system-ui,"Segoe UI",sans-serif;--ease:cubic-bezier(.2,.7,.2,1)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);color-scheme:dark;font:400 17px/1.6 "DM Sans",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p,ul,ol,dl,dd,figure,blockquote{margin:0;padding:0}ul,ol{list-style:none}
+h1,h2,h3{font-family:var(--d);font-weight:700;line-height:1.2;letter-spacing:-.018em;word-spacing:.06em;text-wrap:balance}
+h2{font-size:clamp(32px,2.9vw,40px)}
+p{text-wrap:pretty}
+a{color:inherit;text-decoration-color:var(--ln);text-underline-offset:.3em;text-decoration-thickness:1px}
+a:hover{text-decoration-color:currentColor}
+img,video{display:block;max-width:100%;height:auto}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+.sec{padding:clamp(80px,9vw,136px) var(--g)}
+.card{background:var(--card);border:1px solid var(--ln);border-radius:16px}
+.intro{color:var(--mut);max-width:38em;margin-top:16px;font-size:18px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 26px;border:0;border-radius:99px;background:var(--blue);color:#fff;font-size:16px;font-weight:500;text-decoration:none;transition:background .25s}
+.btn:hover{background:var(--blue2)}
+.btn.wa{background:var(--wag)}.btn.wa:hover{background:var(--wag2)}
+.btn svg{width:20px;height:20px}
+.txt{background:none;border:0;padding:12px 0;min-height:44px;text-decoration:underline;text-decoration-color:var(--ln);text-underline-offset:.4em;text-decoration-thickness:1px;text-decoration-color:var(--blue);font-weight:500}
+.txt:hover{color:var(--blue2)}
+.sym{position:absolute;right:14px;bottom:12px;font-size:13px;color:rgba(238,240,245,.8);text-shadow:0 1px 6px #000}
+:focus-visible{outline:2px solid var(--blue2);outline-offset:4px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="wa" viewBox="0 0 24 24"><path fill="currentColor" d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.7.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35M12.05 21.79h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.83 9.83 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.88 9.88m8.41-18.3A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.89 0-3.18-1.24-6.17-3.48-8.41"/></symbol></svg>
+
+<style>
+.hd{position:fixed;inset:0 0 auto;z-index:50;height:76px;padding:0 var(--g);display:flex;align-items:center;gap:36px;transition:background .4s}
+.hd.on,.hd.open{background:rgba(0,0,0,.94)}
+.hd>a img{height:34px;width:auto}
+.hd nav{margin-left:auto;display:flex;gap:clamp(16px,1.9vw,30px);align-items:center;white-space:nowrap}
+.hd nav a{text-decoration:none;font-size:15px;font-weight:500;padding:10px 0;box-shadow:0 2px transparent;transition:color .2s}
+.hd nav a:not(.cta,.wn):hover{color:var(--blue2)}.hd nav a[aria-current=true]{box-shadow:0 2px var(--blue)}
+.hd nav a.cta{background:var(--blue);border-radius:99px;padding:9px 20px}
+.hd nav a.cta:hover{background:var(--blue2)}
+.hd nav a.wn{display:inline-flex;align-items:center;gap:8px;background:var(--wag);color:#fff;border-radius:99px;padding:9px 18px}.hd nav a.wn:hover{background:var(--wag2);text-decoration:none}.wn svg{width:18px;height:18px}
+@media (min-width:1121px){.hd{gap:0}.hd nav{flex:1;margin:0;gap:0;justify-content:space-between}
+.hd nav::before{content:"";width:1px;height:20px;background:#4b5160;margin-left:clamp(14px,1.8vw,28px)}
+.hd nav a:not(:last-child){position:relative}
+.hd nav i{width:1px;height:20px;background:#4b5160}}
+.hd nav i{flex:none}
+#mb{display:none;margin-left:auto;background:none;border:0;min-height:44px;padding:0;font-size:16px}
+@media (max-width:1120px){.hd{height:64px}.hd>a img{height:30px}#mb{display:block}
+.hd nav{position:fixed;inset:64px 0 0;margin:0;padding:24px var(--g) 40px;background:var(--card);border-top:1px solid var(--ln);flex-direction:column;align-items:flex-start;gap:4px;overflow:auto;visibility:hidden;opacity:0;transition:opacity .3s,visibility .3s}
+.hd.open nav{visibility:visible;opacity:1}
+.hd.open{background:var(--card)}.hd nav a{font:700 24px/1.3 var(--d)}.hd nav a.cta,.hd nav a.wn{margin-top:20px;font:500 17px/1.3 "DM Sans",sans-serif;padding:14px 24px}.hd nav a.wn{margin-top:8px}}
+.dd{position:relative}
+.dd button{display:flex;align-items:center;gap:6px;background:none;border:0;padding:10px 0;font-size:15px;font-weight:500;min-height:44px}
+.dd button svg{width:16px;height:16px;transition:transform .25s}.dd button:hover{color:var(--blue2)}
+.dd button[aria-current=true]{box-shadow:0 2px var(--blue)}
+.dd.open button svg{transform:rotate(180deg)}
+@media (min-width:1121px){.dd ul{position:absolute;left:-20px;top:calc(100% + 8px);width:290px;padding:10px;background:var(--card);border:1px solid var(--ln);border-radius:16px;opacity:0;visibility:hidden;transform:translateY(-6px);transition:opacity .2s,transform .2s,visibility .2s}
+.dd.open ul{opacity:1;visibility:visible;transform:none}
+.dd ul a{display:block;padding:11px 14px!important;border-radius:10px}.dd ul a:hover,.dd ul a[aria-current=true]{background:var(--ln);box-shadow:none!important;color:var(--ink)!important}}
+@media (max-width:1120px){.dd button{font:700 24px/1.3 var(--d);padding:10px 0}.dd button svg{width:22px;height:22px}.dd ul{display:none;padding:2px 0 10px 16px;border-left:2px solid var(--blue)}.dd.open ul{display:block}.hd .dd ul a{display:block;font:500 18px/1.4 "DM Sans",sans-serif;padding:9px 0}}
+</style>
+<header class="hd" id="hd">
+ <a href="#start" aria-label="DJ RAPHX, zur Hauptseite"><img src="/v3neu/img/logo.webp" alt="DJ RAPHX" width="908" height="286"></a>
+ <button id="mb" type="button" aria-expanded="false" aria-controls="nav">Menü</button>
+ <nav id="nav" aria-label="Hauptmenü"><div class="dd" id="dd"><button type="button" id="dd-b" aria-expanded="false" aria-controls="dd-m">Anlässe<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><ul id="dd-m"><li><a href="#hochzeiten">Hochzeiten</a></li><li><a href="#firmenfeiern">Firmenfeiern &amp; Events</a></li><li><a href="#geburtstage">Geburtstage &amp; Privatpartys</a></li><li><a href="#club-bar">Club &amp; Bar</a></li><li><a href="#maturabaelle">Maturabälle</a></li><li><a href="#zeltfeste">Zeltfeste &amp; Öffentliche Events</a></li></ul></div><i aria-hidden="true"></i><a href="#bewertungen">Bewertungen</a><i aria-hidden="true"></i><a href="#pakete">Pakete</a><i aria-hidden="true"></i><a href="#raphael">Über Mich</a><i aria-hidden="true"></i><a href="#termine">Termine</a><i aria-hidden="true"></i><a href="#faq">FAQ</a><i aria-hidden="true"></i><a class="cta" href="#anfrage">Jetzt anfragen</a><i aria-hidden="true"></i><a class="wn" href="https://wa.me/436605459207" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#wa"/></svg>WhatsApp</a></nav>
+</header>
+
+<main>
+<div class="view" id="v-home">
+<style>
+.hero{position:relative;min-height:max(100svh,700px);display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(20px,2.5vw,56px);align-items:center;padding:112px var(--g) 56px;overflow:hidden}
+.hero h1{font-size:clamp(38px,4.45vw,64px);font-weight:800;line-height:1.12;letter-spacing:-.025em}
+.hero-t p{font-size:clamp(17px,1.25vw,18px);line-height:1.6;max-width:33em;margin-top:18px;color:#9ca3af}
+.hero-t .vs{font-family:var(--d);font-weight:700;font-size:clamp(18px,1.5vw,22px);line-height:1.4;color:var(--ink);margin-top:clamp(20px,2.4vw,34px)}
+.hero-p{order:2;align-self:end;justify-self:center;width:auto;max-width:none;height:min(80svh,860px,62vw);margin-bottom:-56px;mix-blend-mode:lighten;-webkit-mask:linear-gradient(#000 78%,transparent);mask:linear-gradient(#000 78%,transparent);animation:emerge 2.2s var(--ease) both}
+@keyframes emerge{from{opacity:0;filter:brightness(.2)}}
+.kd{display:inline-flex;align-items:center;gap:18px;margin-top:28px;text-decoration:none}
+.kd ul{display:flex}
+.kd li{width:46px;height:46px;border-radius:50%;overflow:hidden;box-shadow:0 0 0 3px var(--bg);background:var(--ln);display:grid;place-items:center;font-size:15px;color:#dfe3ee}
+.kd li+li{margin-left:-5px}.kd li img{width:100%;height:100%;object-fit:cover}
+.kd span{display:block;line-height:1.35}.kd small{display:block;font-size:15px;color:var(--mut)}
+.kd:hover small{text-decoration:underline}
+.st{display:flex!important;align-items:center;gap:2px;color:#ffc83d}.st svg{width:18px;height:18px}.st b{white-space:nowrap;color:var(--ink);font-weight:500;margin-left:8px}
+.hero-a{display:flex;flex-wrap:wrap;gap:14px 24px;margin-top:30px}
+.pb{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 28px;border-radius:99px;color:#fff;font-size:16px;font-weight:500;text-decoration:none;background:var(--blue);transition:background .25s}
+.pb:hover{background:var(--blue2)}.pb.g{background:var(--wag)}.pb.g:hover{background:var(--wag2)}.pb svg{width:22px;height:22px}
+.fl{position:fixed;z-index:40;right:20px;bottom:20px;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:var(--wa);color:#fff}
+.fl svg{width:30px;height:30px}
+@media (min-width:901px){.ab .ab-t{right:max(var(--g),104px)}}
+@media (max-width:900px){.hero{display:block;min-height:0;padding:64px var(--g) 48px}.hero-p{display:block;height:auto;width:min(72%,360px);margin:14px auto -26%}.hero-t{position:relative}.hero h1{text-shadow:0 0 24px var(--bg)}}
+@media (max-width:560px){.hero-a{gap:12px}.pb{flex:1 1 100%}.kd{gap:14px}.kd li{width:38px;height:38px;font-size:13px}.st svg{width:15px;height:15px}}
+</style>
+<section class="hero" id="start">
+ <img class="hero-p" src="/v3neu/img/raphael-hero.webp" width="616" height="1134" alt="Raphael Taxer, DJ RAPHX, im schwarzen DJ-RAPHX-Shirt" fetchpriority="high">
+ <div class="hero-t">
+  <h1>Dein DJ für die besten Partys in Kärnten</h1>
+  <p class="vs">Verlässlichkeit, Stimmungsgefühl und Leidenschaft sind garantiert!</p>
+  <p>Für mich gibt es nichts Besseres als eine volle Tanzfläche und eine Stimmung, die alle mitreißt. Mit euren Lieblingssongs, spontanen Musikwünschen und dem richtigen Gespür für den Moment.</p>
+  <p>Egal ob bei einer Hochzeit, einer kleinen Privatparty oder im vollen Festzelt: Beste Stimmung und eine volle Tanzfläche sind garantiert!</p>
+  <a class="kd" href="#bewertungen" aria-label="5 von 5 Sternen aus 5 Bewertungen, zu den Bewertungen"><ul aria-hidden="true"><li><img src="/v3neu/img/k-senita.webp" alt="" width="160" height="160"></li><li><img src="/v3neu/img/k-andre.webp" alt="" width="160" height="160"></li><li>BK</li><li>MR</li><li>CP</li></ul><span><span class="st"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6L2.5 9.4l6.6-.8z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6L2.5 9.4l6.6-.8z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6L2.5 9.4l6.6-.8z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6L2.5 9.4l6.6-.8z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6L2.5 9.4l6.6-.8z"/></svg><b>5 von 5</b></span><small>5 Bewertungen</small></span></a>
+  <div class="hero-a"><a class="pb" href="#anfrage">Jetzt Termin anfragen<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="pb g" href="https://wa.me/436605459207" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#wa"/></svg>Über WhatsApp anfragen</a></div>
+ </div>
+</section>
+
+
+<style>
+.ab{position:relative;height:560vh}
+.ab-s{position:sticky;top:0;height:100vh;height:100svh;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);overflow:hidden}
+.ab-l{display:flex;flex-direction:column;justify-content:space-between;padding:120px clamp(24px,4vw,64px) 132px var(--g)}
+.ab-l h2{font-size:clamp(20px,1.6vw,24px)}
+.clk{font:800 clamp(92px,13.2vw,210px)/.9 var(--d);letter-spacing:0;display:flex;margin-left:-.03em}
+.clk span{width:.66em;text-align:center}.clk i{font-style:normal;width:.34em;text-align:center}
+.ab-w{display:grid}
+.ab-w li{grid-area:1/1;opacity:0;transition:opacity .5s}
+.ab-w li.on{opacity:1}
+.ab-w h3{font-size:clamp(28px,2.6vw,36px)}
+.ab-w p{color:var(--mut);max-width:24em;margin-top:10px;font-size:18px}
+.ab-r{position:relative;overflow:hidden}
+.ab-r figure{position:absolute;inset:0;opacity:0;transition:opacity 1s}
+.ab-r figure.on{opacity:1}
+.ab-r img{width:100%;height:100%;object-fit:cover}
+.ab-r .sym{bottom:104px;right:96px}
+.ab-r::after{content:"";position:absolute;inset:auto 0 0;height:210px;background:linear-gradient(transparent,var(--bg) 82%)}
+.ab-r .sym{z-index:1}
+.ab-t{position:absolute;left:var(--g);right:var(--g);bottom:30px;z-index:2}
+.ab-t div{height:2px;background:var(--ln)}
+.ab-t div i{display:block;height:100%;background:var(--light);width:0}
+.ab-t ol{position:relative;height:44px}
+.ab-t button{position:absolute;top:0;background:none;border:0;min-height:44px;padding:0;color:var(--mut);font-size:15px;transform:translateX(-50%);transition:color .3s}
+.ab-t li:first-child button{transform:none}.ab-t li:last-child button{transform:translateX(-100%)}
+@media (max-width:900px){.ab .ab-t{right:96px}.ab-t li:nth-child(2){display:none}}
+.ab-t button.on,.ab-t button:hover{color:var(--ink)}
+@media (max-width:900px){.ab-s{display:block}.ab-r{position:absolute;inset:0}.ab-r::after{height:78%;background:linear-gradient(transparent,rgba(0,0,0,.86) 52%,var(--bg) 84%)}
+.ab-l{position:relative;z-index:1;height:100%;padding:84px var(--g) 96px;justify-content:flex-end;gap:22px}.ab-l h2{color:var(--ink);margin-bottom:auto;text-shadow:0 1px 14px rgba(0,0,0,.8)}.clk{font-size:min(27vw,180px)}.ab-w{min-height:138px}.ab-w p{color:#9ca3af}.ab-r .sym{top:84px;bottom:auto;right:var(--g)}.ab-t{bottom:12px}}
+</style>
+<section class="ab" id="abend" aria-labelledby="h-ab">
+ <div class="ab-s">
+  <div class="ab-l">
+   <h2 id="h-ab">Ein Abend mit mir</h2>
+   <div class="clk" id="clk" aria-hidden="true"><span>1</span><span>8</span><i>:</i><span>0</span><span>0</span></div>
+   <ol class="ab-w" id="ab-w">
+    <li class="on"><h3>Empfang</h3><p>Leise Musik, damit alle ins Reden kommen.</p></li>
+    <li><h3>Essen und Reden</h3><p>Die Musik bleibt im Hintergrund. Das Mikrofon für die Reden steht bereit.</p></li>
+    <li><h3>Der erste Tanz</h3><p>Euer Lied, genau in der Version, die ihr euch wünscht.</p></li>
+    <li><h3>Volle Tanzfläche</h3><p>Ich schaue, wozu eure Gäste tanzen, und mische das Set live weiter.</p></li>
+    <li><h3>Der letzte Song</h3><p>Ihr wollt noch nicht heim? Verlängern ist möglich.</p></li>
+   </ol>
+  </div>
+  <div class="ab-r" id="ab-r">
+   <figure class="on"><img src="/v3neu/img/empfang.webp" width="760" height="950" alt="Hochzeitsgäste stoßen unter Lichterketten im Garten auf das Brautpaar an"><span class="sym">Symbolfoto</span></figure>
+   <figure><img src="/v3neu/img/essen.webp" width="1000" height="1250" alt="Gäste heben an der gedeckten Tafel die Gläser"><span class="sym">Symbolfoto</span></figure>
+   <figure><img src="/v3neu/img/tanz.webp" width="1000" height="1250" alt="Brautpaar beim ersten Tanz im Bühnennebel"><span class="sym">Symbolfoto</span></figure>
+   <figure><img src="/v3neu/img/zelt.webp" width="800" height="1278" alt="Volles Festzelt beim St. Veiter Wiesenmarkt mit DJ RAPHX auf der LED-Wand"></figure>
+   <figure><img src="/v3neu/img/haende.webp" width="1024" height="1536" alt="Raphaels tätowierte Unterarme und Hände am Mischpult"></figure>
+  </div>
+  <div class="ab-t"><div><i id="ab-p"></i></div><ol id="ab-n"></ol></div>
+ </div>
+</section>
+
+<style>
+.film{padding:clamp(80px,9vw,140px) 0 0}
+.film figure{position:relative}
+.film video{width:100%;height:min(86vh,56.25vw);object-fit:cover;background:var(--card)}
+.film figure::after{content:"";position:absolute;inset:0;background:linear-gradient(var(--bg),transparent 18%,transparent 72%,var(--bg));pointer-events:none}
+.film-c{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px 64px;align-items:end;padding:32px var(--g) 0}
+.film-c div{display:flex;flex-wrap:wrap;gap:6px 32px;justify-content:flex-end}
+@media (max-width:900px){.film video{height:125vw;max-height:80svh}.film-c{grid-template-columns:1fr}.film-c div{justify-content:flex-start}}
+</style>
+<section class="film" id="film">
+ <figure><video id="fv" muted loop playsinline preload="metadata" poster="/v3/media/film-wide-poster.jpg" aria-label="Ausschnitte: LED-Wand mit DJ RAPHX, Lichter im Festzelt und tanzende Gäste"></video></figure>
+ <div class="film-c"><h2>Volles Zelt, volle Tanzfläche.</h2><div><button class="txt" type="button" data-film="wiesenmarkt">Wiesenmarkt 2026 mit Ton</button><button class="txt" type="button" data-film="jahresrueckblick">Jahresrückblick 2026 mit Ton</button></div></div>
+</section>
+
+<style>
+.an{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(32px,7vw,120px);margin-top:clamp(44px,5vw,80px);align-items:start}
+.an-i{border-top:1px solid var(--ln)}.an-i:last-child{border-bottom:1px solid var(--ln)}
+.an-i>h3>button{display:block;width:100%;text-align:left;background:none;border:0;padding:clamp(15px,1.5vw,22px) 0;font:700 clamp(26px,2.7vw,38px)/1.2 var(--d);letter-spacing:-.022em;color:#9ca3af;transition:color .3s}
+.an-i>h3>button:hover,.an-i.on>h3>button{color:var(--ink)}
+.an-b{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .5s var(--ease),visibility .5s}
+.an-i.on .an-b{grid-template-rows:1fr;visibility:visible}
+.an-b>div{overflow:hidden}
+.an-b p{color:var(--mut);max-width:32em}
+.an-b .txt{display:inline-block;margin:6px 0 16px}
+.an-b figure{display:none}
+.an-p{position:sticky;top:100px;height:min(76vh,720px)}
+.an-p figure{position:absolute;inset:0;opacity:0;transition:opacity .7s}
+.an-p figure.on{opacity:1}
+.an img{width:100%;height:100%;object-fit:cover;border-radius:16px}
+@media (max-width:900px){.an{grid-template-columns:1fr}.an-p{display:none}.an-b figure{display:block;position:relative;aspect-ratio:4/5;max-height:70svh;width:100%;margin:4px 0 18px}}
+</style>
+<section class="sec" id="h-anlaesse">
+ <h2>Was feiert ihr?</h2>
+ <div class="an"><div id="an-l"></div><div class="an-p" id="an-p" aria-hidden="true"></div></div>
+</section>
+
+<style>
+.rv{background:var(--bg2);padding-inline:0}
+.rv-h{display:flex;flex-wrap:wrap;gap:12px 40px;justify-content:space-between;align-items:baseline;padding:0 var(--g)}
+.rv-h div{display:flex;gap:28px}
+.rv-s{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 var(--g);padding:0 var(--g) 4px;scrollbar-width:none;margin-top:36px;align-items:flex-start}
+.rv-s::-webkit-scrollbar{display:none}
+.rv-s article{flex:0 0 min(420px,86%);scroll-snap-align:start;padding:28px}
+.rv-s .st{margin-bottom:18px}
+.rv-s q{display:block;quotes:none;font:700 21px/1.45 var(--d);letter-spacing:-.01em;min-height:5.8em}
+.rv-s footer{margin-top:22px;padding-top:18px;border-top:1px solid var(--ln);font-weight:500}.rv-s footer span{display:block;color:var(--mut);font-weight:400;font-size:16px}
+.rv-s summary{cursor:pointer;margin-top:10px;min-height:44px;display:inline-flex;align-items:center;list-style:none;font-weight:500;text-decoration:underline;text-underline-offset:.4em;text-decoration-color:var(--blue)}
+.rv-s summary::-webkit-details-marker{display:none}
+.rv-s details p{white-space:pre-line;color:var(--mut);font-size:16px;margin-top:8px}
+</style>
+<section class="sec rv" id="h-bewertungen">
+ <div class="rv-h"><h2>5,0 Sterne aus 5 Bewertungen</h2><div><button class="txt" type="button" id="rv-p">Zurück</button><button class="txt" type="button" id="rv-n">Nächste Bewertung</button></div></div>
+ <div class="rv-s" id="rv-s" tabindex="0" role="region" aria-label="Kundenbewertungen"></div>
+ <p class="mehr"><a class="btn" href="#bewertungen">Alle Bewertungen ansehen</a></p>
+</section>
+
+<style>
+.me{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(36px,8vw,140px);align-items:end}
+.me>img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 20%;filter:brightness(.88);border-radius:16px}
+.mehr{padding:32px var(--g) 0}.sec:not(.rv) .mehr{padding-inline:0}
+.me p a.btn{margin-top:6px}
+.me p{margin-top:18px;max-width:36em;color:var(--mut);font-size:18px}
+.me dl{margin-top:44px;border-top:1px solid var(--ln)}
+.me dl div{display:grid;grid-template-columns:9em minmax(0,1fr);gap:16px;padding:15px 0;border-bottom:1px solid var(--ln)}
+.me dt{color:var(--mut)}
+@media (max-width:900px){.me{grid-template-columns:1fr}.me dl div{grid-template-columns:7em minmax(0,1fr)}}
+</style>
+<section class="sec" id="raphael">
+ <div class="me">
+  <img src="/v3neu/img/raphael-weste.webp" width="1048" height="1600" loading="lazy" alt="Raphael in weißem Hemd und dunkler Weste mit verschränkten Armen">
+  <div><h2>Ich bin Raphael.</h2>
+  <p>Bevor ich für euch auflege, lernen wir uns kennen. Ich schaue mir eure Location an und stelle die Musik mit euren Wünschen zusammen.</p>
+  <p>Am Abend selbst achte ich auf die Tanzfläche. Ich spiele das Lied, das genau jetzt passt, und nehme spontane Wünsche eurer Gäste gern an.</p>
+  <p><a class="btn" href="#ueber-mich">Mehr über mich</a></p>
+  <dl><div><dt>Zuhause</dt><dd>Feffernitz in Kärnten</dd></div><div><dt>Unterwegs</dt><dd>Ganz Kärnten, auf Anfrage ganz Österreich</dd></div><div><dt>Musik</dt><dd>Party-Hits, EDM, House, Disco-Hits, Schlager</dd></div><div><dt>Technik</dt><dd>Sound, Licht und Mikrofon bringe ich mit. Über 150 Gäste plane ich mit Dobesch Showtechnik.</dd></div></dl></div>
+ </div>
+</section>
+
+<style>
+.steps{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:28px;margin-top:clamp(44px,5vw,80px)}
+.steps li{border-top:1px solid var(--ln);padding-top:18px}
+.steps b{font:800 28px/1 var(--d);color:var(--blue2)}
+.steps h3{font-size:20px;margin-top:16px}.steps p{color:var(--mut);margin-top:10px;font-size:16px}
+@media (max-width:1100px){.steps{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:44px}}
+@media (max-width:640px){.steps{grid-template-columns:1fr;gap:0}.steps li{display:grid;grid-template-columns:52px minmax(0,1fr);padding:18px 0}.steps h3{margin:4px 0 0}.steps p{grid-column:2}}
+.pks{background:var(--bg2)}
+.pk{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:20px;margin-top:44px}
+.pk article{grid-column:span 2;padding:30px;display:flex;flex-direction:column;transition:border-color .25s}
+.pk article:nth-child(n+4){grid-column:span 3}
+.pk article:hover{border-color:var(--blue)}
+.pk h3{font-size:24px;margin-bottom:6px}.pk p{color:var(--mut)}
+.pk .z{color:var(--ink);font-weight:500;margin-top:14px;padding-bottom:20px;border-bottom:1px solid var(--ln)}
+.pk ul{margin:18px 0 28px;color:var(--mut);display:grid;gap:9px;font-size:16px}
+.pk li{display:grid;grid-template-columns:20px minmax(0,1fr);gap:10px}.pk li svg{width:20px;height:20px;margin-top:3px;color:var(--blue2)}
+.pk .btn{margin-top:auto;align-self:flex-start}
+.pk+p{color:var(--mut);margin-top:26px;font-size:16px}
+.pl{position:relative;width:18px;height:18px}
+.pl::before,.pl::after{content:"";position:absolute;background:var(--blue2);inset:8px 0;transition:transform .3s}.pl::after{transform:rotate(90deg)}
+details[open]>summary .pl::after{transform:none}
+@media (min-width:1101px){.pk article:nth-child(n+4) ul{grid-template-columns:1fr 1fr;column-gap:24px}}
+@media (max-width:1100px){.pk{grid-template-columns:repeat(2,minmax(0,1fr))}.pk article,.pk article:nth-child(n+4){grid-column:auto}}
+@media (max-width:700px){.pk{grid-template-columns:1fr}.pk article{padding:24px}}
+</style>
+<section class="sec" id="ablauf" style="padding-top:0">
+ <h2>In sechs Schritten zu eurem Fest</h2>
+ <ol class="steps">
+  <li><b>1</b><h3>Anfrage</h3><p>Ihr schreibt mir. Innerhalb von 24 Stunden habt ihr eine Antwort.</p></li>
+  <li><b>2</b><h3>Kennenlernen</h3><p>Wir besprechen Zeitplan, Musik, Moderation und Technik.</p></li>
+  <li><b>3</b><h3>Location</h3><p>Ich schaue mir vorab an, wo Aufbau, Strom und Sound hinkommen.</p></li>
+  <li><b>4</b><h3>Angebot</h3><p>Ihr bekommt einen klaren Preis. Mit eurer Unterschrift ist der Termin fix.</p></li>
+  <li><b>5</b><h3>Setlist</h3><p>Ihr seht vor dem Fest, welche Musik ich vorbereitet habe.</p></li>
+  <li><b>6</b><h3>Feiern</h3><p>Ich baue auf, lege auf und baue wieder ab.</p></li>
+ </ol>
+</section>
+<section class="sec pks" id="pakete">
+ <h2>Pakete</h2>
+ <p class="intro">Jedes Paket stimme ich auf euer Fest ab. Den Preis bekommt ihr nach dem Kennenlernen in einem klaren Angebot.</p>
+ <div class="pk" id="pk"></div>
+ <p>Verlängerungsstunden sind möglich und nicht im Paketpreis enthalten.</p>
+</section>
+
+<style>
+.tm{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(48px,8vw,140px);margin-top:clamp(44px,5vw,80px);align-items:start}
+.ev{display:grid;gap:14px}.ev li{display:grid;grid-template-columns:104px minmax(0,1fr);gap:20px;align-items:center;padding:20px 24px;background:var(--card);border:1px solid var(--ln);border-radius:16px}
+.ev b{font:800 34px/1 var(--d)}.ev b small{display:block;font:400 15px/1.3 "DM Sans",sans-serif;color:var(--mut);margin-top:6px}
+.ev h3{font-size:20px}.ev p{color:var(--mut);margin-top:4px}
+.sub{font:700 22px/1.3 var(--d);margin:56px 0 18px}
+.lo li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:4px 20px;padding:16px 0;border-top:1px solid var(--ln)}
+.lo li:last-child{border-bottom:1px solid var(--ln)}
+.lo a{color:var(--mut)}
+.cal{padding:clamp(18px,2.2vw,30px)}
+.cal-h{display:flex;justify-content:space-between;align-items:center}
+.cal-h h3{font-size:22px}
+.cal-h button{width:44px;height:44px;background:none;border:0;padding:10px}.cal-h button:disabled{opacity:.25}
+.cal-g{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));margin-top:18px;text-align:center}
+.cal-g span{font-size:14px;color:var(--mut);padding:6px 0}
+.cal-g button{aspect-ratio:1;max-height:60px;width:100%;background:none;border:0;border-radius:10px;padding:0;position:relative}
+.cal-g button:hover{background:rgba(238,240,245,.08)}
+.cal-g .past{color:#565c69}.cal-g .bk{color:#9ca3af;text-decoration:line-through}
+.cal-g .pe::after{content:"";position:absolute;left:24%;right:24%;bottom:16%;height:2px;background:var(--light)}
+.cal-g [aria-pressed=true]{background:var(--blue);color:#fff}.cal-g .pe[aria-pressed=true]::after{background:#fff}
+.cal-i{min-height:104px;border-top:1px solid var(--ln);margin-top:14px;padding-top:18px}
+.cal-i p+p{color:var(--mut)}
+.cal-g .past.pe::after{opacity:.4}
+.leg{display:flex;flex-wrap:wrap;gap:4px 22px;color:var(--mut);font-size:14px;margin-top:8px}
+.leg i{display:inline-block;width:18px;height:2px;background:var(--light);vertical-align:.3em;margin-right:8px}
+@media (max-width:900px){.tm{grid-template-columns:1fr}}
+@media (max-width:480px){.lo li{grid-template-columns:1fr}}
+</style>
+<style>
+.pls{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin-top:32px}
+.plk{position:relative;display:flex;flex-direction:column;background:#0b0d12;border:1px solid #1f2937;border-radius:18px;overflow:hidden;transition:transform .3s var(--ease),border-color .3s,box-shadow .3s}
+.bild{position:relative;display:block;width:100%;aspect-ratio:5/7;overflow:hidden;border:0;background:#0b0d12;padding:0;text-align:center;color:#fff;cursor:zoom-in}
+.bild>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease)}
+@media (hover:hover){.plk:hover{transform:translateY(-4px);border-color:#2f5fc4;box-shadow:0 14px 40px -12px rgba(37,99,235,.5)}.plk:hover .bild>img{transform:scale(1.035)}}
+.plk-t{display:flex;flex-direction:column;flex:1;padding:16px 18px 8px}
+.dat{color:#7fb0ff;font:700 15px/1.3 var(--d)}
+.plk h3{font-size:20px;line-height:1.25;margin-top:6px;overflow-wrap:break-word}
+.inf{display:grid;gap:7px;margin:12px 0 14px;padding:0;list-style:none;color:#c3c9d4;font-size:16px;line-height:1.4}
+.inf li{display:grid;grid-template-columns:20px minmax(0,1fr);gap:9px}.inf svg{width:18px;height:18px;margin-top:2px;color:#7fb0ff}
+.akt{display:flex;gap:4px;margin:auto -10px 0;border-top:1px solid #1f2937;padding-top:4px}
+.akt a,.akt button{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:46px;padding:0 6px;border:0;border-radius:10px;background:none;color:#fff;font:500 15px/1 "DM Sans",sans-serif;text-decoration:none;cursor:pointer}
+.akt a:hover,.akt button:hover{background:#161b26}.akt svg{width:17px;height:17px;color:#7fb0ff}
+.bdg{display:inline-flex;align-items:center;gap:7px;padding:5px 11px;border-radius:99px;background:#16305f;color:#fff;font:700 14px/1.1 var(--d);white-space:nowrap}.bdg.h{background:#14532d}.dat{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}
+.bdg i,.nx-l i{width:9px;height:9px;border-radius:50%;background:var(--blue2)}.bdg.h i,.nx-l.h i{background:#25d366}
+.auto{container-type:inline-size;display:grid;grid-template-rows:auto 1fr auto;justify-items:center;padding:9% 7% 8%;background:radial-gradient(90% 60% at 50% 42%,#10264f,#090d17 70%)}
+.auto .str{position:absolute;inset:0;width:100%;height:100%}
+.auto>span{position:relative;display:block}
+.auto .lgo{width:58%;aspect-ratio:908/286;background:url(/v3neu/img/logo.webp) center/contain no-repeat}
+.auto .tag{align-self:center;font:800 46cqw/.86 var(--d);letter-spacing:-.04em}
+.auto .tag b{display:block;font:inherit;padding:0 .05em .04em;background:linear-gradient(120deg,#4df0ea,#3b9bf2 48%,#2a5bea);-webkit-background-clip:text;background-clip:text;color:transparent}
+.auto .tag small{display:block;font:700 8.4cqw/1.2 var(--d);letter-spacing:0;margin-top:3cqw}
+.auto .ttl{font:800 8.6cqw/1.2 var(--d);letter-spacing:-.02em;text-wrap:balance;overflow-wrap:break-word}
+.auto .ttl small{display:block;font:500 max(13px,5.4cqw)/1.3 "DM Sans",sans-serif;letter-spacing:0;color:#a9c6ff;margin-top:3cqw}
+.live-h em{font-style:normal;background:linear-gradient(100deg,#4df0ea,#3b9bf2 55%,#2f62f0);-webkit-background-clip:text;background-clip:text;color:transparent}
+.vh p.sub{color:#fff;font:700 clamp(22px,2.2vw,30px)/1.3 var(--d);letter-spacing:-.015em}.vh p.sub+p{margin-top:8px}
+.nx{position:relative;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,.65fr);gap:clamp(28px,5vw,80px);align-items:center;padding:clamp(24px,3.6vw,56px);border:1px solid #1f2937;border-radius:20px;background:radial-gradient(70% 120% at 82% 40%,rgba(37,99,235,.36),rgba(37,99,235,0) 70%),#0b0d12}
+.nx-l{display:inline-flex;flex-wrap:wrap;align-items:center;gap:10px;color:#a9c6ff;font:700 17px/1.2 var(--d)}
+.nx h2{font-size:clamp(34px,4.2vw,58px);line-height:1.08;letter-spacing:-.025em;margin-top:14px;overflow-wrap:break-word}
+.nx .inf{font-size:18px;gap:10px;margin:22px 0 0;color:#e3e7ee}.nx .inf li{grid-template-columns:24px minmax(0,1fr)}.nx .inf svg{width:22px;height:22px}
+.cd{display:flex;gap:clamp(18px,2.4vw,34px);margin:28px 0 0;padding:0;list-style:none}.cd li{color:var(--mut);font-size:16px}.cd b{display:block;color:#fff;font:800 clamp(34px,3.4vw,48px)/1.05 var(--d);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.nx-a{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}.btn.k{background:#1a2130}.btn.k:hover{background:#263048}.btn svg{width:19px;height:19px}
+.nx>.bild{border-radius:16px;box-shadow:0 24px 70px -20px rgba(37,99,235,.65);max-width:380px;justify-self:end}
+.flt{display:flex;gap:10px;overflow-x:auto;margin:22px calc(var(--g)*-1) 0;padding:4px var(--g);scrollbar-width:none}.flt::-webkit-scrollbar{display:none}
+.flt button{flex:none;min-height:46px;padding:0 20px;border:1px solid #263145;border-radius:99px;background:#0b0d12;color:#c3c9d4;font:500 16px/1 "DM Sans",sans-serif;cursor:pointer}
+.flt button:hover{border-color:#3b5b96;color:#fff}.flt button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+.anz{color:var(--mut);margin-top:16px}
+.evd,.cal-d{border:1px solid #263145;border-radius:20px;padding:0;margin:auto;background:#0b0d12;color:#fff}
+.evd{width:min(1000px,calc(100vw - 28px));max-height:calc(100dvh - 28px);overflow:auto}
+.evd::backdrop,.cal-d::backdrop{background:rgba(0,0,0,.78)}
+.evd-g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.evd-p{display:grid;place-items:center;background:#05070b}.evd-p>img{width:100%;height:100%;max-height:calc(100dvh - 32px);object-fit:contain}.evd-p .bild{cursor:default}
+.evd-t{padding:clamp(24px,3.4vw,44px);align-self:center}.evd-t h2{font-size:clamp(28px,3vw,40px);line-height:1.12;margin-top:10px}.evd-t .inf{font-size:17px;gap:10px;margin:20px 0 26px}.evd-t .btn{width:100%;margin-top:10px}
+.evd .x,.cal-d .x{position:sticky;float:right;z-index:3;top:12px;margin:12px 12px -58px 0;width:46px;height:46px;display:grid;place-items:center;border:0;border-radius:50%;background:#1a2130;color:#fff;cursor:pointer}.x svg{width:20px;height:20px}
+.cal-d{width:min(420px,calc(100vw - 28px))}.cal-d>div{padding:26px}.cal-d h2{font-size:24px;padding-right:50px}.cal-d p{color:var(--mut);margin-top:6px}.cal-d .btn{width:100%;margin-top:12px}.cal-d p+.btn{margin-top:20px}
+@media (max-width:1100px){.pls{grid-template-columns:repeat(3,minmax(0,1fr))}#h-pls .plk:nth-child(n+7){display:none}}
+@media (max-width:760px){.pls{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.plk-t{padding:12px 12px 4px}.plk h3{font-size:17px}.dat{font-size:14px}.plk .inf{font-size:15px;margin:9px 0 10px}.plk .inf li{grid-template-columns:16px minmax(0,1fr);gap:7px}.plk .inf svg{width:15px;height:15px}.akt{margin-inline:-8px;gap:0}.akt a,.akt button{font-size:14px;padding:0 2px}.akt svg{display:none}
+.nx{grid-template-columns:1fr;gap:26px;padding:16px 16px 24px}.nx>.bild{order:-1;justify-self:stretch;max-width:none}.nx-a .btn{flex:1 1 100%}.evd-g{grid-template-columns:1fr}.evd-p>img{max-height:62dvh}.evd-p .bild{max-width:300px}}
+.end{border-top:1px solid var(--ln);text-align:center}
+.end h2{font-size:clamp(32px,3.4vw,46px)}.end p{color:var(--mut);font-size:18px;margin:14px auto 0;max-width:34em}
+.end .hero-a{justify-content:center}
+</style>
+<section class="sec" id="h-termine">
+ <h2>Nächste Termine</h2>
+ <p class="intro">Kommt vorbei und hört euch an, wie ich spiele.</p>
+ <div class="pls" id="h-pls"></div>
+ <p class="mehr"><a class="btn" href="#termine">Alle Termine und Kalender</a></p>
+</section>
+<section class="sec end"><h2>Ist euer Termin noch frei?</h2><p>Beantwortet mir ein paar kurze Fragen. Ich melde mich innerhalb von 24 Stunden.</p><div class="hero-a"><a class="pb" href="#anfrage">Termin anfragen</a><a class="pb g" href="https://wa.me/436605459207" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#wa"/></svg>Über WhatsApp anfragen</a></div></section>
+</div>
+<style>
+.view[hidden]{display:none}
+.vh{padding:clamp(120px,12vw,170px) var(--g) 0}
+.vh h1{font-size:clamp(38px,4.45vw,60px);font-weight:800;line-height:1.12;letter-spacing:-.025em;max-width:17em}
+.vh p{color:var(--mut);font-size:18px;max-width:38em;margin-top:18px}
+.vh .hero-a{margin-top:28px}
+.view .sec{padding-block:clamp(56px,6.5vw,96px)}
+#v-home .sec{padding-block:clamp(80px,9vw,136px)}#v-home #ablauf{padding-top:0}
+.b2{background:var(--bg2)}
+.oh{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:clamp(32px,6vw,96px);align-items:center;padding:clamp(110px,10vw,150px) var(--g) clamp(48px,5vw,72px)}
+.oh .vh{padding:0}.oh .k{color:var(--blue2);font-weight:500;margin:0 0 12px}
+.oh figure{position:relative}.oh figure img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:16px}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:36px}
+.g3:has(>:nth-child(4):last-child){grid-template-columns:repeat(2,minmax(0,1fr))}.g3 .card{padding:26px}.g3 h3{font-size:20px}.g3 p{color:var(--mut);margin-top:10px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}.tags li{border:1px solid var(--ln);border-radius:99px;padding:4px 13px;font-size:15px;color:#d5d9e1}
+.two{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(40px,7vw,110px);align-items:start}
+.fl-l{margin-top:32px}.fl-l li{display:grid;grid-template-columns:8.2em minmax(0,1fr);gap:18px;padding:16px 0;border-top:1px solid var(--ln)}
+.fl-l li:last-child{border-bottom:1px solid var(--ln)}.fl-l b{font:700 17px/1.6 var(--d);color:var(--blue2);white-space:nowrap}.fl-l h3{font-size:18px}.fl-l p{color:var(--mut);margin-top:3px}
+.ck{margin-top:32px;padding:26px;display:grid;gap:11px;color:#d5d9e1}.ck li{display:grid;grid-template-columns:20px minmax(0,1fr);gap:10px}.ck svg{width:20px;height:20px;margin-top:4px;color:var(--blue2)}
+.fq{max-width:860px;margin-top:32px}
+.fq details{border-top:1px solid var(--ln)}.fq details:last-child{border-bottom:1px solid var(--ln)}
+.fq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:24px;align-items:center;padding:18px 0;font:700 18px/1.4 var(--d)}
+.fq summary::-webkit-details-marker{display:none}.fq summary:hover{color:var(--blue2)}.fq .pl{flex:none}
+.fq details p{color:var(--mut);padding:0 40px 22px 0}
+.mas{columns:2;column-gap:20px;margin-top:36px}.mas .card{break-inside:avoid;padding:28px;margin-bottom:20px}
+.mas blockquote{white-space:pre-line;margin-top:14px;color:#d5d9e1}.mas footer{display:flex;gap:14px;align-items:center;margin-top:20px;padding-top:18px;border-top:1px solid var(--ln);font-weight:500}
+.mas footer span{display:block;color:var(--mut);font-weight:400;font-size:16px}.mas footer i{flex:none;width:46px;height:46px;border-radius:50%;overflow:hidden;background:var(--ln);display:grid;place-items:center;font-style:normal;font-size:15px}
+.mas.k .card{padding:22px}.mas.k p{color:#d5d9e1}
+.big{display:flex;flex-wrap:wrap;align-items:center;gap:16px 28px;margin-top:32px}.big b{font:800 72px/1 var(--d);letter-spacing:-.04em}.big .st svg{width:24px;height:24px}.big small{color:var(--mut);font-size:16px;display:block;margin-top:4px}
+.gal{columns:3;column-gap:16px;margin-top:36px}.gal img{width:100%;border-radius:16px;margin-bottom:16px}
+.zit{font:700 clamp(26px,3vw,40px)/1.3 var(--d);letter-spacing:-.02em;max-width:20em}
+.mx{margin-top:28px}.mx li{border-top:1px solid var(--ln)}.mx li:last-child{border-bottom:1px solid var(--ln)}.mx a{display:flex;justify-content:space-between;gap:20px;padding:17px 0;text-decoration:none;font-weight:500}.mx a:hover{color:var(--blue2)}.mx span{color:var(--mut);font-weight:400}
+.lk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:36px}.lk .card{overflow:hidden}.lk img{width:100%;aspect-ratio:4/3;object-fit:cover}.lk div{padding:20px 24px 24px}.lk h3{font-size:20px}.lk p{color:var(--mut);margin-top:4px}
+.lk figure{position:relative}
+.sr{width:min(100%,520px);height:54px;margin-top:28px;padding:0 20px;border-radius:99px;border:1px solid var(--ln);background:var(--card);font-size:17px}.sr::placeholder{color:var(--mut)}
+.fg h2{font-size:26px}.fg{margin-top:52px}.fg .fq{margin-top:18px}.fg[hidden]{display:none}
+.sv{max-width:820px;padding:clamp(24px,4vw,48px)}
+.sv-w{padding:36px var(--g) clamp(72px,8vw,120px)}
+.sv-t{display:flex;justify-content:space-between;align-items:center;color:var(--mut);font-size:16px}
+.sv-b{height:4px;border-radius:2px;background:var(--ln);margin-top:8px;overflow:hidden}.sv-b i{display:block;height:100%;background:var(--blue);transition:width .4s var(--ease)}
+.sv h2{font-size:clamp(26px,2.6vw,36px);margin-top:30px;outline:0}.sv .h{color:var(--mut);margin-top:8px}
+.op{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:12px;margin-top:26px}
+.op button{min-height:60px;padding:12px 18px;text-align:left;border-radius:12px;border:1px solid #343a48;background:var(--bg2);font-weight:500;transition:border-color .2s,background .2s}
+.op button:hover{border-color:var(--blue2)}.op button[aria-pressed=true]{border-color:var(--blue);background:var(--blue)}
+.fd{display:grid;gap:7px;margin-top:20px}.fd label{font-weight:500}.fd label small{color:var(--mut);font-weight:400;font-size:15px}
+.fd input,.fd textarea{width:100%;min-height:54px;padding:13px 16px;border-radius:12px;border:1px solid #343a48;background:var(--bg2);font-size:17px}.fd textarea{min-height:110px;resize:vertical}
+.fd input:focus,.fd textarea:focus{outline:0;border-color:var(--blue);box-shadow:0 0 0 3px rgba(37,99,235,.35)}
+.f2{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+.sv-n{display:flex;flex-wrap:wrap;gap:12px 26px;align-items:center;margin-top:30px}
+.sv .er{color:#ff9dab;margin-top:14px;min-height:1.6em}.sv .av{color:var(--mut);margin-top:10px;min-height:1.6em}
+.sm{margin-top:24px;border-top:1px solid var(--ln)}.sm button{display:grid;grid-template-columns:7em minmax(0,1fr) auto;gap:14px;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--ln);padding:13px 0}.sm button>:first-child,.sm em{color:var(--mut);font-style:normal}.sm button:hover em{color:var(--blue2)}
+.sv-d{margin-top:26px;color:var(--mut)}
+@media (max-width:900px){.oh,.two{grid-template-columns:1fr}.oh figure img{aspect-ratio:4/3;object-position:50% 25%}.g3,.g3:has(>:nth-child(4):last-child),.lk{grid-template-columns:1fr}.mas{columns:1}.gal{columns:2;column-gap:12px}.gal img{margin-bottom:12px}}
+@media (max-width:560px){.fl-l li{grid-template-columns:1fr;gap:2px}.f2{grid-template-columns:1fr}.sm button{grid-template-columns:minmax(0,1fr) auto}.sm button>:first-child{grid-column:1/-1;font-size:15px}}
+</style>
+<div class="view" id="v-hochzeiten" hidden>
+<div class="oh"><header class="vh"><p class="k">Hochzeiten</p><h1>Euer Moment. Eure Geschichte. Eure Musik.</h1><p>Vom ersten gemeinsamen Tanz bis zur ausgelassenen Party mit euren Lieblingsmenschen. Ich begleite eure Hochzeit mit der Musik, die zu euch passt und Erinnerungen schafft, die bleiben.</p><div class="hero-a"><a class="pb" href="#anfrage" data-typ="Hochzeit">Termin anfragen</a></div></header><figure><img src="/v3neu/img/empfang.webp" width="760" height="950" loading="lazy" alt="Brautpaar tanzt im Garten unter Lichterketten"><span class=sym>Symbolfoto</span></figure></div>
+<section class="sec b2"><h2>Darauf könnt ihr euch verlassen</h2><div class="g3"><article class="card"><h3>Persönliche Planung</h3><p>In einem gemeinsamen Vorgespräch besprechen wir eure Wünsche, den Ablauf und die musikalischen Highlights eurer Hochzeit.</p></article><article class="card"><h3>Eure Lieblingsmusik</h3><p>Von euren persönlichen Lieblingssongs bis zu musikalischen No-Gos. Ihr bestimmt, was an eurem großen Tag gespielt wird.</p></article><article class="card"><h3>Emotionale Momente</h3><p>Ob Trauung, Tortenanschnitt oder Hochzeitstanz. Ich begleite eure besonderen Momente mit der passenden Musik.</p></article><article class="card"><h3>Musik für alle Generationen</h3><p>Von zeitlosen Klassikern bis zu aktuellen Hits. Ich bringe Jung und Alt gemeinsam auf die Tanzfläche.</p></article><article class="card"><h3>Professionelle Technik</h3><p>Hochwertiger Sound, stimmungsvolle Beleuchtung und ein Mikrofon für Reden. Auf- und Abbau sind inklusive.</p></article><article class="card"><h3>Reibungsloser Ablauf</h3><p>Ich stimme mich mit euren Trauzeugen, der Location und weiteren Dienstleistern ab, damit ihr euren Tag entspannt genießen könnt.</p></article></div></section>
+<section class="sec"><h2>So klingt euer Abend</h2><p class="intro">Eure Wünsche plane ich vorab ein. Am Abend passe ich die Musik an die Stimmung an.</p><div class="g3"><article class="card"><h3>Empfang</h3><p>Leichte, warme Stimmung zum Ankommen und Anstoßen.</p><ul class="tags"><li>Lounge</li><li>Akustik-Pop</li><li>Sanfte Klassiker</li></ul></article><article class="card"><h3>Abendessen</h3><p>Dezent im Hintergrund, damit ihr euch gut unterhalten könnt.</p><ul class="tags"><li>Evergreens</li><li>Soul</li><li>Jazz-Pop</li></ul></article><article class="card"><h3>Hochzeitstanz</h3><p>Euer Lied, genau im richtigen Moment und mit passendem Licht.</p><ul class="tags"><li>Euer Song</li><li>Auf Wunsch als Mix</li></ul></article><article class="card"><h3>Party</h3><p>Danach wird gefeiert, für jede Generation etwas dabei.</p><ul class="tags"><li>Charts</li><li>Disco-Hits</li><li>Schlager</li><li>90er und 2000er</li></ul></article></div></section>
+<section class="sec b2 two"><div><h2>Ein möglicher Ablauf</h2><ol class="fl-l"><li><b>12:00 – 13:00</b><div><h3>Empfang der Gäste</h3><p>Sanfte Akustikmusik und romantische Songs zum Ankommen.</p></div></li><li><b>13:00 – 14:00</b><div><h3>Trauung</h3><p>Eure persönlichen Lieblingslieder für Einzug, Ringtausch und Auszug.</p></div></li><li><b>14:00 – 16:00</b><div><h3>Agape &amp; Gratulationen</h3><p>Entspannte Lounge-Musik, Akustik-Cover und sommerliche Sounds.</p></div></li><li><b>16:00 – 18:00</b><div><h3>Kaffee &amp; Hochzeitstorte</h3><p>Dezente Hintergrundmusik und euer Wunschsong zum Tortenanschnitt.</p></div></li><li><b>18:00 – 20:00</b><div><h3>Hochzeitsessen</h3><p>Stilvolle Dinner-Musik und musikalische Begleitung von Reden und Einlagen.</p></div></li><li><b>20:00 – 20:30</b><div><h3>Eröffnungstanz</h3><p>Euer gemeinsamer Moment mit einem Lied, das euch verbindet.</p></div></li><li><b>20:30 – 22:00</b><div><h3>Party Warmup</h3><p>Tanzbare Klassiker und bekannte Hits für alle Generationen.</p></div></li><li><b>22:00 – 00:00</b><div><h3>Hochzeitsparty</h3><p>Partyklassiker, Charts und eure persönlichen Lieblingssongs.</p></div></li><li><b>00:00 – 00:30</b><div><h3>Mitternachtseinlage</h3><p>Musikalische Begleitung von Überraschungen, Spielen und Hochzeitstraditionen.</p></div></li><li><b>00:30 – 02:30</b><div><h3>Peak Time</h3><p>Die größten Partyhits, bekannte Mitsingklassiker und eigene Mashups.</p></div></li><li><b>02:30 – 03:00</b><div><h3>Closing</h3><p>Noch einmal gemeinsam feiern und mit eurem persönlichen Abschlusssong die Nacht ausklingen lassen.</p></div></li></ol></div><div><h2>Das ist dabei</h2><ul class="ck card"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Professionelle Soundanlage, abgestimmt auf eure Location</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Stimmungsvolle Lichttechnik für Dinner und Tanzfläche</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Mikrofon für Reden, Spiele und persönliche Worte</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Auf Wunsch musikalische Begleitung der Trauung</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Persönliches Kennenlerngespräch</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Individuelle Planung des musikalischen Ablaufs</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Persönliche Musikwunschliste und No-Go-Liste</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Musikalische Begleitung besonderer Programmpunkte</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Spontane Musikwünsche eurer Gäste</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Live-Mixing und eigene Mashups</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Musik für alle Generationen</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Abstimmung mit Trauzeugen und Dienstleistern</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Vorabbesichtigung der Location nach Absprache</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Flexible Verlängerung der Spielzeit nach Vereinbarung</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Dezenter und eleganter DJ-Aufbau</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Aufbau, Soundcheck und Abbau inklusive</span></li></ul></div></section>
+<section class="sec"><h2>Häufige Fragen</h2><div class="fq"><details><summary>Wie früh sollten wir dich buchen?<i class="pl"></i></summary><p>Am besten, sobald euer Hochzeitsdatum feststeht. Besonders Samstage in den Sommermonaten sind sehr gefragt. Auch kurzfristige Anfragen sind jederzeit willkommen.</p></details><details><summary>Können wir dich auch nur für die Abendparty buchen?<i class="pl"></i></summary><p>Natürlich. Ihr entscheidet, ob ich euch bereits bei der Trauung, beim Empfang, beim Abendessen oder erst ab dem Eröffnungstanz begleite.</p></details><details><summary>Gibt es ein persönliches Kennenlerngespräch?<i class="pl"></i></summary><p>Ja, wir besprechen gemeinsam eure Vorstellungen, den Tagesablauf, eure Musikwünsche und alle besonderen Programmpunkte.</p></details><details><summary>Können wir unsere Musikwünsche vorab bekannt geben?<i class="pl"></i></summary><p>Selbstverständlich. Ihr könnt mir eure Lieblingssongs, Spotify-Playlists und auch Lieder schicken, die ihr auf keinen Fall hören möchtet.</p></details><details><summary>Nimmst du Musikwünsche unserer Gäste entgegen?<i class="pl"></i></summary><p>Sehr gerne. Ich integriere die Wünsche eurer Gäste passend zur Stimmung und berücksichtige dabei eure musikalischen Vorgaben.</p></details><details><summary>Spielst du Musik für alle Generationen?<i class="pl"></i></summary><p>Ja, von zeitlosen Klassikern über Austropop und Schlager bis hin zu aktuellen Charts und Partyhits. Die Musikauswahl stimme ich individuell auf eure Hochzeitsgesellschaft ab.</p></details><details><summary>Begleitest du auch unsere Trauung musikalisch?<i class="pl"></i></summary><p>Ja, auf Wunsch übernehme ich die musikalische Begleitung eurer Trauung vom Einzug über den Ringtausch bis zum gemeinsamen Auszug.</p></details><details><summary>Können wir unseren Hochzeitstanz individuell gestalten?<i class="pl"></i></summary><p>Natürlich. Ob romantischer Walzer, euer gemeinsames Lieblingslied oder ein individueller Hochzeitsmix, wir besprechen eure Wünsche im Vorfeld.</p></details><details><summary>Unterstützt du unsere Trauzeugen bei Überraschungen?<i class="pl"></i></summary><p>Ja, eure Trauzeugen können sich vorab direkt bei mir melden. So können wir Spiele, Überraschungen und musikalische Einlagen gemeinsam vorbereiten, ohne euch etwas zu verraten.</p></details><details><summary>Bringst du deine eigene Technik mit?<i class="pl"></i></summary><p>Ja, ich bringe eine auf eure Location abgestimmte Soundanlage, Lichttechnik und ein Mikrofon für Reden und Ansagen mit.</p></details><details><summary>Wann erfolgt der Aufbau?<i class="pl"></i></summary><p>Den Aufbau und Soundcheck plane ich so, dass alles vor Beginn meiner musikalischen Begleitung bereitsteht und eure Feier möglichst ungestört bleibt.</p></details><details><summary>Was passiert, wenn sich unser Zeitplan verschiebt?<i class="pl"></i></summary><p>Kleine Verzögerungen gehören zu vielen Hochzeiten dazu. Ich passe die musikalische Begleitung flexibel an den tatsächlichen Ablauf an.</p></details><details><summary>Können wir spontan verlängern?<i class="pl"></i></summary><p>Ja, sofern es die Vereinbarungen mit der Location und meine Verfügbarkeit zulassen. Die Kosten für zusätzliche Stunden besprechen wir bereits im Vorfeld.</p></details><details><summary>Was kostet ein Hochzeits-DJ?<i class="pl"></i></summary><p>Der Preis richtet sich nach der Spielzeit, dem Veranstaltungsort, der benötigten Technik und euren individuellen Wünschen. Ihr erhaltet ein transparentes, persönliches Angebot.</p></details><details><summary>Spielst du auch außerhalb von Kärnten?<i class="pl"></i></summary><p>Ja, ich begleite Hochzeiten in ganz Österreich und komme gerne zu eurer Wunschlocation.</p></details><details><summary>Wie läuft die Buchung ab?<i class="pl"></i></summary><p>Ihr schickt mir eine unverbindliche Anfrage mit eurem Hochzeitsdatum und der Location. Anschließend prüfen wir die Verfügbarkeit, lernen uns kennen und besprechen alle weiteren Details.</p></details></div></section>
+<section class="sec end"><h2>Ist euer Termin noch frei?</h2><p>Beantwortet mir ein paar kurze Fragen. Ich melde mich innerhalb von 24 Stunden.</p><div class="hero-a"><a class="pb" href="#anfrage" data-typ="Hochzeit">Termin anfragen</a><a class="pb g" href="https://wa.me/436605459207" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#wa"/></svg>Über WhatsApp anfragen</a></div></section>
+</div>
+<div class="view" id="v-firmenfeiern" hidden>
+<div class="oh"><header class="vh"><p class="k">Firmenfeiern &amp; Events</p><h1>Professionell geplant. Ausgelassen gefeiert.</h1><p>Eure Firmenfeier soll zum Unternehmen passen: seriös beim Empfang und bei den Reden, ausgelassen auf der Tanzfläche. Ich sorge für beides und halte mich an euren Ablauf.</p><div class="hero-a"><a class="pb" href="#anfrage" data-typ="Firmenfeier">Termin anfragen</a></div></header><figure><img src="/v3neu/img/tracht.webp" width="700" height="933" loading="lazy" alt="DJ RAPHX in Hemd und Weste am DJ-Pult"></figure></div>
+<section class="sec b2"><h2>Darauf könnt ihr euch verlassen</h2><div class="g3"><article class="card"><h3>Zuverlässig</h3><p>Pünktlicher Aufbau, klarer Ablauf und ein fixer Ansprechpartner. Ihr könnt euch um eure Gäste kümmern.</p></article><article class="card"><h3>Passend zu euch</h3><p>Ich stimme Musik und Lautstärke auf euer Publikum ab, vom Lehrling bis zur Geschäftsführung.</p></article><article class="card"><h3>Reden und Ehrungen</h3><p>Mikrofon für Begrüßung, Ehrungen und Ansagen. Ich spiele passende Musik zu euren Programmpunkten.</p></article><article class="card"><h3>Auch eure Weihnachtsfeier</h3><p>Festlich beim Ankommen, ausgelassen danach. Freitage und Samstage im Dezember sind begehrt, fragt am besten früh an.</p></article><article class="card"><h3>Große Feiern</h3><p>Bei mehr als 150 Gästen plane ich die Technik gemeinsam mit Dobesch Showtechnik.</p></article><article class="card"><h3>Klares Angebot</h3><p>Nach dem Kennenlernen bekommt ihr ein schriftliches Angebot mit allen Posten.</p></article></div></section>
+<section class="sec"><h2>So klingt euer Abend</h2><p class="intro">Eure Wünsche plane ich vorab ein. Am Abend passe ich die Musik an die Stimmung an.</p><div class="g3"><article class="card"><h3>Empfang</h3><p>Ein hochwertiger Rahmen zum Ankommen und Netzwerken.</p><ul class="tags"><li>Lounge</li><li>Deep House</li><li>Akustik</li></ul></article><article class="card"><h3>Abendessen</h3><p>Leise genug für Gespräche, mit Stil.</p><ul class="tags"><li>Evergreens</li><li>Soul</li><li>Jazz-Pop</li></ul></article><article class="card"><h3>Party</h3><p>Später wird gefeiert, alle Abteilungen auf einer Tanzfläche.</p><ul class="tags"><li>Charts</li><li>Disco-Hits</li><li>Party-Klassiker</li><li>Schlager</li></ul></article></div></section>
+<section class="sec b2 two"><div><h2>Ein möglicher Ablauf</h2><ol class="fl-l"><li><b>18:00</b><div><h3>Ankommen</h3><p>Lounge-Musik zum Empfang und für die ersten Gespräche.</p></div></li><li><b>19:00</b><div><h3>Begrüßung und Reden</h3><p>Mikrofon für Geschäftsführung, Ehrungen und Ansagen.</p></div></li><li><b>19:30</b><div><h3>Essen</h3><p>Dezente Musik, damit sich alle gut unterhalten können.</p></div></li><li><b>21:00</b><div><h3>Tanzfläche</h3><p>Ich eröffne die Tanzfläche und baue Schritt für Schritt Stimmung auf.</p></div></li><li><b>23:30</b><div><h3>Höhepunkt</h3><p>Die größten Party-Hits, wenn die Stimmung am besten ist.</p></div></li><li><b>00:30</b><div><h3>Ausklang</h3><p>Ein ruhiger Abschluss, ganz nach eurem Zeitplan.</p></div></li></ol></div><div><h2>Das ist dabei</h2><ul class="ck card"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Professionelle Soundanlage für Reden und Musik</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Moderne Lichttechnik</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Mikrofon für Begrüßung und Ehrungen</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Bei mehr als 150 Gästen mit Dobesch Showtechnik</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Aufbau und Abbau inklusive</span></li></ul></div></section>
+<section class="sec"><h2>Häufige Fragen</h2><div class="fq"><details><summary>Kannst du dezent anfangen und später Party machen?<i class="pl"></i></summary><p>Genau so plane ich Firmenfeiern: ruhig zum Empfang und Essen, danach steigere ich die Stimmung.</p></details><details><summary>Gibt es ein Mikrofon für Reden und Ehrungen?<i class="pl"></i></summary><p>Ja, ein Mikrofon für Reden und Ansagen ist im Firmenfeierpaket dabei.</p></details><details><summary>Was ist bei großen Feiern?<i class="pl"></i></summary><p>Bei mehr als 150 Gästen plane ich die Technik gemeinsam mit Dobesch Showtechnik. Für Veranstaltungen ab 200 Gästen gibt es das Paket Öffentliche Veranstaltung.</p></details><details><summary>Bekommen wir ein schriftliches Angebot?<i class="pl"></i></summary><p>Ja. Nach dem Kennenlerngespräch bekommt ihr ein klares Angebot mit allen Posten.</p></details><details><summary>Spielst du auch Weihnachtslieder?<i class="pl"></i></summary><p>Ja, zum Ankommen und auf Wunsch auch später am Abend. Wie viel Weihnachten es sein darf, besprechen wir vorab.</p></details><details><summary>Wie früh sollten wir für die Weihnachtsfeier anfragen?<i class="pl"></i></summary><p>So früh wie möglich, vor allem für Freitage und Samstage im Dezember.</p></details></div></section>
+<section class="sec end"><h2>Ist euer Termin noch frei?</h2><p>Beantwortet mir ein paar kurze Fragen. Ich melde mich innerhalb von 24 Stunden.</p><div class="hero-a"><a class="pb" href="#anfrage" data-typ="Firmenfeier">Termin anfragen</a><a class="pb g" href="https://wa.me/436605459207" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#wa"/></svg>Über WhatsApp anfragen</a></div></section>
+</div>
+<div class="view" id="v-geburtstage" hidden>
+<div class="oh"><header class="vh"><p class="k">Geburtstage &amp; Privatpartys</p><h1>Dein Fest. Deine Lieblingssongs.</h1><p>Ob 18er, 30er oder 50er: Ich spiele die Musik, die zu dir und deinen Gästen passt. Mit deinen Lieblingssongs und offen für spontane Wünsche am Abend.</p><div class="hero-a"><a class="pb" href="#anfrage" data-typ="Geburtstag">Termin anfragen</a><button class="txt" type="button" data-film="jahresrueckblick">Live ansehen</button></div></header><figure><img src="/v3neu/img/geburtstag.webp" width="852" height="1066" loading="lazy" alt="Festlich gedeckter Tisch mit goldenen 18er-Luftballons"><span class=sym>Symbolfoto</span></figure></div>
+<section class="sec b2"><h2>Darauf könnt ihr euch verlassen</h2><div class="g3"><article class="card"><h3>Ganz persönlich</h3><p>Wir sprechen vorab über dich, deine Gäste und deine Lieblingsmusik. So wird es dein Abend.</p></article><article class="card"><h3>Wunschlieder</h3><p>Spontane Musikwünsche der Gäste nehme ich gerne an, solange sie zur Stimmung passen.</p></article><article class="card"><h3>Unkompliziert</h3><p>Ich baue auf, lege auf und baue wieder ab. Du kümmerst dich nur ums Feiern.</p></article></div></section>
+<section class="sec"><h2>So klingt euer Abend</h2><p class="intro">Eure Wünsche plane ich vorab ein. Am Abend passe ich die Musik an die Stimmung an.</p><div class="g3"><article class="card"><h3>Ankommen</h3><p>Gute Laune zum Anstoßen.</p><ul class="tags"><li>Feel-Good-Pop</li><li>Lounge</li></ul></article><article class="card"><h3>Essen</h3><p>Im Hintergrund, damit ihr euch unterhalten könnt.</p><ul class="tags"><li>Evergreens</li><li>Disco-Klassiker</li></ul></article><article class="card"><h3>Party</h3><p>Dann wird getanzt, quer durch die Jahrzehnte.</p><ul class="tags"><li>Charts</li><li>80er bis 2000er</li><li>Disco-Hits</li><li>Schlager</li><li>House</li></ul></article></div></section>
+<section class="sec b2 two"><div><h2>Ein möglicher Ablauf</h2><ol class="fl-l"><li><b>19:00</b><div><h3>Gäste kommen</h3><p>Gute-Laune-Musik zum Ankommen und Gratulieren.</p></div></li><li><b>20:00</b><div><h3>Essen</h3><p>Dezente Musik, Mikrofon für eine Rede oder ein Ständchen.</p></div></li><li><b>21:00</b><div><h3>Torte</h3><p>Das Geburtstagslied und dein Moment im Mittelpunkt.</p></div></li><li><b>21:30</b><div><h3>Tanzfläche</h3><p>Deine Lieblingssongs und die Wünsche deiner Gäste.</p></div></li><li><b>00:00</b><div><h3>Mitternachts-Hit</h3><p>Der Song, bei dem alle mitsingen.</p></div></li><li><b>01:00</b><div><h3>Ausklang</h3><p>Die letzten Hits des Abends.</p></div></li></ol></div><div><h2>Das ist dabei</h2><ul class="ck card"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Professionelle Soundanlage</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Lichttechnik für die Tanzfläche</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Persönliche Musikplanung</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>4 bis 6 Stunden Spielzeit, Verlängerung möglich</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Aufbau und Abbau inklusive</span></li></ul></div></section>
+<section class="sec"><h2>Häufige Fragen</h2><div class="fq"><details><summary>Nimmst du Musikwünsche der Gäste an?<i class="pl"></i></summary><p>Ja, spontane Musikwünsche nehme ich am Abend gerne an. Deine eigenen Wünsche plane ich vorab ein.</p></details><details><summary>Welches Paket passt für meinen Geburtstag?<i class="pl"></i></summary><p>Das Geburtstagspaket mit 4 bis 6 Stunden Spielzeit für bis zu 100 Gäste. Im Vorgespräch stimme ich es auf eure Feier und die Gästezahl ab.</p></details><details><summary>Spielst du auch in kleinen Locations?<i class="pl"></i></summary><p>Ja, ich stimme Anlage und Lautstärke auf den Raum ab, ob Gasthaus, Keller oder Garten.</p></details><details><summary>Wie schnell bekomme ich eine Antwort?<i class="pl"></i></summary><p>Innerhalb von 24 Stunden. Am schnellsten per WhatsApp unter +43 660 5459207.</p></details></div></section>
+<section class="sec end"><h2>Ist euer Termin noch frei?</h2><p>Beantwortet mir ein paar kurze Fragen. Ich melde mich innerhalb von 24 Stunden.</p><div class="hero-a"><a class="pb" href="#anfrage" data-typ="Geburtstag">Termin anfragen</a><a class="pb g" href="https://wa.me/436605459207" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#wa"/></svg>Über WhatsApp anfragen</a></div></section>
+</div>
+<div class="view" id="v-club-bar" hidden>
+<div class="oh"><header class="vh"><p class="k">Club &amp; Bar</p><h1>Im Club oder in der Bar zählt jede Minute.</h1><p>Ich spiele Open Format mit eigenen Übergängen und Mashups und baue die Energie über die Nacht bis zum letzten Track auf.</p><div class="hero-a"><a class="pb" href="#anfrage" data-typ="Club oder Bar">Termin anfragen</a><button class="txt" type="button" data-film="jahresrueckblick">Live ansehen</button></div></header><figure><img src="/v3neu/img/club.webp" width="1000" height="1250" loading="lazy" alt="Tanzende Menge mit erhobenen Händen unter blauen und violetten Lasern"><span class=sym>Symbolfoto</span></figure></div>
+<section class="sec b2"><h2>Darauf könnt ihr euch verlassen</h2><div class="g3"><article class="card"><h3>Open Format</h3><p>Von House und EDM über aktuelle Charts bis zu legendären Throwbacks. Abgestimmt auf eure Crowd.</p></article><article class="card"><h3>Eigene Mashups</h3><p>Selbst produzierte Mashups und kreative Übergänge, die meinem Sound eine eigene Handschrift geben.</p></article><article class="card"><h3>Live-Mixing</h3><p>Jeder Übergang wird live gemixt. So kann ich jederzeit spontan auf die Stimmung im Club reagieren.</p></article><article class="card"><h3>Crowd Reading</h3><p>Ich beobachte die Tanzfläche und weiß, wann es Zeit für den nächsten Drop oder einen bekannten Klassiker ist.</p></article><article class="card"><h3>Social Media Promotion</h3><p>Ich bewerbe euren Clubabend auf meinen Social-Media-Kanälen und unterstütze euch bei der Ankündigung.</p></article><article class="card"><h3>Professionelle Zusammenarbeit</h3><p>Klare Absprachen, pünktliche Anreise und eine unkomplizierte Abstimmung mit eurem Team.</p></article></div></section>
+<section class="sec"><h2>So klingt euer Abend</h2><p class="intro">Eure Wünsche plane ich vorab ein. Am Abend passe ich die Musik an die Stimmung an.</p><div class="g3"><article class="card"><h3>Warm-up</h3><p>Der Raum füllt sich, der Groove kommt.</p><ul class="tags"><li>Deep House</li><li>Nu Disco</li></ul></article><article class="card"><h3>Peak Time</h3><p>Volle Energie.</p><ul class="tags"><li>House</li><li>EDM</li><li>Charts-Remixes</li></ul></article><article class="card"><h3>Late Night</h3><p>Für die, die bis zum Schluss bleiben.</p><ul class="tags"><li>Mashups</li><li>Throwbacks</li><li>Hands-up</li></ul></article></div></section>
+<section class="sec b2 two"><div><h2>Ein möglicher Ablauf</h2><ol class="fl-l"><li><b>20:00 – 21:30</b><div><h3>Warm-up</h3><p>House und bekannte Klassiker, um die Crowd aufzuwärmen und die ersten Gäste auf die Tanzfläche zu holen.</p></div></li><li><b>21:30 – 22:30</b><div><h3>Mid-Time</h3><p>All-Time-Partyhits, die jeder kennt und bei denen die ersten Gäste lautstark mitsingen.</p></div></li><li><b>22:30 – 23:30</b><div><h3>Peak-Time</h3><p>Die größten Partykracher der 2000er bis 2020er, kombiniert mit zeitlosen Partyklassikern.</p></div></li><li><b>23:30 – 00:30</b><div><h3>Mid-Time</h3><p>Beliebte All-Time-Partyhits zum Mitsingen und Mittanzen, bevor die nächste Runde startet.</p></div></li><li><b>00:30 – 02:30</b><div><h3>Peak-Time</h3><p>Partyklassiker der letzten drei Jahrzehnte, eigene Mashups und energiegeladene Drops.</p></div></li><li><b>02:30 – 03:00</b><div><h3>Closing</h3><p>Die größten Partyhits der Nacht. Noch einmal alles geben, bevor der letzte Track läuft.</p></div></li></ol></div><div><h2>Das ist dabei</h2><ul class="ck card"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Gespielt wird auf der Anlage im Club</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Eigene Set-Vorbereitung</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Exklusive Übergänge und Mashups</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Event-Promotion auf meinen Kanälen</span></li></ul></div></section>
+<section class="sec"><h2>Häufige Fragen</h2><div class="fq"><details><summary>Welche Musik spielst du?<i class="pl"></i></summary><p>Ich spiele Open Format mit einem Mix aus House, EDM, Charts, Throwbacks und Partyklassikern der 2000er bis heute. Die Musikauswahl passe ich an euer Publikum und euer Clubkonzept an.</p></details><details><summary>Kann man dich auch für einzelne Phasen buchen?<i class="pl"></i></summary><p>Ja, ihr könnt mich für das Warmup, die Mid Time, die Peak Time, das Closing oder die gesamte Nacht buchen.</p></details><details><summary>Spielst du auch auf Mottoveranstaltungen?<i class="pl"></i></summary><p>Ja, ob 2000er Party, Ladies Night, Après Ski oder Halloween. Ich stimme mein Set individuell auf euer Motto ab.</p></details><details><summary>Welche Technik benötigst du vor Ort?<i class="pl"></i></summary><p>Ich spiele auf der vorhandenen Soundanlage eures Clubs. Die technischen Voraussetzungen und das benötigte DJ Equipment klären wir vorab gemeinsam.</p></details><details><summary>Spielst du auch gemeinsam mit anderen DJs?<i class="pl"></i></summary><p>Ja, ich füge mich flexibel in euer bestehendes Lineup ein und stimme mich mit den anderen DJs ab.</p></details><details><summary>Gehst du auf Musikwünsche der Gäste ein?<i class="pl"></i></summary><p>Ja, sofern die Wünsche zum musikalischen Konzept und zur aktuellen Stimmung auf der Tanzfläche passen.</p></details><details><summary>Unterstützt du uns bei der Bewerbung des Events?<i class="pl"></i></summary><p>Ja, ich bewerbe euren Clubabend auf meinen Social Media Kanälen und unterstütze euch dabei, mehr Aufmerksamkeit für eure Veranstaltung zu gewinnen.</p></details><details><summary>Kann man dich regelmäßig als Resident DJ buchen?<i class="pl"></i></summary><p>Grundsätzlich ja. Gerne besprechen wir die Möglichkeiten einer regelmäßigen Zusammenarbeit und vereinbaren passende Termine.</p></details><details><summary>Wie lange kannst du spielen?<i class="pl"></i></summary><p>Von einzelnen Sets bis zur gesamten Clubnacht ist alles möglich. Die Spielzeit vereinbaren wir individuell.</p></details><details><summary>Was kostet eine Clubbuchung?<i class="pl"></i></summary><p>Die Gage richtet sich nach Spielzeit, Veranstaltungsort, Termin und Aufwand. Nach eurer Anfrage erhaltet ihr ein individuelles Angebot.</p></details><details><summary>Spielst du auch außerhalb von Kärnten?<i class="pl"></i></summary><p>Ja, ich bin österreichweit buchbar und komme gerne auch für einzelne Clubnächte oder regelmäßige Veranstaltungen zu euch.</p></details><details><summary>Wie kurzfristig können wir dich buchen?<i class="pl"></i></summary><p>Auch kurzfristige Buchungen sind möglich, sofern der gewünschte Termin noch frei ist. Bei spontanen Anfragen erreicht ihr mich am schnellsten über WhatsApp.</p></details></div></section>
+<section class="sec end"><h2>Ist euer Termin noch frei?</h2><p>Beantwortet mir ein paar kurze Fragen. Ich melde mich innerhalb von 24 Stunden.</p><div class="hero-a"><a class="pb" href="#anfrage" data-typ="Club oder Bar">Termin anfragen</a><a class="pb g" href="https://wa.me/436605459207" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#wa"/></svg>Über WhatsApp anfragen</a></div></section>
+</div>
+<div class="view" id="v-maturabaelle" hidden>
+<div class="oh"><header class="vh"><p class="k">Maturabälle</p><h1>Euer Jahrgang. Eure Nacht.</h1><p>Ein Maturaball ist einmalig. Ich bringe die Energie auf die Tanzfläche, stimme mich mit eurem Ballkomitee ab und mache eure Mitternachtseinlage zum Höhepunkt.</p><div class="hero-a"><a class="pb" href="#anfrage" data-typ="Maturaball">Termin anfragen</a><button class="txt" type="button" data-film="jahresrueckblick">Live ansehen</button></div></header><figure><img src="/v3neu/img/matura.webp" width="1000" height="1250" loading="lazy" alt="Volle Tanzfläche unter grünen Lasern"><span class=sym>Symbolfoto</span></figure></div>
+<section class="sec b2"><h2>Darauf könnt ihr euch verlassen</h2><div class="g3"><article class="card"><h3>Energie pur</h3><p>Aktuelle Hits, Mashups und Übergänge, die den Saal die ganze Nacht in Bewegung halten.</p></article><article class="card"><h3>Mit euch geplant</h3><p>Ich stimme Ablauf, Einlagen und Musik mit eurem Ballkomitee ab.</p></article><article class="card"><h3>Große Technik</h3><p>Für große Säle plane ich Sound, Licht und Showeffekte mit Dobesch Showtechnik.</p></article></div></section>
+<section class="sec"><h2>So klingt euer Abend</h2><p class="intro">Eure Wünsche plane ich vorab ein. Am Abend passe ich die Musik an die Stimmung an.</p><div class="g3"><article class="card"><h3>Eröffnung</h3><p>Musik nach eurem Ablauf, für Einzug und Eröffnung.</p><ul class="tags"><li>Nach Absprache</li></ul></article><article class="card"><h3>Tanzfläche</h3><p>Von Anfang an Stimmung im Saal.</p><ul class="tags"><li>Charts</li><li>Party-Hits</li><li>Deutschrap</li><li>Throwbacks</li></ul></article><article class="card"><h3>Aftershow</h3><p>Später wird es elektronischer.</p><ul class="tags"><li>EDM</li><li>House</li><li>Mashups</li></ul></article></div></section>
+<section class="sec b2 two"><div><h2>Ein möglicher Ablauf</h2><ol class="fl-l"><li><b>20:00</b><div><h3>Einzug und Eröffnung</h3><p>Musik genau nach eurem Ablauf.</p></div></li><li><b>21:00</b><div><h3>Tanzfläche</h3><p>Aktuelle Hits, damit sich der Saal schnell füllt.</p></div></li><li><b>23:00</b><div><h3>Steigerung</h3><p>Mehr Tempo, mehr Licht, mehr Energie.</p></div></li><li><b>00:00</b><div><h3>Mitternachtseinlage</h3><p>Eure Musik zum richtigen Zeitpunkt, mit passendem Licht.</p></div></li><li><b>00:30</b><div><h3>Partyblock</h3><p>Die größten Hits der Nacht.</p></div></li><li><b>02:00</b><div><h3>Aftershow</h3><p>Elektronischer, bis zum letzten Song.</p></div></li></ol></div><div><h2>Das ist dabei</h2><ul class="ck card"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Große professionelle Soundanlage</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Professionelle Lichttechnik</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Funkmikrofone für Moderation und Einlagen</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Nebelmaschine und Showeffekte</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Bei großen Bällen gemeinsam mit Dobesch Showtechnik</span></li></ul></div></section>
+<section class="sec"><h2>Häufige Fragen</h2><div class="fq"><details><summary>Stimmst du dich mit unserem Ballkomitee ab?<i class="pl"></i></summary><p>Ja. Wir gehen gemeinsam Ablauf, Einlagen und Musikwünsche durch, damit am Abend alles passt.</p></details><details><summary>Spielst du die Musik für unsere Mitternachtseinlage?<i class="pl"></i></summary><p>Ja. Schickt mir eure Musik vorab, ich spiele sie zum richtigen Zeitpunkt ab.</p></details><details><summary>Reicht deine Technik für einen großen Saal?<i class="pl"></i></summary><p>Für große Veranstaltungen gibt es das Paket Öffentliche Veranstaltung. Bei mehr als 150 Gästen plane ich die Technik gemeinsam mit Dobesch Showtechnik.</p></details><details><summary>Wie läuft eine Buchung ab?<i class="pl"></i></summary><p>Anfrage, persönliches Kennenlerngespräch, Besichtigung der Location, Angebot, Setlist vorab und dann euer Ball.</p></details></div></section>
+<section class="sec end"><h2>Ist euer Termin noch frei?</h2><p>Beantwortet mir ein paar kurze Fragen. Ich melde mich innerhalb von 24 Stunden.</p><div class="hero-a"><a class="pb" href="#anfrage" data-typ="Maturaball">Termin anfragen</a><a class="pb g" href="https://wa.me/436605459207" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#wa"/></svg>Über WhatsApp anfragen</a></div></section>
+</div>
+<div class="view" id="v-zeltfeste" hidden>
+<div class="oh"><header class="vh"><p class="k">Zeltfeste &amp; Öffentliche Events</p><h1>Großes Zelt. Große Stimmung.</h1><p>Wenn das Zelt voll ist und alle mitsingen, bin ich in meinem Element. Ich bringe die Hits, die Kärnten feiert, und plane mit euch die Technik für die große Bühne.</p><div class="hero-a"><a class="pb" href="#anfrage" data-typ="Zeltfest oder öffentliches Event">Termin anfragen</a><button class="txt" type="button" data-film="wiesenmarkt">Live beim Wiesenmarkt ansehen</button></div></header><figure><img src="/v3neu/img/zelt.webp" width="800" height="1278" loading="lazy" alt="DJ RAPHX auf der LED-Wand im vollen Festzelt beim St. Veiter Wiesenmarkt"></figure></div>
+<section class="sec b2"><h2>Darauf könnt ihr euch verlassen</h2><div class="g3"><article class="card"><h3>Volle Tanzfläche</h3><p>Schlager, Charts und Mitsing-Hits, die ein ganzes Zelt zum Feiern bringen.</p></article><article class="card"><h3>Bühnenerfahrung</h3><p>Ich habe beim St. Veiter Wiesenmarkt 2026 im vollen Festzelt aufgelegt.</p></article><article class="card"><h3>Showtechnik</h3><p>Sound, Licht und Effekte plane ich mit Dobesch Showtechnik passend zu eurem Zelt.</p></article></div></section>
+<section class="sec"><h2>So klingt euer Abend</h2><p class="intro">Eure Wünsche plane ich vorab ein. Am Abend passe ich die Musik an die Stimmung an.</p><div class="g3"><article class="card"><h3>Warm-up</h3><p>Das Zelt füllt sich, die Stimmung steigt.</p><ul class="tags"><li>Party-Klassiker</li><li>Charts</li></ul></article><article class="card"><h3>Höhepunkt</h3><p>Alle Hände oben.</p><ul class="tags"><li>Schlager</li><li>Après-Ski-Hits</li><li>Mitsing-Hits</li><li>Partyschlager</li></ul></article><article class="card"><h3>Später</h3><p>Für die, die noch nicht nach Hause wollen.</p><ul class="tags"><li>EDM</li><li>House</li><li>Mashups</li></ul></article></div></section>
+<section class="sec b2 two"><div><h2>Ein möglicher Ablauf</h2><ol class="fl-l"><li><b>20:00</b><div><h3>Einlass</h3><p>Warm-up mit Party-Klassikern, während sich das Zelt füllt.</p></div></li><li><b>21:30</b><div><h3>Stimmung</h3><p>Charts und Schlager, die ersten Mitsing-Momente.</p></div></li><li><b>23:00</b><div><h3>Höhepunkt</h3><p>Die größten Hits mit Licht und Showeffekten.</p></div></li><li><b>00:30</b><div><h3>Mitsing-Block</h3><p>Die Lieder, die jeder im Zelt kennt.</p></div></li><li><b>02:00</b><div><h3>Ausklang</h3><p>Elektronischer bis zum Schluss, ganz nach eurer Sperrstunde.</p></div></li></ol></div><div><h2>Das ist dabei</h2><ul class="ck card"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Große professionelle Soundanlage</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Professionelle Lichttechnik</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Funkmikrofone für Ansagen</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Nebelmaschine und Showeffekte</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Planung gemeinsam mit Dobesch Showtechnik</span></li></ul></div></section>
+<section class="sec"><h2>Häufige Fragen</h2><div class="fq"><details><summary>Hast du Erfahrung mit großen Zelten?<i class="pl"></i></summary><p>Ja, zum Beispiel beim St. Veiter Wiesenmarkt 2026 im vollen Festzelt. Ausschnitte davon seht ihr auf dieser Seite.</p></details><details><summary>Bringst du die Technik mit?<i class="pl"></i></summary><p>Für große Veranstaltungen plane ich Sound, Licht und Effekte gemeinsam mit Dobesch Showtechnik, passend zu Zeltgröße und Besucherzahl.</p></details><details><summary>Spielst du auch Schlager?<i class="pl"></i></summary><p>Ja. Schlager, Partyschlager und Mitsing-Hits gehören auf jedes Zeltfest, dazu Charts und Party-Klassiker.</p></details><details><summary>Kannst du auch Ansagen machen?<i class="pl"></i></summary><p>Ja, mit Funkmikrofon für Ansagen, Verlosungen oder Programmpunkte.</p></details></div></section>
+<section class="sec end"><h2>Ist euer Termin noch frei?</h2><p>Beantwortet mir ein paar kurze Fragen. Ich melde mich innerhalb von 24 Stunden.</p><div class="hero-a"><a class="pb" href="#anfrage" data-typ="Zeltfest oder öffentliches Event">Termin anfragen</a><a class="pb g" href="https://wa.me/436605459207" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#wa"/></svg>Über WhatsApp anfragen</a></div></section>
+</div>
+<div class="view" id="v-bewertungen" hidden><header class="vh"><h1>Das sagen meine Kunden</h1><p>Echte Stimmen von Feiern, Festen und aus Lokalen, in denen ich auflege.</p></header><div style="padding:0 var(--g)"><div class="big"><b>5,0</b><div><span class="st" role="img" aria-label="5 von 5 Sternen"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6L2.5 9.4l6.6-.8z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6L2.5 9.4l6.6-.8z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6L2.5 9.4l6.6-.8z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6L2.5 9.4l6.6-.8z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6L2.5 9.4l6.6-.8z"/></svg></span><small>aus 5 Bewertungen</small></div></div><div class="hero-a"><a class="pb" href="https://search.google.com/local/writereview?placeid=ChIJhxJhSnQC8a0RVymOljoP_Fw" target="_blank" rel="noopener">Bewertung auf Google schreiben</a><a class="txt" href="https://www.google.com/maps?cid=6700247089928874327" target="_blank" rel="noopener">Google-Profil ansehen</a></div></div><section class="sec" style="padding-top:20px"><div class="mas"><article class="card"><span class="st" role="img" aria-label="5 von 5 Sternen"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6L2.5 9.4l6.6-.8z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6L2.5 9.4l6.6-.8z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6L2.5 9.4l6.6-.8z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6L2.5 9.4l6.6-.8z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6L2.5 9.4l6.6-.8z"/></svg></span><blockquote>Alle Gäste waren total begeistert. Raphael hat super Musik gemacht und für jeden war etwas dabei. Absolut empfehlenswert</blockquote><footer><i>CP</i><div>Conny Pesentheiner<span>50. Geburtstag, Google-Bewertung</span></div></footer></article><article class="card"><span class="st" role="img" aria-label="5 von 5 Sternen"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6L2.5 9.4l6.6-.8z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6L2.5 9.4l6.6-.8z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6L2.5 9.4l6.6-.8z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6L2.5 9.4l6.6-.8z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6L2.5 9.4l6.6-.8z"/></svg></span><blockquote>Lieber RAPHX, wir hätten uns keinen besseren DJ für unsere Party wünschen können! Von der ersten Kontaktaufnahme bis zum Ende des Events war alles perfekt organisiert. Unsere Wünsche wurden genau berücksichtigt und auch auf spontane Musikwünsche unserer Gäste wurde jederzeit eingegangen.
+
+Mit deiner freundlichen, kompetenten und souveränen Art hast du maßgeblich zu einer großartigen Stimmung beigetragen und die Tanzfläche gefüllt. Man merkt sofort, dass hier ein echter Profi am Werk ist.
+
+Vielen Dank für die tolle musikalische Begleitung und den unvergesslichen Abend. Wir können dich uneingeschränkt weiterempfehlen und würden dich jederzeit wieder buchen!</blockquote><footer><i>BK</i><div>Barbara Kapeller<span>50. Geburtstag, Google-Bewertung</span></div></footer></article><article class="card"><span class="st" role="img" aria-label="5 von 5 Sternen"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6L2.5 9.4l6.6-.8z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6L2.5 9.4l6.6-.8z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6L2.5 9.4l6.6-.8z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6L2.5 9.4l6.6-.8z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6L2.5 9.4l6.6-.8z"/></svg></span><blockquote>Wir sind sehr zufrieden mit DJ Raphael Taxer (RAPHX)! Er ist unser DJ im Tanzlokal Senita's Treff in Feffernitz und sorgt jedes Mal für eine großartige Stimmung. Die Musikauswahl ist immer hervorragend und perfekt auf unsere Gäste abgestimmt. Wir empfehlen ihn sehr gerne weiter.</blockquote><footer><i><img src="/v3neu/img/k-senita.webp" alt="" width="160" height="160"></i><div>Senita Vejzovic<span>Inhaberin des Lokals Senita’s Treff in Feffernitz</span></div></footer></article><article class="card"><span class="st" role="img" aria-label="5 von 5 Sternen"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6L2.5 9.4l6.6-.8z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6L2.5 9.4l6.6-.8z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6L2.5 9.4l6.6-.8z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6L2.5 9.4l6.6-.8z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6L2.5 9.4l6.6-.8z"/></svg></span><blockquote>Danke für die musikalische Begleitung bei meinem Geburtstag! Top Abwicklung, absolut unkompliziert und total sympathisch!
+Absolute Empfehlung</blockquote><footer><i>MR</i><div>Manuela Reiter<span>30. Geburtstag, Google-Bewertung</span></div></footer></article><article class="card"><span class="st" role="img" aria-label="5 von 5 Sternen"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6L2.5 9.4l6.6-.8z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6L2.5 9.4l6.6-.8z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6L2.5 9.4l6.6-.8z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6L2.5 9.4l6.6-.8z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6L2.5 9.4l6.6-.8z"/></svg></span><blockquote>Egal ob für großes oder kleines Publikum, DJ RAPHX hat sich für uns als perfekter Partner in Sachen Partystimmung herausgestellt. Die Musik wurde jederzeit an das Publikum angepasst und sorgte immer für die richtige Stimmung.
+
+Besonders überzeugt haben mich die Zuverlässigkeit und Flexibilität. Genau das macht ihn zu einem perfekten Partner für jede Party. Der Aufbau startete pünktlich und verlief völlig unkompliziert. Sehr praktisch war auch die Nutzung seiner Musikanlage vor Ort, um unseren Tanzkurs vor der Aftershow Party musikalisch zu begleiten. Dadurch wurde uns zusätzlicher Organisationsaufwand erspart.
+
+Ich kann DJ RAPHX uneingeschränkt weiterempfehlen und würde ihn jederzeit wieder buchen. Gerne wieder!</blockquote><footer><i><img src="/v3neu/img/k-andre.webp" alt="" width="160" height="160"></i><div>Andre Lagger<span>Obmann Zechgemeinschaft Feffernitz</span></div></footer></article></div></section><section class="sec b2"><h2>Stimmen von Gästen</h2><p class="intro">Rückmeldungen nach Abenden in Clubs und Bars.</p><div class="mas k"><article class="card"><p>Es war echt eine super Stimmung, vor allem bei Macarena, Cotton eye Joe und den weiteren Songs die in dieser Zeit gespielt wurden.</p></article><article class="card"><p>Mir hat es sehr gut gefallen, es war sehr abwechslungsreiche Musik. Stimmungsmacher, bekannte Lieder zum Mitsingen und etwas ruhigere zwischendurch. Es war auf jedenfall nie langweilig und für jeden was dabei.</p></article><article class="card"><p>Sehr gute Lieder, auch zum Tanzen, bekannte Lieder zum Mitsingen, es war von allem was dabei, von älteren zu den neueren. Lautstärke hat gepasst, coole Party &amp; super Musik.</p></article><article class="card"><p>Es war eine tolle Stimmung und gute Musik die für Jung und alt gepasst hat.</p></article><article class="card"><p>Die Songs haben immer perfekt zur Stimmung gepasst.</p></article></div></section><section class="sec end"><h2>War ich euer DJ?</h2><p>Dann freue ich mich über eure Bewertung auf Google. Das dauert nur eine Minute.</p><div class="hero-a"><a class="pb" href="https://search.google.com/local/writereview?placeid=ChIJhxJhSnQC8a0RVymOljoP_Fw" target="_blank" rel="noopener">Bewertung schreiben</a></div></section></div>
+<div class="view" id="v-ueber-mich" hidden>
+<div class="oh"><header class="vh"><h1>Ich bin Raphael Taxer, bekannt als DJ RAPHX.</h1><p>Ich lebe in Feffernitz im Drautal und lege in ganz Kärnten auf. Auf meinen Feiern kommen Musik und Technik von einer Person.</p><div class="hero-a"><a class="pb" href="#anfrage">Termin anfragen</a><button class="txt" type="button" data-film="jahresrueckblick">Mein Jahr 2026 im Video</button></div></header><figure><img src="/v3neu/img/raphael-seite.webp" width="930" height="1200" alt="Raphael mit Kopfhörern um den Hals und verschränkten Armen"></figure></div>
+<section class="sec b2 two"><div><h2>Mein Weg zur Musik</h2><p class="intro">Musik begleitet mich seit meiner Kindheit. Ich habe mich früh für verschiedene Richtungen begeistert und mir später selbst Klavier und Gitarre beigebracht. Dabei habe ich verstanden, welche Kraft Musik hat und wie sehr sie Menschen verbindet.</p><p class="intro">Beruflich bin ich zuerst in der Elektrotechnik gelandet. Mit der Zeit habe ich gemerkt, dass mich das allein nicht erfüllt. 2026 habe ich mein Kleinunternehmen gegründet und meine Leidenschaft zum Beruf gemacht.</p></div><p class="zit">„Der richtige Song. Im richtigen Moment. Für die richtige Stimmung.“</p></section>
+<section class="sec"><h2>So arbeite ich</h2><div class="g3"><article class="card"><h3>Persönlich</h3><p>Vor eurem Fest reden wir über Musik, Ablauf, Wünsche und No-Gos. Am Abend beobachte ich die Tanzfläche und gehe auf eure Gäste ein.</p></article><article class="card"><h3>Musik und Technik aus einer Hand</h3><p>Durch meinen technischen Hintergrund bekommt ihr zuverlässigen Sound, Licht und einen sauberen Aufbau. Ihr habt nur einen Ansprechpartner.</p></article><article class="card"><h3>Entspannt für euch</h3><p>Klare Absprachen und gute Vorbereitung. Ich behalte den Abend im Blick, damit ihr eure eigene Feier genießen könnt.</p></article></div></section>
+<section class="sec b2"><h2>Hinter dem Pult</h2><div class="gal"><img src="/v3neu/img/controller.webp" width="800" height="1200" loading="lazy" alt="Raphael am Controller, eine Hand am Kopfhörer"><img src="/v3neu/img/controller-sw.webp" width="1024" height="685" loading="lazy" alt="Schwarz-Weiß: Hände am Controller"><img src="/v3neu/img/pult.webp" width="900" height="1200" loading="lazy" alt="Raphael in Hemd und Weste am DJ-Pult"><img src="/v3neu/img/kopfhoerer.webp" width="800" height="1200" loading="lazy" alt="Raphael hält die Kopfhörer in beiden Händen"><img src="/v3neu/img/regler.webp" width="1024" height="1535" loading="lazy" alt="Hand an den Reglern"><img src="/v3neu/img/smartphone.webp" width="800" height="1200" loading="lazy" alt="Raphael zeigt ein Smartphone mit dem DJ-RAPHX-Logo"><img src="/v3neu/img/tattoo-sw.webp" width="800" height="1200" loading="lazy" alt="Schwarz-Weiß: tätowierte Unterarme am Pult"></div></section>
+<section class="sec two"><div><h2>Hört rein</h2><p class="intro">Meine Party-Mixe auf SoundCloud. In FL Studio produziere ich auch eigene Party-Songs.</p></div><ul class="mx"><li><a href="https://soundcloud.com/raphael-taxer/party-mix" target="_blank" rel="noopener">Party Mix 3<span>SoundCloud</span></a></li><li><a href="https://soundcloud.com/raphael-taxer/01-rec-2026-11-03" target="_blank" rel="noopener">Party Mix 2<span>SoundCloud</span></a></li><li><a href="https://soundcloud.com/raphael-taxer/raphx-hit-mix-vol-1-club" target="_blank" rel="noopener">Party Mix 1<span>SoundCloud</span></a></li></ul></section>
+<section class="sec end"><h2>Ist euer Termin noch frei?</h2><p>Beantwortet mir ein paar kurze Fragen. Ich melde mich innerhalb von 24 Stunden.</p><div class="hero-a"><a class="pb" href="#anfrage">Termin anfragen</a><a class="pb g" href="https://wa.me/436605459207" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#wa"/></svg>Über WhatsApp anfragen</a></div></section>
+</div>
+<div class="view" id="v-termine" hidden><header class="vh"><h1 class="live-h">DJ RAPHX <em>LIVE</em></h1><p class="sub">Hier bin ich als Nächstes.</p><p>Erlebe mich live und feiere mit mir bei meinen nächsten Events.</p></header><section class="sec" style="padding-top:44px;padding-bottom:0"><div id="nx"></div></section><section class="sec" style="padding-top:72px"><h2>Alle Veranstaltungen</h2><div class="flt" id="flt" role="group" aria-label="Nach Monat filtern"></div><p class="anz" id="anz" aria-live="polite"></p><div class="pls" id="pls"></div><p class="mehr"><button class="btn" type="button" id="pls-all">Alle Termine anzeigen</button></p></section>
+<section class="sec b2 two"><div><h2>Ist euer Tag noch frei?</h2><p class="intro">Tippt im Kalender auf euren Wunschtag. Ist nichts eingetragen, könnt ihr ihn gleich anfragen. Fix ist ein Termin erst mit meiner Bestätigung.</p></div><div class="card cal"><div class="cal-h"><button type="button" id="cp" aria-label="Voriger Monat"><svg viewBox="0 0 24 24"><path d="M15 4l-8 8 8 8" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button><h3 id="ct" aria-live="polite"></h3><button type="button" id="cn" aria-label="Nächster Monat"><svg viewBox="0 0 24 24"><path d="M9 4l8 8-8 8" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button></div>
+   <div class="cal-g" id="cg"></div>
+   <div class="cal-i" id="ci" aria-live="polite"><p>Tippt auf einen Tag.</p></div></section>
+<section class="sec"><h2>Regelmäßig hier</h2><div class="lk"><article class="card"><figure><img src="/v3neu/img/loc-senita.webp" width="900" height="675" loading="lazy" alt="Senita’s Treff in Feffernitz, winterlich beleuchtet"><span class="sym">Foto: Senita’s Treff</span></figure><div><h3>Senita’s Treff</h3><p>Mein Heimspiel. Im Tanzlokal bin ich der DJ des Hauses.</p><p><a href="https://www.google.com/maps/search/?api=1&amp;query=Senita%27s+Treff+Drautalstra%C3%9Fe+26+9710+Feffernitz" target="_blank" rel="noopener">Drautalstraße 26, Feffernitz</a></p></div></article><article class="card"><figure><img src="/v3neu/img/loc-goldengoose.webp" width="900" height="675" loading="lazy" alt="Bar der Golden Goose unter dem Gewölbe"><span class="sym">Foto: Golden Goose</span></figure><div><h3>Golden Goose Bar</h3><p>Café und Cocktailbar in der Klagenfurter Altstadt.</p><p><a href="https://www.google.com/maps/search/?api=1&amp;query=Golden+Goose+Bar+Alter+Platz+31+Klagenfurt" target="_blank" rel="noopener">Alter Platz 31, Klagenfurt</a></p></div></article><article class="card"><figure><img src="/v3neu/img/loc-schankbaron.webp" width="900" height="675" loading="lazy" alt="Terrasse vom Schankbaron mit Kärntner Jause"><span class="sym">Foto: Zum Schankbaron</span></figure><div><h3>Zum Schankbaron</h3><p>Bistro und Bar im Hotel Kärntnerhof.</p><p><a href="https://www.google.com/maps/search/?api=1&amp;query=Zum+Schankbaron+Villacher+Stra%C3%9Fe+24+Velden" target="_blank" rel="noopener">Villacher Straße 24, Velden</a></p></div></article></div></section>
+<section class="sec end"><h2>Du suchst einen DJ für deine eigene Feier?</h2><p>Sag mir Datum, Ort und Anlass. Ich melde mich innerhalb von 24 Stunden.</p><div class="hero-a"><a class="pb" href="#anfrage">Termin anfragen</a><a class="pb g" href="https://wa.me/436605459207" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#wa"/></svg>Über WhatsApp anfragen</a></div></section>
+</div>
+<div class="view" id="v-faq" hidden><header class="vh"><h1>Häufige Fragen</h1><p>Alle Fragen und Antworten an einem Ort.</p></header><section class="sec" style="padding-top:0"><input class="sr" id="fq-s" type="search" placeholder="Frage suchen, z. B. Technik" aria-label="Fragen durchsuchen"><div class="fg"><h2>Buchung und Preis</h2><div class="fq"><details><summary>Wie buche ich dich?<i class="pl"></i></summary><p>Über das Anfrageformular, per WhatsApp, Telefon oder E-Mail. Du nennst Datum, Anlass, Ort und Gästezahl. Danach lernen wir uns kennen und du bekommst ein Angebot.</p></details><details><summary>Wie schnell antwortest du?<i class="pl"></i></summary><p>Innerhalb von 24 Stunden. Telefonisch erreichst du mich Montag bis Freitag von 7:30 bis 18:30 Uhr.</p></details><details><summary>Woher weiß ich, ob mein Termin frei ist?<i class="pl"></i></summary><p>Der Kalender auf der Seite Termine zeigt die vergebenen Tage. Verbindlich ist meine Bestätigung.</p></details><details><summary>Was kostet DJ RAPHX?<i class="pl"></i></summary><p>Der Preis hängt von Spielzeit, Gästezahl, Technik und Anfahrt ab. Nach dem Kennenlernen bekommst du ein klares Angebot mit allen Posten.</p></details><details><summary>Wann ist unser Termin fix?<i class="pl"></i></summary><p>Sobald ihr das Angebot unterschrieben und ich den Termin bestätigt habe.</p></details><details><summary>Was, wenn du ausfällst?<i class="pl"></i></summary><p>Bei Ausfall durch unvorhersehbare Ereignisse bemühe ich mich um Ersatz.</p></details><details><summary>Wo legst du auf?<i class="pl"></i></summary><p>In ganz Kärnten, zum Beispiel in Villach, Klagenfurt, Spittal an der Drau, Velden am Wörthersee und St. Veit an der Glan. Auf Anfrage in ganz Österreich.</p></details></div></div><div class="fg"><h2>Musik</h2><div class="fq"><details><summary>Welche Musik spielst du?<i class="pl"></i></summary><p>Aktuelle Charts, Party-Hits, EDM, House, Disco-Hits und Schlager, passend zum Anlass. Im Club Open Format mit Mashups und eigenen Übergängen.</p></details><details><summary>Können wir Songs wünschen oder ausschließen?<i class="pl"></i></summary><p>Ja. Eure Wünsche und No-Gos planen wir vorab ein.</p></details><details><summary>Nimmst du Wünsche von Gästen auf?<i class="pl"></i></summary><p>Ja, wenn sie zur Stimmung passen.</p></details><details><summary>Wie lange spielst du?<i class="pl"></i></summary><p>Je nach Paket 4 bis 6 oder 6 bis 8 Stunden, im Hochzeitspaket bis zu 8 Stunden. Verlängerungsstunden sind möglich.</p></details></div></div><div class="fg"><h2>Technik</h2><div class="fq"><details><summary>Welche Technik bringst du mit?<i class="pl"></i></summary><p>Je nach Paket eine professionelle Soundanlage, Lichttechnik und Mikrofone. Bei mehr als 150 Gästen plane ich die Technik gemeinsam mit Dobesch Showtechnik. Im Club nutze ich die Technik vor Ort.</p></details><details><summary>Baust du selbst auf und ab?<i class="pl"></i></summary><p>Ja, Aufbau und Abbau sind in den Paketen enthalten.</p></details><details><summary>Was brauchst du von der Location?<i class="pl"></i></summary><p>Einen Platz fürs Pult, Strom und Zugang zum Aufbau. Den Rest klären wir im Vorgespräch.</p></details></div></div><div class="fg"><h2>Hochzeiten</h2><div class="fq"><details><summary>Wie früh sollten wir dich buchen?<i class="pl"></i></summary><p>Am besten, sobald euer Hochzeitsdatum feststeht. Besonders Samstage in den Sommermonaten sind sehr gefragt. Auch kurzfristige Anfragen sind jederzeit willkommen.</p></details><details><summary>Können wir dich auch nur für die Abendparty buchen?<i class="pl"></i></summary><p>Natürlich. Ihr entscheidet, ob ich euch bereits bei der Trauung, beim Empfang, beim Abendessen oder erst ab dem Eröffnungstanz begleite.</p></details><details><summary>Gibt es ein persönliches Kennenlerngespräch?<i class="pl"></i></summary><p>Ja, wir besprechen gemeinsam eure Vorstellungen, den Tagesablauf, eure Musikwünsche und alle besonderen Programmpunkte.</p></details><details><summary>Können wir unsere Musikwünsche vorab bekannt geben?<i class="pl"></i></summary><p>Selbstverständlich. Ihr könnt mir eure Lieblingssongs, Spotify-Playlists und auch Lieder schicken, die ihr auf keinen Fall hören möchtet.</p></details><details><summary>Nimmst du Musikwünsche unserer Gäste entgegen?<i class="pl"></i></summary><p>Sehr gerne. Ich integriere die Wünsche eurer Gäste passend zur Stimmung und berücksichtige dabei eure musikalischen Vorgaben.</p></details><details><summary>Spielst du Musik für alle Generationen?<i class="pl"></i></summary><p>Ja, von zeitlosen Klassikern über Austropop und Schlager bis hin zu aktuellen Charts und Partyhits. Die Musikauswahl stimme ich individuell auf eure Hochzeitsgesellschaft ab.</p></details><details><summary>Begleitest du auch unsere Trauung musikalisch?<i class="pl"></i></summary><p>Ja, auf Wunsch übernehme ich die musikalische Begleitung eurer Trauung vom Einzug über den Ringtausch bis zum gemeinsamen Auszug.</p></details><details><summary>Können wir unseren Hochzeitstanz individuell gestalten?<i class="pl"></i></summary><p>Natürlich. Ob romantischer Walzer, euer gemeinsames Lieblingslied oder ein individueller Hochzeitsmix, wir besprechen eure Wünsche im Vorfeld.</p></details><details><summary>Unterstützt du unsere Trauzeugen bei Überraschungen?<i class="pl"></i></summary><p>Ja, eure Trauzeugen können sich vorab direkt bei mir melden. So können wir Spiele, Überraschungen und musikalische Einlagen gemeinsam vorbereiten, ohne euch etwas zu verraten.</p></details><details><summary>Bringst du deine eigene Technik mit?<i class="pl"></i></summary><p>Ja, ich bringe eine auf eure Location abgestimmte Soundanlage, Lichttechnik und ein Mikrofon für Reden und Ansagen mit.</p></details><details><summary>Wann erfolgt der Aufbau?<i class="pl"></i></summary><p>Den Aufbau und Soundcheck plane ich so, dass alles vor Beginn meiner musikalischen Begleitung bereitsteht und eure Feier möglichst ungestört bleibt.</p></details><details><summary>Was passiert, wenn sich unser Zeitplan verschiebt?<i class="pl"></i></summary><p>Kleine Verzögerungen gehören zu vielen Hochzeiten dazu. Ich passe die musikalische Begleitung flexibel an den tatsächlichen Ablauf an.</p></details><details><summary>Können wir spontan verlängern?<i class="pl"></i></summary><p>Ja, sofern es die Vereinbarungen mit der Location und meine Verfügbarkeit zulassen. Die Kosten für zusätzliche Stunden besprechen wir bereits im Vorfeld.</p></details><details><summary>Was kostet ein Hochzeits-DJ?<i class="pl"></i></summary><p>Der Preis richtet sich nach der Spielzeit, dem Veranstaltungsort, der benötigten Technik und euren individuellen Wünschen. Ihr erhaltet ein transparentes, persönliches Angebot.</p></details><details><summary>Spielst du auch außerhalb von Kärnten?<i class="pl"></i></summary><p>Ja, ich begleite Hochzeiten in ganz Österreich und komme gerne zu eurer Wunschlocation.</p></details><details><summary>Wie läuft die Buchung ab?<i class="pl"></i></summary><p>Ihr schickt mir eine unverbindliche Anfrage mit eurem Hochzeitsdatum und der Location. Anschließend prüfen wir die Verfügbarkeit, lernen uns kennen und besprechen alle weiteren Details.</p></details></div></div><div class="fg"><h2>Firmenfeiern &amp; Events</h2><div class="fq"><details><summary>Kannst du dezent anfangen und später Party machen?<i class="pl"></i></summary><p>Genau so plane ich Firmenfeiern: ruhig zum Empfang und Essen, danach steigere ich die Stimmung.</p></details><details><summary>Gibt es ein Mikrofon für Reden und Ehrungen?<i class="pl"></i></summary><p>Ja, ein Mikrofon für Reden und Ansagen ist im Firmenfeierpaket dabei.</p></details><details><summary>Was ist bei großen Feiern?<i class="pl"></i></summary><p>Bei mehr als 150 Gästen plane ich die Technik gemeinsam mit Dobesch Showtechnik. Für Veranstaltungen ab 200 Gästen gibt es das Paket Öffentliche Veranstaltung.</p></details><details><summary>Bekommen wir ein schriftliches Angebot?<i class="pl"></i></summary><p>Ja. Nach dem Kennenlerngespräch bekommt ihr ein klares Angebot mit allen Posten.</p></details><details><summary>Spielst du auch Weihnachtslieder?<i class="pl"></i></summary><p>Ja, zum Ankommen und auf Wunsch auch später am Abend. Wie viel Weihnachten es sein darf, besprechen wir vorab.</p></details></div></div><div class="fg"><h2>Geburtstage &amp; Privatpartys</h2><div class="fq"><details><summary>Nimmst du Musikwünsche der Gäste an?<i class="pl"></i></summary><p>Ja, spontane Musikwünsche nehme ich am Abend gerne an. Deine eigenen Wünsche plane ich vorab ein.</p></details><details><summary>Welches Paket passt für meinen Geburtstag?<i class="pl"></i></summary><p>Das Geburtstagspaket mit 4 bis 6 Stunden Spielzeit für bis zu 100 Gäste. Im Vorgespräch stimme ich es auf eure Feier und die Gästezahl ab.</p></details><details><summary>Spielst du auch in kleinen Locations?<i class="pl"></i></summary><p>Ja, ich stimme Anlage und Lautstärke auf den Raum ab, ob Gasthaus, Keller oder Garten.</p></details><details><summary>Wie schnell bekomme ich eine Antwort?<i class="pl"></i></summary><p>Innerhalb von 24 Stunden. Am schnellsten per WhatsApp unter +43 660 5459207.</p></details></div></div><div class="fg"><h2>Club &amp; Bar</h2><div class="fq"><details><summary>Welche Musik spielst du?<i class="pl"></i></summary><p>Ich spiele Open Format mit einem Mix aus House, EDM, Charts, Throwbacks und Partyklassikern der 2000er bis heute. Die Musikauswahl passe ich an euer Publikum und euer Clubkonzept an.</p></details><details><summary>Kann man dich auch für einzelne Phasen buchen?<i class="pl"></i></summary><p>Ja, ihr könnt mich für das Warmup, die Mid Time, die Peak Time, das Closing oder die gesamte Nacht buchen.</p></details><details><summary>Spielst du auch auf Mottoveranstaltungen?<i class="pl"></i></summary><p>Ja, ob 2000er Party, Ladies Night, Après Ski oder Halloween. Ich stimme mein Set individuell auf euer Motto ab.</p></details><details><summary>Welche Technik benötigst du vor Ort?<i class="pl"></i></summary><p>Ich spiele auf der vorhandenen Soundanlage eures Clubs. Die technischen Voraussetzungen und das benötigte DJ Equipment klären wir vorab gemeinsam.</p></details><details><summary>Spielst du auch gemeinsam mit anderen DJs?<i class="pl"></i></summary><p>Ja, ich füge mich flexibel in euer bestehendes Lineup ein und stimme mich mit den anderen DJs ab.</p></details><details><summary>Gehst du auf Musikwünsche der Gäste ein?<i class="pl"></i></summary><p>Ja, sofern die Wünsche zum musikalischen Konzept und zur aktuellen Stimmung auf der Tanzfläche passen.</p></details><details><summary>Unterstützt du uns bei der Bewerbung des Events?<i class="pl"></i></summary><p>Ja, ich bewerbe euren Clubabend auf meinen Social Media Kanälen und unterstütze euch dabei, mehr Aufmerksamkeit für eure Veranstaltung zu gewinnen.</p></details><details><summary>Kann man dich regelmäßig als Resident DJ buchen?<i class="pl"></i></summary><p>Grundsätzlich ja. Gerne besprechen wir die Möglichkeiten einer regelmäßigen Zusammenarbeit und vereinbaren passende Termine.</p></details><details><summary>Wie lange kannst du spielen?<i class="pl"></i></summary><p>Von einzelnen Sets bis zur gesamten Clubnacht ist alles möglich. Die Spielzeit vereinbaren wir individuell.</p></details><details><summary>Was kostet eine Clubbuchung?<i class="pl"></i></summary><p>Die Gage richtet sich nach Spielzeit, Veranstaltungsort, Termin und Aufwand. Nach eurer Anfrage erhaltet ihr ein individuelles Angebot.</p></details><details><summary>Spielst du auch außerhalb von Kärnten?<i class="pl"></i></summary><p>Ja, ich bin österreichweit buchbar und komme gerne auch für einzelne Clubnächte oder regelmäßige Veranstaltungen zu euch.</p></details><details><summary>Wie kurzfristig können wir dich buchen?<i class="pl"></i></summary><p>Auch kurzfristige Buchungen sind möglich, sofern der gewünschte Termin noch frei ist. Bei spontanen Anfragen erreicht ihr mich am schnellsten über WhatsApp.</p></details></div></div><div class="fg"><h2>Maturabälle</h2><div class="fq"><details><summary>Stimmst du dich mit unserem Ballkomitee ab?<i class="pl"></i></summary><p>Ja. Wir gehen gemeinsam Ablauf, Einlagen und Musikwünsche durch, damit am Abend alles passt.</p></details><details><summary>Spielst du die Musik für unsere Mitternachtseinlage?<i class="pl"></i></summary><p>Ja. Schickt mir eure Musik vorab, ich spiele sie zum richtigen Zeitpunkt ab.</p></details><details><summary>Reicht deine Technik für einen großen Saal?<i class="pl"></i></summary><p>Für große Veranstaltungen gibt es das Paket Öffentliche Veranstaltung. Bei mehr als 150 Gästen plane ich die Technik gemeinsam mit Dobesch Showtechnik.</p></details><details><summary>Wie läuft eine Buchung ab?<i class="pl"></i></summary><p>Anfrage, persönliches Kennenlerngespräch, Besichtigung der Location, Angebot, Setlist vorab und dann euer Ball.</p></details></div></div><div class="fg"><h2>Zeltfeste &amp; Öffentliche Events</h2><div class="fq"><details><summary>Hast du Erfahrung mit großen Zelten?<i class="pl"></i></summary><p>Ja, zum Beispiel beim St. Veiter Wiesenmarkt 2026 im vollen Festzelt. Ausschnitte davon seht ihr im Film auf der Hauptseite.</p></details><details><summary>Bringst du die Technik mit?<i class="pl"></i></summary><p>Für große Veranstaltungen plane ich Sound, Licht und Effekte gemeinsam mit Dobesch Showtechnik, passend zu Zeltgröße und Besucherzahl.</p></details><details><summary>Spielst du auch Schlager?<i class="pl"></i></summary><p>Ja. Schlager, Partyschlager und Mitsing-Hits gehören auf jedes Zeltfest, dazu Charts und Party-Klassiker.</p></details><details><summary>Kannst du auch Ansagen machen?<i class="pl"></i></summary><p>Ja, mit Funkmikrofon für Ansagen, Verlosungen oder Programmpunkte.</p></details></div></div><p class="intro" id="fq-0" hidden>Dazu gibt es noch keine Antwort. Schreib mir einfach auf <a href="https://wa.me/436605459207" target="_blank" rel="noopener">WhatsApp</a>.</p></section><section class="sec end"><h2>Ist euer Termin noch frei?</h2><p>Beantwortet mir ein paar kurze Fragen. Ich melde mich innerhalb von 24 Stunden.</p><div class="hero-a"><a class="pb" href="#anfrage">Termin anfragen</a><a class="pb g" href="https://wa.me/436605459207" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#wa"/></svg>Über WhatsApp anfragen</a></div></section>
+</div>
+<div class="view" id="v-anfrage" hidden><header class="vh"><h1>Termin anfragen</h1><p>Ein paar kurze Fragen, etwa eine Minute. Ich melde mich innerhalb von 24 Stunden.</p></header><div class="sv-w"><div class="sv card" id="sv"><div class="sv-t"><span id="sv-c">Frage 1 von 8</span><button class="txt" type="button" id="sv-r">Neu starten</button></div><div class="sv-b"><i id="sv-i" style="width:0"></i></div><div id="sv-x"><h2>Was feiert ihr?</h2></div></div><div class="sv-n sv-d">Lieber gleich schreiben?<a class="pb g" href="https://wa.me/436605459207" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#wa"/></svg>WhatsApp</a><span>oder <a href="tel:+436605459207">+43 660 5459207</a></span></div></div></div>
+</main>
+<a class="fl" id="fl" href="https://wa.me/436605459207" target="_blank" rel="noopener" aria-label="WhatsApp an DJ RAPHX schreiben"><svg aria-hidden="true"><use href="#wa"/></svg></a>
+
+<style>
+.ft{padding:clamp(72px,9vw,140px) var(--g) 36px}
+.ft>img{width:min(100%,560px)}
+.ft-c{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:36px;margin-top:64px}
+.ft h3{font-size:18px;margin-bottom:12px}
+.ft li{padding:5px 0}.ft li,.ft-b{color:var(--mut)}
+.ft a{text-decoration:none}.ft a:hover{color:var(--ink);text-decoration:underline}
+.ft .lt{margin-top:64px;animation:none}
+.ft-b{display:flex;flex-wrap:wrap;gap:8px 28px;font-size:14px;padding-top:22px}
+@media (max-width:1000px){.ft-c{grid-template-columns:repeat(2,minmax(0,1fr))}}@media (max-width:560px){.ft-c{grid-template-columns:1fr}}
+.lb{border:0;padding:0;width:100vw;height:100vh;max-width:none;max-height:none;background:#000;color:var(--ink)}
+.lb video{width:100%;height:100%;object-fit:contain}
+.lb img{width:100%;height:100%;object-fit:contain}.lb [hidden]{display:none}
+.lb button{position:absolute;top:14px;right:16px;z-index:1;min-height:44px;padding:0 18px;border:0;border-radius:99px;background:var(--card)}
+</style>
+<footer class="ft">
+ <img src="/v3neu/img/logo.webp" alt="DJ RAPHX" width="908" height="286" loading="lazy">
+ <div class="ft-c">
+  <div><h3>Kontakt</h3><ul><li><a href="https://wa.me/436605459207" target="_blank" rel="noopener">WhatsApp +43 660 5459207</a></li><li><a href="mailto:dj.raphx@icloud.com">dj.raphx@icloud.com</a></li><li>Lina-Domenig Straße 118, 9710 Feffernitz</li></ul></div>
+  <div><h3>Anlässe</h3><ul><li><a href="#hochzeiten">Hochzeiten</a></li><li><a href="#firmenfeiern">Firmenfeiern &amp; Events</a></li><li><a href="#geburtstage">Geburtstage &amp; Privatpartys</a></li><li><a href="#club-bar">Club &amp; Bar</a></li><li><a href="#maturabaelle">Maturabälle</a></li><li><a href="#zeltfeste">Zeltfeste &amp; Öffentliche Events</a></li></ul></div>
+  <div><h3>Folgen</h3><ul><li><a href="https://www.instagram.com/dj_raphx/" target="_blank" rel="noopener">Instagram</a></li><li><a href="https://www.facebook.com/raphael.taxer.7/" target="_blank" rel="noopener">Facebook</a></li><li><a href="https://www.tiktok.com/@dj_raphx" target="_blank" rel="noopener">TikTok</a></li></ul></div>
+  <div><h3>Partner</h3><ul><li><a href="https://www.melaniemaurerfotografie.at" target="_blank" rel="noopener">Melanie Maurer, Fotografie</a></li><li>Matthias Taxer, Fotografie</li><li><a href="https://www.dobesch.at" target="_blank" rel="noopener">Dobesch Showtechnik</a></li><li><a href="https://www.dein-finanzcoach.at" target="_blank" rel="noopener">Dein Finanzcoach</a></li><li><a href="https://www.app-tax.at" target="_blank" rel="noopener">APP Steuerberatung</a></li><li><a href="https://elektro-taxer.at" target="_blank" rel="noopener">Elektro Taxer</a></li></ul></div>
+ </div>
+ <div class="lt"></div>
+ <div class="ft-b"><span>© <span id="yr">2026</span> DJ RAPHX, Raphael Taxer</span><a href="https://www.djraphx.at/#kontakt" target="_blank" rel="noopener">Impressum, AGB und Datenschutz</a><span>Symbolfotos von Unsplash</span></div>
+</footer>
+<dialog class="lb" id="lb" aria-label="Video"><button type="button" id="lb-x">Schließen</button><video id="lb-v" controls playsinline></video></dialog>
+<dialog class="evd" id="evd" aria-labelledby="evd-h"><button type="button" class="x" data-zu aria-label="Schließen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><div id="evd-c"></div></dialog>
+<dialog class="cal-d" id="cald" aria-labelledby="cald-h"><button type="button" class="x" data-zu aria-label="Schließen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><div id="cald-c"></div></dialog>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
+
+/* Inhalte */
+const AN=[["Hochzeiten", "hochzeiten", "empfang", 1, "Vom Empfang über euren ersten Tanz bis zur Party in die Nacht. Mit Mikrofon für die Reden.", 760, 950],
+ ["Firmenfeiern & Events", "firmenfeiern", "tracht", 0, "Ruhige Musik zum Essen. Und Party, sobald die Ersten aufstehen. Auch für eure Weihnachtsfeier.", 700, 933],
+ ["Geburtstage & Privatpartys", "geburtstage", "geburtstag", 1, "Vom 18er bis zum runden Fest. Mit euren Wunschliedern und Hits, bei denen Jung und Alt mittanzen.", 852, 1066],
+ ["Club & Bar", "club-bar", "club", 1, "Open Format mit eigenen Übergängen und Mashups, auf der Anlage vor Ort.", 1000, 1250],
+ ["Maturabälle", "maturabaelle", "matura", 1, "Eröffnung, Einlagen und Tanzfläche, abgestimmt mit eurem Ballkomitee.", 1000, 1250],
+ ["Zeltfeste & Öffentliche Events", "zeltfeste", "zelt", 0, "Große Bühne, volles Zelt. Sound und Licht plane ich mit Dobesch Showtechnik.", 800, 1278]];
+const PK=[
+ ['Hochzeitspaket','Hochzeit','Von der Trauung bis zur Partynacht','bis zu 8 Stunden','Hochzeit',['Professionelle Soundanlage','Stimmungsvolle Lichttechnik','Vorgespräch und Musikwunschliste','Musik vom Empfang bis zum Hochzeitstanz','Mikrofon für Reden und Ansagen','Aufbau und Abbau inklusive']],
+ ['Geburtstagspaket','Geburtstag','Für Geburtstage und private Feiern','4 bis 6 Stunden, bis 100 Gäste','Geburtstag',['Professionelle Soundanlage','Licht für die Tanzfläche','Vorgespräch und Musikwünsche','Persönliche Musikplanung','Aufbau und Abbau inklusive']],
+ ['Firmenfeierpaket','Firmenfeier','Für Firmen- und Weihnachtsfeiern','6 bis 8 Stunden, bis 200 Gäste','Firmenfeier',['Professionelle Soundanlage','Moderne Lichttechnik','Mikrofon für Reden und Ansagen','Persönliche Musikplanung','Vorgespräch und Musikwünsche','Aufbau und Abbau inklusive']],
+ ['Paket Öffentliche Veranstaltung','Öffentliche Veranstaltung','Für Bälle, Zeltfeste und Stadtfeste','ab 200 Gästen, mit Showtechnik','Zeltfest oder öffentliches Event',['Große professionelle Soundanlage','Professionelle Lichttechnik','Funkmikrofone','Nebelmaschine und Showeffekte','Persönliche Musikplanung','Aufbau und Abbau inklusive']],
+ ['Club und Bar Paket','Club und Bar','Für Clubs, Bars und Nacht-Events','nach Anfrage, Anlage vor Ort','Club oder Bar',['Open Format','Eigene Set-Vorbereitung','Exklusive Übergänge und Mashups','Energieaufbau über den Abend','Event-Promotion']]
+];
+const RV=[
+ ['Raphael hat super Musik gemacht und für jeden war etwas dabei.','Conny Pesentheiner','50. Geburtstag, Google-Bewertung',`Alle Gäste waren total begeistert. Raphael hat super Musik gemacht und für jeden war etwas dabei. Absolut empfehlenswert`],
+ ['Von der ersten Kontaktaufnahme bis zum Ende des Events war alles perfekt organisiert.','Barbara Kapeller','50. Geburtstag, Google-Bewertung',`Lieber RAPHX, wir hätten uns keinen besseren DJ für unsere Party wünschen können! Von der ersten Kontaktaufnahme bis zum Ende des Events war alles perfekt organisiert. Unsere Wünsche wurden genau berücksichtigt und auch auf spontane Musikwünsche unserer Gäste wurde jederzeit eingegangen.
+
+Mit deiner freundlichen, kompetenten und souveränen Art hast du maßgeblich zu einer großartigen Stimmung beigetragen und die Tanzfläche gefüllt. Man merkt sofort, dass hier ein echter Profi am Werk ist.
+
+Vielen Dank für die tolle musikalische Begleitung und den unvergesslichen Abend. Wir können dich uneingeschränkt weiterempfehlen und würden dich jederzeit wieder buchen!`],
+ ['Die Musikauswahl ist immer hervorragend und perfekt auf unsere Gäste abgestimmt.','Senita Vejzovic','Inhaberin des Lokals Senita’s Treff in Feffernitz',`Wir sind sehr zufrieden mit DJ Raphael Taxer (RAPHX)! Er ist unser DJ im Tanzlokal Senita's Treff in Feffernitz und sorgt jedes Mal für eine großartige Stimmung. Die Musikauswahl ist immer hervorragend und perfekt auf unsere Gäste abgestimmt. Wir empfehlen ihn sehr gerne weiter.`],
+ ['Top Abwicklung, absolut unkompliziert und total sympathisch!','Manuela Reiter','30. Geburtstag, Google-Bewertung',`Danke für die musikalische Begleitung bei meinem Geburtstag! Top Abwicklung, absolut unkompliziert und total sympathisch!
+Absolute Empfehlung`],
+ ['Die Musik wurde jederzeit an das Publikum angepasst und sorgte immer für die richtige Stimmung.','Andre Lagger','Obmann Zechgemeinschaft Feffernitz',`Egal ob für großes oder kleines Publikum, DJ RAPHX hat sich für uns als perfekter Partner in Sachen Partystimmung herausgestellt. Die Musik wurde jederzeit an das Publikum angepasst und sorgte immer für die richtige Stimmung.
+
+Besonders überzeugt haben mich die Zuverlässigkeit und Flexibilität. Genau das macht ihn zu einem perfekten Partner für jede Party. Der Aufbau startete pünktlich und verlief völlig unkompliziert. Sehr praktisch war auch die Nutzung seiner Musikanlage vor Ort, um unseren Tanzkurs vor der Aftershow Party musikalisch zu begleiten. Dadurch wurde uns zusätzlicher Organisationsaufwand erspart.
+
+Ich kann DJ RAPHX uneingeschränkt weiterempfehlen und würde ihn jederzeit wieder buchen. Gerne wieder!`]
+];
+/* Termine: auf djraphx.at live aus /api/calendar?format=liste, hier mit dem Stand vom 29.12.2026.
+   d Datum, t Titel, l Ort, z und zb Uhrzeit, o öffentlich */
+let EV=[["2026-12-30", "New Year’s Eve Party", "Golden Goose Bar Klagenfurt", "21:00"],
+ ["2026-12-31", "Warm Up Silvester Party", "Zum Schankbaron, Velden", "14:00", "19:00"],
+ ["2026-12-31", "Silvester Party", "Neuer Platz, Christkindlmarkt Klagenfurt", "20:00", "22:30"],
+ ["2027-02-05", "Maskenball FFR", "Kulturhaus Feistritz an der Drau"],
+ ["2027-02-06", "Faschingsparty", "Senita's Treff", "20:00"],
+ ["2027-02-12", "Faschingsparty", "Zum Schankbaron, Hotel Kärntnerhof Velden", "17:00", "02:00"],
+ ["2027-03-27", "Osterparty", "Senita's Treff", "20:00"],
+ ["2027-04-03", "Disco Hits & Schlager Party 2.0", "Senita's Treff", "21:00", "04:00"],
+ ["2027-04-16", "Maturaball der BAFEP Klagenfurt", "Messehalle Klagenfurt"],
+ ["2027-04-17", "Bravo Hits Party 4.0", "Senita's Treff", "20:00", "03:00"],
+ ["2027-05-01", "Rot-Weiß-Rot Party", "Senita's Treff", "20:00"],
+ ["2027-05-07", "Veranstaltung des Vereins TN-Party-Concepts", "Lendorf"],
+ ["2027-05-08", "Veranstaltung des Vereins TN-Party-Concepts", "Lendorf"],
+ ["2027-06-05"],
+ ["2027-06-19"],
+ ["2027-07-17", "Weiße Nacht", "Senita's Treff", "20:00"],
+ ["2027-07-23", "Warm Up Party Fête Blanche", "Zum Schankbaron, Hotel Kärntnerhof Velden", "14:00", "20:00"],
+ ["2027-08-14", "11 Jahre Senita's Treff", "Senita's Treff", "20:00"],
+ ["2027-08-21", "Sommerfest", "Zum Schankbaron, Hotel Kärntnerhof Velden", "17:00", "02:00"],
+ ["2027-09-18", "Kirchtag", "Zum Schankbaron, Hotel Kärntnerhof Velden", "16:00"],
+ ["2027-11-13", "Krampuskränzchen", "Senita's Treff", "20:00"],
+ ["2027-11-19", "Krampuskränzchen", "Zum Schankbaron, Hotel Kärntnerhof Velden", "18:30"],
+ ["2027-12-18", "X-Mas Party", "Senita's Treff", "20:00"],
+ ["2027-12-31", "Warm Up Silvester Party 2.0", "Zum Schankbaron, Hotel Kärntnerhof Velden", "14:00", "20:00"]].map(e=>({d:e[0],t:e[1]||'',l:e[2]||'',z:e[3]||'',zb:e[4]||'',o:!!e[1]}));
+/* Fertige Plakate: "Datum|Titelanfang" → Bild. Ohne Eintrag zeigt die Seite die Karte „Plakat folgt“ mit Datum und Titel. */
+const PLAKAT={'2026-12-30|New Year':'/v3neu/img/plakat-pre-silvester.webp','2026-12-31|Warm Up':'/v3neu/img/plakat-silvester.webp','2026-12-31|Silvester Party':'/v3neu/img/plakat-neuer-platz.webp','2027-02-06|Faschingsparty':'/v3neu/img/plakat-fasching-senita.webp','2027-02-12|Faschingsparty':'/v3neu/img/plakat-fasching-schankbaron.webp','2027-04-03|Disco Hits':'/v3neu/img/plakat-disco-hits.webp','2027-04-17|Bravo Hits':'/v3neu/img/plakat-bravo-hits.webp','2027-03-27|Osterparty':'/v3neu/img/plakat-osterparty.webp','2027-05-01|Rot-Weiß-Rot':'/v3neu/img/plakat-rot-weiss-rot.webp','2027-07-17|Weiße Nacht':'/v3neu/img/plakat-weisse-nacht.webp','2027-07-23|Warm Up':'/v3neu/img/plakat-fete-blanche.webp','2027-08-21|Sommerfest':'/v3neu/img/plakat-sommerfest.webp','2027-08-14|11 Jahre':'/v3neu/img/plakat-11-jahre-senita.webp','2027-09-18|Kirchtag':'/v3neu/img/plakat-kirchtag.webp','2027-11-13|Krampus':'/v3neu/img/plakat-krampus-senita.webp','2027-12-31|Warm Up':'/v3neu/img/plakat-silvester-2.webp','2027-12-18|X-Mas':'/v3neu/img/plakat-xmas-senita.webp','2027-11-19|Krampus':'/v3neu/img/plakat-krampus-schankbaron.webp'};
+
+/* Kopfzeile */
+const hd=$('#hd'),mb=$('#mb');
+const menu=o=>{hd.classList.toggle('open',o);mb.setAttribute('aria-expanded',o);mb.textContent=o?'Schließen':'Menü';document.body.style.overflow=o?'hidden':''};
+mb.onclick=()=>menu(!hd.classList.contains('open'));
+const dd=$('#dd'),ddb=$('#dd-b'),fine=matchMedia('(hover:hover) and (min-width:1121px)');
+const drop=o=>{dd.classList.toggle('open',o);ddb.setAttribute('aria-expanded',o)};
+ddb.onclick=()=>drop(fine.matches?true:!dd.classList.contains('open'));
+dd.onmouseenter=()=>fine.matches&&drop(true);dd.onmouseleave=()=>fine.matches&&drop(false);
+dd.addEventListener('focusout',e=>{if(fine.matches&&!dd.contains(e.relatedTarget))drop(false)});
+document.addEventListener('click',e=>{if(!dd.contains(e.target))drop(false)});
+$$('#nav a').forEach(a=>a.addEventListener('click',()=>{menu(false);drop(false)}));
+addEventListener('keydown',e=>{if(e.key==='Escape'){menu(false);drop(false)}});
+$('#yr').textContent=new Date().getFullYear();
+
+/* Der Abend: Scrollen lässt die Uhr laufen */
+const T=[0,90,180,300,480]; // Minuten ab 18:00
+const hm=m=>{const t=(1080+m)%1440;return String(t/60|0).padStart(2,'0')+':'+String(t%60).padStart(2,'0')};
+const ab=$('#abend'),dig=$$('#clk span'),wl=$$('#ab-w li'),fg=$$('#ab-r figure');
+$('#ab-n').innerHTML=T.map((m,i)=>`<li><button type="button" data-i="${i}" style="left:${m/4.8}%" aria-label="${hm(m)}, ${wl[i].querySelector('h3').textContent}">${hm(m)}</button></li>`).join('');
+const nb=$$('#ab-n button');
+/* Jeder Moment bekommt gleich viel Scrollweg; in der ersten Hälfte steht die Uhr, dann läuft sie weiter */
+const at=p=>{const x=clamp(p,0,1)*4.5,i=Math.min(4,x|0),f=clamp((x-i-.45)/.55,0,1);return i>3?480:T[i]+(T[i+1]-T[i])*f};
+let cur=-1;
+function evening(){
+ const r=ab.getBoundingClientRect();if(r.bottom<-200||r.top>innerHeight*1.5)return;
+ const m=Math.round(at(-r.top/(r.height-innerHeight))/5)*5,s=hm(m).replace(':','');
+ dig.forEach((d,i)=>{if(d.textContent!==s[i])d.textContent=s[i]});
+ $('#ab-p').style.width=m/4.8+'%';
+ let k=0;T.forEach((t,i)=>{if(m>=t-(i?(t-T[i-1])*.4:0))k=i});
+ if(k!==cur){cur=k;[wl,fg,nb].forEach(l=>l.forEach((e,i)=>e.classList.toggle('on',i===k)));wl.forEach((e,i)=>e.setAttribute('aria-current',i===k))}
+}
+nb.forEach((b,i)=>b.onclick=()=>scrollTo({top:scrollY+ab.getBoundingClientRect().top+(ab.offsetHeight-innerHeight)*Math.min(1,(i+.15)/4.5),behavior:RM?'auto':'smooth'}));
+/* Seiten: #name zeigt eine Unterseite, #pakete und Ähnliches springt auf der Hauptseite */
+const views=$$('.view'),home=$('#v-home'),y0=scrollY;let page='home';
+const NAVS=$$('#nav a[href^="#"]');
+const spy=()=>{const y=innerHeight*.35,on=id=>{const r=$(id).getBoundingClientRect();return r.top<y&&r.bottom>y},h=page==='home';
+ NAVS.forEach(a=>{const k=a.getAttribute('href').slice(1);a.setAttribute('aria-current',h?(k==='pakete'||k==='raphael')&&on('#'+k):k===page)});
+ ddb.setAttribute('aria-current',h?on('#h-anlaesse'):AN.some(a=>a[1]===page))};
+function route(first){const k=location.hash.slice(1),v=/^[a-z-]+$/.test(k)&&$('#v-'+k),was=page;page=v?k:'home';
+ views.forEach(x=>x.hidden=x!==(v||home));
+ const el=!v&&/^[a-z-]+$/.test(k)&&document.getElementById(k);
+ if(el&&el.id!=='start')el.scrollIntoView({behavior:RM||was!=='home'||first?'instant':'smooth'});
+ else if(!first||k)scrollTo({top:0,behavior:'instant'});
+ onS()}
+addEventListener('hashchange',()=>route());
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(a&&a.getAttribute('href')===location.hash){e.preventDefault();route()}});
+let tick=0;const onS=()=>{tick=0;hd.classList.toggle('on',scrollY>40);if(page==='home')evening();spy()};
+addEventListener('scroll',()=>{tick||=requestAnimationFrame(onS)},{passive:true});addEventListener('resize',onS);
+
+/* Film */
+const fv=$('#fv'),tall=matchMedia('(max-width:900px) and (orientation:portrait)').matches;
+fv.src=tall?'/v3/media/highlights.mp4':'/v3/media/film-wide.mp4';if(tall)fv.poster='/v3/media/highlights-poster.jpg';
+const vio=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&!RM?fv.play().catch(()=>{}):fv.pause()),{threshold:.2});vio.observe(fv);
+const lb=$('#lb'),lv=$('#lb-v');
+$$('[data-film]').forEach(b=>b.onclick=()=>{const n=b.dataset.film;lv.src=`/v3/media/${n}-2026.mp4`;lv.poster=`/v3/media/${n}-poster.jpg`;lb.showModal();fv.pause();lv.play().catch(()=>{});try{(lb.requestFullscreen?.()||Promise.resolve()).catch(()=>{})}catch{}});
+$('#lb-x').onclick=()=>lb.close();
+lb.addEventListener('close',()=>{lv.pause();lv.removeAttribute('src');lv.load();if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});if(!RM&&page==='home')fv.play().catch(()=>{})});
+
+/* Anlässe */
+const pic=a=>`<img src="/v3neu/img/${a[2]}.webp" alt="" width="${a[5]}" height="${a[6]}" loading="lazy">${a[3]?'<span class="sym">Symbolfoto</span>':''}`;
+$('#an-l').innerHTML=AN.map((a,i)=>`<div class="an-i"><h3><button type="button" aria-expanded="false" aria-controls="an-${i}">${esc(a[0])}</button></h3><div class="an-b" id="an-${i}"><div><figure>${pic(a)}</figure><p>${a[4]}</p><a class="txt" href="#${a[1]}">Mehr dazu</a></div></div></div>`).join('');
+$('#an-p').innerHTML=AN.map(a=>`<figure>${pic(a)}</figure>`).join('');
+const ai=$$('.an-i'),ap=$$('#an-p figure');
+const pick=k=>{ai.forEach((e,i)=>{e.classList.toggle('on',i===k);e.querySelector('button').setAttribute('aria-expanded',i===k)});if(k>=0)ap.forEach((e,i)=>e.classList.toggle('on',i===k))};
+ai.forEach((e,i)=>e.querySelector('button').onclick=()=>pick(e.classList.contains('on')?-1:i));pick(0);
+
+/* Bewertungen */
+const rs=$('#rv-s'),STAR=$('.st svg').outerHTML;
+rs.innerHTML=RV.map(r=>`<article class="card"><p class="st" role="img" aria-label="5 von 5 Sternen">${STAR.repeat(5)}</p><blockquote><q>${esc(r[0])}</q></blockquote><footer>${esc(r[1])}<span>${esc(r[2])}</span></footer><details><summary>Ganze Bewertung lesen</summary><p>${esc(r[3])}</p></details></article>`).join('');
+const rstep=d=>{const w=rs.children[1].offsetLeft-rs.children[0].offsetLeft,m=rs.scrollWidth-rs.clientWidth,x=rs.scrollLeft;rs.scrollTo({left:d>0&&x>=m-4?0:d<0&&x<=4?m:x+d*w,behavior:RM?'auto':'smooth'})};
+$('#rv-p').onclick=()=>rstep(-1);$('#rv-n').onclick=()=>rstep(1);
+rs.addEventListener('keydown',e=>{const d={ArrowLeft:-1,ArrowRight:1}[e.key];if(d){e.preventDefault();rstep(d)}});
+
+/* Pakete */
+const CHK='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+$('#pk').innerHTML=PK.map(p=>`<article class="card"><h3>${p[1]}</h3><p>${p[2]}</p><p class="z">${p[3][0].toUpperCase()+p[3].slice(1)}</p><ul>${p[5].map(x=>`<li>${CHK}${x}</li>`).join('')}</ul><button class="btn" type="button" data-typ="${p[4]}" data-pkg="${p[0]}">Termin anfragen</button></article>`).join('');
+
+/* Datum */
+const MN=['Jänner','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'],WL=['Sonntag','Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Samstag'];
+const iso=(y,m,d)=>`${y}-${String(m+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`,dOf=k=>{const [y,m,d]=k.split('-').map(Number);return new Date(y,m-1,d)};
+const today=()=>{const n=new Date();return iso(n.getFullYear(),n.getMonth(),n.getDate())};
+const long=k=>{const x=dOf(k);return `${WL[x.getDay()]}, ${x.getDate()}. ${MN[x.getMonth()]} ${x.getFullYear()}`};
+const amTag=k=>EV.filter(e=>e.d===k);
+const ti=e=>e.t.trim().replace(/\s+\d+\s*-\s*\d+\s*Uhr$/i,''),zt=e=>e.z?`${e.zb?'':'ab '}${e.z}${e.zb?' bis '+e.zb:''} Uhr`:'';
+const status=k=>{const l=amTag(k),p=l.filter(e=>e.o);return k<today()?['past','Dieser Tag liegt schon zurück.']:!l.length?['free','Hier ist noch nichts eingetragen.']:!p.length?['bk','An diesem Tag bin ich schon gebucht.']:['pe','Hier lege ich auf: '+p.map(e=>ti(e)+(e.l?', '+e.l:'')).join(' und ')+'.']};
+
+/* Termine: nächster Auftritt, Karten, Filter, Kalender, Route, Teilen */
+const IC=p=>`<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`,
+ I={t:IC('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/>'),o:IC('<path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>'),k:IC('<rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4M12 13v5M9.5 15.5h5"/>'),r:IC('<path d="M7 17L17 7M9 7h8v8"/>'),s:IC('<path d="M12 15V4M8 7.5L12 3.5l4 4M5 12.5V19a1.5 1.5 0 0 0 1.5 1.5h11A1.5 1.5 0 0 0 19 19v-6.5"/>')};
+/* Genaue Adressen für die Route. Andere Orte sucht Google Maps nach dem Namen. */
+const ORT=[[/senita/i,"Senita's Treff, Drautalstraße 26, 9710 Feffernitz"],[/golden goose/i,'Golden Goose Bar, Alter Platz 31, 9020 Klagenfurt'],[/schankbaron|kärntnerhof/i,'Zum Schankbaron, Villacher Straße 24, 9220 Velden am Wörthersee'],[/neuer platz/i,'Neuer Platz, 9020 Klagenfurt']];
+const adr=e=>(ORT.find(o=>o[0].test(e.l))||[0,e.l])[1],weg=e=>'https://www.google.com/maps/dir/?api=1&amp;destination='+encodeURIComponent(adr(e)).replace(/'/g,'%27');
+const zeit=(d,z,p=0)=>{const x=dOf(d),[h,m]=z.split(':').map(Number);x.setDate(x.getDate()+p);x.setHours(h,m||0,0,0);return x};
+const von=e=>zeit(e.d,e.z||'00:00'),bis=e=>e.zb?zeit(e.d,e.zb,e.zb<=e.z?1:0):zeit(e.d,'05:00',1);
+const kurz=k=>{const x=dOf(k),m=MN[x.getMonth()];return `${WL[x.getDay()].slice(0,2)}, ${x.getDate()}. ${m.length>4?m.slice(0,3)+'.':m} ${x.getFullYear()}`};
+const bald=()=>EV.filter(e=>e.o&&bis(e)>new Date()).sort((a,b)=>(a.d+a.z).localeCompare(b.d+b.z));
+const marke=e=>{const n=new Date(),m=new Date(n);m.setDate(m.getDate()+1);return e.z&&von(e)<=n&&n<bis(e)?['h','Jetzt live']:e.d===today()?['h','Heute live']:e.d===iso(m.getFullYear(),m.getMonth(),m.getDate())?['m','Morgen live']:0};
+const pl=e=>PLAKAT[Object.keys(PLAKAT).find(k=>{const [d,a]=k.split('|');return d===e.d&&e.t.startsWith(a)})];
+/* Ersatzplakat: Lichtstrahlen und Soundwave */
+const STR=(()=>{let b='';for(let i=0;i<33;i++){const h=8+80*Math.abs(Math.sin(i*.9)*Math.cos(i*.37+.6))*Math.exp(-(((i-16)/13)**2));b+=`<rect x="${(6+i*8.9).toFixed(1)}" y="${(205-h).toFixed(1)}" width="3.6" height="${(2*h).toFixed(1)}" rx="1.8"/>`}
+ return `<svg class="str" viewBox="0 0 300 420" preserveAspectRatio="none" aria-hidden="true"><g fill="#3b82f6">${[[-60,.08],[20,.13],[140,.11],[250,.13],[330,.08]].map(r=>`<path opacity="${r[1]}" d="M150-30L${r[0]-34} 460H${r[0]+34}z"/>`).join('')}</g><g fill="#4aa3ff" opacity=".17">${b}</g></svg>`})();
+const bild=(e,n)=>{const k=pl(e),x=dOf(e.d),i=k?`<img src="${k}" alt="" width="953" height="1348" loading="lazy">`:`${STR}<span class="lgo"></span><span class="tag"><b>${String(x.getDate()).padStart(2,'0')}</b><small>${MN[x.getMonth()]} ${x.getFullYear()}</small></span><span class="ttl">${esc(ti(e))}<small>Weitere Infos folgen</small></span>`;
+ return n<0?`<div class="bild${k?'':' auto'}" aria-hidden="true">${i}</div>`:`<button type="button" class="bild${k?'':' auto'}" data-ev="${n}" aria-label="${esc(ti(e))}: Plakat und Infos ansehen">${i}</button>`};
+const info=(e,t)=>`<ul class="inf">${t?`<li>${I.k}<span>${long(e.d)}</span></li>`:''}<li>${I.t}<span>${zt(e)?esc(zt(e)[0].toUpperCase()+zt(e).slice(1)):'Uhrzeit folgt'}</span></li>${e.l?`<li>${I.o}<span>${esc(e.l)}</span></li>`:''}</ul>`;
+const knopf=(e,n)=>`<a class="btn" href="${weg(e)}" target="_blank" rel="noopener">${I.r}Route planen</a><button class="btn k" type="button" data-kal="${n}">${I.k}Zum Kalender hinzufügen</button><button class="btn k" type="button" data-teil="${n}">${I.s}Event teilen</button>`;
+let alle=false,mon='';
+const plk=e=>{const n=EV.indexOf(e),m=marke(e);return `<article class="plk">${bild(e,n)}<div class="plk-t"><p class="dat">${kurz(e.d)}${m?`<span class="bdg ${m[0]}"><i></i>${m[1]}</span>`:''}</p><h3>${esc(ti(e))}</h3>${info(e)}<div class="akt"><a href="${weg(e)}" target="_blank" rel="noopener" aria-label="Route planen: ${esc(ti(e))}">${I.r}Route</a><button type="button" data-kal="${n}" aria-label="Zum Kalender hinzufügen: ${esc(ti(e))}">${I.k}Kalender</button></div></div></article>`};
+const count=()=>{const c=$('#cd');if(!c)return;const s=Math.max(0,Math.ceil((von(EV[c.dataset.n])-new Date())/6e4)),v=[s/1440|0,(s/60|0)%24,s%60];
+ c.innerHTML=[['Tag','Tage'],['Stunde','Stunden'],['Minute','Minuten']].map((w,i)=>!i&&!v[0]?'':`<li><b>${v[i]}</b>${w[v[i]===1?0:1]}</li>`).join('')};
+function events(){const l=bald(),e=l[0],leer='<p class="intro">Neue Termine stehen bald hier und auf Instagram.</p>';
+ $('#h-pls').innerHTML=l.slice(0,8).map(plk).join('')||leer;
+ if(e){const n=EV.indexOf(e),m=marke(e);$('#nx').innerHTML=`<article class="nx"><div><p class="nx-l ${m?m[0]:''}"><i></i>Nächster Auftritt${m?`<span class="bdg ${m[0]}">${m[1]}</span>`:''}</p><h2>${esc(ti(e))}</h2>${info(e,1)}${e.z&&von(e)>new Date()?`<ul class="cd" id="cd" data-n="${n}" aria-label="Zeit bis zum Auftritt"></ul>`:''}<div class="nx-a">${knopf(e,n)}</div></div>${bild(e,n)}</article>`}else $('#nx').innerHTML=leer;
+ const ms=[...new Set(l.map(x=>x.d.slice(0,7)))],nm=k=>MN[k.slice(5)-1],zwei=k=>ms.filter(x=>x.slice(5)===k.slice(5)).length>1;if(!ms.includes(mon))mon='';
+ $('#flt').innerHTML=[['','Alle'],...ms.map(k=>[k,nm(k)+(zwei(k)?' '+k.slice(0,4):'')])].map(x=>`<button type="button" data-m="${x[0]}" aria-pressed="${x[0]===mon}">${x[1]}</button>`).join('');
+ const f=mon?l.filter(x=>x.d.startsWith(mon)):l,k=alle||mon||f.length<=8;
+ $('#anz').textContent=`${f.length} ${f.length===1?'Veranstaltung':'Veranstaltungen'}${mon?` im ${nm(mon)} ${mon.slice(0,4)}`:''}`;
+ $('#pls').innerHTML=(k?f:f.slice(0,8)).map(plk).join('');$('#pls-all').parentElement.hidden=!!k;count()}
+$('#pls-all').onclick=()=>{alle=true;events()};
+$('#flt').onclick=e=>{const b=e.target.closest('button');if(!b)return;mon=b.dataset.m;const x=$('#flt').scrollLeft;events();$('#flt').scrollLeft=x;$(`#flt [data-m="${mon}"]`).focus({preventScroll:true})};
+/* Zählt mit und blendet Vergangenes von selbst aus */
+let stand='';setInterval(()=>{const s=bald().map(e=>e.d+e.t+(marke(e)||['',''])[1]).join();if(stand&&s!==stand){if(document.querySelector('dialog[open]'))return;paint()}stand=s;count()},15000);
+const evd=$('#evd'),cald=$('#cald');
+const zeig=n=>{const e=EV[n],k=pl(e),m=marke(e);$('#evd-c').innerHTML=`<div class="evd-g"><div class="evd-p">${k?`<img src="${k}" alt="Plakat: ${esc(ti(e))}">`:bild(e,-1)}</div><div class="evd-t">${m?`<p class="nx-l ${m[0]}"><i></i>${m[1]}</p>`:''}<h2 id="evd-h">${esc(ti(e))}</h2>${info(e,1)}${knopf(e,n)}</div></div>`;evd.showModal();evd.scrollTop=0};
+/* Kalender: Google und Outlook als Link, Apple und alle anderen als Datei. Ohne Ende werden 5 Stunden eingetragen. */
+const Z2=x=>String(x).padStart(2,'0'),fmt=x=>`${x.getFullYear()}${Z2(x.getMonth()+1)}${Z2(x.getDate())}T${Z2(x.getHours())}${Z2(x.getMinutes())}00`,tagD=(e,p)=>fmt(zeit(e.d,'00:00',p)).slice(0,8);
+const ende=e=>e.zb?bis(e):new Date(+von(e)+18e6),titel=e=>`${ti(e)} mit DJ RAPHX`;
+const kal=n=>{const e=EV[n],q=x=>encodeURIComponent(x).replace(/'/g,'%27'),g=e.z?fmt(von(e))+'/'+fmt(ende(e)):tagD(e,0)+'/'+tagD(e,1),o=x=>fmt(x).replace(/(....)(..)(..)T(..)(..)(..)/,'$1-$2-$3T$4:$5:$6');
+ $('#cald-c').innerHTML=`<h2 id="cald-h">Zum Kalender hinzufügen</h2><p>${esc(ti(e))}, ${kurz(e.d)}</p><button class="btn" type="button" data-ics="${n}">Apple Kalender</button><a class="btn k" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=${q(titel(e))}&amp;dates=${g}&amp;ctz=Europe/Vienna&amp;location=${q(adr(e))}">Google Kalender</a><a class="btn k" target="_blank" rel="noopener" href="https://outlook.live.com/calendar/0/deeplink/compose?path=/calendar/action/compose&amp;rru=addevent&amp;subject=${q(titel(e))}&amp;location=${q(adr(e))}${e.z?`&amp;startdt=${q(o(von(e)))}&amp;enddt=${q(o(ende(e)))}`:`&amp;startdt=${e.d}&amp;allday=true`}">Outlook</a><p id="cald-m" role="status"></p>`;cald.showModal()};
+const ics=e=>{const s=x=>x.replace(/[\\;,]/g,'\\$&');return ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//DJ RAPHX//Termine//DE','BEGIN:VEVENT',`UID:${e.d}-${(e.t+e.z).replace(/\W/g,'')}@djraphx.at`,`DTSTAMP:${new Date().toISOString().replace(/[-:]|\.\d+/g,'')}`,...(e.z?[`DTSTART:${fmt(von(e))}`,`DTEND:${fmt(ende(e))}`]:[`DTSTART;VALUE=DATE:${tagD(e,0)}`,`DTEND;VALUE=DATE:${tagD(e,1)}`]),`SUMMARY:${s(titel(e))}`,`LOCATION:${s(adr(e))}`,'URL:https://www.djraphx.at','END:VEVENT','END:VCALENDAR',''].join('\r\n')};
+async function datei(e){const n='dj-raphx-'+e.d+'.ics',d=ics(e),m=$('#cald-m'),ok='Öffne die Datei, dann steht der Termin im Kalender.';
+ if(window.claude?.use){try{const dl=await claude.use('downloads');if(dl){await dl.save({filename:n,data:d});m.textContent=ok;return}}catch{m.textContent='Die Datei wurde nicht gespeichert.';return}}
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([d],{type:'text/calendar'}));a.download=n;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),9e3);m.textContent=ok}
+/* Teilen: am Handy das Teilen-Menü, sonst WhatsApp */
+const teil=async n=>{const e=EV[n],t=`${ti(e)} mit DJ RAPHX\n${long(e.d)}${zt(e)?', '+zt(e):''}\n${e.l}`,u='https://www.djraphx.at';
+ if(navigator.share&&matchMedia('(pointer:coarse)').matches){try{await navigator.share({title:titel(e),text:t,url:u});return}catch(x){if(x.name==='AbortError')return}}
+ open('https://wa.me/?text='+encodeURIComponent(t+'\n'+u),'_blank','noopener')};
+document.addEventListener('click',e=>{const g=s=>e.target.closest(s);let b;
+ if(b=g('[data-ev]'))zeig(+b.dataset.ev);else if(b=g('[data-kal]'))kal(+b.dataset.kal);else if(b=g('[data-teil]'))teil(+b.dataset.teil);else if(b=g('[data-ics]'))datei(EV[b.dataset.ics]);else if(b=g('[data-zu]'))b.closest('dialog').close();else if(e.target===evd||e.target===cald)e.target.close()});
+/* Kalender */
+const n0=new Date();let cy=n0.getFullYear(),cm=n0.getMonth(),sel='';
+function cal(){
+ const f=(new Date(cy,cm,1).getDay()+6)%7,n=new Date(cy,cm+1,0).getDate();
+ $('#ct').textContent=MN[cm]+' '+cy;
+ let h=['Mo','Di','Mi','Do','Fr','Sa','So'].map(x=>`<span aria-hidden="true">${x}</span>`).join('')+'<span></span>'.repeat(f);
+ for(let d=1;d<=n;d++){const k=iso(cy,cm,d),[s,t]=status(k);h+=`<button type="button" class="${s}" data-d="${k}" aria-pressed="${k===sel}" aria-label="${esc(long(k)+'. '+t)}">${d}</button>`}
+ $('#cg').innerHTML=h;
+ const c=(cy-n0.getFullYear())*12+cm-n0.getMonth();$('#cp').disabled=c<=0;$('#cn').disabled=c>=24;
+}
+const mv=d=>{cm+=d;if(cm<0){cm=11;cy--}if(cm>11){cm=0;cy++}cal()};
+$('#cp').onclick=()=>mv(-1);$('#cn').onclick=()=>mv(1);
+$('#cg').onclick=e=>{const b=e.target.closest('button');if(!b)return;sel=b.dataset.d;cal();$(`#cg [data-d="${sel}"]`).focus();const [s,t]=status(sel);$('#ci').innerHTML=`<p>${long(sel)}</p><p>${esc(t)}</p>${s==='free'?`<button class="txt" type="button" data-day="${sel}">Diesen Tag anfragen</button>`:''}`};
+
+/* Anfrage: acht kurze Fragen. Auf djraphx.at geht sie an /api/booking und steht dann im Admin-Bereich. */
+const LIVE=/(^|\.)djraphx\.at$/.test(location.hostname);
+const Q=[
+ {k:'typ',l:'Anlass',q:'Was feiert ihr?',o:['Hochzeit','Firmenfeier','Weihnachtsfeier','Geburtstag','Privatparty','Club oder Bar','Maturaball','Zeltfest oder öffentliches Event','Etwas anderes']},
+ {k:'date',l:'Datum',q:'Wann ist die Feier?'},
+ {k:'gae',l:'Gäste',q:'Wie viele Gäste erwartet ihr?',o:['bis 50','50 bis 100','100 bis 150','150 bis 200','mehr als 200']},
+ {k:'std',l:'Spielzeit',q:'Wie lange soll ich spielen?',o:['bis 4 Stunden','4 bis 6 Stunden','6 bis 8 Stunden','länger als 8 Stunden','Weiß ich noch nicht']},
+ {k:'mus',l:'Musik',q:'Welche Musik wünscht ihr euch?',m:1,o:['Party-Hits und Charts','EDM','House','Disco-Hits','Schlager','Bunt gemischt']},
+ {k:'ext',l:'Extras',q:'Was braucht ihr noch?',m:1,o:['Mikrofon für Reden','Musik zum Essen','Musik für den Hochzeitstanz','Lichttechnik','Nebel und Showeffekte']},
+ {k:'ort',l:'Ort',q:'Wo wird gefeiert?',h:'Ort oder Name der Location, falls schon bekannt.'},
+ {k:'kon',l:'Kontakt',q:'Wie erreiche ich dich?'}];
+const neu=()=>({i:0,typ:'',date:'',offen:false,gae:'',std:'',mus:[],ext:[],ort:'',name:'',tel:'',mail:'',msg:'',pkg:''});
+let A=neu();const sx=$('#sv-x'),snap=()=>window.claude?.hot?.snapshot?.(()=>A);
+const de=k=>k?dOf(k).toLocaleDateString('de-AT'):'';
+const val=k=>k==='date'?(A.offen?'steht noch nicht fest':de(A.date)):k==='kon'?[A.name,A.tel,A.mail].map(x=>x.trim()).filter(Boolean).join(', '):Array.isArray(A[k])?A[k].join(', '):A[k].trim();
+const mailOk=()=>/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(A.mail.trim());
+const lines=()=>Q.slice(0,7).map(q=>[q.l,val(q.k)]).concat([['Paket',A.pkg]]).filter(x=>x[1]);
+const brief=()=>'Hallo Raphael, ich möchte dich als DJ anfragen.\n\n'+lines().map(x=>x.join(': ')).join('\n')+(A.msg.trim()?'\n\n'+A.msg.trim():'')+'\n\nDu erreichst mich so: '+val('kon');
+const geh=i=>{A.i=clamp(i,0,8);ask(true);scrollTo({top:0,behavior:'instant'})};
+function ask(f){const i=A.i,q=Q[i];$('#sv-c').textContent=q?`Frage ${i+1} von 8`:'Fast geschafft';$('#sv-i').style.width=i/8*100+'%';let h;
+ if(!q){const t=encodeURIComponent(brief()),post=A.date&&!A.offen&&mailOk();
+  h=`<h2 tabindex="-1">Passt alles?</h2><p class="h">Tippe auf eine Antwort, um sie zu ändern.</p><div class="sm">${Q.map((q,n)=>val(q.k)?`<button type="button" data-i="${n}"><span>${q.l}</span><b style="font-weight:500">${esc(val(q.k))}</b><em>Ändern</em></button>`:'').join('')}</div>${post?`<p class="h">Mit dem Absenden bist du einverstanden, dass ich deine Angaben zur Bearbeitung der Anfrage verarbeite. Mehr dazu im <a href="https://www.djraphx.at/v3/rechtliches#datenschutz" target="_blank" rel="noopener">Datenschutz</a>.</p>`:'<p class="h">Direkt absenden kannst du mit fixem Datum und E-Mail-Adresse. Sonst schick mir die Anfrage per WhatsApp oder E-Mail.</p>'}<p class="er" id="sv-e" role="alert"></p><div class="sv-n">${post?'<button type="button" class="pb" id="sv-send">Anfrage senden</button>':''}<a class="pb g" href="https://wa.me/436605459207?text=${t}" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#wa"/></svg>Per WhatsApp senden</a><a class="txt" href="mailto:dj.raphx@icloud.com?subject=DJ-Anfrage&body=${t}">Per E-Mail</a></div>`}
+ else{h=`<h2 tabindex="-1">${q.q}</h2>${q.m?'<p class="h">Mehrere Antworten möglich.</p>':q.h?`<p class="h">${q.h}</p>`:''}`;
+  if(q.o)h+=`<div class="op" role="group" aria-label="${q.q}">${q.o.filter(o=>o!=='Musik für den Hochzeitstanz'||!A.typ||A.typ==='Hochzeit').map(o=>`<button type="button" data-o="${o}" aria-pressed="${q.m?A[q.k].includes(o):A[q.k]===o}">${o}</button>`).join('')}</div>`;
+  if(q.k==='date')h+=`<div class="fd"><label for="s-date">Datum</label><input id="s-date" type="date" min="${today()}" value="${esc(A.date)}"></div><p class="av" id="s-av" aria-live="polite"></p><div class="op"><button type="button" id="s-off" aria-pressed="${A.offen}">Datum steht noch nicht fest</button></div>`;
+  if(q.k==='ort')h+=`<div class="fd"><label for="s-ort">Ort oder Location</label><input id="s-ort" data-k="ort" value="${esc(A.ort)}" autocomplete="off"></div>`;
+  if(q.k==='kon')h+=`<div class="fd"><label for="s-name">Name</label><input id="s-name" data-k="name" autocomplete="name" value="${esc(A.name)}"></div><div class="f2"><div class="fd"><label for="s-mail">E-Mail</label><input id="s-mail" data-k="mail" type="email" autocomplete="email" value="${esc(A.mail)}"></div><div class="fd"><label for="s-tel">Telefon <small>(damit geht es schneller)</small></label><input id="s-tel" data-k="tel" type="tel" autocomplete="tel" value="${esc(A.tel)}"></div></div><div class="fd"><label for="s-msg">Möchtest du noch etwas dazuschreiben?</label><textarea id="s-msg" data-k="msg">${esc(A.msg)}</textarea></div>`;
+  h+=`<p class="er" id="sv-e" role="alert"></p><div class="sv-n"><button type="button" class="pb" id="sv-w">${i===7?'Zur Übersicht':'Weiter'}</button>${i?'<button type="button" class="txt" id="sv-z">Zurück</button>':''}</div>`}
+ sx.innerHTML=h;if(q&&q.k==='date')frei();if(f)sx.querySelector('h2').focus({preventScroll:true});snap()}
+function frei(){const e=$('#s-av');if(e)e.textContent=!A.date?'':{free:'Laut Kalender ist dieser Tag noch frei.',bk:'An diesem Tag bin ich laut Kalender schon gebucht. Frag gern trotzdem per WhatsApp.',pe:'An diesem Tag lege ich schon bei einer Veranstaltung auf. Frag gern trotzdem per WhatsApp.',past:'Dieser Tag liegt schon zurück.'}[status(A.date)[0]]}
+function weiter(){const q=Q[A.i],m=q.k==='typ'&&!A.typ||(q.k==='gae'||q.k==='std')&&!A[q.k]?'Bitte wähle eine Antwort.':q.k==='date'&&!A.offen&&(!A.date||A.date<today())?'Bitte wähle ein Datum in der Zukunft oder „Datum steht noch nicht fest“.':q.k==='kon'&&(!A.name.trim()||!A.tel.trim()&&!A.mail.trim())?'Bitte gib deinen Namen und E-Mail oder Telefon an.':q.k==='kon'&&A.mail.trim()&&!mailOk()?'Bitte prüfe deine E-Mail-Adresse.':'';if(m){$('#sv-e').textContent=m;return}geh(A.i+1)}
+sx.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const q=Q[A.i];
+ if(b.dataset.i)return geh(+b.dataset.i);
+ if(b.id==='sv-w')return weiter();if(b.id==='sv-z')return geh(A.i-1);if(b.id==='sv-send')return senden(b);
+ if(b.id==='s-off'){A.offen=!A.offen;if(A.offen)A.date='';return A.offen?geh(A.i+1):ask()}
+ if(b.dataset.o){const o=b.dataset.o;if(q.m){const a=A[q.k],n=a.indexOf(o);n<0?a.push(o):a.splice(n,1);b.setAttribute('aria-pressed',n<0);snap()}else{if(q.k==='typ'&&A.typ!==o)A.pkg='';A[q.k]=o;geh(A.i+1)}}});
+sx.addEventListener('input',e=>{const k=e.target.dataset.k;if(k)A[k]=e.target.value;if(e.target.id==='s-date'){A.date=e.target.value;if(A.date){A.offen=false;$('#s-off').setAttribute('aria-pressed',false)}frei()}$('#sv-e').textContent='';snap()});
+sx.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('input')){e.preventDefault();weiter()}});
+$('#sv-r').onclick=()=>{A=neu();geh(0)};
+async function senden(b){const er=$('#sv-e');
+ if(!LIVE){er.textContent='Das ist noch die Vorschau. Sobald die Seite auf djraphx.at läuft, landet die Anfrage hier im Admin-Bereich.';return}
+ b.disabled=true;b.textContent='Wird gesendet …';let st=0;
+ try{const r=await fetch('/api/booking',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:A.name.trim(),email:A.mail.trim(),phone:A.tel.trim(),eventDate:A.date,eventType:A.typ,message:lines().filter(x=>!['Anlass','Datum'].includes(x[0])).map(x=>x.join(': ')).join('\n')+(A.msg.trim()?'\n\n'+A.msg.trim():''),herkunft:{formular:'neu',seite:location.pathname}})});st=r.status}catch{}
+ if(st>=200&&st<300){const d=long(A.date);A=neu();snap();$('#sv-c').textContent='Gesendet';$('#sv-i').style.width='100%';sx.innerHTML=`<h2 tabindex="-1">Danke, deine Anfrage ist da.</h2><p class="h">Ich melde mich innerhalb von 24 Stunden wegen deiner Feier am ${d}.</p>`;sx.querySelector('h2').focus();return}
+ b.disabled=false;b.textContent='Anfrage senden';er.textContent=st===409?'An diesem Tag bin ich laut Kalender schon gebucht. Schreib mir gern per WhatsApp oder ändere das Datum.':'Das Senden hat nicht geklappt. Bitte schick mir die Anfrage per WhatsApp oder E-Mail.'}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-typ],[data-day]');if(!b)return;
+ if(b.dataset.typ){A.typ=b.dataset.typ;A.pkg=b.dataset.pkg||'';if(A.i===0||A.i>7)A.i=1}
+ if(b.dataset.day){A.date=b.dataset.day;A.offen=false;A.i=A.typ?2:0}
+ ask();if(b.tagName!=='A')location.hash='anfrage'});
+
+/* Fragen durchsuchen */
+$('#fq-s').oninput=e=>{const w=e.target.value.trim().toLowerCase();let n=0;$$('.fg').forEach(g=>{let k=0;g.querySelectorAll('details').forEach(d=>{const s=d.textContent.toLowerCase().includes(w);d.hidden=!s;k+=s});g.hidden=!k;n+=k});$('#fq-0').hidden=n>0};
+const paint=()=>{events();cal()};paint();
+const start=d=>{if(d&&'typ' in d)A=Object.assign(neu(),d);ask()};
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+if(LIVE)fetch('/api/calendar?format=liste').then(r=>r.ok?r.json():0).then(j=>{if(Array.isArray(j)&&j.length){EV=j;paint()}}).catch(()=>{});
+route(true);
+}
+</script>
+</body>
+</html>

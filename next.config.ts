@@ -10,8 +10,8 @@ const nextConfig: NextConfig = {
   async rewrites() {
     return [
       { source: '/', destination: '/v3/index.html' },
-      // Website 3.0 auch direkt unter /v3 erreichbar (canonical zeigt auf die Startseite)
-      { source: '/v3', destination: '/v3/index.html' },
+      // Neue Website 3.0 mit Terminplakaten (public/v3neu) unter /v3. Die Startseite bleibt vorerst wie sie ist.
+      { source: '/v3', destination: '/v3neu/index.html' },
       { source: '/v3/rechtliches', destination: '/v3/rechtliches.html' },
       // Erlebnis-Unterseiten je Anlass (public/v3/anlass/*.html, erzeugt aus einer Vorlage)
       ...['hochzeit', 'firmenfeier', 'weihnachtsfeier', 'geburtstag', 'maturaball', 'zeltfest', 'club'].map((s) => ({ source: `/${s}`, destination: `/v3/anlass/${s}.html` })),
