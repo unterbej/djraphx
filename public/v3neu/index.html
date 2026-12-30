@@ -535,6 +535,27 @@ button{cursor:pointer}
 .me dl div{display:grid;grid-template-columns:9em minmax(0,1fr);gap:16px;padding:15px 0;border-bottom:1px solid var(--ln)}
 .me dt{color:var(--mut)}
 #v-home #raphael{padding-top:0}
+/* Startseite unten: Termine als Liste mit Kalender, Anfrage, FAQ */
+#v-home #h-termine,#v-home #h-anfrage,#v-home #h-faq{padding-top:0;background:var(--bg)}
+.ht{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,88px);margin-top:clamp(32px,4vw,52px);align-items:start}
+.ht-h{font-size:clamp(22px,2vw,26px);padding-bottom:18px;border-bottom:1px solid var(--ln)}
+.ht-l{list-style:none;margin:0;padding:0}
+.ht-l li{display:grid;grid-template-columns:64px minmax(0,1fr);gap:20px;align-items:center;padding:20px 0;border-bottom:1px solid var(--ln)}
+.ht-d{display:flex;flex-direction:column;align-items:center;justify-content:center;width:64px;height:64px;border-radius:14px;background:linear-gradient(135deg,#22d3ee,#2563eb);color:#fff;font-size:13px;line-height:1.1}
+.ht-d b{font:700 26px/1 var(--d)}
+.ht-l h4{font-size:19px;letter-spacing:-.01em;margin:0}.ht-l li>div{min-width:0}
+.ht-o{display:inline-block;margin-top:4px;color:#3da5ff;text-decoration:none;font-size:16px}.ht-o:hover{text-decoration:underline}
+.ht-l p{color:var(--mut);font-size:15px;margin-top:3px}
+.ht-m{margin-top:24px}.ht-m a{color:#3da5ff;text-decoration:none;font-weight:500}.ht-m a:hover{text-decoration:underline}
+#h-cal-slot .cal{margin:0}
+#h-anfrage>h2,#h-anfrage>.intro{text-align:center;margin-inline:auto}
+#h-sv-slot .sv-w{padding:0;margin-top:clamp(28px,3.4vw,44px)}
+#h-sv-slot .sv{margin-inline:auto}
+#h-sv-slot .sv-n{justify-content:center}
+#h-anfrage>.intro{max-width:40em}
+#h-faq .fq{max-width:none}
+@media (max-width:900px){.ht{grid-template-columns:1fr}}
+
 #h-bewertungen{background:var(--bg)}
 #v-home #h-bewertungen{padding-top:0}
 #pakete{background:var(--bg)}
@@ -663,12 +684,20 @@ details[open]>summary .pl::after{transform:none}
 .end .hero-a{justify-content:center}
 </style>
 <section class="sec" id="h-termine">
- <h2>Nächste Termine</h2>
- <p class="intro">Kommt vorbei und hört euch an, wie ich spiele.</p>
- <div class="pls" id="h-pls"></div>
- <p class="mehr"><a class="btn" href="#termine">Alle Termine und Kalender</a></p>
+ <h2>Termine</h2>
+ <p class="intro">Wo du mich als Nächstes live hörst. Und ob euer Wunschtag noch frei ist.</p>
+ <div class="ht"><div><h3 class="ht-h">Als Nächstes</h3><ol class="ht-l" id="h-nx"></ol><p class="ht-m"><a href="#termine">Alle Termine anzeigen ›</a></p></div><div class="ht-c" id="h-cal-slot"></div></div>
 </section>
-<section class="sec end"><h2>Ist euer Termin noch frei?</h2><p>Beantwortet mir ein paar kurze Fragen. Ich melde mich innerhalb von 24 Stunden.</p><div class="hero-a"><a class="pb" href="#anfrage">Termin anfragen</a><a class="pb g" href="https://wa.me/436605459207" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#wa"/></svg>Über WhatsApp anfragen</a></div></section>
+<section class="sec" id="h-anfrage">
+ <h2>Termin anfragen</h2>
+ <p class="intro">Ein paar kurze Fragen, etwa eine Minute. Ich melde mich innerhalb von 24 Stunden.</p>
+ <div id="h-sv-slot"></div>
+</section>
+<section class="sec" id="h-faq">
+ <h2>Häufige Fragen</h2>
+ <div class="fq"><details><summary>Wie buche ich dich?<i class="pl"></i></summary><p>Über das Anfrageformular, per WhatsApp, Telefon oder E-Mail. Du nennst Datum, Anlass, Ort und Gästezahl. Danach lernen wir uns kennen und du bekommst ein Angebot.</p></details><details><summary>Wie schnell antwortest du?<i class="pl"></i></summary><p>Innerhalb von 24 Stunden. Telefonisch erreichst du mich Montag bis Freitag von 7:30 bis 18:30 Uhr.</p></details><details><summary>Was kostet DJ RAPHX?<i class="pl"></i></summary><p>Der Preis hängt von Spielzeit, Gästezahl, Technik und Anfahrt ab. Nach dem Kennenlernen bekommst du ein klares Angebot mit allen Posten.</p></details><details><summary>Welche Musik spielst du?<i class="pl"></i></summary><p>Aktuelle Charts, Party-Hits, EDM, House, Disco-Hits und Schlager, passend zum Anlass. Im Club Open Format mit Mashups und eigenen Übergängen.</p></details><details><summary>Können wir Songs wünschen oder ausschließen?<i class="pl"></i></summary><p>Ja. Eure Wünsche und No-Gos planen wir vorab ein.</p></details><details><summary>Welche Technik bringst du mit?<i class="pl"></i></summary><p>Je nach Paket eine professionelle Soundanlage, Lichttechnik und Mikrofone. Bei mehr als 150 Gästen plane ich die Technik gemeinsam mit Dobesch Showtechnik. Im Club nutze ich die Technik vor Ort.</p></details></div>
+ <p class="ht-m"><a href="#faq">Alle Fragen ansehen ›</a></p>
+</section>
 </div>
 <style>
 .view[hidden]{display:none}
@@ -970,8 +999,11 @@ const NAVS=$$('#nav a[href^="#"]');
 const spy=()=>{const y=innerHeight*.35,on=id=>{const r=$(id).getBoundingClientRect();return r.top<y&&r.bottom>y},h=page==='home';
  NAVS.forEach(a=>{const k=a.getAttribute('href').slice(1);a.setAttribute('aria-current',h?(k==='pakete'||k==='raphael'||k==='ablauf')&&on('#'+k):k===page)});
  ddb.setAttribute('aria-current',h?on('#h-anlaesse'):AN.some(a=>a[1]===page))};
+function umzug(p){const c=$('.card.cal'),v=$('.sv-w'),hc=$('#h-cal-slot'),hv=$('#h-sv-slot');if(!c||!v||!hc||!hv)return;
+ if(!umzug.tc){umzug.tc=document.createElement('div');c.before(umzug.tc);umzug.tv=document.createElement('div');v.before(umzug.tv)}
+ if(p==='home'){hc.append(c);hv.append(v)}else{if(p==='termine')umzug.tc.append(c);if(p==='anfrage')umzug.tv.append(v)}}
 function route(first){const k=location.hash.slice(1),v=/^[a-z-]+$/.test(k)&&$('#v-'+k),was=page;page=v?k:'home';
- views.forEach(x=>x.hidden=x!==(v||home));
+ views.forEach(x=>x.hidden=x!==(v||home));umzug(page);
  const el=!v&&/^[a-z-]+$/.test(k)&&document.getElementById(k);
  if(el&&el.id!=='start')el.scrollIntoView({behavior:RM||was!=='home'||first?'instant':'smooth'});
  else if(!first||k)scrollTo({top:0,behavior:'instant'});
@@ -1043,7 +1075,7 @@ const plk=e=>{const n=EV.indexOf(e),m=marke(e);return `<article class="plk">${bi
 const count=()=>{const c=$('#cd');if(!c)return;const s=Math.max(0,Math.ceil((von(EV[c.dataset.n])-new Date())/6e4)),v=[s/1440|0,(s/60|0)%24,s%60];
  c.innerHTML=[['Tag','Tage'],['Stunde','Stunden'],['Minute','Minuten']].map((w,i)=>!i&&!v[0]?'':`<li><b>${v[i]}</b>${w[v[i]===1?0:1]}</li>`).join('')};
 function events(){const l=bald(),e=l[0],leer='<p class="intro">Neue Termine stehen bald hier und auf Instagram.</p>';
- $('#h-pls').innerHTML=l.slice(0,8).map(plk).join('')||leer;
+ $('#h-nx').innerHTML=l.slice(0,5).map(e=>{const x=dOf(e.d),m=MN[x.getMonth()],mk=m.length>4?m.slice(0,3)+'.':m,w=long(e.d).replace(/^(\w{2})\w*/,'$1'),z=e.z?`, ${e.z}${e.zb?'–'+e.zb:''} Uhr`:'';return `<li><span class="ht-d"><b>${x.getDate()}</b>${mk}</span><div><h4>${esc(ti(e))}</h4>${e.l?`<a class="ht-o" href="${weg(e)}" target="_blank" rel="noopener">${esc(e.l)}</a>`:''}<p>${w}${z}</p></div></li>`}).join('')||leer;
  if(e){const n=EV.indexOf(e),m=marke(e);$('#nx').innerHTML=`<article class="nx"><div><p class="nx-l ${m?m[0]:''}"><i></i>Nächster Auftritt${m?`<span class="bdg ${m[0]}">${m[1]}</span>`:''}</p><h2>${esc(ti(e))}</h2>${info(e,1)}${e.z&&von(e)>new Date()?`<ul class="cd" id="cd" data-n="${n}" aria-label="Zeit bis zum Auftritt"></ul>`:''}<div class="nx-a">${knopf(e,n)}</div></div>${bild(e,n)}</article>`}else $('#nx').innerHTML=leer;
  const ms=[...new Set(l.map(x=>x.d.slice(0,7)))],nm=k=>MN[k.slice(5)-1],zwei=k=>ms.filter(x=>x.slice(5)===k.slice(5)).length>1;if(!ms.includes(mon))mon='';
  $('#flt').innerHTML=[['','Alle'],...ms.map(k=>[k,nm(k)+(zwei(k)?' '+k.slice(0,4):'')])].map(x=>`<button type="button" data-m="${x[0]}" aria-pressed="${x[0]===mon}">${x[1]}</button>`).join('');
