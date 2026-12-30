@@ -260,6 +260,33 @@ button{cursor:pointer}
  </div>
 </section>
 
+<style>
+/* Meine Spezialgebiete: zwei Kacheln im Stil der Kennzahlen, Anlässe verlinken auf ihre Seiten */
+.sg{padding:0 var(--g) clamp(64px,8vw,120px)}
+.sg h2{font-size:clamp(30px,3.2vw,46px);letter-spacing:-.025em;line-height:1.1;margin:0}
+.sg .sub{font-size:clamp(18px,1.6vw,22px);font-weight:600;color:#fff;margin-top:10px}
+.sg .intro{color:#b4bdcc;max-width:44em;margin-top:16px;font-size:17px;line-height:1.6}
+.sg-g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:clamp(28px,3vw,40px)}
+.sg-c{background:#0b0b0e;border:1px solid rgba(255,255,255,.07);border-radius:16px;padding:clamp(24px,2.4vw,34px)}
+.sg-c h3{font-size:clamp(21px,1.8vw,26px);letter-spacing:-.02em;margin:0 0 18px}
+.sg-c h3 span{background:linear-gradient(90deg,#22d3ee,#2563eb);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sg-c ul{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.sg-c a{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 0;border-top:1px solid rgba(255,255,255,.07);color:#e8ecf4;text-decoration:none;font-size:17px;font-weight:500;transition:color .2s}
+.sg-c a svg{color:#2563eb;transition:transform .2s,color .2s}
+.sg-c a:hover{color:#fff}.sg-c a:hover svg{transform:translateX(3px);color:#22d3ee}
+.sg-c a:focus-visible{outline:2px solid #22d3ee;outline-offset:3px}
+@media (max-width:760px){.sg-g{grid-template-columns:1fr}}
+</style>
+<section class="sg" id="spezialgebiete" aria-labelledby="h-sg">
+ <h2 id="h-sg">Meine Spezialgebiete</h2>
+ <p class="sub">Wofür ihr mich buchen könnt.</p>
+ <p class="intro">Ich bin Open Format DJ. Das bedeutet nicht nur, dass ich kein festes Genre auflege, sondern die Musik, die zu euch und euren Gästen passt. Dabei ist es egal, ob es eine Hochzeit ist, eine Firmenfeier, ein Zeltfest oder ein Club-Auftritt.</p>
+ <div class="sg-g">
+  <div class="sg-c"><h3><span>Private</span> Veranstaltungen</h3><ul><li><a href="#hochzeiten">Hochzeiten<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li><li><a href="#geburtstage">Geburtstage<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li><li><a href="#firmenfeiern">Firmenfeiern<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li></ul></div>
+  <div class="sg-c"><h3><span>Öffentliche</span> Veranstaltungen</h3><ul><li><a href="#club-bar">Club &amp; Bar<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li><li><a href="#maturabaelle">Maturabälle<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li><li><a href="#zeltfeste">Zelt- &amp; Vereinsfeste<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li></ul></div>
+ </div>
+</section>
+
 
 <style>
 .ab{position:relative;height:560vh}
