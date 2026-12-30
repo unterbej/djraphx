@@ -250,7 +250,8 @@ button{cursor:pointer}
 .facts.f3{grid-template-columns:repeat(3,minmax(0,1fr))}
 /* Detailoptimierung: Kennzahl-Karten flacher und minimal heller, Stern kleiner; Karten ohne Linie unter dem Bild */
 .fact{background:#0f1015;padding:20px 24px 19px}
-.fact b .n{display:inline;margin:0;font-size:inherit;color:inherit}
+.fact b.gt{background:none;-webkit-text-fill-color:currentColor;color:#fff}
+.fact b .n,.fact b .sx{display:inline-block;margin:0;font-size:inherit;background:linear-gradient(90deg,#22d3ee,#2563eb);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
 .fact b .sx{display:inline-block;font-style:normal;font-size:.85em;margin-left:.08em;vertical-align:.04em}
 .sg-c figure+h4{margin-top:22px}
 
