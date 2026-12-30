@@ -1154,5 +1154,13 @@ wake()})();
 (()=>{const fl=document.getElementById('fl'),ha=document.getElementById('hero-a');if(!fl||!ha||!('IntersectionObserver' in window))return;
  fl.classList.add('wait');new IntersectionObserver(es=>es.forEach(e=>fl.classList.toggle('wait',!(ha.offsetParent===null||(!e.isIntersecting&&e.boundingClientRect.bottom<=0))))).observe(ha)})();
 </script>
+<script>
+/* Erster Bildschirm: Hero + Kennzahlen. Die nächste Überschrift soll nicht angeschnitten am unteren Rand hervorschauen. */
+(()=>{const z=document.getElementById('zahlen'),sg=document.getElementById('spezialgebiete');if(!z||!sg)return;
+ const fit=()=>{z.style.paddingBottom='';const h=sg.querySelector('h2');if(!h||z.offsetParent===null)return;
+  const top=h.getBoundingClientRect().top+scrollY,vh=innerHeight;
+  if(top<vh){const add=Math.min(vh-top+32,vh*.45);z.style.paddingBottom=(parseFloat(getComputedStyle(z).paddingBottom)+add)+'px'}};
+ fit();addEventListener('load',fit);let t;addEventListener('resize',()=>{clearTimeout(t);t=setTimeout(fit,150)});addEventListener('hashchange',()=>setTimeout(fit,50))})();
+</script>
 </body>
 </html>
