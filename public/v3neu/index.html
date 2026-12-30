@@ -266,24 +266,49 @@ button{cursor:pointer}
 .sg h2{font-size:clamp(30px,3.2vw,46px);letter-spacing:-.025em;line-height:1.1;margin:0}
 .sg .sub{font-size:clamp(18px,1.6vw,22px);font-weight:600;color:#fff;margin-top:10px}
 .sg .intro{color:#b4bdcc;max-width:44em;margin-top:16px;font-size:17px;line-height:1.6}
-.sg-g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:clamp(28px,3vw,40px)}
-.sg-c{background:#0b0b0e;border:1px solid rgba(255,255,255,.07);border-radius:16px;padding:clamp(24px,2.4vw,34px)}
-.sg-c h3{font-size:clamp(21px,1.8vw,26px);letter-spacing:-.02em;margin:0 0 18px}
+.sg-g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,3vw,44px);margin-top:clamp(32px,3.4vw,48px)}
+.sg-c{display:flex;flex-direction:column}
+.sg-c figure{position:relative;margin:0;aspect-ratio:16/10;border-radius:16px;overflow:hidden;background:#0b0b0e;border:1px solid rgba(255,255,255,.07)}
+.sg-c figure img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s cubic-bezier(.22,1,.36,1)}
+.sg-c:hover figure img{transform:scale(1.03)}
+.sg-c .ln{height:1px;background:rgba(255,255,255,.08);margin:22px 0 24px}
+.sg-c h3{font-size:clamp(24px,2.2vw,32px);letter-spacing:-.02em;line-height:1.15;margin:0}
 .sg-c h3 span{background:linear-gradient(90deg,#22d3ee,#2563eb);-webkit-background-clip:text;background-clip:text;color:transparent}
-.sg-c ul{list-style:none;margin:0;padding:0;display:grid;gap:2px}
-.sg-c a{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 0;border-top:1px solid rgba(255,255,255,.07);color:#e8ecf4;text-decoration:none;font-size:17px;font-weight:500;transition:color .2s}
-.sg-c a svg{color:#2563eb;transition:transform .2s,color .2s}
-.sg-c a:hover{color:#fff}.sg-c a:hover svg{transform:translateX(3px);color:#22d3ee}
-.sg-c a:focus-visible{outline:2px solid #22d3ee;outline-offset:3px}
+.sg-c p{color:#b4bdcc;font-size:17px;line-height:1.65;margin:14px 0 0;max-width:34em}
+.sg-c .tg{list-style:none;margin:18px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px 0;font-size:15px}
+.sg-c .tg li{display:flex;align-items:center}
+.sg-c .tg li+li::before{content:"·";color:#5b6577;margin:0 10px}
+.sg-c .tg a{color:#e8ecf4;text-decoration:none;border-bottom:1px solid transparent;transition:border-color .2s,color .2s}
+.sg-c .tg a:hover{color:#fff;border-color:#22d3ee}
+.sg-c .tg.v{margin-top:10px;font-size:14px;color:#8f99ab}
+.sg-c .more{margin-top:auto;padding-top:30px}
+.sg-c .more a{display:inline-flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-weight:600;font-size:16px;padding-bottom:8px;background:linear-gradient(90deg,#22d3ee,#2563eb) 0 100%/100% 1.5px no-repeat}
+.sg-c .more a svg{transition:transform .2s}.sg-c .more a:hover svg{transform:translateX(4px)}
+.sg-c a:focus-visible{outline:2px solid #22d3ee;outline-offset:4px}
 @media (max-width:760px){.sg-g{grid-template-columns:1fr}}
 </style>
 <section class="sg" id="spezialgebiete" aria-labelledby="h-sg">
  <h2 id="h-sg">Meine Spezialgebiete</h2>
  <p class="sub">Wofür ihr mich buchen könnt.</p>
  <p class="intro">Ich bin Open Format DJ. Das bedeutet nicht nur, dass ich kein festes Genre auflege, sondern die Musik, die zu euch und euren Gästen passt. Dabei ist es egal, ob es eine Hochzeit ist, eine Firmenfeier, ein Zeltfest oder ein Club-Auftritt.</p>
- <div class="sg-g">
-  <div class="sg-c"><h3><span>Private</span> Veranstaltungen</h3><ul><li><a href="#hochzeiten">Hochzeiten<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li><li><a href="#geburtstage">Geburtstage<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li><li><a href="#firmenfeiern">Firmenfeiern<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li></ul></div>
-  <div class="sg-c"><h3><span>Öffentliche</span> Veranstaltungen</h3><ul><li><a href="#club-bar">Club &amp; Bar<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li><li><a href="#maturabaelle">Maturabälle<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li><li><a href="#zeltfeste">Zelt- &amp; Vereinsfeste<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li></ul></div>
+  <div class="sg-g">
+  <article class="sg-c">
+   <figure><img src="/v3neu/img/tanz.webp" width="1000" height="1250" loading="lazy" alt="Brautpaar beim ersten Tanz im Bühnennebel" style="object-position:50% 40%"><span class="sym">Symbolfoto</span></figure>
+   <div class="ln"></div>
+   <h3><span>Private</span> Veranstaltungen</h3>
+   <p>Vom Empfang bis zur letzten Runde auf der Tanzfläche: Wir planen die Musik vorab gemeinsam, am Abend spiele ich, was zu euch und euren Gästen passt.</p>
+   <ul class="tg"><li><a href="#hochzeiten">Hochzeiten</a></li><li><a href="#geburtstage">Geburtstage</a></li><li><a href="#firmenfeiern">Firmenfeiern</a></li></ul>
+   <div class="more"><a href="#anfrage">Private Feier anfragen<svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+  </article>
+  <article class="sg-c">
+   <figure><img src="/v3neu/img/zelt.webp" width="800" height="1278" loading="lazy" alt="Volles Festzelt beim St. Veiter Wiesenmarkt mit DJ RAPHX auf der LED-Wand" style="object-position:50% 42%"></figure>
+   <div class="ln"></div>
+   <h3><span>Öffentliche</span> Veranstaltungen</h3>
+   <p>Open Format für Club, Bar, Ball und Festzelt: Party-Hits, House, Disco und Schlager, bis die Tanzfläche voll ist.</p>
+   <ul class="tg"><li><a href="#club-bar">Club &amp; Bar</a></li><li><a href="#maturabaelle">Maturabälle</a></li><li><a href="#zeltfeste">Zelt- &amp; Vereinsfeste</a></li></ul>
+   <ul class="tg v" aria-label="Zum Beispiel hier"><li>Senita’s Treff</li><li>Golden Goose Bar</li><li>Zum Schankbaron</li><li>St. Veiter Wiesenmarkt</li></ul>
+   <div class="more"><a href="#anfrage">Auftritt anfragen<svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+  </article>
  </div>
 </section>
 
