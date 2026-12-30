@@ -344,10 +344,9 @@ button{cursor:pointer}
 <section class="sec" id="raphael">
  <div class="me">
   <img src="/v3neu/img/raphael-weste.webp" width="1048" height="1600" loading="lazy" alt="Raphael in weißem Hemd und dunkler Weste mit verschränkten Armen">
-  <div><h2>Ich bin Raphael.</h2>
-  <p>Bevor ich für euch auflege, lernen wir uns kennen. Ich schaue mir eure Location an und stelle die Musik mit euren Wünschen zusammen.</p>
-  <p>Am Abend selbst achte ich auf die Tanzfläche. Ich spiele das Lied, das genau jetzt passt, und nehme spontane Wünsche eurer Gäste gern an.</p>
-  <p><a class="btn" href="#ueber-mich">Mehr über mich</a></p>
+  <div><h2>Ihr bringt die Gäste.<br>Ich bringe die Musik.</h2>
+  <p>Als DJ RAPHX begleite ich Hochzeiten, Partys und Veranstaltungen in Kärnten. Von bekannten Klassikern bis zu aktuellen Hits spiele ich das, was zu euch und eurer Feier passt.</p>
+  <p class="me-l"><a href="#ueber-mich">Wer hinter DJ RAPHX steckt<svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p>
   <dl><div><dt>Zuhause</dt><dd>Feffernitz in Kärnten</dd></div><div><dt>Unterwegs</dt><dd>Ganz Kärnten, auf Anfrage ganz Österreich</dd></div><div><dt>Musik</dt><dd>Party-Hits, EDM, House, Disco-Hits, Schlager</dd></div><div><dt>Technik</dt><dd>Sound, Licht und Mikrofon bringe ich mit. Über 150 Gäste plane ich mit Dobesch Showtechnik.</dd></div></dl></div>
  </div>
 </section>
@@ -476,6 +475,11 @@ button{cursor:pointer}
 .me dl div{display:grid;grid-template-columns:9em minmax(0,1fr);gap:16px;padding:15px 0;border-bottom:1px solid var(--ln)}
 .me dt{color:var(--mut)}
 #v-home #raphael{padding-top:0}
+.me h2{line-height:1.15}
+.me .me-l{margin-top:26px}
+.me .me-l a{display:inline-flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-weight:600;font-size:16px;padding-bottom:8px;background:linear-gradient(90deg,#22d3ee,#2563eb) 0 100%/100% 1.5px no-repeat}
+.me .me-l a svg{transition:transform .25s}.me .me-l a:hover svg{transform:translateX(4px)}
+.me .me-l a:focus-visible{outline:2px solid #22d3ee;outline-offset:4px;border-radius:4px}
 @media (max-width:900px){.me{grid-template-columns:1fr}.me dl div{grid-template-columns:7em minmax(0,1fr)}}
 </style>
 
