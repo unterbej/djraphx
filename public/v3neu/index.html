@@ -87,7 +87,8 @@ button{cursor:pointer}
  <nav id="nav" aria-label="Hauptmenü"><div class="dd" id="dd"><button type="button" id="dd-b" aria-expanded="false" aria-controls="dd-m">Anlässe<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><ul id="dd-m"><li><a href="#hochzeiten">Hochzeiten</a></li><li><a href="#firmenfeiern">Firmenfeiern &amp; Events</a></li><li><a href="#geburtstage">Geburtstage &amp; Privatpartys</a></li><li><a href="#club-bar">Club &amp; Bar</a></li><li><a href="#maturabaelle">Maturabälle</a></li><li><a href="#zeltfeste">Zeltfeste &amp; Öffentliche Events</a></li></ul></div><a href="#raphael">Über mich</a><a href="#bewertungen">Bewertungen</a><a href="#pakete">Pakete</a><a href="#ablauf">Ablauf</a><a href="#termine">Termine</a><a class="cta" href="#anfrage">Termin anfragen<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="wn" href="https://wa.me/436605459207" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#wa"/></svg><span>WhatsApp</span></a></nav>
 </header>
 
-<main>
+<a class="skip" href="#start" id="skip">Zum Inhalt springen</a>
+<main id="main">
 <div class="view" id="v-home">
 <style>
 .hero{position:relative;min-height:max(100svh,700px);display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(20px,2.5vw,56px);align-items:center;padding:112px var(--g) 56px;overflow:hidden}
@@ -162,7 +163,7 @@ button{cursor:pointer}
 
 
 /* Auf Wunsch ausgeblendet (30.12.2026): „Ein Abend mit mir“, Video „Volles Zelt, volle Tanzfläche.“ und „Was feiert ihr?“. Im HTML bleiben sie, weil das Script sie anspricht. */
-#abend,#h-anlaesse{display:none!important}
+#abend,#film,#h-anlaesse{display:none!important}
 
 /* Hero rechts: drehende Schallplatte, kreisförmiger Visualizer, weiches Licht.
    Ebenen: Licht (1) · Partikel (2) · Visualizer (3) · Platte (4) · Reflexion (5) · Porträt (6).
@@ -351,6 +352,18 @@ button{cursor:pointer}
   </div>
  </div>
 </section>
+<section class="sec" id="highlights">
+ <div class="hl-head"><h2>Die Highlights.</h2><a class="hl-more" href="https://www.instagram.com/dj_raphx/" target="_blank" rel="noopener">Mehr auf Instagram ›</a></div>
+ <div class="gal" id="gal" tabindex="0" role="region" aria-label="Highlights, waagrecht blättern">
+  <figure class="tile"><video src="/v3/media/wiesenmarkt-2026.mp4" poster="/v3/media/wiesenmarkt-poster.jpg" muted loop playsinline preload="none" aria-label="Rückblick St. Veiter Wiesenmarkt 2026"></video><p>Volles Festzelt. <span>St. Veiter Wiesenmarkt 2026, mit DJ RAPHX auf der großen LED-Wand.</span></p><button class="tile-btn" type="button" data-film="wiesenmarkt"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 5.5v13l11-6.5z"/></svg>Mit Ton ansehen</button></figure>
+  <figure class="tile"><video src="/v3/media/jahresrueckblick-2026.mp4" poster="/v3/media/jahresrueckblick-poster.jpg" muted loop playsinline preload="none" aria-label="Jahresrückblick 2026 von DJ RAPHX"></video><p>Ein Jahr Party. <span>40+ Auftritte im Jahr 2026, zusammengeschnitten in einer Minute.</span></p><button class="tile-btn" type="button" data-film="jahresrueckblick"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 5.5v13l11-6.5z"/></svg>Mit Ton ansehen</button></figure>
+  <figure class="tile wide lt"><img src="/v3/img/g-tracht-pult.webp" alt="Raphael in Trachtenweste am DJ-Pult" width="700" height="933" loading="lazy"><p>In Tracht am Pult. <span>Für Hochzeiten, Kirchtage und Zeltfeste.</span></p></figure>
+  <figure class="tile"><video src="/v3/media/highlights.mp4" poster="/v3/media/highlights-poster.jpg" muted loop playsinline preload="none" aria-label="Tanzende Gäste und Bühnenlicht bei Auftritten von DJ RAPHX"></video><p>Die Tanzfläche bleibt voll. <span>Ich spiele das Lied, das genau jetzt passt.</span></p></figure>
+  <figure class="tile wide"><img src="/v3/img/g-regler.webp" alt="Tätowierte Hand an den Reglern des Mixers" width="700" height="1049" loading="lazy"><p>Jeder Übergang sitzt. <span>Live gemischt und auf eure Gäste abgestimmt.</span></p></figure>
+ </div>
+ <div class="gal-ctl"><button class="rv-b" type="button" id="gal-prev" aria-label="Vorherige Highlights"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button class="rv-b" type="button" id="gal-next" aria-label="Nächste Highlights"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+</section>
+
 
 <style>
 .film{padding:clamp(80px,9vw,140px) 0 0}
@@ -396,6 +409,70 @@ button{cursor:pointer}
 .me dl div{display:grid;grid-template-columns:9em minmax(0,1fr);gap:16px;padding:15px 0;border-bottom:1px solid var(--ln)}
 .me dt{color:var(--mut)}
 #v-home #raphael{padding-top:0}
+/* Highlights (wie auf der jetzigen Seite) */
+#v-home #highlights{padding-inline:0}
+.hl-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:12px 32px;padding:0 var(--g)}
+.hl-more{color:#3da5ff;text-decoration:none;font-weight:500}.hl-more:hover{text-decoration:underline}
+.gal{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding:40px var(--g) 8px;scroll-padding-inline:var(--g);scrollbar-width:none}
+.gal::-webkit-scrollbar{display:none}
+.tile{position:relative;flex:none;height:clamp(480px,62vh,620px);aspect-ratio:9/15;border-radius:24px;overflow:hidden;background:var(--card);scroll-snap-align:start;margin:0}
+.tile.wide{aspect-ratio:3/4}
+.tile video,.tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.tile::after{content:"";position:absolute;inset:0 0 auto;height:45%;background:linear-gradient(to bottom,rgba(0,0,0,.6),transparent);pointer-events:none}
+.tile p{position:absolute;z-index:1;top:26px;left:26px;right:26px;font:700 clamp(19px,1.7vw,23px)/1.2 var(--d);letter-spacing:-.02em;color:#fff}
+.tile p span{color:rgba(245,245,247,.78)}
+.tile.lt::after{display:none}.tile.lt p{color:#1d1d1f}.tile.lt p span{color:#5d5d62}
+.tile-btn{position:absolute;z-index:1;left:22px;bottom:22px;display:flex;align-items:center;gap:8px;min-height:44px;padding:0 18px 0 14px;border:0;border-radius:99px;background:rgba(245,245,247,.94);color:#111;font:500 15px "DM Sans",sans-serif;cursor:pointer}
+.tile-btn svg{width:16px;height:16px}
+.gal-ctl{display:flex;justify-content:flex-end;gap:10px;padding:20px var(--g) 0}
+@media (max-width:640px){.tile{height:min(540px,72vh)}.tile p{top:20px;left:20px;right:20px}}
+/* Termine & Verfügbarkeit: Legende und Zustände */
+.cal-g .free::after,.cal-g .pe::after{content:"";position:absolute;left:50%;bottom:12%;width:6px;height:6px;margin-left:-3px;border-radius:50%;right:auto;height:6px}
+.cal-g .free::after{background:#22c55e}
+.cal-g .pe::after{background:#3b82f6}
+.cal-g .bk{color:#fca5a5;text-decoration:line-through;text-decoration-color:#ef4444}
+.cal-g .past{color:#4b5160}.cal-g .past::after{display:none}
+.cal-g [aria-pressed=true]::after{background:#fff}
+.cal-l{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:16px;font-size:14px;color:var(--mut)}
+.cal-l li{display:flex;align-items:center;gap:8px}
+.cal-l i{display:inline-grid;place-items:center;font-style:normal}
+.lg-f,.lg-p{width:9px;height:9px;border-radius:50%}.lg-f{background:#22c55e}.lg-p{background:#3b82f6}
+.lg-b{color:#ef4444;font-weight:700;font-size:16px;line-height:1}
+.lg-x{color:#4b5160;font-size:13px;text-decoration:none}
+.cal-n{font-size:14px;color:var(--mut);margin-top:8px}
+.cal-dt{font-weight:600;color:#fff}
+.cal-i .cal-a{margin-top:14px}
+/* FAQ und Formular */
+.sv-b{height:6px;border-radius:3px;background:#1f2330}
+.sv-b i{background:linear-gradient(90deg,#0a7ea4,#2563eb)}
+.sv-n{margin-top:22px}
+.op button[aria-pressed=true]{border-color:#7cc4ff;background:var(--blue);color:#fff;box-shadow:0 0 0 1px #7cc4ff;position:relative;padding-right:40px}
+.op button[aria-pressed=true]::after{content:"✓";position:absolute;right:16px;top:50%;transform:translateY(-50%);font-weight:700}
+#sv-r[hidden]{display:none}
+.fl.cx{opacity:0;visibility:hidden;transform:translateY(12px);pointer-events:none}
+/* Footer kompakt */
+.ft{padding:clamp(48px,5vw,72px) var(--g) 28px;border-top:1px solid var(--ln)}
+.ft>img{width:min(60%,260px)}
+@media (max-width:900px){footer.ft .ft-c{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 20px}}
+.ft-c{margin-top:36px;gap:28px}
+.ft h3{font-size:16px;margin-bottom:8px;color:#fff}
+.ft li{padding:4px 0;font-size:16px;color:#c3cad6}
+.ft-b{margin-top:36px;padding-top:20px;border-top:1px solid var(--ln);justify-content:space-between;color:#aeb6c4}
+.ft-b nav{display:flex;flex-wrap:wrap;gap:6px 20px}
+.ft-b nav a{color:#dfe4ec;text-decoration:underline;text-decoration-color:rgba(255,255,255,.3)}
+/* Sprunglink */
+.skip{position:fixed;left:16px;top:-80px;z-index:100;padding:10px 16px;border-radius:10px;background:#fff;color:#000;font-weight:600;text-decoration:none;transition:top .2s}
+.skip:focus{top:12px}
+/* Kontraste: Buttons mit weißer Schrift mind. 4,5:1 */
+.pb{background:linear-gradient(90deg,#0a7ea4,#2563eb)}
+.pb:hover{background:linear-gradient(90deg,#0c7bb3,#1d6fd6)}
+.sym{background:rgba(0,0,0,.6);padding:2px 8px;border-radius:6px;color:#fff}
+/* Schriftgrößen und Abstände */
+#v-home .sec{padding-block:clamp(64px,8vw,112px)}
+#v-home .sec>h2,#v-home .hl-head h2,#v-home .rv-h h2,#v-home .at-t h2,#v-home .me h2,#v-home #spezialgebiete h2{font-size:clamp(28px,3.2vw,46px)}
+.hero .vs{font-size:clamp(18px,1.6vw,23px)}
+.pk h3{font-size:clamp(20px,1.8vw,26px)}
+
 /* Über mich: zweispaltig 45/55, mittig */
 @media (min-width:901px){#raphael .me{grid-template-columns:minmax(0,45fr) minmax(0,55fr);gap:clamp(64px,6.5vw,96px);align-items:center}
 #raphael .me>img{aspect-ratio:auto;height:clamp(480px,40vw,580px)}}
@@ -631,13 +708,13 @@ details[open]>summary .pl::after{transform:none}
 .end .hero-a{justify-content:center}
 </style>
 <section class="sec" id="h-termine">
- <h2>Termine</h2>
- <p class="intro">Wo du mich als Nächstes live hörst. Und ob euer Wunschtag noch frei ist.</p>
+ <h2>Termine &amp; Verfügbarkeit</h2>
+ <p class="intro">Hier seht ihr, wo ich demnächst auflege und ob euer Wunschtermin noch verfügbar ist.</p>
  <div class="ht"><div><h3 class="ht-h">Als Nächstes</h3><ol class="ht-l" id="h-nx"></ol><p class="ht-m"><a href="#termine">Alle Termine anzeigen ›</a></p></div><div class="ht-c" id="h-cal-slot"></div></div>
 </section>
 <section class="sec" id="h-faq">
  <h2>Häufige Fragen</h2>
- <div class="fq"><details><summary>Wie buche ich dich?<i class="pl"></i></summary><p>Über das Anfrageformular, per WhatsApp, Telefon oder E-Mail. Du nennst Datum, Anlass, Ort und Gästezahl. Danach lernen wir uns kennen und du bekommst ein Angebot.</p></details><details><summary>Wie schnell antwortest du?<i class="pl"></i></summary><p>Innerhalb von 24 Stunden. Telefonisch erreichst du mich Montag bis Freitag von 7:30 bis 18:30 Uhr.</p></details><details><summary>Was kostet DJ RAPHX?<i class="pl"></i></summary><p>Der Preis hängt von Spielzeit, Gästezahl, Technik und Anfahrt ab. Nach dem Kennenlernen bekommst du ein klares Angebot mit allen Posten.</p></details><details><summary>Welche Musik spielst du?<i class="pl"></i></summary><p>Aktuelle Charts, Party-Hits, EDM, House, Disco-Hits und Schlager, passend zum Anlass. Im Club Open Format mit Mashups und eigenen Übergängen.</p></details><details><summary>Können wir Songs wünschen oder ausschließen?<i class="pl"></i></summary><p>Ja. Eure Wünsche und No-Gos planen wir vorab ein.</p></details><details><summary>Welche Technik bringst du mit?<i class="pl"></i></summary><p>Je nach Paket eine professionelle Soundanlage, Lichttechnik und Mikrofone. Bei mehr als 150 Gästen plane ich die Technik gemeinsam mit Dobesch Showtechnik. Im Club nutze ich die Technik vor Ort.</p></details></div>
+ <div class="fq"><details><summary>Was kostet ein DJ für unsere Feier?<i class="pl"></i></summary><p>Der Preis hängt von Spielzeit, Gästezahl, Technik und Anfahrt ab. Nach dem Kennenlernen bekommt ihr ein klares Angebot mit allen Posten.</p></details><details><summary>Wie können wir dich buchen?<i class="pl"></i></summary><p>Über das Anfrageformular, per WhatsApp, Telefon oder E-Mail. Ihr nennt mir Datum, Anlass, Ort und Gästezahl. Danach lernen wir uns kennen und ihr bekommt ein Angebot.</p></details><details><summary>Welche Musik spielst du?<i class="pl"></i></summary><p>Aktuelle Charts, Party-Hits, EDM, House, Disco-Hits und Schlager, passend zum Anlass. Im Club Open Format mit Mashups und eigenen Übergängen.</p></details><details><summary>Können wir Songs wünschen oder ausschließen?<i class="pl"></i></summary><p>Ja. Eure Wünsche und No-Gos planen wir vorab ein.</p></details><details><summary>Welche Technik bringst du mit?<i class="pl"></i></summary><p>Je nach Paket eine professionelle Soundanlage, Lichttechnik und Mikrofone. Bei mehr als 150 Gästen plane ich die Technik gemeinsam mit Dobesch Showtechnik. Im Club nutze ich die Technik vor Ort.</p></details><details><summary>Wie schnell bekommen wir eine Antwort?<i class="pl"></i></summary><p>Innerhalb von 24 Stunden. Telefonisch erreicht ihr mich Montag bis Freitag von 7:30 bis 18:30 Uhr.</p></details><details><summary>Wie früh sollten wir dich buchen?<i class="pl"></i></summary><p>Am besten, sobald euer Datum feststeht. Besonders Samstage in den Sommermonaten sind sehr gefragt. Auch kurzfristige Anfragen sind jederzeit willkommen.</p></details><details><summary>Was passiert, wenn du krank wirst?<i class="pl"></i></summary><p>Bei Ausfall durch unvorhersehbare Ereignisse bemühe ich mich um Ersatz.</p></details></div>
  <p class="ht-m"><a href="#faq">Alle Fragen ansehen ›</a></p>
 </section>
 <section class="sec" id="h-anfrage">
@@ -882,7 +959,7 @@ a.pt-c:focus-visible{outline:2px solid #22d3ee;outline-offset:3px}
 <div class="view" id="v-termine" hidden><header class="vh"><h1 class="live-h">DJ RAPHX <em>LIVE</em></h1><p class="sub">Hier bin ich als Nächstes.</p><p>Erlebe mich live und feiere mit mir bei meinen nächsten Events.</p></header><section class="sec" style="padding-top:44px;padding-bottom:0"><div id="nx"></div></section><section class="sec" style="padding-top:72px"><h2>Alle Veranstaltungen</h2><div class="flt" id="flt" role="group" aria-label="Nach Monat filtern"></div><p class="anz" id="anz" aria-live="polite"></p><div class="pls" id="pls"></div><p class="mehr"><button class="btn" type="button" id="pls-all">Alle Termine anzeigen</button></p></section>
 <section class="sec b2 two"><div><h2>Ist euer Tag noch frei?</h2><p class="intro">Tippt im Kalender auf euren Wunschtag. Ist nichts eingetragen, könnt ihr ihn gleich anfragen. Fix ist ein Termin erst mit meiner Bestätigung.</p></div><div class="card cal"><div class="cal-h"><button type="button" id="cp" aria-label="Voriger Monat"><svg viewBox="0 0 24 24"><path d="M15 4l-8 8 8 8" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button><h3 id="ct" aria-live="polite"></h3><button type="button" id="cn" aria-label="Nächster Monat"><svg viewBox="0 0 24 24"><path d="M9 4l8 8-8 8" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button></div>
    <div class="cal-g" id="cg"></div>
-   <div class="cal-i" id="ci" aria-live="polite"><p>Tippt auf einen Tag.</p></div></section>
+   <div class="cal-i" id="ci" aria-live="polite"><p>Tippt auf einen Tag.</p></div><ul class="cal-l" aria-label="Legende"><li><i class="lg-f"></i>Noch frei</li><li><i class="lg-p"></i>Öffentlicher Auftritt</li><li><i class="lg-b">×</i>Ausgebucht</li><li><i class="lg-x">12</i>Vergangen</li></ul><p class="cal-n">Fix ist ein Termin erst mit meiner Bestätigung.</p></section>
 <section class="sec"><h2>Regelmäßig hier</h2><div class="lk"><article class="card"><figure><img src="/v3neu/img/loc-senita.webp" width="900" height="675" loading="lazy" alt="Senita’s Treff in Feffernitz, winterlich beleuchtet"><span class="sym">Foto: Senita’s Treff</span></figure><div><h3>Senita’s Treff</h3><p>Mein Heimspiel. Im Tanzlokal bin ich der DJ des Hauses.</p><p><a href="https://www.google.com/maps/search/?api=1&amp;query=Senita%27s+Treff+Drautalstra%C3%9Fe+26+9710+Feffernitz" target="_blank" rel="noopener">Drautalstraße 26, Feffernitz</a></p></div></article><article class="card"><figure><img src="/v3neu/img/loc-goldengoose.webp" width="900" height="675" loading="lazy" alt="Bar der Golden Goose unter dem Gewölbe"><span class="sym">Foto: Golden Goose</span></figure><div><h3>Golden Goose Bar</h3><p>Café und Cocktailbar in der Klagenfurter Altstadt.</p><p><a href="https://www.google.com/maps/search/?api=1&amp;query=Golden+Goose+Bar+Alter+Platz+31+Klagenfurt" target="_blank" rel="noopener">Alter Platz 31, Klagenfurt</a></p></div></article><article class="card"><figure><img src="/v3neu/img/loc-schankbaron.webp" width="900" height="675" loading="lazy" alt="Terrasse vom Schankbaron mit Kärntner Jause"><span class="sym">Foto: Zum Schankbaron</span></figure><div><h3>Zum Schankbaron</h3><p>Bistro und Bar im Hotel Kärntnerhof.</p><p><a href="https://www.google.com/maps/search/?api=1&amp;query=Zum+Schankbaron+Villacher+Stra%C3%9Fe+24+Velden" target="_blank" rel="noopener">Villacher Straße 24, Velden</a></p></div></article></div></section>
 <section class="sec end"><h2>Du suchst einen DJ für deine eigene Feier?</h2><p>Sag mir Datum, Ort und Anlass. Ich melde mich innerhalb von 24 Stunden.</p><div class="hero-a"><a class="pb" href="#anfrage">Termin anfragen</a><a class="pb g" href="https://wa.me/436605459207" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#wa"/></svg>Über WhatsApp anfragen</a></div></section>
 </div>
@@ -910,13 +987,12 @@ a.pt-c:focus-visible{outline:2px solid #22d3ee;outline-offset:3px}
 <footer class="ft">
  <img src="/v3neu/img/logo.webp" alt="DJ RAPHX" width="908" height="286" loading="lazy">
  <div class="ft-c">
-  <div><h3>Kontakt</h3><ul><li><a href="https://wa.me/436605459207" target="_blank" rel="noopener">WhatsApp +43 660 5459207</a></li><li><a href="mailto:dj.raphx@icloud.com">dj.raphx@icloud.com</a></li><li>Lina-Domenig Straße 118, 9710 Feffernitz</li><li><a href="#faq">Häufige Fragen</a></li><li><a href="#anfrage">Termin anfragen</a></li></ul></div>
-  <div><h3>Anlässe</h3><ul><li><a href="#hochzeiten">Hochzeiten</a></li><li><a href="#firmenfeiern">Firmenfeiern &amp; Events</a></li><li><a href="#geburtstage">Geburtstage &amp; Privatpartys</a></li><li><a href="#club-bar">Club &amp; Bar</a></li><li><a href="#maturabaelle">Maturabälle</a></li><li><a href="#zeltfeste">Zeltfeste &amp; Öffentliche Events</a></li></ul></div>
-  <div><h3>Folgen</h3><ul><li><a href="https://www.instagram.com/dj_raphx/" target="_blank" rel="noopener">Instagram</a></li><li><a href="https://www.facebook.com/raphael.taxer.7/" target="_blank" rel="noopener">Facebook</a></li><li><a href="https://www.tiktok.com/@dj_raphx" target="_blank" rel="noopener">TikTok</a></li></ul></div>
-  <div><h3><a href="#partner">Partner</a></h3><ul><li><a href="https://www.melaniemaurerfotografie.at" target="_blank" rel="noopener">Melanie Maurer, Fotografie</a></li><li>Matthias Taxer, Fotografie</li><li><a href="https://www.dobesch.at" target="_blank" rel="noopener">Dobesch Showtechnik</a></li><li><a href="https://www.dein-finanzcoach.at" target="_blank" rel="noopener">Dein Finanzcoach</a></li><li><a href="https://www.app-tax.at" target="_blank" rel="noopener">APP Steuerberatung</a></li><li><a href="https://elektro-taxer.at" target="_blank" rel="noopener">Elektro Taxer</a></li></ul></div>
+  <div><h3>Kontakt</h3><ul><li><a href="tel:+436605459207">Telefon +43 660 5459207</a></li><li><a href="https://wa.me/436605459207" target="_blank" rel="noopener">WhatsApp</a></li><li><a href="mailto:dj.raphx@icloud.com">dj.raphx@icloud.com</a></li><li>Feffernitz, Kärnten</li></ul></div>
+  <div><h3>Anlässe</h3><ul><li><a href="#hochzeiten">Hochzeiten</a></li><li><a href="#geburtstage">Geburtstage</a></li><li><a href="#firmenfeiern">Firmenfeiern</a></li><li><a href="#club-bar">Club &amp; Bar</a></li><li><a href="#maturabaelle">Maturabälle</a></li><li><a href="#zeltfeste">Zelt- &amp; Vereinsfeste</a></li></ul></div>
+  <div><h3>DJ RAPHX</h3><ul><li><a href="#ueber-mich">Über mich</a></li><li><a href="#pakete">Pakete</a></li><li><a href="#bewertungen">Bewertungen</a></li><li><a href="#termine">Termine</a></li><li><a href="#partner">Partner</a></li><li><a href="#faq">FAQ</a></li></ul></div>
+  <div><h3>Social Media</h3><ul><li><a href="https://www.instagram.com/dj_raphx/" target="_blank" rel="noopener">Instagram</a></li><li><a href="https://www.facebook.com/raphael.taxer.7/" target="_blank" rel="noopener">Facebook</a></li><li><a href="https://www.tiktok.com/@dj_raphx" target="_blank" rel="noopener">TikTok</a></li></ul></div>
  </div>
- <div class="lt"></div>
- <div class="ft-b"><span>© <span id="yr">2026</span> DJ RAPHX, Raphael Taxer</span><a href="https://www.djraphx.at/#kontakt" target="_blank" rel="noopener">Impressum, AGB und Datenschutz</a><span>Symbolfotos von Unsplash</span></div>
+ <div class="ft-b"><span>© <span id="yr">2026</span> DJ RAPHX – Raphael Taxer</span><nav aria-label="Rechtliches"><a href="https://www.djraphx.at/v3/rechtliches#impressum" target="_blank" rel="noopener">Impressum</a><a href="https://www.djraphx.at/v3/rechtliches#datenschutz" target="_blank" rel="noopener">Datenschutz</a><a href="https://www.djraphx.at/v3/rechtliches#agb" target="_blank" rel="noopener">AGB</a><span>Bildnachweise: Symbolfotos von Unsplash</span></nav></div>
 </footer>
 <dialog class="lb" id="lb" aria-label="Video"><button type="button" id="lb-x">Schließen</button><video id="lb-v" controls playsinline></video></dialog>
 <dialog class="evd" id="evd" aria-labelledby="evd-h"><button type="button" class="x" data-zu aria-label="Schließen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><div id="evd-c"></div></dialog>
@@ -1149,19 +1225,21 @@ function cal(){
 }
 const mv=d=>{cm+=d;if(cm<0){cm=11;cy--}if(cm>11){cm=0;cy++}cal()};
 $('#cp').onclick=()=>mv(-1);$('#cn').onclick=()=>mv(1);
-$('#cg').onclick=e=>{const b=e.target.closest('button');if(!b)return;sel=b.dataset.d;cal();$(`#cg [data-d="${sel}"]`).focus();const [s,t]=status(sel);$('#ci').innerHTML=`<p>${long(sel)}</p><p>${esc(t)}</p>${s==='free'?`<button class="txt" type="button" data-day="${sel}">Diesen Tag anfragen</button>`:''}`};
+$('#cg').onclick=e=>{const b=e.target.closest('button');if(!b)return;sel=b.dataset.d;cal();$(`#cg [data-d="${sel}"]`).focus();const [s,t]=status(sel);$('#ci').innerHTML=s==='free'?`<p class="cal-dt">${long(sel)}</p><p>Verfügbarkeit anfragen</p><button class="btn cal-a" type="button" data-day="${sel}">Diesen Termin anfragen →</button>`:`<p class="cal-dt">${long(sel)}</p><p>${esc(t)}</p>`};
+/* Kalender mit Pfeiltasten */
+$('#cg').addEventListener('keydown',e=>{const d={ArrowLeft:-1,ArrowRight:1,ArrowUp:-7,ArrowDown:7}[e.key];if(!d||!e.target.dataset.d)return;e.preventDefault();const x=dOf(e.target.dataset.d);x.setDate(x.getDate()+d);const k=iso(x.getFullYear(),x.getMonth(),x.getDate());if(x.getMonth()!==cm||x.getFullYear()!==cy){const c=(x.getFullYear()-n0.getFullYear())*12+x.getMonth()-n0.getMonth();if(c<0||c>24)return;cy=x.getFullYear();cm=x.getMonth();cal()}const b=$(`#cg [data-d="${k}"]`);if(b)b.focus()});
 
 /* Anfrage: acht kurze Fragen. Auf djraphx.at geht sie an /api/booking und steht dann im Admin-Bereich. */
 const LIVE=/(^|\.)djraphx\.at$/.test(location.hostname);
 const Q=[
  {k:'typ',l:'Anlass',q:'Was feiert ihr?',o:['Hochzeit','Firmenfeier','Weihnachtsfeier','Geburtstag','Privatparty','Club oder Bar','Maturaball','Zeltfest oder öffentliches Event','Etwas anderes']},
- {k:'date',l:'Datum',q:'Wann ist die Feier?'},
- {k:'gae',l:'Gäste',q:'Wie viele Gäste erwartet ihr?',o:['bis 50','50 bis 100','100 bis 150','150 bis 200','mehr als 200']},
- {k:'std',l:'Spielzeit',q:'Wie lange soll ich spielen?',o:['bis 4 Stunden','4 bis 6 Stunden','6 bis 8 Stunden','länger als 8 Stunden','Weiß ich noch nicht']},
- {k:'mus',l:'Musik',q:'Welche Musik wünscht ihr euch?',m:1,o:['Party-Hits und Charts','EDM','House','Disco-Hits','Schlager','Bunt gemischt']},
- {k:'ext',l:'Extras',q:'Was braucht ihr noch?',m:1,o:['Mikrofon für Reden','Musik zum Essen','Musik für den Hochzeitstanz','Lichttechnik','Nebel und Showeffekte']},
+ {k:'date',l:'Datum',q:'Wann findet eure Feier statt?'},
  {k:'ort',l:'Ort',q:'Wo wird gefeiert?',h:'Ort oder Name der Location, falls schon bekannt.'},
- {k:'kon',l:'Kontakt',q:'Wie erreiche ich dich?'}];
+ {k:'gae',l:'Gäste',q:'Wie viele Gäste erwartet ihr?',o:['bis 50','50 bis 100','100 bis 150','150 bis 200','mehr als 200']},
+ {k:'std',l:'Spielzeit',q:'Wie lange soll ich auflegen?',o:['bis 4 Stunden','4 bis 6 Stunden','6 bis 8 Stunden','länger als 8 Stunden','Weiß ich noch nicht']},
+ {k:'ext',l:'Technik',q:'Welche Technik benötigt ihr?',m:1,o:['Soundanlage','Mikrofon für Reden','Lichttechnik','Nebel und Showeffekte','Weiß ich noch nicht']},
+ {k:'mus',l:'Wünsche',q:'Gibt es besondere Wünsche?',m:1,h:'Mehrere Antworten möglich. Alles andere könnt ihr im letzten Schritt dazuschreiben.',o:['Party-Hits und Charts','EDM','House','Disco-Hits','Schlager','Bunt gemischt','Musik zum Essen','Musik für den Hochzeitstanz']},
+ {k:'kon',l:'Kontakt',q:'Wie kann ich euch erreichen?'}];
 const neu=()=>({i:0,typ:'',date:'',offen:false,gae:'',std:'',mus:[],ext:[],ort:'',name:'',tel:'',mail:'',msg:'',pkg:''});
 let A=neu();const sx=$('#sv-x'),snap=()=>window.claude?.hot?.snapshot?.(()=>A);
 const de=k=>k?dOf(k).toLocaleDateString('de-AT'):'';
@@ -1170,10 +1248,10 @@ const mailOk=()=>/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(A.mail.trim());
 const lines=()=>Q.slice(0,7).map(q=>[q.l,val(q.k)]).concat([['Paket',A.pkg]]).filter(x=>x[1]);
 const brief=()=>'Hallo Raphael, ich möchte dich als DJ anfragen.\n\n'+lines().map(x=>x.join(': ')).join('\n')+(A.msg.trim()?'\n\n'+A.msg.trim():'')+'\n\nDu erreichst mich so: '+val('kon');
 const geh=i=>{A.i=clamp(i,0,8);ask(true);scrollTo({top:0,behavior:'instant'})};
-function ask(f){const i=A.i,q=Q[i];$('#sv-c').textContent=q?`Frage ${i+1} von 8`:'Fast geschafft';$('#sv-i').style.width=i/8*100+'%';let h;
+function ask(f){const i=A.i,q=Q[i];$('#sv-c').textContent=q?`Frage ${i+1} von 8`:'Fast geschafft';$('#sv-i').style.width=(q?(i+1)/8:1)*100+'%';$('#sv-r').hidden=i===0;let h;
  if(!q){const t=encodeURIComponent(brief()),post=A.date&&!A.offen&&mailOk();
   h=`<h2 tabindex="-1">Passt alles?</h2><p class="h">Tippe auf eine Antwort, um sie zu ändern.</p><div class="sm">${Q.map((q,n)=>val(q.k)?`<button type="button" data-i="${n}"><span>${q.l}</span><b style="font-weight:500">${esc(val(q.k))}</b><em>Ändern</em></button>`:'').join('')}</div>${post?`<p class="h">Mit dem Absenden bist du einverstanden, dass ich deine Angaben zur Bearbeitung der Anfrage verarbeite. Mehr dazu im <a href="https://www.djraphx.at/v3/rechtliches#datenschutz" target="_blank" rel="noopener">Datenschutz</a>.</p>`:'<p class="h">Direkt absenden kannst du mit fixem Datum und E-Mail-Adresse. Sonst schick mir die Anfrage per WhatsApp oder E-Mail.</p>'}<p class="er" id="sv-e" role="alert"></p><div class="sv-n">${post?'<button type="button" class="pb" id="sv-send">Anfrage senden</button>':''}<a class="pb g" href="https://wa.me/436605459207?text=${t}" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#wa"/></svg>Per WhatsApp senden</a><a class="txt" href="mailto:dj.raphx@icloud.com?subject=DJ-Anfrage&body=${t}">Per E-Mail</a></div>`}
- else{h=`<h2 tabindex="-1">${q.q}</h2>${q.m?'<p class="h">Mehrere Antworten möglich.</p>':q.h?`<p class="h">${q.h}</p>`:''}`;
+ else{h=`<h2 tabindex="-1">${q.q}</h2>${q.h?`<p class="h">${q.h}</p>`:q.m?'<p class="h">Mehrere Antworten möglich.</p>':''}`;
   if(q.o)h+=`<div class="op" role="group" aria-label="${q.q}">${q.o.filter(o=>o!=='Musik für den Hochzeitstanz'||!A.typ||A.typ==='Hochzeit').map(o=>`<button type="button" data-o="${o}" aria-pressed="${q.m?A[q.k].includes(o):A[q.k]===o}">${o}</button>`).join('')}</div>`;
   if(q.k==='date')h+=`<div class="fd"><label for="s-date">Datum</label><input id="s-date" type="date" min="${today()}" value="${esc(A.date)}"></div><p class="av" id="s-av" aria-live="polite"></p><div class="op"><button type="button" id="s-off" aria-pressed="${A.offen}">Datum steht noch nicht fest</button></div>`;
   if(q.k==='ort')h+=`<div class="fd"><label for="s-ort">Ort oder Location</label><input id="s-ort" data-k="ort" value="${esc(A.ort)}" autocomplete="off"></div>`;
@@ -1295,6 +1373,20 @@ wake()})();
 /* Karte: Linien beim Hineinscrollen einblenden */
 (()=>{const w=document.querySelector('#einsatzgebiet .at-wrap');if(!w)return;if(!('IntersectionObserver' in window)){w.classList.add('in');return}
  const o=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){w.classList.add('in');o.disconnect()}}),{rootMargin:'0px 0px 12% 0px'});o.observe(w)})();
+</script>
+<script>
+/* Highlights: Videos spielen nur im Bild, Pfeile und Tastatur */
+(()=>{const g=document.getElementById('gal');if(!g)return;const RM=matchMedia('(prefers-reduced-motion: reduce)').matches,p=document.getElementById('gal-prev'),n=document.getElementById('gal-next');
+ const io=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting&&!RM)v.play().catch(()=>{});else v.pause()}),{threshold:.35});g.querySelectorAll('video').forEach(v=>io.observe(v));
+ const step=d=>g.scrollBy({left:d*Math.min(g.clientWidth*.8,520),behavior:RM?'auto':'smooth'});
+ const st=()=>{p.disabled=g.scrollLeft<4;n.disabled=g.scrollLeft>g.scrollWidth-g.clientWidth-4};
+ p.onclick=()=>step(-1);n.onclick=()=>step(1);g.addEventListener('scroll',st,{passive:true});addEventListener('resize',st);st();
+ g.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();step(1)}if(e.key==='ArrowLeft'){e.preventDefault();step(-1)}})})();
+/* Schwebender WhatsApp-Knopf weg, solange das Formular mit eigenem WhatsApp-Link sichtbar ist */
+(()=>{const f=document.querySelector('.fl'),w=document.querySelector('.sv-w');if(!f||!w||!('IntersectionObserver' in window))return;
+ new IntersectionObserver(es=>es.forEach(e=>f.classList.toggle('cx',e.isIntersecting)),{threshold:.15}).observe(w)})();
+/* Sprunglink: zur ersten Überschrift der sichtbaren Seite */
+(()=>{const s=document.getElementById('skip');if(!s)return;s.addEventListener('click',e=>{e.preventDefault();const v=[...document.querySelectorAll('.view')].find(x=>!x.hidden)||document.querySelector('main');const h=v.querySelector('h1,h2');if(h){h.setAttribute('tabindex','-1');h.focus();h.scrollIntoView({block:'center'})}})})();
 </script>
 </body>
 </html>
