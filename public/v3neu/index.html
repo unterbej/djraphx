@@ -328,8 +328,8 @@ button{cursor:pointer}
 @media (max-width:640px){.sg-g{grid-template-columns:1fr}}
 </style>
 <section class="sg" id="spezialgebiete" aria-labelledby="h-sg">
- <h2 id="h-sg">Für jeden Anlass die passende Musik</h2>
- <p class="intro">Als Open-Format DJ verbinde ich Musik aus verschiedenen Genres und Jahrzehnten, von bekannten Klassikern bis zu aktuellen Charts.</p>
+ <div class="sg-hd"><div><h2 id="h-sg">Für jeden Anlass die passende Musik</h2>
+ <p class="intro">Als Open-Format DJ verbinde ich Musik aus verschiedenen Genres und Jahrzehnten, von bekannten Klassikern bis zu aktuellen Charts.</p></div><figure class="sg-im"><img src="/v3neu/img/mixer-hand.webp" width="900" height="1348" loading="lazy" alt="Raphaels Hand an den Reglern des DJ-Mixers"></figure></div>
   <div class="sg-grp"><h3>Private Feiern &amp; Firmenevents</h3><div class="sg-g">
    <article class="sg-c"><figure><img src="/v3neu/img/tanz.webp" width="1000" height="1250" loading="lazy" alt="Brautpaar beim Hochzeitstanz im Bühnennebel" style="object-position:50% 38%"><span class="sym">Symbolfoto</span></figure><h4>Hochzeiten</h4><p>Vom ersten Song beim Empfang bis zur letzten Tanzrunde begleite ich euren großen Tag mit genau der Musik, die zu euch passt.</p><div class="more"><a href="#hochzeiten">Mehr über Hochzeiten<svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div></article>
    <article class="sg-c"><figure><img src="/v3neu/img/geburtstag.webp" width="852" height="1066" loading="lazy" alt="Festlich gedeckter Tisch mit goldenen 18er-Luftballons" style="object-position:50% 45%"><span class="sym">Symbolfoto</span></figure><h4>Geburtstage</h4><p>Vom 18er bis zum runden Geburtstag spiele ich genau die Musik, die ihr und eure Gäste feiern, von euren Lieblingssongs bis zu Klassikern aus verschiedenen Jahrzehnten.</p><div class="more"><a href="#geburtstage">Mehr über Geburtstage<svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div></article>
@@ -408,6 +408,12 @@ button{cursor:pointer}
 .me dl div{display:grid;grid-template-columns:9em minmax(0,1fr);gap:16px;padding:15px 0;border-bottom:1px solid var(--ln)}
 .me dt{color:var(--mut)}
 #v-home #raphael{padding-top:0}
+/* Anlässe: Text links, Foto vom Mixer rechts */
+.sg-hd{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(32px,5vw,80px);align-items:center}
+.sg-im{margin:0;border-radius:16px;overflow:hidden;aspect-ratio:4/3;background:var(--card)}
+.sg-im img{width:100%;height:100%;object-fit:cover;object-position:50% 62%}
+@media (max-width:900px){.sg-hd{grid-template-columns:1fr;gap:24px}.sg-im{aspect-ratio:16/10}}
+
 /* Highlights (wie auf der jetzigen Seite) */
 #v-home #highlights{padding-inline:0}
 .hl-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:12px 32px;padding:0 var(--g)}
