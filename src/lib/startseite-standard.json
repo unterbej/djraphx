@@ -1,0 +1,381 @@
+{
+ "hero": {
+  "zeile1": "Euer DJ für Hochzeiten",
+  "zeile2": "& Events in Kärnten",
+  "untertitel": "Zuverlässige Planung, professionelles Auftreten und eine Party, über die eure Gäste noch lange reden werden.",
+  "text": "Ob Hochzeit, Firmenevent oder öffentliche Veranstaltung: Mit einem Gespür für den richtigen Moment und einem offenen Ohr für eure Wünsche sorge ich für eine volle Tanzfläche und die passende Stimmung zu jedem Moment."
+ },
+ "zahlen": [
+  {
+   "zahl": "40",
+   "plus": true,
+   "text": "Events im Jahr 2026"
+  },
+  {
+   "zahl": "1.200",
+   "plus": true,
+   "text": "Stunden am DJ-Pult"
+  },
+  {
+   "zahl": "5.000",
+   "plus": true,
+   "text": "Songs im Repertoire"
+  },
+  {
+   "zahl": "24 h",
+   "plus": false,
+   "text": "Persönliche Rückmeldung"
+  }
+ ],
+ "anlaesse": {
+  "titel": "Für jeden Anlass die passende Musik",
+  "text": "In meiner Rolle als Open-Format-DJ kombiniere ich Musik aus unterschiedlichen Genres und Jahrzehnten, von renommierten Klassikern bis hin zu aktuellen Chart-Hits.",
+  "bild": "/v3neu/img/mixer-hand.webp",
+  "alt": "Raphaels Hand an den Reglern des DJ-Mixers",
+  "breite": 900,
+  "hoehe": 1348
+ },
+ "gruppen": [
+  {
+   "titel": "Private Feiern & Firmenevents",
+   "karten": [
+    {
+     "titel": "Hochzeiten",
+     "text": "Ich begleite euren besonderen Tag mit der perfekten Musik für euch, vom ersten Song beim Empfang bis zur letzten Tanzrunde.",
+     "bild": "/v3neu/img/hochzeit.webp",
+     "alt": "Brautpaar beim Hochzeitstanz in Schwarz-Weiß",
+     "breite": 800,
+     "hoehe": 1000,
+     "pos": "50% 40%",
+     "hinweis": "Symbolfoto",
+     "tags": [],
+     "link": "hochzeits-dj-kaernten",
+     "linktext": "Mehr über Hochzeiten"
+    },
+    {
+     "titel": "Geburtstage",
+     "text": "Vom 18. bis zum runden Geburtstag spiele ich die Musik, die euch und euren Gästen Feierlaune bringt. Von euren Lieblingsliedern bis zu den Evergreens aus diversen Jahrzehnten.",
+     "bild": "/v3neu/img/geburtstag-party.webp",
+     "alt": "Feiernde Gäste mit erhobenen Händen in Nebel und violettem Licht",
+     "breite": 800,
+     "hoehe": 1000,
+     "pos": "50% 50%",
+     "hinweis": "Symbolfoto",
+     "tags": [],
+     "link": "geburtstags-dj-kaernten",
+     "linktext": "Mehr über Geburtstage"
+    },
+    {
+     "titel": "Firmenevents",
+     "text": "Vom entspannten Ankommen bis zur ausgelassenen Party sorgt die passende Musik in jedem Moment für die richtige Stimmung.",
+     "bild": "/v3neu/img/essen.webp",
+     "alt": "Gäste heben an der gedeckten Tafel die Gläser",
+     "breite": 1000,
+     "hoehe": 1250,
+     "pos": "50% 45%",
+     "hinweis": "Symbolfoto",
+     "tags": [],
+     "link": "firmenfeier-dj-kaernten",
+     "linktext": "Mehr über Firmenfeiern"
+    }
+   ]
+  },
+  {
+   "titel": "Clubs, Bälle & Feste",
+   "karten": [
+    {
+     "titel": "Club & Bar",
+     "text": "Ich halte die Energie hoch und passe die Musik jederzeit an das Publikum und die Location an, indem ich eigene Mashups kreiere und fließende Übergänge verwende.",
+     "bild": "/v3neu/img/loc-goldengoose.webp",
+     "alt": "Bar der Golden Goose unter dem Gewölbe in Klagenfurt",
+     "breite": 900,
+     "hoehe": 675,
+     "pos": "50% 50%",
+     "hinweis": "Foto: Golden Goose",
+     "tags": [
+      "Senita’s Treff",
+      "Golden Goose Bar",
+      "Zum Schankbaron"
+     ],
+     "link": "club-dj-kaernten",
+     "linktext": "Mehr über Club & Bar"
+    },
+    {
+     "titel": "Maturabälle",
+     "text": "Ich plane den musikalischen Ablauf zusammen mit eurem Ballkomitee, von der feierlichen Eröffnung über die Einlagen bis zur ausgelassenen Partynacht. Ich kümmere mich zusammen mit Dobesch Showtechnik um hochwertigen Sound und die richtige Beleuchtung.",
+     "bild": "/v3neu/img/matura.webp?v=2",
+     "alt": "Tänzerinnen in weißen Kleidern auf einer blau beleuchteten Bühne",
+     "breite": 1000,
+     "hoehe": 1250,
+     "pos": "50% 45%",
+     "hinweis": "Symbolfoto",
+     "tags": [],
+     "link": "maturaball-dj-kaernten",
+     "linktext": "Mehr über Maturabälle"
+    },
+    {
+     "titel": "Zelt- & Vereinsfeste",
+     "text": "Zusammen mit Dobesch Showtechnik kümmere ich mich um den idealen Sound und die richtige Beleuchtung auf eurem Zelt- oder Vereinsfest. Ich bringe eure Gäste mit den besten Dorfhits und legendären Partyklassikern zum Mitsingen, Tanzen und Feiern.",
+     "bild": "/v3neu/img/zelt.webp",
+     "alt": "Volles Festzelt beim St. Veiter Wiesenmarkt mit DJ RAPHX auf der LED-Wand",
+     "breite": 800,
+     "hoehe": 1278,
+     "pos": "50% 42%",
+     "hinweis": "",
+     "tags": [
+      "St. Veiter Wiesenmarkt"
+     ],
+     "link": "zeltfest-dj-kaernten",
+     "linktext": "Mehr über Zelt- & Vereinsfeste"
+    }
+   ]
+  }
+ ],
+ "gaeste": {
+  "titel": "Ihr bringt die Gäste.\nIch bringe die Musik.",
+  "text": "Ich bin Raphael Taxer, besser bekannt als DJ RAPHX, aus Feffernitz in Kärnten. Hinter dem DJ-Pult verbinde ich unterschiedliche Musikrichtungen und bringe Generationen gemeinsam auf die Tanzfläche.\n\nBesonders gerne spiele ich die Songs, mit denen ihr und eure Gäste persönliche Erinnerungen verbindet. Dabei habe ich immer ein Auge auf die Tanzfläche und ein offenes Ohr für eure Musikwünsche.\n\nFür mich ist ein Abend dann perfekt, wenn beim letzten Song eigentlich noch niemand nach Hause möchte.",
+  "bild": "/v3neu/img/raphael-shirt.jpg",
+  "alt": "Raphael im schwarzen DJ-RAPHX-Shirt mit verschränkten Armen",
+  "breite": 1084,
+  "hoehe": 1084
+ },
+ "live": {
+  "titel": "DJ RAPHX live erleben",
+  "text": "Volle Tanzflächen, besondere Momente und ein Blick hinter mein DJ-Pult.",
+  "kacheln": [
+   {
+    "typ": "video",
+    "id": "wiesenmarkt",
+    "video": "/v3/media/wiesenmarkt-2026.mp4",
+    "poster": "/v3/media/wiesenmarkt-poster.jpg",
+    "alt": "Rückblick St. Veiter Wiesenmarkt 2026",
+    "titel": "Volles Festzelt. Volle Stimmung.",
+    "untertitel": "St. Veiter Wiesenmarkt 2026",
+    "knopf": "Mit Ton ansehen",
+    "oben": true
+   },
+   {
+    "typ": "video",
+    "id": "jahresrueckblick",
+    "video": "/v3/media/jahresrueckblick-2026.mp4",
+    "poster": "/v3/media/jahresrueckblick-poster.jpg",
+    "alt": "Jahresrückblick 2026 von DJ RAPHX",
+    "titel": "Ein Jahr in 60 Sekunden.",
+    "untertitel": "Meine Partyhighlights 2026",
+    "knopf": "Mit Ton ansehen",
+    "oben": false
+   },
+   {
+    "typ": "video",
+    "id": "highlights",
+    "video": "/v3/media/highlights.mp4",
+    "poster": "/v3/media/highlights-poster.jpg",
+    "alt": "Tanzende Gäste und Bühnenlicht bei Auftritten von DJ RAPHX",
+    "titel": "Wenn die Tanzfläche bebt.",
+    "untertitel": "Die richtige Musik im richtigen Moment.",
+    "knopf": "Video ansehen",
+    "oben": false
+   },
+   {
+    "typ": "video",
+    "id": "club-buehne",
+    "video": "/v3/media/club-buehne.mp4",
+    "poster": "/v3/media/club-buehne-poster.jpg",
+    "alt": "Blick von der Bühne auf ein volles Festzelt",
+    "titel": "Genau dafür mache ich Musik.",
+    "untertitel": "Volle Tanzflächen und echte Partystimmung",
+    "knopf": "Video ansehen",
+    "oben": false
+   },
+   {
+    "typ": "bild",
+    "bild": "/v3/img/g-regler.webp",
+    "alt": "Tätowierte Hand an den Reglern des Mixers",
+    "titel": "Ein Blick hinter mein DJ-Pult.",
+    "untertitel": "Eigene Mashups & fließende Übergänge"
+   }
+  ]
+ },
+ "pakete": {
+  "titel": "DJ-Pakete für eure Feier",
+  "text": "Je nach Veranstaltungsdauer, Gästeanzahl, Location und benötigter Technik erstelle ich euch ein individuelles Angebot.",
+  "hinweis": "Verlängerungsstunden sind möglich und nicht im Paketpreis enthalten.",
+  "liste": [
+   {
+    "name": "Hochzeitspaket",
+    "titel": "Hochzeit",
+    "untertitel": "Von der Trauung bis zur Partynacht",
+    "umfang": "bis zu 8 Stunden",
+    "anlass": "Hochzeit",
+    "leistungen": [
+     "Professionelle Soundanlage",
+     "Stimmungsvolle Lichttechnik",
+     "Vorgespräch und Musikwunschliste",
+     "Musik vom Empfang bis zur Partynacht",
+     "Verlängerungsstunden möglich",
+     "Mikrofon für Reden und Ansagen",
+     "Aufbau und Abbau inklusive"
+    ]
+   },
+   {
+    "name": "Geburtstagspaket",
+    "titel": "Geburtstag",
+    "untertitel": "Für Geburtstage und private Feiern",
+    "umfang": "4 bis 6 Stunden, bis 100 Gäste",
+    "anlass": "Geburtstag",
+    "leistungen": [
+     "Professionelle Soundanlage",
+     "Licht für die Tanzfläche",
+     "Vorgespräch und Musikwünsche",
+     "Persönliche Musikplanung",
+     "Aufbau und Abbau inklusive"
+    ]
+   },
+   {
+    "name": "Firmenfeierpaket",
+    "titel": "Firmenfeier",
+    "untertitel": "Für Firmen- und Weihnachtsfeiern",
+    "umfang": "6 bis 8 Stunden, bis 200 Gäste",
+    "anlass": "Firmenfeier",
+    "leistungen": [
+     "Professionelle Soundanlage",
+     "Moderne Lichttechnik",
+     "Mikrofon für Reden und Ansagen",
+     "Persönliche Musikplanung",
+     "Vorgespräch und Musikwünsche",
+     "Aufbau und Abbau inklusive"
+    ]
+   },
+   {
+    "name": "Paket Öffentliche Veranstaltung",
+    "titel": "Öffentliche Veranstaltung",
+    "untertitel": "Für Bälle, Zeltfeste und Stadtfeste",
+    "umfang": "ab 200 Gästen, mit Showtechnik",
+    "anlass": "Zeltfest oder öffentliches Event",
+    "leistungen": [
+     "Große professionelle Soundanlage",
+     "Professionelle Lichttechnik",
+     "Funkmikrofone",
+     "Nebelmaschine und Showeffekte",
+     "Persönliche Musikplanung",
+     "Aufbau und Abbau inklusive"
+    ]
+   },
+   {
+    "name": "Club und Bar Paket",
+    "titel": "Club und Bar",
+    "untertitel": "Für Clubs, Bars und Nacht-Events",
+    "umfang": "nach Anfrage, Anlage vor Ort",
+    "anlass": "Club oder Bar",
+    "leistungen": [
+     "Open Format",
+     "Eigene Set-Vorbereitung",
+     "Exklusive Übergänge und Mashups",
+     "Energieaufbau über den Abend",
+     "Event-Promotion"
+    ]
+   }
+  ]
+ },
+ "bewertungen": [
+  {
+   "kurz": "Raphael hat super Musik gemacht und für jeden war etwas dabei.",
+   "name": "Conny Pesentheiner",
+   "anlass": "50. Geburtstag",
+   "quelle": "g",
+   "text": "Alle Gäste waren total begeistert. Raphael hat super Musik gemacht und für jeden war etwas dabei. Absolut empfehlenswert",
+   "sterne": 5,
+   "bild": ""
+  },
+  {
+   "kurz": "Von der ersten Kontaktaufnahme bis zum Ende des Events war alles perfekt organisiert.",
+   "name": "Barbara Kapeller",
+   "anlass": "50. Geburtstag",
+   "quelle": "g",
+   "text": "Lieber RAPHX, wir hätten uns keinen besseren DJ für unsere Party wünschen können! Von der ersten Kontaktaufnahme bis zum Ende des Events war alles perfekt organisiert. Unsere Wünsche wurden genau berücksichtigt und auch auf spontane Musikwünsche unserer Gäste wurde jederzeit eingegangen.\n\nMit deiner freundlichen, kompetenten und souveränen Art hast du maßgeblich zu einer großartigen Stimmung beigetragen und die Tanzfläche gefüllt. Man merkt sofort, dass hier ein echter Profi am Werk ist.\n\nVielen Dank für die tolle musikalische Begleitung und den unvergesslichen Abend. Wir können dich uneingeschränkt weiterempfehlen und würden dich jederzeit wieder buchen!",
+   "sterne": 5,
+   "bild": ""
+  },
+  {
+   "kurz": "Die Musikauswahl ist immer hervorragend und perfekt auf unsere Gäste abgestimmt.",
+   "name": "Senita Vejzovic",
+   "anlass": "Inhaberin des Lokals Senita’s Treff in Feffernitz",
+   "quelle": "r",
+   "text": "Wir sind sehr zufrieden mit DJ Raphael Taxer (RAPHX)! Er ist unser DJ im Tanzlokal Senita's Treff in Feffernitz und sorgt jedes Mal für eine großartige Stimmung. Die Musikauswahl ist immer hervorragend und perfekt auf unsere Gäste abgestimmt. Wir empfehlen ihn sehr gerne weiter.",
+   "sterne": 5,
+   "bild": "/v3neu/img/k-senita.webp"
+  },
+  {
+   "kurz": "Top Abwicklung, absolut unkompliziert und total sympathisch!",
+   "name": "Manuela Reiter",
+   "anlass": "30. Geburtstag",
+   "quelle": "g",
+   "text": "Danke für die musikalische Begleitung bei meinem Geburtstag! Top Abwicklung, absolut unkompliziert und total sympathisch!\nAbsolute Empfehlung",
+   "sterne": 5,
+   "bild": ""
+  },
+  {
+   "kurz": "Die Musik wurde jederzeit an das Publikum angepasst und sorgte immer für die richtige Stimmung.",
+   "name": "Andre Lagger",
+   "anlass": "Obmann Zechgemeinschaft Feffernitz",
+   "quelle": "r",
+   "text": "Egal ob für großes oder kleines Publikum, DJ RAPHX hat sich für uns als perfekter Partner in Sachen Partystimmung herausgestellt. Die Musik wurde jederzeit an das Publikum angepasst und sorgte immer für die richtige Stimmung.\n\nBesonders überzeugt haben mich die Zuverlässigkeit und Flexibilität. Genau das macht ihn zu einem perfekten Partner für jede Party. Der Aufbau startete pünktlich und verlief völlig unkompliziert. Sehr praktisch war auch die Nutzung seiner Musikanlage vor Ort, um unseren Tanzkurs vor der Aftershow Party musikalisch zu begleiten. Dadurch wurde uns zusätzlicher Organisationsaufwand erspart.\n\nIch kann DJ RAPHX uneingeschränkt weiterempfehlen und würde ihn jederzeit wieder buchen. Gerne wieder!",
+   "sterne": 5,
+   "bild": "/v3neu/img/k-andre.webp"
+  }
+ ],
+ "zuhause": {
+  "titel1": "Zuhause in Kärnten.",
+  "titel2": "Unterwegs in ganz Österreich.",
+  "text": "Mein Zuhause ist Feffernitz in Kärnten. Von hier aus bin ich in Villach, Klagenfurt, Velden und ganz Kärnten unterwegs. Auch für Veranstaltungen in anderen Bundesländern könnt ihr mich anfragen."
+ },
+ "termine": {
+  "titel": "Termine & Verfügbarkeit",
+  "text": "Hier seht ihr, wo ich demnächst auflege und ob euer Wunschtermin noch verfügbar ist. Falls ich an eurem Wunschtermin bereits gebucht bin, könnt ihr euch trotzdem gerne bei mir melden. Ich empfehle euch passende DJs aus meinem Netzwerk weiter."
+ },
+ "fragen": {
+  "titel": "Häufige Fragen",
+  "liste": [
+   {
+    "frage": "Was kostet ein DJ für unsere Feier?",
+    "antwort": "Der Preis hängt von Spielzeit, Gästezahl, Technik und Anfahrt ab. Nach dem Kennenlernen bekommt ihr ein klares Angebot mit allen Posten."
+   },
+   {
+    "frage": "Wie können wir dich buchen?",
+    "antwort": "Über das Anfrageformular, per WhatsApp, Telefon oder E-Mail. Ihr nennt mir Datum, Anlass, Ort und Gästezahl. Danach lernen wir uns kennen und ihr bekommt ein Angebot."
+   },
+   {
+    "frage": "Welche Musik spielst du?",
+    "antwort": "Aktuelle Charts, Party-Hits, EDM, House, Disco-Hits und Schlager, passend zum Anlass. Im Club Open Format mit Mashups und eigenen Übergängen."
+   },
+   {
+    "frage": "Können wir Songs wünschen oder ausschließen?",
+    "antwort": "Ja. Eure Wünsche und No-Gos planen wir vorab ein."
+   },
+   {
+    "frage": "Welche Technik bringst du mit?",
+    "antwort": "Je nach Paket eine professionelle Soundanlage, Lichttechnik und Mikrofone. Bei mehr als 150 Gästen plane ich die Technik gemeinsam mit Dobesch Showtechnik. Im Club nutze ich die Technik vor Ort."
+   },
+   {
+    "frage": "Wie schnell bekommen wir eine Antwort?",
+    "antwort": "Innerhalb von 24 Stunden. Telefonisch erreicht ihr mich Montag bis Freitag von 7:30 bis 18:30 Uhr."
+   },
+   {
+    "frage": "Wie früh sollten wir dich buchen?",
+    "antwort": "Am besten, sobald euer Datum feststeht. Besonders Samstage in den Sommermonaten sind sehr gefragt. Auch kurzfristige Anfragen sind jederzeit willkommen."
+   },
+   {
+    "frage": "Was passiert, wenn du krank wirst?",
+    "antwort": "Bei Ausfall durch unvorhersehbare Ereignisse bemühe ich mich um Ersatz."
+   },
+   {
+    "frage": "Kann die Spielzeit verlängert werden?",
+    "antwort": "Ja. Verlängerungsstunden sind möglich und nicht im Paketpreis enthalten."
+   },
+   {
+    "frage": "Wo legst du auf?",
+    "antwort": "In ganz Kärnten, von meinem Heimatort Feffernitz aus. Für Veranstaltungen in anderen Bundesländern könnt ihr mich ebenfalls anfragen."
+   }
+  ]
+ }
+}

@@ -4,12 +4,11 @@ import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import AdminBookings from './AdminBookings';
 import AdminCalendar from './AdminCalendar';
-import AdminCMS from './AdminCMS';
-import AdminReviews from './AdminReviews';
-import AdminGallery from './AdminGallery';
-import AdminPackagesSimple from './AdminPackagesSimple';
+import AdminStartseite from './AdminStartseite';
 
-type Tab = 'bookings' | 'calendar' | 'reviews' | 'gallery' | 'cms' | 'packages';
+// Die Tabs „Bewertungen“, „Galerie“, „Pakete“ und „Inhalte“ gehörten zur alten Website und sind
+// ausgeblendet. Die neue Startseite wird im Tab „Startseite“ bearbeitet (inkl. Bewertungen und Pakete).
+type Tab = 'bookings' | 'calendar' | 'startseite';
 
 const IconBookings = () => (
   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
@@ -81,13 +80,12 @@ const IconBuchhaltung = () => (
 );
 
 const tabs: { id: Tab; label: string; Icon: React.FC }[] = [
-  { id: 'bookings', label: 'Buchungen', Icon: IconBookings },
-  { id: 'calendar', label: 'Kalender',  Icon: IconCalendar },
-  { id: 'reviews',  label: 'Bewertungen', Icon: IconReviews },
-  { id: 'gallery',  label: 'Galerie',   Icon: IconGallery },
-  { id: 'packages', label: 'Pakete',    Icon: IconPackages },
-  { id: 'cms',      label: 'Inhalte',   Icon: IconCMS },
+  { id: 'bookings',   label: 'Buchungen',  Icon: IconBookings },
+  { id: 'calendar',   label: 'Kalender',   Icon: IconCalendar },
+  { id: 'startseite', label: 'Startseite', Icon: IconCMS },
 ];
+// Noch nicht verwendete Symbole der alten Tabs (für spätere Bereiche)
+void IconReviews; void IconGallery; void IconPackages;
 
 export default function AdminDashboard() {
   const [tab, setTab] = useState<Tab>('bookings');
@@ -105,18 +103,10 @@ export default function AdminDashboard() {
         background: 'rgba(8,10,20,.97)', borderBottom: '1px solid rgba(255,255,255,.07)',
         padding: '0', position: 'sticky', top: 0, zIndex: 50, backdropFilter: 'blur(20px)',
       }}>
-        <div style={{ maxWidth: '1200px', margin: '0 auto', padding: '0 24px', display: 'flex', alignItems: 'stretch', justifyContent: 'space-between', gap: '8px', height: '56px' }}>
-
-          {/* Logo */}
-          <div style={{ display: 'flex', alignItems: 'center', flexShrink: 0 }}>
-            <span style={{ fontFamily: 'var(--font-d)', fontSize: '18px', letterSpacing: '.12em', whiteSpace: 'nowrap' }}>
-              DJ RAPH<span style={{ color: 'var(--cyan)' }}>X</span>
-              <span style={{ color: 'rgba(255,255,255,.25)', fontSize: '11px', fontFamily: 'var(--font-b)', letterSpacing: '.25em', textTransform: 'uppercase', marginLeft: '10px', fontWeight: 500 }}>Admin</span>
-            </span>
-          </div>
+        <div style={{ maxWidth: '1200px', margin: '0 auto', padding: '0 24px 0 8px', display: 'flex', alignItems: 'stretch', justifyContent: 'space-between', gap: '8px', height: '56px' }}>
 
           {/* Tabs */}
-          <div style={{ display: 'flex', alignItems: 'stretch', gap: '2px' }}>
+          <div style={{ display: 'flex', alignItems: 'stretch', gap: '2px', overflowX: 'auto', minWidth: 0 }}>
             {tabs.map(({ id, label, Icon }) => {
               const active = tab === id;
               return (
@@ -148,6 +138,10 @@ export default function AdminDashboard() {
 
           {/* Right side */}
           <div style={{ display: 'flex', alignItems: 'center', gap: '6px', flexShrink: 0 }}>
+            <span style={{ fontFamily: 'var(--font-d)', fontSize: '15px', letterSpacing: '.12em', whiteSpace: 'nowrap', marginRight: '8px' }}>
+              DJ RAPH<span style={{ color: 'var(--cyan)' }}>X</span>
+              <span style={{ color: 'rgba(255,255,255,.25)', fontSize: '10px', fontFamily: 'var(--font-b)', letterSpacing: '.25em', textTransform: 'uppercase', marginLeft: '8px', fontWeight: 500 }}>Admin</span>
+            </span>
             <a
               href="/admin/buchhaltung"
               style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '11px', color: 'var(--cyan)', letterSpacing: '.08em', textTransform: 'uppercase', textDecoration: 'none', padding: '7px 14px', borderRadius: '8px', border: '1px solid rgba(0,212,255,.3)', background: 'rgba(0,212,255,.06)', fontWeight: 600, whiteSpace: 'nowrap', transition: 'background .15s' }}
@@ -191,10 +185,7 @@ export default function AdminDashboard() {
       <main style={{ maxWidth: '1200px', margin: '0 auto', padding: '36px 24px' }}>
         {tab === 'bookings' && <AdminBookings />}
         {tab === 'calendar' && <AdminCalendar />}
-        {tab === 'reviews'  && <AdminReviews />}
-        {tab === 'gallery'  && <AdminGallery />}
-        {tab === 'packages' && <AdminPackagesSimple />}
-        {tab === 'cms'      && <AdminCMS />}
+        {tab === 'startseite' && <AdminStartseite />}
       </main>
     </div>
   );

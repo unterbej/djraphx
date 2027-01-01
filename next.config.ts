@@ -33,6 +33,10 @@ const nextConfig: NextConfig = {
     localPatterns: [{ pathname: '/**' }],
   },
   serverExternalPackages: ['bcryptjs', '@libsql/client', 'sharp'],
+  // Die HTML-Dateien der Website werden von /api/seite/[slug] gelesen und müssen im Funktionspaket liegen
+  outputFileTracingIncludes: {
+    '/api/seite/[slug]': ['./public/v3neu/index.html', './public/v3neu/seiten/*.html'],
+  },
   allowedDevOrigins: ['unterbej.at'],
   async redirects() {
     return V3_LIVE ? ALT_ZU_NEU.map(([source, destination]) => ({ source, destination, permanent: true })) : [];
@@ -55,11 +59,12 @@ const nextConfig: NextConfig = {
       // Neue Website 3.0 mit Terminplakaten (public/v3neu) unter /v3. Die Startseite bleibt vorerst wie sie ist.
       // beforeFiles, weil sonst der Ordner public/v3 (index.html) zuerst ausgeliefert wird.
       beforeFiles: [
-        { source: '/v3', destination: '/v3neu/index.html' },
-        { source: `/v3/${SEITEN}`, destination: '/v3neu/seiten/:slug.html' },
+        // Ausgeliefert über src/app/api/seite/[slug]: setzt die Inhalte aus dem Admin-Bereich ein
+        { source: '/v3', destination: '/api/seite/home' },
+        { source: `/v3/${SEITEN}`, destination: '/api/seite/:slug' },
         ...(V3_LIVE ? [
-          { source: '/', destination: '/v3neu/index.html' },
-          { source: `/${SEITEN}`, destination: '/v3neu/seiten/:slug.html' },
+          { source: '/', destination: '/api/seite/home' },
+          { source: `/${SEITEN}`, destination: '/api/seite/:slug' },
         ] : []),
       ],
       afterFiles: [
