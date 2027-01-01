@@ -9,11 +9,10 @@ const V3_SEITEN = [
 ];
 const SEITEN = `:slug(${V3_SEITEN.join('|')})`;
 
-// Launch-Schalter: Erst wenn in Vercel die Umgebungsvariable V3_LIVE=1 gesetzt ist, wird die
-// neue Website zur Startseite. Ohne den Schalter bleibt alles wie bisher und die neue Seite ist
-// nur als Vorschau unter /v3 erreichbar (für Suchmaschinen gesperrt). Zurück: Variable entfernen
-// und neu deployen.
-const V3_LIVE = process.env.V3_LIVE === '1';
+// Launch-Schalter: Die neue Website ist seit dem 1.1.2027 die Startseite.
+// Zurück zur alten Seite: in Vercel die Umgebungsvariable V3_LIVE=0 setzen und neu deployen
+// (dann ist die neue Seite wieder nur als Vorschau unter /v3 erreichbar).
+const V3_LIVE = process.env.V3_LIVE !== '0';
 
 // Alte Adressen -> neue Adressen (nur nach dem Launch aktiv)
 const ALT_ZU_NEU: [string, string][] = [
