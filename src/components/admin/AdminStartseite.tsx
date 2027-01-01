@@ -18,6 +18,7 @@ interface Frage { frage: string; antwort: string }
 interface Zahl { zahl: string; plus: boolean; text: string }
 interface Daten {
   hero: { zeile1: string; zeile2: string; untertitel: string; text: string };
+  portraet: Bild;
   zahlen: Zahl[];
   anlaesse: Bild & { titel: string; text: string };
   gruppen: Gruppe[];
@@ -55,10 +56,14 @@ function mische(std: Daten, g: unknown): Daten {
 const dateiname = (n: string) =>
   (n.replace(/\.[^.]+$/, '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'datei').slice(0, 40);
 
-async function alsBild(c: HTMLCanvasElement): Promise<Blob> {
+async function alsBild(c: HTMLCanvasElement, transparent = false): Promise<Blob> {
   const mach = (typ: string, q: number) => new Promise<Blob | null>((res) => c.toBlob(res, typ, q));
   const webp = await mach('image/webp', 0.82);
   if (webp && webp.type === 'image/webp') return webp;
+  if (transparent) { // Safari kann kein WebP erzeugen: PNG behält den durchsichtigen Hintergrund
+    const png = await mach('image/png', 1);
+    if (png) return png;
+  }
   const jpg = await mach('image/jpeg', 0.85); // Safari kann kein WebP erzeugen
   if (!jpg) throw new Error('Bild konnte nicht umgewandelt werden.');
   return jpg;
@@ -76,7 +81,7 @@ async function hochladen(pfad: string, daten: Blob, typ: string, fortschritt?: (
 }
 
 // Foto verkleinern (max. 1800 px) und hochladen
-async function bildHochladen(file: File): Promise<{ url: string; breite: number; hoehe: number }> {
+async function bildHochladen(file: File, transparent = false): Promise<{ url: string; breite: number; hoehe: number }> {
   if (!file.type.startsWith('image/')) throw new Error('Bitte ein Foto auswählen (JPG, PNG oder WebP).');
   const bmp = await createImageBitmap(file);
   const f = Math.min(1, 1800 / Math.max(bmp.width, bmp.height));
@@ -86,8 +91,8 @@ async function bildHochladen(file: File): Promise<{ url: string; breite: number;
   const ctx = c.getContext('2d');
   if (!ctx) throw new Error('Bild konnte nicht verarbeitet werden.');
   ctx.drawImage(bmp, 0, 0, w, h);
-  const blob = await alsBild(c);
-  const ext = blob.type === 'image/webp' ? 'webp' : 'jpg';
+  const blob = await alsBild(c, transparent);
+  const ext = blob.type === 'image/webp' ? 'webp' : blob.type === 'image/png' ? 'png' : 'jpg';
   const url = await hochladen(`startseite/${dateiname(file.name)}.${ext}`, blob, blob.type);
   return { url, breite: w, hoehe: h };
 }
@@ -189,13 +194,13 @@ function Liste<T>({ eintraege, aendern, neu, titel, render, neuText }: {
   );
 }
 
-function BildWahl({ label, wert, aendern }: { label: string; wert: Bild; aendern: (b: Bild) => void }) {
+function BildWahl({ label, wert, aendern, hilfe, transparent, hoch }: { label: string; wert: Bild; aendern: (b: Bild) => void; hilfe?: string; transparent?: boolean; hoch?: boolean }) {
   const [status, setStatus] = useState('');
   const waehlen = async (file?: File) => {
     if (!file) return;
     setStatus('Wird hochgeladen …');
     try {
-      const r = await bildHochladen(file);
+      const r = await bildHochladen(file, transparent);
       aendern({ ...wert, bild: r.url, breite: r.breite, hoehe: r.hoehe });
       setStatus('Hochgeladen. Zum Übernehmen unten auf „Speichern“ klicken.');
     } catch (e) {
@@ -203,11 +208,11 @@ function BildWahl({ label, wert, aendern }: { label: string; wert: Bild; aendern
     }
   };
   return (
-    <Feld label={label}>
+    <Feld label={label} hilfe={hilfe}>
       <div style={{ display: 'flex', gap: '14px', alignItems: 'flex-start', flexWrap: 'wrap' }}>
         {wert.bild
           // eslint-disable-next-line @next/next/no-img-element
-          ? <img src={wert.bild} alt="" style={{ width: '140px', height: '100px', objectFit: 'cover', borderRadius: '10px', border: '1px solid var(--border)' }} />
+          ? <img src={wert.bild} alt="" style={{ width: hoch ? '100px' : '140px', height: hoch ? '190px' : '100px', objectFit: hoch ? 'contain' : 'cover', background: hoch ? 'rgba(255,255,255,.04)' : undefined, borderRadius: '10px', border: '1px solid var(--border)' }} />
           : <div style={{ width: '140px', height: '100px', borderRadius: '10px', border: '1px dashed var(--border2)', display: 'grid', placeItems: 'center', fontSize: '12px', color: 'var(--muted)' }}>Kein Bild</div>}
         <div style={{ flex: 1, minWidth: '200px' }}>
           <input type="file" accept="image/jpeg,image/png,image/webp" onChange={(e) => waehlen(e.target.files?.[0])} style={{ fontSize: '13px', color: 'var(--dim)' }} />
@@ -315,11 +320,13 @@ export default function AdminStartseite() {
         </p>
       </div>
 
-      <Bereich titel="Startbild" beschreibung="Überschrift, Untertitel und Beschreibung ganz oben">
+      <Bereich titel="Startbild" beschreibung="Überschrift, Untertitel, Beschreibung und Porträt ganz oben">
         <Text label="Überschrift, Zeile 1 (weiß)" wert={d.hero.zeile1} aendern={(v) => set('hero', { ...d.hero, zeile1: v })} />
         <Text label="Überschrift, Zeile 2 (Farbverlauf)" wert={d.hero.zeile2} aendern={(v) => set('hero', { ...d.hero, zeile2: v })} />
         <Text label="Untertitel (fett)" wert={d.hero.untertitel} zeilen={2} aendern={(v) => set('hero', { ...d.hero, untertitel: v })} />
         <Text label="Beschreibung" wert={d.hero.text} zeilen={4} aendern={(v) => set('hero', { ...d.hero, text: v })} />
+        <BildWahl label="Porträt" wert={d.portraet} transparent hoch aendern={(b) => set('portraet', { ...d.portraet, ...b })}
+          hilfe="Am besten ein freigestelltes Foto im Hochformat: PNG mit durchsichtigem Hintergrund, etwa 660 × 1260 Pixel oder größer. Der Kopf sollte oben Platz haben, unten blendet die Seite das Bild weich aus." />
       </Bereich>
 
       <Bereich titel="Zahlen" beschreibung="Kacheln unter dem Startbild (höchstens 4)">

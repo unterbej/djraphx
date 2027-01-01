@@ -139,6 +139,11 @@ function anlaesse(a, gruppen) {
   return kopf + g + '\n';
 }
 
+// Porträt im Startbild (freigestellt, wird groß und zuerst geladen)
+function portraet(d) {
+  return `<img class="hero-p" src="${url(d.bild) || "/v3neu/img/raphael-hero-3.webp"}" width="${Number(d.breite) || 660}" height="${Number(d.hoehe) || 1258}" alt="${esc(d.alt)}" fetchpriority="high">`;
+}
+
 function gaeste(d) {
   return (
     `<div class="me">\n  <img src="${url(d.bild)}" width="${Number(d.breite) || 1084}" height="${Number(d.hoehe) || 1084}" loading="lazy" alt="${esc(d.alt)}">\n` +
@@ -237,6 +242,7 @@ export function bereiche(standard, daten) {
   const d = mische(standard, daten);
   return {
     html: {
+      portraet: portraet(d.portraet),
       hero: hero(d.hero),
       kd: bewertungKopf(d.bewertungen),
       zahlen: zahlen(d.zahlen),

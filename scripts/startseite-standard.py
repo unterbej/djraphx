@@ -35,6 +35,7 @@ if home < 0:
 kopf, rest = s[:home], s[home:]
 ende = rest.find('<div class="view', 10)
 h, nach = rest[:ende], rest[ende:]
+h = mark(h, 'portraet', '<img class="hero-p"', '>')
 h = mark(h, 'hero', '<h1>Euer DJ', 'zu jedem Moment.</p>')
 h = mark(h, 'kd', '<div class="kd">', '</small></span></div>')
 h = mark(h, 'zahlen', '<div class="facts">', '</div>\n </div>')
@@ -77,6 +78,8 @@ d['hero'] = {
     'untertitel': txt(re.search(r'<p class="vs">(.*?)</p>', r, re.S).group(1)),
     'text': '\n\n'.join(txt(p) for p in re.findall(r'<p>(.*?)</p>', r, re.S)),
 }
+r = region('portraet')
+d['portraet'] = {'bild': attr(r, 'src'), 'alt': attr(r, 'alt'), 'breite': int(attr(r, 'width')), 'hoehe': int(attr(r, 'height'))}
 d['zahlen'] = []
 for b, t in re.findall(r'<b class="gt"[^>]*><span class="n">(.*?)</span></b><span>(.*?)</span>', region('zahlen'), re.S):
     b = txt(b)
