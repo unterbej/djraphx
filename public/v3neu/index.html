@@ -450,10 +450,8 @@ button{cursor:pointer}
 
 @media (max-width:640px){.tile{height:min(540px,72vh)}.tile p{top:20px;left:20px;right:20px}}
 /* Termine & Verfügbarkeit: Legende und Zustände */
-.cal-g .free::after,.cal-g .pe::after{content:"";position:absolute;left:50%;bottom:12%;width:6px;height:6px;margin-left:-3px;border-radius:50%;right:auto;height:6px}
-.cal-g .free::after{background:#22c55e}
-.cal-g .pe::after{background:#3b82f6}
-.cal-g .bk{color:#fca5a5;text-decoration:line-through;text-decoration-color:#ef4444}
+.cal-g .bk::after,.cal-g .pe::after{content:"";position:absolute;left:50%;bottom:12%;width:6px;height:6px;margin-left:-3px;border-radius:50%;right:auto;height:6px}
+.cal-g .pe::after,.cal-g .bk::after{background:#3b82f6}
 .cal-g .past{color:#4b5160}.cal-g .past::after{display:none}
 .cal-g [aria-pressed=true]::after{background:#fff}
 .cal-l{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:16px;font-size:14px;color:var(--mut)}
@@ -701,7 +699,7 @@ details[open]>summary .pl::after{transform:none}
 .cal-g span{font-size:14px;color:var(--mut);padding:6px 0}
 .cal-g button{aspect-ratio:1;max-height:60px;width:100%;background:none;border:0;border-radius:10px;padding:0;position:relative}
 .cal-g button:hover{background:rgba(238,240,245,.08)}
-.cal-g .past{color:#565c69}.cal-g .bk{color:#b4bdcc;text-decoration:line-through}
+.cal-g .past{color:#565c69}
 .cal-g .pe::after{content:"";position:absolute;left:24%;right:24%;bottom:16%;height:2px;background:var(--light)}
 .cal-g [aria-pressed=true]{background:var(--blue);color:#fff}.cal-g .pe[aria-pressed=true]::after{background:#fff}
 .cal-i{min-height:104px;border-top:1px solid var(--ln);margin-top:14px;padding-top:18px}
@@ -1104,7 +1102,7 @@ a.pt-c:focus-visible{outline:2px solid #22d3ee;outline-offset:3px}
 <div class="view" id="v-termine" hidden><header class="vh"><h1 class="live-h">DJ RAPHX <em>LIVE</em></h1><p class="sub">Hier bin ich als Nächstes.</p><p>Erlebe mich live und feiere mit mir bei meinen nächsten Events.</p></header><section class="sec" style="padding-top:44px;padding-bottom:0"><div id="nx"></div></section><section class="sec" style="padding-top:72px"><h2>Alle Veranstaltungen</h2><div class="flt" id="flt" role="group" aria-label="Nach Monat filtern"></div><p class="anz" id="anz" aria-live="polite"></p><div class="pls" id="pls"></div><p class="mehr"><button class="btn" type="button" id="pls-all">Alle Termine anzeigen</button></p></section>
 <section class="sec b2 two"><div><h2>Ist euer Tag noch frei?</h2><p class="intro">Tippt im Kalender auf euren Wunschtag. Ist nichts eingetragen, könnt ihr ihn gleich anfragen. Fix ist ein Termin erst mit meiner Bestätigung.</p></div><div class="card cal"><div class="cal-h"><button type="button" id="cp" aria-label="Voriger Monat"><svg viewBox="0 0 24 24"><path d="M15 4l-8 8 8 8" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button><h3 id="ct" aria-live="polite"></h3><button type="button" id="cn" aria-label="Nächster Monat"><svg viewBox="0 0 24 24"><path d="M9 4l8 8-8 8" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button></div>
    <div class="cal-g" id="cg"></div>
-   <div class="cal-i" id="ci" aria-live="polite"><p>Tippt auf einen Tag.</p></div><ul class="cal-l" aria-label="Legende"><li><i class="lg-f"></i>Noch frei</li><li><i class="lg-p"></i>Öffentlicher Auftritt</li><li><i class="lg-b">×</i>Ausgebucht</li><li><i class="lg-x">12</i>Vergangen</li></ul><p class="cal-n">Fix ist ein Termin erst mit meiner Bestätigung.</p></section>
+   <div class="cal-i" id="ci" aria-live="polite"><p>Tippt auf einen Tag.</p></div><ul class="cal-l" aria-label="Legende"><li><i class="lg-p"></i>Öffentlicher Auftritt oder private Veranstaltung</li><li><i class="lg-x">12</i>Vergangen</li></ul><p class="cal-n">Fix ist ein Termin erst mit meiner Bestätigung.</p></section>
 <section class="sec"><h2>Regelmäßig hier</h2><div class="lk"><article class="card"><figure><img src="/v3neu/img/loc-senita.webp" width="900" height="675" loading="lazy" alt="Senita’s Treff in Feffernitz, winterlich beleuchtet"><span class="sym">Foto: Senita’s Treff</span></figure><div><h3>Senita’s Treff</h3><p>Mein Heimspiel. Im Tanzlokal bin ich der DJ des Hauses.</p><p><a href="https://www.google.com/maps/search/?api=1&amp;query=Senita%27s+Treff+Drautalstra%C3%9Fe+26+9710+Feffernitz" target="_blank" rel="noopener">Drautalstraße 26, Feffernitz</a></p></div></article><article class="card"><figure><img src="/v3neu/img/loc-goldengoose.webp" width="900" height="675" loading="lazy" alt="Bar der Golden Goose unter dem Gewölbe"><span class="sym">Foto: Golden Goose</span></figure><div><h3>Golden Goose Bar</h3><p>Café und Cocktailbar in der Klagenfurter Altstadt.</p><p><a href="https://www.google.com/maps/search/?api=1&amp;query=Golden+Goose+Bar+Alter+Platz+31+Klagenfurt" target="_blank" rel="noopener">Alter Platz 31, Klagenfurt</a></p></div></article><article class="card"><figure><img src="/v3neu/img/loc-schankbaron.webp" width="900" height="675" loading="lazy" alt="Terrasse vom Schankbaron mit Kärntner Jause"><span class="sym">Foto: Zum Schankbaron</span></figure><div><h3>Zum Schankbaron</h3><p>Bistro und Bar im Hotel Kärntnerhof.</p><p><a href="https://www.google.com/maps/search/?api=1&amp;query=Zum+Schankbaron+Villacher+Stra%C3%9Fe+24+Velden" target="_blank" rel="noopener">Villacher Straße 24, Velden</a></p></div></article></div></section>
 <section class="sec end"><h2>Du suchst einen DJ für deine eigene Feier?</h2><p>Sag mir Datum, Ort und Anlass. Ich melde mich innerhalb von 24 Stunden.</p><div class="hero-a"><a class="pb" href="#anfrage">Termin anfragen</a><a class="pb g" href="https://wa.me/436605459207" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#wa"/></svg>Über WhatsApp anfragen</a></div></section>
 </div>
@@ -1303,7 +1301,7 @@ const today=()=>{const n=new Date();return iso(n.getFullYear(),n.getMonth(),n.ge
 const long=k=>{const x=dOf(k);return `${WL[x.getDay()]}, ${x.getDate()}. ${MN[x.getMonth()]} ${x.getFullYear()}`};
 const amTag=k=>EV.filter(e=>e.d===k);
 const ti=e=>e.t.trim().replace(/\s+\d+\s*-\s*\d+\s*Uhr$/i,''),zt=e=>e.z?`${e.zb?'':'ab '}${e.z}${e.zb?' bis '+e.zb:''} Uhr`:'';
-const status=k=>{const l=amTag(k),p=l.filter(e=>e.o);return k<today()?['past','Dieser Tag liegt schon zurück.']:!l.length?['free','Hier ist noch nichts eingetragen.']:!p.length?['bk','An diesem Tag bin ich schon gebucht.']:['pe','Hier lege ich auf: '+p.map(e=>ti(e)+(e.l?', '+e.l:'')).join(' und ')+'.']};
+const status=k=>{const l=amTag(k),p=l.filter(e=>e.o);return k<today()?['past','Dieser Tag liegt schon zurück.']:!l.length?['free','Hier ist noch nichts eingetragen.']:!p.length?['bk','Private Veranstaltung. An diesem Tag bin ich schon gebucht.']:['pe','Hier lege ich auf: '+p.map(e=>ti(e)+(e.l?', '+e.l:'')).join(' und ')+'.']};
 
 /* Termine: nächster Auftritt, Karten, Filter, Kalender, Route, Teilen */
 const IC=p=>`<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`,
