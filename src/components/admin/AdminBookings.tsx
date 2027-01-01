@@ -155,11 +155,11 @@ export default function AdminBookings() {
             >
               <div style={{flex:1,minWidth:'200px'}}>
                 <div style={{fontWeight:600,fontSize:'15px',marginBottom:'3px'}}>{b.name}</div>
-                <div style={{fontSize:'13px',color:'var(--dim)'}}>{b.email} {b.phone && `· ${b.phone}`}</div>
+                <div style={{fontSize:'13px',color:'var(--dim)'}}>{[b.email, b.phone].filter(Boolean).join(' · ')}</div>
                 {b.quelle && <div style={{fontSize:'11px',color:'var(--cyan)',marginTop:'4px'}}>Woher: {b.quelle}{b.formular ? ` · ${b.formular}` : ''}</div>}
               </div>
               <div style={{minWidth:'120px'}}>
-                <div style={{fontSize:'13px',color:'var(--text)',fontWeight:500}}>{new Date(b.event_date).toLocaleDateString('de-AT', {day:'2-digit',month:'2-digit',year:'numeric'})}</div>
+                <div style={{fontSize:'13px',color:'var(--text)',fontWeight:500}}>{b.event_date ? new Date(b.event_date).toLocaleDateString('de-AT', {day:'2-digit',month:'2-digit',year:'numeric'}) : 'Datum offen'}</div>
                 <div style={{fontSize:'11px',color:'var(--muted)',marginTop:'2px'}}>{b.event_type}</div>
               </div>
               <div style={{minWidth:'90px',textAlign:'right'}}>
@@ -195,9 +195,9 @@ export default function AdminBookings() {
             <div style={{display:'grid',gridTemplateColumns:'1fr 1fr',gap:'16px',marginBottom:'20px'}}>
               {[
                 ['Name', selected.name],
-                ['E-Mail', selected.email],
+                ['E-Mail', selected.email || '—'],
                 ['Telefon', selected.phone || '—'],
-                ['Event-Datum', new Date(selected.event_date).toLocaleDateString('de-AT', {weekday:'long',day:'2-digit',month:'long',year:'numeric'})],
+                ['Event-Datum', (selected.event_date ? new Date(selected.event_date).toLocaleDateString('de-AT', {weekday:'long',day:'2-digit',month:'long',year:'numeric'}) : 'Noch offen')],
                 ['Eventtyp', selected.event_type],
                 ['Eingegangen', eingang(selected.created_at).toLocaleString('de-AT', {timeZone:'Europe/Vienna'})],
                 ['Woher', selected.quelle || 'Nicht erfasst (vor dem 27.12.2026)'],
