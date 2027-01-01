@@ -1,0 +1,6654 @@
+{
+ "home": {
+  "name": "Startseite",
+  "pfad": "/",
+  "bloecke": [
+   {
+    "typ": "abschnitt",
+    "id": "st1",
+    "label": "DJ RAPHX in Zahlen",
+    "kinder": []
+   },
+   {
+    "typ": "abschnitt",
+    "id": "st2",
+    "label": "Für jeden Anlass die passende Musik",
+    "kinder": []
+   },
+   {
+    "typ": "abschnitt",
+    "id": "st3",
+    "label": "Ihr bringt die Gäste. Ich bringe die Musik.",
+    "kinder": []
+   },
+   {
+    "typ": "abschnitt",
+    "id": "st4",
+    "label": "DJ RAPHX live erleben",
+    "kinder": []
+   },
+   {
+    "typ": "abschnitt",
+    "id": "st5",
+    "label": "Das sagen glückliche Kunden",
+    "kinder": []
+   },
+   {
+    "typ": "abschnitt",
+    "id": "st6",
+    "label": "DJ-Pakete für eure Feier",
+    "kinder": []
+   },
+   {
+    "typ": "abschnitt",
+    "id": "st7",
+    "label": "So einfach läuft eure Buchung ab",
+    "kinder": []
+   },
+   {
+    "typ": "abschnitt",
+    "id": "st8",
+    "label": "Zuhause in Kärnten. Unterwegs in ganz Österreich.",
+    "kinder": []
+   },
+   {
+    "typ": "abschnitt",
+    "id": "st9",
+    "label": "Termine & Verfügbarkeit",
+    "kinder": []
+   },
+   {
+    "typ": "abschnitt",
+    "id": "st10",
+    "label": "Häufige Fragen",
+    "kinder": []
+   },
+   {
+    "typ": "abschnitt",
+    "id": "st11",
+    "label": "Termin anfragen",
+    "kinder": []
+   }
+  ]
+ },
+ "hochzeiten": {
+  "name": "Hochzeiten",
+  "pfad": "/hochzeits-dj-kaernten",
+  "bloecke": [
+   {
+    "typ": "kopf",
+    "label": "Kopfbereich",
+    "kinder": [
+     {
+      "typ": "text",
+      "id": "hz6",
+      "label": "Kleine Überschrift",
+      "wert": "Hochzeits-DJ in Kärnten",
+      "lang": false
+     },
+     {
+      "typ": "text",
+      "id": "hz7",
+      "label": "Große Überschrift",
+      "wert": "Euer Moment. Eure Geschichte. Eure Musik.",
+      "lang": false
+     },
+     {
+      "typ": "text",
+      "id": "hz8",
+      "label": "Text",
+      "wert": "Vom ersten gemeinsamen Tanz bis zur ausgelassenen Party mit euren Lieblingsmenschen. Ich begleite eure Hochzeit mit der Musik, die zu euch passt und Erinnerungen schafft, die bleiben.",
+      "lang": true
+     },
+     {
+      "typ": "text",
+      "id": "hz9",
+      "label": "Knopf-Text",
+      "wert": "Termin anfragen",
+      "lang": false
+     },
+     {
+      "typ": "bild",
+      "id": "hz10",
+      "label": "Bild",
+      "wert": {
+       "bild": "/v3neu/img/hochzeit.webp",
+       "alt": "Brautpaar beim Hochzeitstanz in Schwarz-Weiß",
+       "breite": 800,
+       "hoehe": 1000
+      }
+     },
+     {
+      "typ": "text",
+      "id": "hz11",
+      "label": "Bildhinweis",
+      "wert": "Symbolfoto",
+      "lang": false
+     }
+    ]
+   },
+   {
+    "typ": "abschnitt",
+    "id": "hz1",
+    "label": "Darauf könnt ihr euch verlassen",
+    "kinder": [
+     {
+      "typ": "text",
+      "id": "hz12",
+      "label": "Überschrift",
+      "wert": "Darauf könnt ihr euch verlassen",
+      "lang": false
+     },
+     {
+      "typ": "liste",
+      "id": "hz13",
+      "label": "Karten",
+      "eintraege": [
+       {
+        "id": "hz14",
+        "kinder": [
+         {
+          "typ": "text",
+          "id": "hz15",
+          "label": "Titel",
+          "wert": "Persönliche Planung",
+          "lang": false
+         },
+         {
+          "typ": "text",
+          "id": "hz16",
+          "label": "Text",
+          "wert": "In einem gemeinsamen Vorgespräch besprechen wir eure Wünsche, den Ablauf und die musikalischen Highlights eurer Hochzeit.",
+          "lang": true
+         }
+        ]
+       },
+       {
+        "id": "hz17",
+        "kinder": [
+         {
+          "typ": "text",
+          "id": "hz18",
+          "label": "Titel",
+          "wert": "Eure Lieblingsmusik",
+          "lang": false
+         },
+         {
+          "typ": "text",
+          "id": "hz19",
+          "label": "Text",
+          "wert": "Von euren persönlichen Lieblingssongs bis zu musikalischen No-Gos. Ihr bestimmt, was an eurem großen Tag gespielt wird.",
+          "lang": true
+         }
+        ]
+       },
+       {
+        "id": "hz20",
+        "kinder": [
+         {
+          "typ": "text",
+          "id": "hz21",
+          "label": "Titel",
+          "wert": "Emotionale Momente",
+          "lang": false
+         },
+         {
+          "typ": "text",
+          "id": "hz22",
+          "label": "Text",
+          "wert": "Ob Trauung, Tortenanschnitt oder Hochzeitstanz. Ich begleite eure besonderen Momente mit der passenden Musik.",
+          "lang": true
+         }
+        ]
+       },
+       {
+        "id": "hz23",
+        "kinder": [
+         {
+          "typ": "text",
+          "id": "hz24",
+          "label": "Titel",
+          "wert": "Musik für alle Generationen",
+          "lang": false
+         },
+         {
+          "typ": "text",
+          "id": "hz25",
+          "label": "Text",
+          "wert": "Von zeitlosen Klassikern bis zu aktuellen Hits. Ich bringe Jung und Alt gemeinsam auf die Tanzfläche.",
+          "lang": true
+         }
+        ]
+       },
+       {
+        "id": "hz26",
+        "kinder": [
+         {
+          "typ": "text",
+          "id": "hz27",
+          "label": "Titel",
+          "wert": "Professionelle Technik",
+          "lang": false
+         },
+         {
+          "typ": "text",
+          "id": "hz28",
+          "label": "Text",
+          "wert": "Hochwertiger Sound, stimmungsvolle Beleuchtung und ein Mikrofon für Reden. Auf- und Abbau sind inklusive.",
+          "lang": true
+         }
+        ]
+       },
+       {
+        "id": "hz29",
+        "kinder": [
+         {
+          "typ": "text",
+          "id": "hz30",
+          "label": "Titel",
+          "wert": "Reibungsloser Ablauf",
+          "lang": false
+         },
+         {
+          "typ": "text",
+          "id": "hz31",
+          "label": "Text",
+          "wert": "Ich stimme mich mit euren Trauzeugen, der Location und weiteren Dienstleistern ab, damit ihr euren Tag entspannt genießen könnt.",
+          "lang": true
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "typ": "abschnitt",
+    "id": "hz2",
+    "label": "So klingt euer Abend",
+    "kinder": [
+     {
+      "typ": "text",
+      "id": "hz32",
+      "label": "Überschrift",
+      "wert": "So klingt euer Abend",
+      "lang": false
+     },
+     {
+      "typ": "text",
+      "id": "hz33",
+      "label": "Text",
+      "wert": "Eure Wünsche plane ich vorab ein. Am Abend passe ich die Musik an die Stimmung an.",
+      "lang": true
+     },
+     {
+      "typ": "liste",
+      "id": "hz34",
+      "label": "Karten",
+      "eintraege": [
+       {
+        "id": "hz35",
+        "kinder": [
+         {
+          "typ": "text",
+          "id": "hz36",
+          "label": "Titel",
+          "wert": "Empfang",
+          "lang": false
+         },
+         {
+          "typ": "text",
+          "id": "hz37",
+          "label": "Text",
+          "wert": "Leichte, warme Stimmung zum Ankommen und Anstoßen.",
+          "lang": false
+         },
+         {
+          "typ": "liste",
+          "id": "hz38",
+          "label": "Schlagwörter",
+          "eintraege": [
+           {
+            "id": "hz39",
+            "kinder": [
+             {
+              "typ": "text",
+              "id": "hz40",
+              "label": "Punkt",
+              "wert": "Lounge",
+              "lang": false
+             }
+            ]
+           },
+           {
+            "id": "hz41",
+            "kinder": [
+             {
+              "typ": "text",
+              "id": "hz42",
+              "label": "Punkt",
+              "wert": "Akustik-Pop",
+              "lang": false
+             }
+            ]
+           },
+           {
+            "id": "hz43",
+            "kinder": [
+             {
+              "typ": "text",
+              "id": "hz44",
+              "label": "Punkt",
+              "wert": "Sanfte Klassiker",
+              "lang": false
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "id": "hz45",
+        "kinder": [
+         {
+          "typ": "text",
+          "id": "hz46",
+          "label": "Titel",
+          "wert": "Abendessen",
+          "lang": false
+         },
+         {
+          "typ": "text",
+          "id": "hz47",
+          "label": "Text",
+          "wert": "Dezent im Hintergrund, damit ihr euch gut unterhalten könnt.",
+          "lang": false
+         },
+         {
+          "typ": "liste",
+          "id": "hz48",
+          "label": "Schlagwörter",
+          "eintraege": [
+           {
+            "id": "hz49",
+            "kinder": [
+             {
+              "typ": "text",
+              "id": "hz50",
+              "label": "Punkt",
+              "wert": "Evergreens",
+              "lang": false
+             }
+            ]
+           },
+           {
+            "id": "hz51",
+            "kinder": [
+             {
+              "typ": "text",
+              "id": "hz52",
+              "label": "Punkt",
+              "wert": "Soul",
+              "lang": false
+             }
+            ]
+           },
+           {
+            "id": "hz53",
+            "kinder": [
+             {
+              "typ": "text",
+              "id": "hz54",
+              "label": "Punkt",
+              "wert": "Jazz-Pop",
+              "lang": false
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "id": "hz55",
+        "kinder": [
+         {
+          "typ": "text",
+          "id": "hz56",
+          "label": "Titel",
+          "wert": "Hochzeitstanz",
+          "lang": false
+         },
+         {
+          "typ": "text",
+          "id": "hz57",
+          "label": "Text",
+          "wert": "Euer Lied, genau im richtigen Moment und mit passendem Licht.",
+          "lang": true
+         },
+         {
+          "typ": "liste",
+          "id": "hz58",
+          "label": "Schlagwörter",
+          "eintraege": [
+           {
+            "id": "hz59",
+            "kinder": [
+             {
+              "typ": "text",
+              "id": "hz60",
+              "label": "Punkt",
+              "wert": "Euer Song",
+              "lang": false
+             }
+            ]
+           },
+           {
+            "id": "hz61",
+            "kinder": [
+             {
+              "typ": "text",
+              "id": "hz62",
+              "label": "Punkt",
+              "wert": "Auf Wunsch als Mix",
+              "lang": false
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "id": "hz63",
+        "kinder": [
+         {
+          "typ": "text",
+          "id": "hz64",
+          "label": "Titel",
+          "wert": "Party",
+          "lang": false
+         },
+         {
+          "typ": "text",
+          "id": "hz65",
+          "label": "Text",
+          "wert": "Danach wird gefeiert, für jede Generation etwas dabei.",
+          "lang": false
+         },
+         {
+          "typ": "liste",
+          "id": "hz66",
+          "label": "Schlagwörter",
+          "eintraege": [
+           {
+            "id": "hz67",
+            "kinder": [
+             {
+              "typ": "text",
+              "id": "hz68",
+              "label": "Punkt",
+              "wert": "Charts",
+              "lang": false
+             }
+            ]
+           },
+           {
+            "id": "hz69",
+            "kinder": [
+             {
+              "typ": "text",
+              "id": "hz70",
+              "label": "Punkt",
+              "wert": "Disco-Hits",
+              "lang": false
+             }
+            ]
+           },
+           {
+            "id": "hz71",
+            "kinder": [
+             {
+              "typ": "text",
+              "id": "hz72",
+              "label": "Punkt",
+              "wert": "Schlager",
+              "lang": false
+             }
+            ]
+           },
+           {
+            "id": "hz73",
+            "kinder": [
+             {
+              "typ": "text",
+              "id": "hz74",
+              "label": "Punkt",
+              "wert": "90er und 2000er",
+              "lang": false
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "typ": "abschnitt",
+    "id": "hz3",
+    "label": "Ein möglicher Ablauf",
+    "kinder": [
+     {
+      "typ": "text",
+      "id": "hz75",
+      "label": "Überschrift",
+      "wert": "Ein möglicher Ablauf",
+      "lang": false
+     },
+     {
+      "typ": "liste",
+      "id": "hz76",
+      "label": "Ablauf",
+      "eintraege": [
+       {
+        "id": "hz77",
+        "kinder": [
+         {
+          "typ": "text",
+          "id": "hz78",
+          "label": "Uhrzeit",
+          "wert": "12:00 – 13:00",
+          "lang": false
+         },
+         {
+          "typ": "text",
+          "id": "hz79",
+          "label": "Titel",
+          "wert": "Empfang der Gäste",
+          "lang": false
+         },
+         {
+          "typ": "text",
+          "id": "hz80",
+          "label": "Text",
+          "wert": "Sanfte Akustikmusik und romantische Songs zum Ankommen.",
+          "lang": false
+         }
+        ]
+       },
+       {
+        "id": "hz81",
+        "kinder": [
+         {
+          "typ": "text",
+          "id": "hz82",
+          "label": "Uhrzeit",
+          "wert": "13:00 – 14:00",
+          "lang": false
+         },
+         {
+          "typ": "text",
+          "id": "hz83",
+          "label": "Titel",
+          "wert": "Trauung",
+          "lang": false
+         },
+         {
+          "typ": "text",
+          "id": "hz84",
+          "label": "Text",
+          "wert": "Eure persönlichen Lieblingslieder für Einzug, Ringtausch und Auszug.",
+          "lang": true
+         }
+        ]
+       },
+       {
+        "id": "hz85",
+        "kinder": [
+         {
+          "typ": "text",
+          "id": "hz86",
+          "label": "Uhrzeit",
+          "wert": "14:00 – 16:00",
+          "lang": false
+         },
+         {
+          "typ": "text",
+          "id": "hz87",
+          "label": "Titel",
+          "wert": "Agape & Gratulationen",
+          "lang": false
+         },
+         {
+          "typ": "text",
+          "id": "hz88",
+          "label": "Text",
+          "wert": "Entspannte Lounge-Musik, Akustik-Cover und sommerliche Sounds.",
+          "lang": true
+         }
+        ]
+       },
+       {
+        "id": "hz89",
+        "kinder": [
+         {
+          "typ": "text",
+          "id": "hz90",
+          "label": "Uhrzeit",
+          "wert": "16:00 – 18:00",
+          "lang": false
+         },
+         {
+          "typ": "text",
+          "id": "hz91",
+          "label": "Titel",
+          "wert": "Kaffee & Hochzeitstorte",
+          "lang": false
+         },
+         {
+          "typ": "text",
+          "id": "hz92",
+          "label": "Text",
+          "wert": "Dezente Hintergrundmusik und euer Wunschsong zum Tortenanschnitt.",
+          "lang": true
+         }
+        ]
+       },
+       {
+        "id": "hz93",
+        "kinder": [
+         {
+          "typ": "text",
+          "id": "hz94",
+          "label": "Uhrzeit",
+          "wert": "18:00 – 20:00",
+          "lang": false
+         },
+         {
+          "typ": "text",
+          "id": "hz95",
+          "label": "Titel",
+          "wert": "Hochzeitsessen",
+          "lang": false
+         },
+         {
+          "typ": "text",
+          "id": "hz96",
+          "label": "Text",
+          "wert": "Stilvolle Dinner-Musik und musikalische Begleitung von Reden und Einlagen.",
+          "lang": true
+         }
+        ]
+       },
+       {
+        "id": "hz97",
+        "kinder": [
+         {
+          "typ": "text",
+          "id": "hz98",
+          "label": "Uhrzeit",
+          "wert": "20:00 – 20:30",
+          "lang": false
+         },
+         {
+          "typ": "text",
+          "id": "hz99",
+          "label": "Titel",
+          "wert": "Eröffnungstanz",
+          "lang": false
+         },
+         {
+          "typ": "text",
+          "id": "hz100",
+          "label": "Text",
+          "wert": "Euer gemeinsamer Moment mit einem Lied, das euch verbindet.",
+          "lang": false
+         }
+        ]
+       },
+       {
+        "id": "hz101",
+        "kinder": [
+         {
+          "typ": "text",
+          "id": "hz102",
+          "label": "Uhrzeit",
+          "wert": "20:30 – 22:00",
+          "lang": false
+         },
+         {
+          "typ": "text",
+          "id": "hz103",
+          "label": "Titel",
+          "wert": "Party Warmup",
+          "lang": false
+         },
+         {
+          "typ": "text",
+          "id": "hz104",
+          "label": "Text",
+          "wert": "Tanzbare Klassiker und bekannte Hits für alle Generationen.",
+          "lang": false
+         }
+        ]
+       },
+       {
+        "id": "hz105",
+        "kinder": [
+         {
+          "typ": "text",
+          "id": "hz106",
+          "label": "Uhrzeit",
+          "wert": "22:00 – 00:00",
+          "lang": false
+         },
+         {
+          "typ": "text",
+          "id": "hz107",
+          "label": "Titel",
+          "wert": "Hochzeitsparty",
+          "lang": false
+         },
+         {
+          "typ": "text",
+          "id": "hz108",
+          "label": "Text",
+          "wert": "Partyklassiker, Charts und eure persönlichen Lieblingssongs.",
+          "lang": false
+         }
+        ]
+       },
+       {
+        "id": "hz109",
+        "kinder": [
+         {
+          "typ": "text",
+          "id": "hz110",
+          "label": "Uhrzeit",
+          "wert": "00:00 – 00:30",
+          "lang": false
+         },
+         {
+          "typ": "text",
+          "id": "hz111",
+          "label": "Titel",
+          "wert": "Mitternachtseinlage",
+          "lang": false
+         },
+         {
+          "typ": "text",
+          "id": "hz112",
+          "label": "Text",
+          "wert": "Musikalische Begleitung von Überraschungen, Spielen und Hochzeitstraditionen.",
+          "lang": true
+         }
+        ]
+       },
+       {
+        "id": "hz113",
+        "kinder": [
+         {
+          "typ": "text",
+          "id": "hz114",
+          "label": "Uhrzeit",
+          "wert": "00:30 – 02:30",
+          "lang": false
+         },
+         {
+          "typ": "text",
+          "id": "hz115",
+          "label": "Titel",
+          "wert": "Peak Time",
+          "lang": false
+         },
+         {
+          "typ": "text",
+          "id": "hz116",
+          "label": "Text",
+          "wert": "Die größten Partyhits, bekannte Mitsingklassiker und eigene Mashups.",
+          "lang": true
+         }
+        ]
+       },
+       {
+        "id": "hz117",
+        "kinder": [
+         {
+          "typ": "text",
+          "id": "hz118",
+          "label": "Uhrzeit",
+          "wert": "02:30 – 03:00",
+          "lang": false
+         },
+         {
+          "typ": "text",
+          "id": "hz119",
+          "label": "Titel",
+          "wert": "Closing",
+          "lang": false
+         },
+         {
+          "typ": "text",
+          "id": "hz120",
+          "label": "Text",
+          "wert": "Noch einmal gemeinsam feiern und mit eurem persönlichen Abschlusssong die Nacht ausklingen lassen.",
+          "lang": true
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "typ": "text",
+      "id": "hz121",
+      "label": "Text",
+      "wert": "Das ist ein beispielhafter Tagesablauf. Wann ich bei eurer Hochzeit dabei bin und wie lange ich auflege, vereinbaren wir individuell.",
+      "lang": true
+     },
+     {
+      "typ": "text",
+      "id": "hz122",
+      "label": "Überschrift",
+      "wert": "Das ist dabei",
+      "lang": false
+     },
+     {
+      "typ": "liste",
+      "id": "hz123",
+      "label": "Leistungen",
+      "eintraege": [
+       {
+        "id": "hz124",
+        "kinder": [
+         {
+          "typ": "text",
+          "id": "hz125",
+          "label": "Text",
+          "wert": "Professionelle Soundanlage, abgestimmt auf eure Location",
+          "lang": false
+         }
+        ]
+       },
+       {
+        "id": "hz126",
+        "kinder": [
+         {
+          "typ": "text",
+          "id": "hz127",
+          "label": "Text",
+          "wert": "Stimmungsvolle Lichttechnik für Dinner und Tanzfläche",
+          "lang": false
+         }
+        ]
+       },
+       {
+        "id": "hz128",
+        "kinder": [
+         {
+          "typ": "text",
+          "id": "hz129",
+          "label": "Text",
+          "wert": "Mikrofon für Reden, Spiele und persönliche Worte",
+          "lang": false
+         }
+        ]
+       },
+       {
+        "id": "hz130",
+        "kinder": [
+         {
+          "typ": "text",
+          "id": "hz131",
+          "label": "Text",
+          "wert": "Auf Wunsch musikalische Begleitung der Trauung",
+          "lang": false
+         }
+        ]
+       },
+       {
+        "id": "hz132",
+        "kinder": [
+         {
+          "typ": "text",
+          "id": "hz133",
+          "label": "Text",
+          "wert": "Persönliches Kennenlerngespräch",
+          "lang": false
+         }
+        ]
+       },
+       {
+        "id": "hz134",
+        "kinder": [
+         {
+          "typ": "text",
+          "id": "hz135",
+          "label": "Text",
+          "wert": "Individuelle Planung des musikalischen Ablaufs",
+          "lang": false
+         }
+        ]
+       },
+       {
+        "id": "hz136",
+        "kinder": [
+         {
+          "typ": "text",
+          "id": "hz137",
+          "label": "Text",
+          "wert": "Persönliche Musikwunschliste und No-Go-Liste",
+          "lang": false
+         }
+        ]
+       },
+       {
+        "id": "hz138",
+        "kinder": [
+         {
+          "typ": "text",
+          "id": "hz139",
+          "label": "Text",
+          "wert": "Musikalische Begleitung besonderer Programmpunkte",
+          "lang": false
+         }
+        ]
+       },
+       {
+        "id": "hz140",
+        "kinder": [
+         {
+          "typ": "text",
+          "id": "hz141",
+          "label": "Text",
+          "wert": "Spontane Musikwünsche eurer Gäste",
+          "lang": false
+         }
+        ]
+       },
+       {
+        "id": "hz142",
+        "kinder": [
+         {
+          "typ": "text",
+          "id": "hz143",
+          "label": "Text",
+          "wert": "Live-Mixing und eigene Mashups",
+          "lang": false
+         }
+        ]
+       },
+       {
+        "id": "hz144",
+        "kinder": [
+         {
+          "typ": "text",
+          "id": "hz145",
+          "label": "Text",
+          "wert": "Musik für alle Generationen",
+          "lang": false
+         }
+        ]
+       },
+       {
+        "id": "hz146",
+        "kinder": [
+         {
+          "typ": "text",
+          "id": "hz147",
+          "label": "Text",
+          "wert": "Abstimmung mit Trauzeugen und Dienstleistern",
+          "lang": false
+         }
+        ]
+       },
+       {
+        "id": "hz148",
+        "kinder": [
+         {
+          "typ": "text",
+          "id": "hz149",
+          "label": "Text",
+          "wert": "Vorabbesichtigung der Location nach Absprache",
+          "lang": false
+         }
+        ]
+       },
+       {
+        "id": "hz150",
+        "kinder": [
+         {
+          "typ": "text",
+          "id": "hz151",
+          "label": "Text",
+          "wert": "Flexible Verlängerung der Spielzeit nach Vereinbarung",
+          "lang": false
+         }
+        ]
+       },
+       {
+        "id": "hz152",
+        "kinder": [
+         {
+          "typ": "text",
+          "id": "hz153",
+          "label": "Text",
+          "wert": "Dezenter und eleganter DJ-Aufbau",
+          "lang": false
+         }
+        ]
+       },
+       {
+        "id": "hz154",
+        "kinder": [
+         {
+          "typ": "text",
+          "id": "hz155",
+          "label": "Text",
+          "wert": "Aufbau, Soundcheck und Abbau inklusive",
+          "lang": false
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "typ": "abschnitt",
+    "id": "hz4",
+    "label": "Häufige Fragen",
+    "kinder": [
+     {
+      "typ": "text",
+      "id": "hz156",
+      "label": "Überschrift",
+      "wert": "Häufige Fragen",
+      "lang": false
+     },
+     {
+      "typ": "liste",
+      "id": "hz157",
+      "label": "Fragen",
+      "eintraege": [
+       {
+        "id": "hz158",
+        "kinder": [
+         {
+          "typ": "text",
+          "id": "hz159",
+          "label": "Frage",
+          "wert": "Wie früh sollten wir dich buchen?",
+          "lang": false
+         },
+         {
+          "typ": "text",
+          "id": "hz160",
+          "label": "Text",
+          "wert": "Am besten, sobald euer Hochzeitsdatum feststeht. Besonders Samstage in den Sommermonaten sind sehr gefragt. Auch kurzfristige Anfragen sind jederzeit willkommen.",
+          "lang": true
+         }
+        ]
+       },
+       {
+        "id": "hz161",
+        "kinder": [
+         {
+          "typ": "text",
+          "id": "hz162",
+          "label": "Frage",
+          "wert": "Können wir dich auch nur für die Abendparty buchen?",
+          "lang": false
+         },
+         {
+          "typ": "text",
+          "id": "hz163",
+          "label": "Text",
+          "wert": "Natürlich. Ihr entscheidet, ob ich euch bereits bei der Trauung, beim Empfang, beim Abendessen oder erst ab dem Eröffnungstanz begleite.",
+          "lang": true
+         }
+        ]
+       },
+       {
+        "id": "hz164",
+        "kinder": [
+         {
+          "typ": "text",
+          "id": "hz165",
+          "label": "Frage",
+          "wert": "Gibt es ein persönliches Kennenlerngespräch?",
+          "lang": false
+         },
+         {
+          "typ": "text",
+          "id": "hz166",
+          "label": "Text",
+          "wert": "Ja, wir besprechen gemeinsam eure Vorstellungen, den Tagesablauf, eure Musikwünsche und alle besonderen Programmpunkte.",
+          "lang": true
+         }
+        ]
+       },
+       {
+        "id": "hz167",
+        "kinder": [
+         {
+          "typ": "text",
+          "id": "hz168",
+          "label": "Frage",
+          "wert": "Können wir unsere Musikwünsche vorab bekannt geben?",
+          "lang": false
+         },
+         {
+          "typ": "text",
+          "id": "hz169",
+          "label": "Text",
+          "wert": "Selbstverständlich. Ihr könnt mir eure Lieblingssongs, Spotify-Playlists und auch Lieder schicken, die ihr auf keinen Fall hören möchtet.",
+          "lang": true
+         }
+        ]
+       },
+       {
+        "id": "hz170",
+        "kinder": [
+         {
+          "typ": "text",
+          "id": "hz171",
+          "label": "Frage",
+          "wert": "Nimmst du Musikwünsche unserer Gäste entgegen?",
+          "lang": false
+         },
+         {
+          "typ": "text",
+          "id": "hz172",
+          "label": "Text",
+          "wert": "Sehr gerne. Ich integriere die Wünsche eurer Gäste passend zur Stimmung und berücksichtige dabei eure musikalischen Vorgaben.",
+          "lang": true
+         }
+        ]
+       },
+       {
+        "id": "hz173",
+        "kinder": [
+         {
+          "typ": "text",
+          "id": "hz174",
+          "label": "Frage",
+          "wert": "Spielst du Musik für alle Generationen?",
+          "lang": false
+         },
+         {
+          "typ": "text",
+          "id": "hz175",
+          "label": "Text",
+          "wert": "Ja, von zeitlosen Klassikern über Austropop und Schlager bis hin zu aktuellen Charts und Partyhits. Die Musikauswahl stimme ich individuell auf eure Hochzeitsgesellschaft ab.",
+          "lang": true
+         }
+        ]
+       },
+       {
+        "id": "hz176",
+        "kinder": [
+         {
+          "typ": "text",
+          "id": "hz177",
+          "label": "Frage",
+          "wert": "Begleitest du auch unsere Trauung musikalisch?",
+          "lang": false
+         },
+         {
+          "typ": "text",
+          "id": "hz178",
+          "label": "Text",
+          "wert": "Ja, auf Wunsch übernehme ich die musikalische Begleitung eurer Trauung vom Einzug über den Ringtausch bis zum gemeinsamen Auszug.",
+          "lang": true
+         }
+        ]
+       },
+       {
+        "id": "hz179",
+        "kinder": [
+         {
+          "typ": "text",
+          "id": "hz180",
+          "label": "Frage",
+          "wert": "Können wir unseren Hochzeitstanz individuell gestalten?",
+          "lang": false
+         },
+         {
+          "typ": "text",
+          "id": "hz181",
+          "label": "Text",
+          "wert": "Natürlich. Ob romantischer Walzer, euer gemeinsames Lieblingslied oder ein individueller Hochzeitsmix, wir besprechen eure Wünsche im Vorfeld.",
+          "lang": true
+         }
+        ]
+       },
+       {
+        "id": "hz182",
+        "kinder": [
+         {
+          "typ": "text",
+          "id": "hz183",
+          "label": "Frage",
+          "wert": "Unterstützt du unsere Trauzeugen bei Überraschungen?",
+          "lang": false
+         },
+         {
+          "typ": "text",
+          "id": "hz184",
+          "label": "Text",
+          "wert": "Ja, eure Trauzeugen können sich vorab direkt bei mir melden. So können wir Spiele, Überraschungen und musikalische Einlagen gemeinsam vorbereiten, ohne euch etwas zu verraten.",
+          "lang": true
+         }
+        ]
+       },
+       {
+        "id": "hz185",
+        "kinder": [
+         {
+          "typ": "text",
+          "id": "hz186",
+          "label": "Frage",
+          "wert": "Bringst du deine eigene Technik mit?",
+          "lang": false
+         },
+         {
+          "typ": "text",
+          "id": "hz187",
+          "label": "Text",
+          "wert": "Ja, ich bringe eine auf eure Location abgestimmte Soundanlage, Lichttechnik und ein Mikrofon für Reden und Ansagen mit.",
+          "lang": true
+         }
+        ]
+       },
+       {
+        "id": "hz188",
+        "kinder": [
+         {
+          "typ": "text",
+          "id": "hz189",
+          "label": "Frage",
+          "wert": "Wann erfolgt der Aufbau?",
+          "lang": false
+         },
+         {
+          "typ": "text",
+          "id": "hz190",
+          "label": "Text",
+          "wert": "Den Aufbau und Soundcheck plane ich so, dass alles vor Beginn meiner musikalischen Begleitung bereitsteht und eure Feier möglichst ungestört bleibt.",
+          "lang": true
+         }
+        ]
+       },
+       {
+        "id": "hz191",
+        "kinder": [
+         {
+          "typ": "text",
+          "id": "hz192",
+          "label": "Frage",
+          "wert": "Was passiert, wenn sich unser Zeitplan verschiebt?",
+          "lang": false
+         },
+         {
+          "typ": "text",
+          "id": "hz193",
+          "label": "Text",
+          "wert": "Kleine Verzögerungen gehören zu vielen Hochzeiten dazu. Ich passe die musikalische Begleitung flexibel an den tatsächlichen Ablauf an.",
+          "lang": true
+         }
+        ]
+       },
+       {
+        "id": "hz194",
+        "kinder": [
+         {
+          "typ": "text",
+          "id": "hz195",
+          "label": "Frage",
+          "wert": "Können wir spontan verlängern?",
+          "lang": false
+         },
+         {
+          "typ": "text",
+          "id": "hz196",
+          "label": "Text",
+          "wert": "Ja, sofern es die Vereinbarungen mit der Location und meine Verfügbarkeit zulassen. Die Kosten für zusätzliche Stunden besprechen wir bereits im Vorfeld.",
+          "lang": true
+         }
+        ]
+       },
+       {
+        "id": "hz197",
+        "kinder": [
+         {
+          "typ": "text",
+          "id": "hz198",
+          "label": "Frage",
+          "wert": "Was kostet ein Hochzeits-DJ?",
+          "lang": false
+         },
+         {
+          "typ": "text",
+          "id": "hz199",
+          "label": "Text",
+          "wert": "Der Preis richtet sich nach der Spielzeit, dem Veranstaltungsort, der benötigten Technik und euren individuellen Wünschen. Ihr erhaltet ein transparentes, persönliches Angebot.",
+          "lang": true
+         }
+        ]
+       },
+       {
+        "id": "hz200",
+        "kinder": [
+         {
+          "typ": "text",
+          "id": "hz201",
+          "label": "Frage",
+          "wert": "Spielst du auch außerhalb von Kärnten?",
+          "lang": false
+         },
+         {
+          "typ": "text",
+          "id": "hz202",
+          "label": "Text",
+          "wert": "Ja, ich begleite Hochzeiten in ganz Österreich und komme gerne zu eurer Wunschlocation.",
+          "lang": true
+         }
+        ]
+       },
+       {
+        "id": "hz203",
+        "kinder": [
+         {
+          "typ": "text",
+          "id": "hz204",
+          "label": "Frage",
+          "wert": "Wie läuft die Buchung ab?",
+          "lang": false
+         },
+         {
+          "typ": "text",
+          "id": "hz205",
+          "label": "Text",
+          "wert": "Ihr schickt mir eine unverbindliche Anfrage mit eurem Hochzeitsdatum und der Location. Anschließend prüfen wir die Verfügbarkeit, lernen uns kennen und besprechen alle weiteren Details.",
+          "lang": true
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "typ": "abschnitt",
+    "id": "hz5",
+    "label": "Ist euer Termin noch frei?",
+    "kinder": [
+     {
+      "typ": "text",
+      "id": "hz206",
+      "label": "Überschrift",
+      "wert": "Ist euer Termin noch frei?",
+      "lang": false
+     },
+     {
+      "typ": "text",
+      "id": "hz207",
+      "label": "Text",
+      "wert": "Beantwortet mir ein paar kurze Fragen. Ich melde mich innerhalb von 24 Stunden.",
+      "lang": true
+     },
+     {
+      "typ": "text",
+      "id": "hz208",
+      "label": "Knopf-Text",
+      "wert": "Termin anfragen",
+      "lang": false
+     },
+     {
+      "typ": "link",
+      "id": "hz209",
+      "label": "Linkadresse",
+      "wert": "https://wa.me/436605459207"
+     },
+     {
+      "typ": "text",
+      "id": "hz210",
+      "label": "Knopf-Text",
+      "wert": "Über WhatsApp anfragen",
+      "lang": false
+     }
+    ]
+   }
+  ]
+ },
+ "firmenfeiern": {
+  "name": "Firmenfeiern",
+  "pfad": "/firmenfeier-dj-kaernten",
+  "bloecke": [
+   {
+    "typ": "kopf",
+    "label": "Kopfbereich",
+    "kinder": [
+     {
+      "typ": "text",
+      "id": "ff6",
+      "label": "Kleine Überschrift",
+      "wert": "DJ für Firmenfeiern & Events",
+      "lang": false
+     },
+     {
+      "typ": "text",
+      "id": "ff7",
+      "label": "Große Überschrift",
+      "wert": "Professionell geplant. Ausgelassen gefeiert.",
+      "lang": false
+     },
+     {
+      "typ": "text",
+      "id": "ff8",
+      "label": "Text",
+      "wert": "Eure Firmenfeier soll zum Unternehmen passen: seriös beim Empfang und bei den Reden, ausgelassen auf der Tanzfläche. Ich sorge für beides und halte mich an euren Ablauf.",
+      "lang": true
+     },
+     {
+      "typ": "text",
+      "id": "ff9",
+      "label": "Knopf-Text",
+      "wert": "Termin anfragen",
+      "lang": false
+     },
+     {
+      "typ": "bild",
+      "id": "ff10",
+      "label": "Bild",
+      "wert": {
+       "bild": "/v3neu/img/tracht.webp",
+       "alt": "DJ RAPHX in Hemd und Weste am DJ-Pult",
+       "breite": 700,
+       "hoehe": 933
+      }
+     }
+    ]
+   },
+   {
+    "typ": "abschnitt",
+    "id": "ff1",
+    "label": "Darauf könnt ihr euch verlassen",
+    "kinder": [
+     {
+      "typ": "text",
+      "id": "ff11",
+      "label": "Überschrift",
+      "wert": "Darauf könnt ihr euch verlassen",
+      "lang": false
+     },
+     {
+      "typ": "liste",
+      "id": "ff12",
+      "label": "Karten",
+      "eintraege": [
+       {
+        "id": "ff13",
+        "kinder": [
+         {
+          "typ": "text",
+          "id": "ff14",
+          "label": "Titel",
+          "wert": "Zuverlässig",
+          "lang": false
+         },
+         {
+          "typ": "text",
+          "id": "ff15",
+          "label": "Text",
+          "wert": "Pünktlicher Aufbau, klarer Ablauf und ein fixer Ansprechpartner. Ihr könnt euch um eure Gäste kümmern.",
+          "lang": true
+         }
+        ]
+       },
+       {
+        "id": "ff16",
+        "kinder": [
+         {
+          "typ": "text",
+          "id": "ff17",
+          "label": "Titel",
+          "wert": "Passend zu euch",
+          "lang": false
+         },
+         {
+          "typ": "text",
+          "id": "ff18",
+          "label": "Text",
+          "wert": "Ich stimme Musik und Lautstärke auf euer Publikum ab, vom Lehrling bis zur Geschäftsführung.",
+          "lang": true
+         }
+        ]
+       },
+       {
+        "id": "ff19",
+        "kinder": [
+         {
+          "typ": "text",
+          "id": "ff20",
+          "label": "Titel",
+          "wert": "Reden und Ehrungen",
+          "lang": false
+         },
+         {
+          "typ": "text",
+          "id": "ff21",
+          "label": "Text",
+          "wert": "Mikrofon für Begrüßung, Ehrungen und Ansagen. Ich spiele passende Musik zu euren Programmpunkten.",
+          "lang": true
+         }
+        ]
+       },
+       {
+        "id": "ff22",
+        "kinder": [
+         {
+          "typ": "text",
+          "id": "ff23",
+          "label": "Titel",
+          "wert": "Auch eure Weihnachtsfeier",
+          "lang": false
+         },
+         {
+          "typ": "text",
+          "id": "ff24",
+          "label": "Text",
+          "wert": "Festlich beim Ankommen, ausgelassen danach. Freitage und Samstage im Dezember sind begehrt, fragt am besten früh an.",
+          "lang": true
+         }
+        ]
+       },
+       {
+        "id": "ff25",
+        "kinder": [
+         {
+          "typ": "text",
+          "id": "ff26",
+          "label": "Titel",
+          "wert": "Große Feiern",
+          "lang": false
+         },
+         {
+          "typ": "text",
+          "id": "ff27",
+          "label": "Text",
+          "wert": "Bei mehr als 150 Gästen plane ich die Technik gemeinsam mit Dobesch Showtechnik.",
+          "lang": true
+         }
+        ]
+       },
+       {
+        "id": "ff28",
+        "kinder": [
+         {
+          "typ": "text",
+          "id": "ff29",
+          "label": "Titel",
+          "wert": "Klares Angebot",
+          "lang": false
+         },
+         {
+          "typ": "text",
+          "id": "ff30",
+          "label": "Text",
+          "wert": "Nach dem Kennenlernen bekommt ihr ein schriftliches Angebot mit allen Posten.",
+          "lang": true
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "typ": "abschnitt",
+    "id": "ff2",
+    "label": "So klingt euer Abend",
+    "kinder": [
+     {
+      "typ": "text",
+      "id": "ff31",
+      "label": "Überschrift",
+      "wert": "So klingt euer Abend",
+      "lang": false
+     },
+     {
+      "typ": "text",
+      "id": "ff32",
+      "label": "Text",
+      "wert": "Eure Wünsche plane ich vorab ein. Am Abend passe ich die Musik an die Stimmung an.",
+      "lang": true
+     },
+     {
+      "typ": "liste",
+      "id": "ff33",
+      "label": "Karten",
+      "eintraege": [
+       {
+        "id": "ff34",
+        "kinder": [
+         {
+          "typ": "text",
+          "id": "ff35",
+          "label": "Titel",
+          "wert": "Empfang",
+          "lang": false
+         },
+         {
+          "typ": "text",
+          "id": "ff36",
+          "label": "Text",
+          "wert": "Ein hochwertiger Rahmen zum Ankommen und Netzwerken.",
+          "lang": false
+         },
+         {
+          "typ": "liste",
+          "id": "ff37",
+          "label": "Schlagwörter",
+          "eintraege": [
+           {
+            "id": "ff38",
+            "kinder": [
+             {
+              "typ": "text",
+              "id": "ff39",
+              "label": "Punkt",
+              "wert": "Lounge",
+              "lang": false
+             }
+            ]
+           },
+           {
+            "id": "ff40",
+            "kinder": [
+             {
+              "typ": "text",
+              "id": "ff41",
+              "label": "Punkt",
+              "wert": "Deep House",
+              "lang": false
+             }
+            ]
+           },
+           {
+            "id": "ff42",
+            "kinder": [
+             {
+              "typ": "text",
+              "id": "ff43",
+              "label": "Punkt",
+              "wert": "Akustik",
+              "lang": false
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "id": "ff44",
+        "kinder": [
+         {
+          "typ": "text",
+          "id": "ff45",
+          "label": "Titel",
+          "wert": "Abendessen",
+          "lang": false
+         },
+         {
+          "typ": "text",
+          "id": "ff46",
+          "label": "Text",
+          "wert": "Leise genug für Gespräche, mit Stil.",
+          "lang": false
+         },
+         {
+          "typ": "liste",
+          "id": "ff47",
+          "label": "Schlagwörter",
+          "eintraege": [
+           {
+            "id": "ff48",
+            "kinder": [
+             {
+              "typ": "text",
+              "id": "ff49",
+              "label": "Punkt",
+              "wert": "Evergreens",
+              "lang": false
+             }
+            ]
+           },
+           {
+            "id": "ff50",
+            "kinder": [
+             {
+              "typ": "text",
+              "id": "ff51",
+              "label": "Punkt",
+              "wert": "Soul",
+              "lang": false
+             }
+            ]
+           },
+           {
+            "id": "ff52",
+            "kinder": [
+             {
+              "typ": "text",
+              "id": "ff53",
+              "label": "Punkt",
+              "wert": "Jazz-Pop",
+              "lang": false
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "id": "ff54",
+        "kinder": [
+         {
+          "typ": "text",
+          "id": "ff55",
+          "label": "Titel",
+          "wert": "Party",
+          "lang": false
+         },
+         {
+          "typ": "text",
+          "id": "ff56",
+          "label": "Text",
+          "wert": "Später wird gefeiert, alle Abteilungen auf einer Tanzfläche.",
+          "lang": false
+         },
+         {
+          "typ": "liste",
+          "id": "ff57",
+          "label": "Schlagwörter",
+          "eintraege": [
+           {
+            "id": "ff58",
+            "kinder": [
+             {
+              "typ": "text",
+              "id": "ff59",
+              "label": "Punkt",
+              "wert": "Charts",
+              "lang": false
+             }
+            ]
+           },
+           {
+            "id": "ff60",
+            "kinder": [
+             {
+              "typ": "text",
+              "id": "ff61",
+              "label": "Punkt",
+              "wert": "Disco-Hits",
+              "lang": false
+             }
+            ]
+           },
+           {
+            "id": "ff62",
+            "kinder": [
+             {
+              "typ": "text",
+              "id": "ff63",
+              "label": "Punkt",
+              "wert": "Party-Klassiker",
+              "lang": false
+             }
+            ]
+           },
+           {
+            "id": "ff64",
+            "kinder": [
+             {
+              "typ": "text",
+              "id": "ff65",
+              "label": "Punkt",
+              "wert": "Schlager",
+              "lang": false
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "typ": "abschnitt",
+    "id": "ff3",
+    "label": "Ein möglicher Ablauf",
+    "kinder": [
+     {
+      "typ": "text",
+      "id": "ff66",
+      "label": "Überschrift",
+      "wert": "Ein möglicher Ablauf",
+      "lang": false
+     },
+     {
+      "typ": "liste",
+      "id": "ff67",
+      "label": "Ablauf",
+      "eintraege": [
+       {
+        "id": "ff68",
+        "kinder": [
+         {
+          "typ": "text",
+          "id": "ff69",
+          "label": "Uhrzeit",
+          "wert": "18:00",
+          "lang": false
+         },
+         {
+          "typ": "text",
+          "id": "ff70",
+          "label": "Titel",
+          "wert": "Ankommen",
+          "lang": false
+         },
+         {
+          "typ": "text",
+          "id": "ff71",
+          "label": "Text",
+          "wert": "Lounge-Musik zum Empfang und für die ersten Gespräche.",
+          "lang": false
+         }
+        ]
+       },
+       {
+        "id": "ff72",
+        "kinder": [
+         {
+          "typ": "text",
+          "id": "ff73",
+          "label": "Uhrzeit",
+          "wert": "19:00",
+          "lang": false
+         },
+         {
+          "typ": "text",
+          "id": "ff74",
+          "label": "Titel",
+          "wert": "Begrüßung und Reden",
+          "lang": false
+         },
+         {
+          "typ": "text",
+          "id": "ff75",
+          "label": "Text",
+          "wert": "Mikrofon für Geschäftsführung, Ehrungen und Ansagen.",
+          "lang": false
+         }
+        ]
+       },
+       {
+        "id": "ff76",
+        "kinder": [
+         {
+          "typ": "text",
+          "id": "ff77",
+          "label": "Uhrzeit",
+          "wert": "19:30",
+          "lang": false
+         },
+         {
+          "typ": "text",
+          "id": "ff78",
+          "label": "Titel",
+          "wert": "Essen",
+          "lang": false
+         },
+         {
+          "typ": "text",
+          "id": "ff79",
+          "label": "Text",
+          "wert": "Dezente Musik, damit sich alle gut unterhalten können.",
+          "lang": false
+         }
+        ]
+       },
+       {
+        "id": "ff80",
+        "kinder": [
+         {
+          "typ": "text",
+          "id": "ff81",
+          "label": "Uhrzeit",
+          "wert": "21:00",
+          "lang": false
+         },
+         {
+          "typ": "text",
+          "id": "ff82",
+          "label": "Titel",
+          "wert": "Tanzfläche",
+          "lang": false
+         },
+         {
+          "typ": "text",
+          "id": "ff83",
+          "label": "Text",
+          "wert": "Ich eröffne die Tanzfläche und baue Schritt für Schritt Stimmung auf.",
+          "lang": true
+         }
+        ]
+       },
+       {
+        "id": "ff84",
+        "kinder": [
+         {
+          "typ": "text",
+          "id": "ff85",
+          "label": "Uhrzeit",
+          "wert": "23:30",
+          "lang": false
+         },
+         {
+          "typ": "text",
+          "id": "ff86",
+          "label": "Titel",
+          "wert": "Höhepunkt",
+          "lang": false
+         },
+         {
+          "typ": "text",
+          "id": "ff87",
+          "label": "Text",
+          "wert": "Die größten Party-Hits, wenn die Stimmung am besten ist.",
+          "lang": false
+         }
+        ]
+       },
+       {
+        "id": "ff88",
+        "kinder": [
+         {
+          "typ": "text",
+          "id": "ff89",
+          "label": "Uhrzeit",
+          "wert": "00:30",
+          "lang": false
+         },
+         {
+          "typ": "text",
+          "id": "ff90",
+          "label": "Titel",
+          "wert": "Ausklang",
+          "lang": false
+         },
+         {
+          "typ": "text",
+          "id": "ff91",
+          "label": "Text",
+          "wert": "Ein ruhiger Abschluss, ganz nach eurem Zeitplan.",
+          "lang": false
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "typ": "text",
+      "id": "ff92",
+      "label": "Überschrift",
+      "wert": "Das ist dabei",
+      "lang": false
+     },
+     {
+      "typ": "liste",
+      "id": "ff93",
+      "label": "Leistungen",
+      "eintraege": [
+       {
+        "id": "ff94",
+        "kinder": [
+         {
+          "typ": "text",
+          "id": "ff95",
+          "label": "Text",
+          "wert": "Professionelle Soundanlage für Reden und Musik",
+          "lang": false
+         }
+        ]
+       },
+       {
+        "id": "ff96",
+        "kinder": [
+         {
+          "typ": "text",
+          "id": "ff97",
+          "label": "Text",
+          "wert": "Moderne Lichttechnik",
+          "lang": false
+         }
+        ]
+       },
+       {
+        "id": "ff98",
+        "kinder": [
+         {
+          "typ": "text",
+          "id": "ff99",
+          "label": "Text",
+          "wert": "Mikrofon für Begrüßung und Ehrungen",
+          "lang": false
+         }
+        ]
+       },
+       {
+        "id": "ff100",
+        "kinder": [
+         {
+          "typ": "text",
+          "id": "ff101",
+          "label": "Text",
+          "wert": "Bei mehr als 150 Gästen mit Dobesch Showtechnik",
+          "lang": false
+         }
+        ]
+       },
+       {
+        "id": "ff102",
+        "kinder": [
+         {
+          "typ": "text",
+          "id": "ff103",
+          "label": "Text",
+          "wert": "Aufbau und Abbau inklusive",
+          "lang": false
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "typ": "abschnitt",
+    "id": "ff4",
+    "label": "Häufige Fragen",
+    "kinder": [
+     {
+      "typ": "text",
+      "id": "ff104",
+      "label": "Überschrift",
+      "wert": "Häufige Fragen",
+      "lang": false
+     },
+     {
+      "typ": "liste",
+      "id": "ff105",
+      "label": "Fragen",
+      "eintraege": [
+       {
+        "id": "ff106",
+        "kinder": [
+         {
+          "typ": "text",
+          "id": "ff107",
+          "label": "Frage",
+          "wert": "Kannst du dezent anfangen und später Party machen?",
+          "lang": false
+         },
+         {
+          "typ": "text",
+          "id": "ff108",
+          "label": "Text",
+          "wert": "Genau so plane ich Firmenfeiern: ruhig zum Empfang und Essen, danach steigere ich die Stimmung.",
+          "lang": true
+         }
+        ]
+       },
+       {
+        "id": "ff109",
+        "kinder": [
+         {
+          "typ": "text",
+          "id": "ff110",
+          "label": "Frage",
+          "wert": "Gibt es ein Mikrofon für Reden und Ehrungen?",
+          "lang": false
+         },
+         {
+          "typ": "text",
+          "id": "ff111",
+          "label": "Text",
+          "wert": "Ja, ein Mikrofon für Reden und Ansagen ist im Firmenfeierpaket dabei.",
+          "lang": true
+         }
+        ]
+       },
+       {
+        "id": "ff112",
+        "kinder": [
+         {
+          "typ": "text",
+          "id": "ff113",
+          "label": "Frage",
+          "wert": "Was ist bei großen Feiern?",
+          "lang": false
+         },
+         {
+          "typ": "text",
+          "id": "ff114",
+          "label": "Text",
+          "wert": "Bei mehr als 150 Gästen plane ich die Technik gemeinsam mit Dobesch Showtechnik. Für Veranstaltungen ab 200 Gästen gibt es das Paket Öffentliche Veranstaltung.",
+          "lang": true
+         }
+        ]
+       },
+       {
+        "id": "ff115",
+        "kinder": [
+         {
+          "typ": "text",
+          "id": "ff116",
+          "label": "Frage",
+          "wert": "Bekommen wir ein schriftliches Angebot?",
+          "lang": false
+         },
+         {
+          "typ": "text",
+          "id": "ff117",
+          "label": "Text",
+          "wert": "Ja. Nach dem Kennenlerngespräch bekommt ihr ein klares Angebot mit allen Posten.",
+          "lang": true
+         }
+        ]
+       },
+       {
+        "id": "ff118",
+        "kinder": [
+         {
+          "typ": "text",
+          "id": "ff119",
+          "label": "Frage",
+          "wert": "Spielst du auch Weihnachtslieder?",
+          "lang": false
+         },
+         {
+          "typ": "text",
+          "id": "ff120",
+          "label": "Text",
+          "wert": "Ja, zum Ankommen und auf Wunsch auch später am Abend. Wie viel Weihnachten es sein darf, besprechen wir vorab.",
+          "lang": true
+         }
+        ]
+       },
+       {
+        "id": "ff121",
+        "kinder": [
+         {
+          "typ": "text",
+          "id": "ff122",
+          "label": "Frage",
+          "wert": "Wie früh sollten wir für die Weihnachtsfeier anfragen?",
+          "lang": false
+         },
+         {
+          "typ": "text",
+          "id": "ff123",
+          "label": "Text",
+          "wert": "So früh wie möglich, vor allem für Freitage und Samstage im Dezember.",
+          "lang": true
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "typ": "abschnitt",
+    "id": "ff5",
+    "label": "Ist euer Termin noch frei?",
+    "kinder": [
+     {
+      "typ": "text",
+      "id": "ff124",
+      "label": "Überschrift",
+      "wert": "Ist euer Termin noch frei?",
+      "lang": false
+     },
+     {
+      "typ": "text",
+      "id": "ff125",
+      "label": "Text",
+      "wert": "Beantwortet mir ein paar kurze Fragen. Ich melde mich innerhalb von 24 Stunden.",
+      "lang": true
+     },
+     {
+      "typ": "text",
+      "id": "ff126",
+      "label": "Knopf-Text",
+      "wert": "Termin anfragen",
+      "lang": false
+     },
+     {
+      "typ": "link",
+      "id": "ff127",
+      "label": "Linkadresse",
+      "wert": "https://wa.me/436605459207"
+     },
+     {
+      "typ": "text",
+      "id": "ff128",
+      "label": "Knopf-Text",
+      "wert": "Über WhatsApp anfragen",
+      "lang": false
+     }
+    ]
+   }
+  ]
+ },
+ "geburtstage": {
+  "name": "Geburtstage",
+  "pfad": "/geburtstags-dj-kaernten",
+  "bloecke": [
+   {
+    "typ": "kopf",
+    "label": "Kopfbereich",
+    "kinder": [
+     {
+      "typ": "text",
+      "id": "gb6",
+      "label": "Kleine Überschrift",
+      "wert": "DJ für Geburtstage & Privatpartys",
+      "lang": false
+     },
+     {
+      "typ": "text",
+      "id": "gb7",
+      "label": "Große Überschrift",
+      "wert": "Euer Fest. Eure Lieblingssongs.",
+      "lang": false
+     },
+     {
+      "typ": "text",
+      "id": "gb8",
+      "label": "Text",
+      "wert": "Ob 18er, 30er oder 50er: Ich spiele die Musik, die zu euch und euren Gästen passt. Mit euren Lieblingssongs und offen für spontane Wünsche am Abend.",
+      "lang": true
+     },
+     {
+      "typ": "text",
+      "id": "gb9",
+      "label": "Knopf-Text",
+      "wert": "Termin anfragen",
+      "lang": false
+     },
+     {
+      "typ": "text",
+      "id": "gb10",
+      "label": "Knopf-Text",
+      "wert": "Live ansehen",
+      "lang": false
+     },
+     {
+      "typ": "bild",
+      "id": "gb11",
+      "label": "Bild",
+      "wert": {
+       "bild": "/v3neu/img/geburtstag-party.webp",
+       "alt": "Feiernde Gäste mit erhobenen Händen in Nebel und violettem Licht",
+       "breite": 800,
+       "hoehe": 1000
+      }
+     },
+     {
+      "typ": "text",
+      "id": "gb12",
+      "label": "Bildhinweis",
+      "wert": "Symbolfoto",
+      "lang": false
+     }
+    ]
+   },
+   {
+    "typ": "abschnitt",
+    "id": "gb1",
+    "label": "Darauf könnt ihr euch verlassen",
+    "kinder": [
+     {
+      "typ": "text",
+      "id": "gb13",
+      "label": "Überschrift",
+      "wert": "Darauf könnt ihr euch verlassen",
+      "lang": false
+     },
+     {
+      "typ": "liste",
+      "id": "gb14",
+      "label": "Karten",
+      "eintraege": [
+       {
+        "id": "gb15",
+        "kinder": [
+         {
+          "typ": "text",
+          "id": "gb16",
+          "label": "Titel",
+          "wert": "Ganz persönlich",
+          "lang": false
+         },
+         {
+          "typ": "text",
+          "id": "gb17",
+          "label": "Text",
+          "wert": "Wir sprechen vorab über euch, eure Gäste und eure Lieblingsmusik. So wird es euer Abend.",
+          "lang": true
+         }
+        ]
+       },
+       {
+        "id": "gb18",
+        "kinder": [
+         {
+          "typ": "text",
+          "id": "gb19",
+          "label": "Titel",
+          "wert": "Wunschlieder",
+          "lang": false
+         },
+         {
+          "typ": "text",
+          "id": "gb20",
+          "label": "Text",
+          "wert": "Spontane Musikwünsche der Gäste nehme ich gerne an, solange sie zur Stimmung passen.",
+          "lang": true
+         }
+        ]
+       },
+       {
+        "id": "gb21",
+        "kinder": [
+         {
+          "typ": "text",
+          "id": "gb22",
+          "label": "Titel",
+          "wert": "Unkompliziert",
+          "lang": false
+         },
+         {
+          "typ": "text",
+          "id": "gb23",
+          "label": "Text",
+          "wert": "Ich baue auf, lege auf und baue wieder ab. Ihr kümmert euch nur ums Feiern.",
+          "lang": true
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "typ": "abschnitt",
+    "id": "gb2",
+    "label": "So klingt euer Abend",
+    "kinder": [
+     {
+      "typ": "text",
+      "id": "gb24",
+      "label": "Überschrift",
+      "wert": "So klingt euer Abend",
+      "lang": false
+     },
+     {
+      "typ": "text",
+      "id": "gb25",
+      "label": "Text",
+      "wert": "Eure Wünsche plane ich vorab ein. Am Abend passe ich die Musik an die Stimmung an.",
+      "lang": true
+     },
+     {
+      "typ": "liste",
+      "id": "gb26",
+      "label": "Karten",
+      "eintraege": [
+       {
+        "id": "gb27",
+        "kinder": [
+         {
+          "typ": "text",
+          "id": "gb28",
+          "label": "Titel",
+          "wert": "Ankommen",
+          "lang": false
+         },
+         {
+          "typ": "text",
+          "id": "gb29",
+          "label": "Text",
+          "wert": "Gute Laune zum Anstoßen.",
+          "lang": false
+         },
+         {
+          "typ": "liste",
+          "id": "gb30",
+          "label": "Schlagwörter",
+          "eintraege": [
+           {
+            "id": "gb31",
+            "kinder": [
+             {
+              "typ": "text",
+              "id": "gb32",
+              "label": "Punkt",
+              "wert": "Feel-Good-Pop",
+              "lang": false
+             }
+            ]
+           },
+           {
+            "id": "gb33",
+            "kinder": [
+             {
+              "typ": "text",
+              "id": "gb34",
+              "label": "Punkt",
+              "wert": "Lounge",
+              "lang": false
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "id": "gb35",
+        "kinder": [
+         {
+          "typ": "text",
+          "id": "gb36",
+          "label": "Titel",
+          "wert": "Essen",
+          "lang": false
+         },
+         {
+          "typ": "text",
+          "id": "gb37",
+          "label": "Text",
+          "wert": "Im Hintergrund, damit ihr euch unterhalten könnt.",
+          "lang": false
+         },
+         {
+          "typ": "liste",
+          "id": "gb38",
+          "label": "Schlagwörter",
+          "eintraege": [
+           {
+            "id": "gb39",
+            "kinder": [
+             {
+              "typ": "text",
+              "id": "gb40",
+              "label": "Punkt",
+              "wert": "Evergreens",
+              "lang": false
+             }
+            ]
+           },
+           {
+            "id": "gb41",
+            "kinder": [
+             {
+              "typ": "text",
+              "id": "gb42",
+              "label": "Punkt",
+              "wert": "Disco-Klassiker",
+              "lang": false
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "id": "gb43",
+        "kinder": [
+         {
+          "typ": "text",
+          "id": "gb44",
+          "label": "Titel",
+          "wert": "Party",
+          "lang": false
+         },
+         {
+          "typ": "text",
+          "id": "gb45",
+          "label": "Text",
+          "wert": "Dann wird getanzt, quer durch die Jahrzehnte.",
+          "lang": false
+         },
+         {
+          "typ": "liste",
+          "id": "gb46",
+          "label": "Schlagwörter",
+          "eintraege": [
+           {
+            "id": "gb47",
+            "kinder": [
+             {
+              "typ": "text",
+              "id": "gb48",
+              "label": "Punkt",
+              "wert": "Charts",
+              "lang": false
+             }
+            ]
+           },
+           {
+            "id": "gb49",
+            "kinder": [
+             {
+              "typ": "text",
+              "id": "gb50",
+              "label": "Punkt",
+              "wert": "80er bis 2000er",
+              "lang": false
+             }
+            ]
+           },
+           {
+            "id": "gb51",
+            "kinder": [
+             {
+              "typ": "text",
+              "id": "gb52",
+              "label": "Punkt",
+              "wert": "Disco-Hits",
+              "lang": false
+             }
+            ]
+           },
+           {
+            "id": "gb53",
+            "kinder": [
+             {
+              "typ": "text",
+              "id": "gb54",
+              "label": "Punkt",
+              "wert": "Schlager",
+              "lang": false
+             }
+            ]
+           },
+           {
+            "id": "gb55",
+            "kinder": [
+             {
+              "typ": "text",
+              "id": "gb56",
+              "label": "Punkt",
+              "wert": "House",
+              "lang": false
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "typ": "abschnitt",
+    "id": "gb3",
+    "label": "Ein möglicher Ablauf",
+    "kinder": [
+     {
+      "typ": "text",
+      "id": "gb57",
+      "label": "Überschrift",
+      "wert": "Ein möglicher Ablauf",
+      "lang": false
+     },
+     {
+      "typ": "liste",
+      "id": "gb58",
+      "label": "Ablauf",
+      "eintraege": [
+       {
+        "id": "gb59",
+        "kinder": [
+         {
+          "typ": "text",
+          "id": "gb60",
+          "label": "Uhrzeit",
+          "wert": "19:00",
+          "lang": false
+         },
+         {
+          "typ": "text",
+          "id": "gb61",
+          "label": "Titel",
+          "wert": "Gäste kommen",
+          "lang": false
+         },
+         {
+          "typ": "text",
+          "id": "gb62",
+          "label": "Text",
+          "wert": "Gute-Laune-Musik zum Ankommen und Gratulieren.",
+          "lang": false
+         }
+        ]
+       },
+       {
+        "id": "gb63",
+        "kinder": [
+         {
+          "typ": "text",
+          "id": "gb64",
+          "label": "Uhrzeit",
+          "wert": "20:00",
+          "lang": false
+         },
+         {
+          "typ": "text",
+          "id": "gb65",
+          "label": "Titel",
+          "wert": "Essen",
+          "lang": false
+         },
+         {
+          "typ": "text",
+          "id": "gb66",
+          "label": "Text",
+          "wert": "Dezente Musik, Mikrofon für eine Rede oder ein Ständchen.",
+          "lang": false
+         }
+        ]
+       },
+       {
+        "id": "gb67",
+        "kinder": [
+         {
+          "typ": "text",
+          "id": "gb68",
+          "label": "Uhrzeit",
+          "wert": "21:00",
+          "lang": false
+         },
+         {
+          "typ": "text",
+          "id": "gb69",
+          "label": "Titel",
+          "wert": "Torte",
+          "lang": false
+         },
+         {
+          "typ": "text",
+          "id": "gb70",
+          "label": "Text",
+          "wert": "Das Geburtstagslied und euer Moment im Mittelpunkt.",
+          "lang": false
+         }
+        ]
+       },
+       {
+        "id": "gb71",
+        "kinder": [
+         {
+          "typ": "text",
+          "id": "gb72",
+          "label": "Uhrzeit",
+          "wert": "21:30",
+          "lang": false
+         },
+         {
+          "typ": "text",
+          "id": "gb73",
+          "label": "Titel",
+          "wert": "Tanzfläche",
+          "lang": false
+         },
+         {
+          "typ": "text",
+          "id": "gb74",
+          "label": "Text",
+          "wert": "Eure Lieblingssongs und die Wünsche eurer Gäste.",
+          "lang": false
+         }
+        ]
+       },
+       {
+        "id": "gb75",
+        "kinder": [
+         {
+          "typ": "text",
+          "id": "gb76",
+          "label": "Uhrzeit",
+          "wert": "00:00",
+          "lang": false
+         },
+         {
+          "typ": "text",
+          "id": "gb77",
+          "label": "Titel",
+          "wert": "Mitternachts-Hit",
+          "lang": false
+         },
+         {
+          "typ": "text",
+          "id": "gb78",
+          "label": "Text",
+          "wert": "Der Song, bei dem alle mitsingen.",
+          "lang": false
+         }
+        ]
+       },
+       {
+        "id": "gb79",
+        "kinder": [
+         {
+          "typ": "text",
+          "id": "gb80",
+          "label": "Uhrzeit",
+          "wert": "01:00",
+          "lang": false
+         },
+         {
+          "typ": "text",
+          "id": "gb81",
+          "label": "Titel",
+          "wert": "Ausklang",
+          "lang": false
+         },
+         {
+          "typ": "text",
+          "id": "gb82",
+          "label": "Text",
+          "wert": "Die letzten Hits des Abends.",
+          "lang": false
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "typ": "text",
+      "id": "gb83",
+      "label": "Überschrift",
+      "wert": "Das ist dabei",
+      "lang": false
+     },
+     {
+      "typ": "liste",
+      "id": "gb84",
+      "label": "Leistungen",
+      "eintraege": [
+       {
+        "id": "gb85",
+        "kinder": [
+         {
+          "typ": "text",
+          "id": "gb86",
+          "label": "Text",
+          "wert": "Professionelle Soundanlage",
+          "lang": false
+         }
+        ]
+       },
+       {
+        "id": "gb87",
+        "kinder": [
+         {
+          "typ": "text",
+          "id": "gb88",
+          "label": "Text",
+          "wert": "Lichttechnik für die Tanzfläche",
+          "lang": false
+         }
+        ]
+       },
+       {
+        "id": "gb89",
+        "kinder": [
+         {
+          "typ": "text",
+          "id": "gb90",
+          "label": "Text",
+          "wert": "Persönliche Musikplanung",
+          "lang": false
+         }
+        ]
+       },
+       {
+        "id": "gb91",
+        "kinder": [
+         {
+          "typ": "text",
+          "id": "gb92",
+          "label": "Text",
+          "wert": "4 bis 6 Stunden Spielzeit, Verlängerung möglich",
+          "lang": false
+         }
+        ]
+       },
+       {
+        "id": "gb93",
+        "kinder": [
+         {
+          "typ": "text",
+          "id": "gb94",
+          "label": "Text",
+          "wert": "Aufbau und Abbau inklusive",
+          "lang": false
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "typ": "abschnitt",
+    "id": "gb4",
+    "label": "Häufige Fragen",
+    "kinder": [
+     {
+      "typ": "text",
+      "id": "gb95",
+      "label": "Überschrift",
+      "wert": "Häufige Fragen",
+      "lang": false
+     },
+     {
+      "typ": "liste",
+      "id": "gb96",
+      "label": "Fragen",
+      "eintraege": [
+       {
+        "id": "gb97",
+        "kinder": [
+         {
+          "typ": "text",
+          "id": "gb98",
+          "label": "Frage",
+          "wert": "Nimmst du Musikwünsche der Gäste an?",
+          "lang": false
+         },
+         {
+          "typ": "text",
+          "id": "gb99",
+          "label": "Text",
+          "wert": "Ja, spontane Musikwünsche nehme ich am Abend gerne an. Eure eigenen Wünsche plane ich vorab ein.",
+          "lang": true
+         }
+        ]
+       },
+       {
+        "id": "gb100",
+        "kinder": [
+         {
+          "typ": "text",
+          "id": "gb101",
+          "label": "Frage",
+          "wert": "Welches Paket passt für meinen Geburtstag?",
+          "lang": false
+         },
+         {
+          "typ": "text",
+          "id": "gb102",
+          "label": "Text",
+          "wert": "Das Geburtstagspaket mit 4 bis 6 Stunden Spielzeit für bis zu 100 Gäste. Im Vorgespräch stimme ich es auf eure Feier und die Gästezahl ab.",
+          "lang": true
+         }
+        ]
+       },
+       {
+        "id": "gb103",
+        "kinder": [
+         {
+          "typ": "text",
+          "id": "gb104",
+          "label": "Frage",
+          "wert": "Spielst du auch in kleinen Locations?",
+          "lang": false
+         },
+         {
+          "typ": "text",
+          "id": "gb105",
+          "label": "Text",
+          "wert": "Ja, ich stimme Anlage und Lautstärke auf den Raum ab, ob Gasthaus, Keller oder Garten.",
+          "lang": true
+         }
+        ]
+       },
+       {
+        "id": "gb106",
+        "kinder": [
+         {
+          "typ": "text",
+          "id": "gb107",
+          "label": "Frage",
+          "wert": "Wie schnell bekomme ich eine Antwort?",
+          "lang": false
+         },
+         {
+          "typ": "text",
+          "id": "gb108",
+          "label": "Text",
+          "wert": "Innerhalb von 24 Stunden. Am schnellsten per WhatsApp unter +43 660 5459207.",
+          "lang": true
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "typ": "abschnitt",
+    "id": "gb5",
+    "label": "Ist euer Termin noch frei?",
+    "kinder": [
+     {
+      "typ": "text",
+      "id": "gb109",
+      "label": "Überschrift",
+      "wert": "Ist euer Termin noch frei?",
+      "lang": false
+     },
+     {
+      "typ": "text",
+      "id": "gb110",
+      "label": "Text",
+      "wert": "Beantwortet mir ein paar kurze Fragen. Ich melde mich innerhalb von 24 Stunden.",
+      "lang": true
+     },
+     {
+      "typ": "text",
+      "id": "gb111",
+      "label": "Knopf-Text",
+      "wert": "Termin anfragen",
+      "lang": false
+     },
+     {
+      "typ": "link",
+      "id": "gb112",
+      "label": "Linkadresse",
+      "wert": "https://wa.me/436605459207"
+     },
+     {
+      "typ": "text",
+      "id": "gb113",
+      "label": "Knopf-Text",
+      "wert": "Über WhatsApp anfragen",
+      "lang": false
+     }
+    ]
+   }
+  ]
+ },
+ "club-bar": {
+  "name": "Club & Bar",
+  "pfad": "/club-dj-kaernten",
+  "bloecke": [
+   {
+    "typ": "kopf",
+    "label": "Kopfbereich",
+    "kinder": [
+     {
+      "typ": "text",
+      "id": "cb6",
+      "label": "Kleine Überschrift",
+      "wert": "Club- & Bar-DJ",
+      "lang": false
+     },
+     {
+      "typ": "text",
+      "id": "cb7",
+      "label": "Große Überschrift",
+      "wert": "Im Club oder in der Bar zählt jede Minute.",
+      "lang": false
+     },
+     {
+      "typ": "text",
+      "id": "cb8",
+      "label": "Text",
+      "wert": "Ich spiele Open Format mit eigenen Übergängen und Mashups und baue die Energie über die Nacht bis zum letzten Track auf.",
+      "lang": true
+     },
+     {
+      "typ": "text",
+      "id": "cb9",
+      "label": "Knopf-Text",
+      "wert": "Termin anfragen",
+      "lang": false
+     },
+     {
+      "typ": "text",
+      "id": "cb10",
+      "label": "Knopf-Text",
+      "wert": "Live ansehen",
+      "lang": false
+     },
+     {
+      "typ": "bild",
+      "id": "cb11",
+      "label": "Bild",
+      "wert": {
+       "bild": "/v3neu/img/club.webp",
+       "alt": "Tanzende Menge mit erhobenen Händen unter blauen und violetten Lasern",
+       "breite": 1000,
+       "hoehe": 1250
+      }
+     },
+     {
+      "typ": "text",
+      "id": "cb12",
+      "label": "Bildhinweis",
+      "wert": "Symbolfoto",
+      "lang": false
+     }
+    ]
+   },
+   {
+    "typ": "abschnitt",
+    "id": "cb1",
+    "label": "Darauf könnt ihr euch verlassen",
+    "kinder": [
+     {
+      "typ": "text",
+      "id": "cb13",
+      "label": "Überschrift",
+      "wert": "Darauf könnt ihr euch verlassen",
+      "lang": false
+     },
+     {
+      "typ": "liste",
+      "id": "cb14",
+      "label": "Karten",
+      "eintraege": [
+       {
+        "id": "cb15",
+        "kinder": [
+         {
+          "typ": "text",
+          "id": "cb16",
+          "label": "Titel",
+          "wert": "Open Format",
+          "lang": false
+         },
+         {
+          "typ": "text",
+          "id": "cb17",
+          "label": "Text",
+          "wert": "Von House und EDM über aktuelle Charts bis zu legendären Throwbacks. Abgestimmt auf eure Crowd.",
+          "lang": true
+         }
+        ]
+       },
+       {
+        "id": "cb18",
+        "kinder": [
+         {
+          "typ": "text",
+          "id": "cb19",
+          "label": "Titel",
+          "wert": "Eigene Mashups",
+          "lang": false
+         },
+         {
+          "typ": "text",
+          "id": "cb20",
+          "label": "Text",
+          "wert": "Selbst produzierte Mashups und kreative Übergänge, die meinem Sound eine eigene Handschrift geben.",
+          "lang": true
+         }
+        ]
+       },
+       {
+        "id": "cb21",
+        "kinder": [
+         {
+          "typ": "text",
+          "id": "cb22",
+          "label": "Titel",
+          "wert": "Live-Mixing",
+          "lang": false
+         },
+         {
+          "typ": "text",
+          "id": "cb23",
+          "label": "Text",
+          "wert": "Jeder Übergang wird live gemixt. So kann ich jederzeit spontan auf die Stimmung im Club reagieren.",
+          "lang": true
+         }
+        ]
+       },
+       {
+        "id": "cb24",
+        "kinder": [
+         {
+          "typ": "text",
+          "id": "cb25",
+          "label": "Titel",
+          "wert": "Crowd Reading",
+          "lang": false
+         },
+         {
+          "typ": "text",
+          "id": "cb26",
+          "label": "Text",
+          "wert": "Ich beobachte die Tanzfläche und weiß, wann es Zeit für den nächsten Drop oder einen bekannten Klassiker ist.",
+          "lang": true
+         }
+        ]
+       },
+       {
+        "id": "cb27",
+        "kinder": [
+         {
+          "typ": "text",
+          "id": "cb28",
+          "label": "Titel",
+          "wert": "Social Media Promotion",
+          "lang": false
+         },
+         {
+          "typ": "text",
+          "id": "cb29",
+          "label": "Text",
+          "wert": "Ich bewerbe euren Clubabend auf meinen Social-Media-Kanälen und unterstütze euch bei der Ankündigung.",
+          "lang": true
+         }
+        ]
+       },
+       {
+        "id": "cb30",
+        "kinder": [
+         {
+          "typ": "text",
+          "id": "cb31",
+          "label": "Titel",
+          "wert": "Professionelle Zusammenarbeit",
+          "lang": false
+         },
+         {
+          "typ": "text",
+          "id": "cb32",
+          "label": "Text",
+          "wert": "Klare Absprachen, pünktliche Anreise und eine unkomplizierte Abstimmung mit eurem Team.",
+          "lang": true
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "typ": "abschnitt",
+    "id": "cb2",
+    "label": "Abschnitt",
+    "kinder": [
+     {
+      "typ": "text",
+      "id": "cb33",
+      "label": "Text",
+      "wert": "Ihr möchtet einen ersten Eindruck von meinem Sound bekommen? Hört euch gerne meine SoundCloud-Mixes an!",
+      "lang": true
+     },
+     {
+      "typ": "link",
+      "id": "cb34",
+      "label": "Linkadresse",
+      "wert": "https://soundcloud.com/raphael-taxer"
+     },
+     {
+      "typ": "text",
+      "id": "cb35",
+      "label": "Link-Text",
+      "wert": "SoundCloud-Mixes anhören",
+      "lang": false
+     }
+    ]
+   },
+   {
+    "typ": "abschnitt",
+    "id": "cb3",
+    "label": "Ein möglicher Ablauf",
+    "kinder": [
+     {
+      "typ": "text",
+      "id": "cb36",
+      "label": "Überschrift",
+      "wert": "Ein möglicher Ablauf",
+      "lang": false
+     },
+     {
+      "typ": "liste",
+      "id": "cb37",
+      "label": "Ablauf",
+      "eintraege": [
+       {
+        "id": "cb38",
+        "kinder": [
+         {
+          "typ": "text",
+          "id": "cb39",
+          "label": "Uhrzeit",
+          "wert": "20:00 – 21:30",
+          "lang": false
+         },
+         {
+          "typ": "text",
+          "id": "cb40",
+          "label": "Titel",
+          "wert": "Warm-up",
+          "lang": false
+         },
+         {
+          "typ": "text",
+          "id": "cb41",
+          "label": "Text",
+          "wert": "House und bekannte Klassiker, um die Crowd aufzuwärmen und die ersten Gäste auf die Tanzfläche zu holen.",
+          "lang": true
+         }
+        ]
+       },
+       {
+        "id": "cb42",
+        "kinder": [
+         {
+          "typ": "text",
+          "id": "cb43",
+          "label": "Uhrzeit",
+          "wert": "21:30 – 22:30",
+          "lang": false
+         },
+         {
+          "typ": "text",
+          "id": "cb44",
+          "label": "Titel",
+          "wert": "Mid-Time",
+          "lang": false
+         },
+         {
+          "typ": "text",
+          "id": "cb45",
+          "label": "Text",
+          "wert": "All-Time-Partyhits, die jeder kennt und bei denen die ersten Gäste lautstark mitsingen.",
+          "lang": true
+         }
+        ]
+       },
+       {
+        "id": "cb46",
+        "kinder": [
+         {
+          "typ": "text",
+          "id": "cb47",
+          "label": "Uhrzeit",
+          "wert": "22:30 – 23:30",
+          "lang": false
+         },
+         {
+          "typ": "text",
+          "id": "cb48",
+          "label": "Titel",
+          "wert": "Peak-Time",
+          "lang": false
+         },
+         {
+          "typ": "text",
+          "id": "cb49",
+          "label": "Text",
+          "wert": "Die größten Partykracher der 2000er bis 2020er, kombiniert mit zeitlosen Partyklassikern.",
+          "lang": true
+         }
+        ]
+       },
+       {
+        "id": "cb50",
+        "kinder": [
+         {
+          "typ": "text",
+          "id": "cb51",
+          "label": "Uhrzeit",
+          "wert": "23:30 – 00:30",
+          "lang": false
+         },
+         {
+          "typ": "text",
+          "id": "cb52",
+          "label": "Titel",
+          "wert": "Mid-Time",
+          "lang": false
+         },
+         {
+          "typ": "text",
+          "id": "cb53",
+          "label": "Text",
+          "wert": "Beliebte All-Time-Partyhits zum Mitsingen und Mittanzen, bevor die nächste Runde startet.",
+          "lang": true
+         }
+        ]
+       },
+       {
+        "id": "cb54",
+        "kinder": [
+         {
+          "typ": "text",
+          "id": "cb55",
+          "label": "Uhrzeit",
+          "wert": "00:30 – 02:30",
+          "lang": false
+         },
+         {
+          "typ": "text",
+          "id": "cb56",
+          "label": "Titel",
+          "wert": "Peak-Time",
+          "lang": false
+         },
+         {
+          "typ": "text",
+          "id": "cb57",
+          "label": "Text",
+          "wert": "Partyklassiker der letzten drei Jahrzehnte, eigene Mashups und energiegeladene Drops.",
+          "lang": true
+         }
+        ]
+       },
+       {
+        "id": "cb58",
+        "kinder": [
+         {
+          "typ": "text",
+          "id": "cb59",
+          "label": "Uhrzeit",
+          "wert": "02:30 – 03:00",
+          "lang": false
+         },
+         {
+          "typ": "text",
+          "id": "cb60",
+          "label": "Titel",
+          "wert": "Closing",
+          "lang": false
+         },
+         {
+          "typ": "text",
+          "id": "cb61",
+          "label": "Text",
+          "wert": "Die größten Partyhits der Nacht. Noch einmal alles geben, bevor der letzte Track läuft.",
+          "lang": true
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "typ": "text",
+      "id": "cb62",
+      "label": "Überschrift",
+      "wert": "Das ist dabei",
+      "lang": false
+     },
+     {
+      "typ": "liste",
+      "id": "cb63",
+      "label": "Leistungen",
+      "eintraege": [
+       {
+        "id": "cb64",
+        "kinder": [
+         {
+          "typ": "text",
+          "id": "cb65",
+          "label": "Text",
+          "wert": "Gespielt wird auf der Anlage im Club",
+          "lang": false
+         }
+        ]
+       },
+       {
+        "id": "cb66",
+        "kinder": [
+         {
+          "typ": "text",
+          "id": "cb67",
+          "label": "Text",
+          "wert": "Eigene Set-Vorbereitung",
+          "lang": false
+         }
+        ]
+       },
+       {
+        "id": "cb68",
+        "kinder": [
+         {
+          "typ": "text",
+          "id": "cb69",
+          "label": "Text",
+          "wert": "Exklusive Übergänge und Mashups",
+          "lang": false
+         }
+        ]
+       },
+       {
+        "id": "cb70",
+        "kinder": [
+         {
+          "typ": "text",
+          "id": "cb71",
+          "label": "Text",
+          "wert": "Event-Promotion auf meinen Kanälen",
+          "lang": false
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "typ": "abschnitt",
+    "id": "cb4",
+    "label": "Häufige Fragen",
+    "kinder": [
+     {
+      "typ": "text",
+      "id": "cb72",
+      "label": "Überschrift",
+      "wert": "Häufige Fragen",
+      "lang": false
+     },
+     {
+      "typ": "liste",
+      "id": "cb73",
+      "label": "Fragen",
+      "eintraege": [
+       {
+        "id": "cb74",
+        "kinder": [
+         {
+          "typ": "text",
+          "id": "cb75",
+          "label": "Frage",
+          "wert": "Welche Musik spielst du?",
+          "lang": false
+         },
+         {
+          "typ": "text",
+          "id": "cb76",
+          "label": "Text",
+          "wert": "Ich spiele Open Format mit einem Mix aus House, EDM, Charts, Throwbacks und Partyklassikern der 2000er bis heute. Die Musikauswahl passe ich an euer Publikum und euer Clubkonzept an.",
+          "lang": true
+         }
+        ]
+       },
+       {
+        "id": "cb77",
+        "kinder": [
+         {
+          "typ": "text",
+          "id": "cb78",
+          "label": "Frage",
+          "wert": "Kann man dich auch für einzelne Phasen buchen?",
+          "lang": false
+         },
+         {
+          "typ": "text",
+          "id": "cb79",
+          "label": "Text",
+          "wert": "Ja, ihr könnt mich für das Warmup, die Mid Time, die Peak Time, das Closing oder die gesamte Nacht buchen.",
+          "lang": true
+         }
+        ]
+       },
+       {
+        "id": "cb80",
+        "kinder": [
+         {
+          "typ": "text",
+          "id": "cb81",
+          "label": "Frage",
+          "wert": "Spielst du auch auf Mottoveranstaltungen?",
+          "lang": false
+         },
+         {
+          "typ": "text",
+          "id": "cb82",
+          "label": "Text",
+          "wert": "Ja, ob 2000er Party, Ladies Night, Après Ski oder Halloween. Ich stimme mein Set individuell auf euer Motto ab.",
+          "lang": true
+         }
+        ]
+       },
+       {
+        "id": "cb83",
+        "kinder": [
+         {
+          "typ": "text",
+          "id": "cb84",
+          "label": "Frage",
+          "wert": "Welche Technik benötigst du vor Ort?",
+          "lang": false
+         },
+         {
+          "typ": "text",
+          "id": "cb85",
+          "label": "Text",
+          "wert": "Ich spiele auf der vorhandenen Soundanlage eures Clubs. Die technischen Voraussetzungen und das benötigte DJ Equipment klären wir vorab gemeinsam.",
+          "lang": true
+         }
+        ]
+       },
+       {
+        "id": "cb86",
+        "kinder": [
+         {
+          "typ": "text",
+          "id": "cb87",
+          "label": "Frage",
+          "wert": "Spielst du auch gemeinsam mit anderen DJs?",
+          "lang": false
+         },
+         {
+          "typ": "text",
+          "id": "cb88",
+          "label": "Text",
+          "wert": "Ja, ich füge mich flexibel in euer bestehendes Lineup ein und stimme mich mit den anderen DJs ab.",
+          "lang": true
+         }
+        ]
+       },
+       {
+        "id": "cb89",
+        "kinder": [
+         {
+          "typ": "text",
+          "id": "cb90",
+          "label": "Frage",
+          "wert": "Gehst du auf Musikwünsche der Gäste ein?",
+          "lang": false
+         },
+         {
+          "typ": "text",
+          "id": "cb91",
+          "label": "Text",
+          "wert": "Ja, sofern die Wünsche zum musikalischen Konzept und zur aktuellen Stimmung auf der Tanzfläche passen.",
+          "lang": true
+         }
+        ]
+       },
+       {
+        "id": "cb92",
+        "kinder": [
+         {
+          "typ": "text",
+          "id": "cb93",
+          "label": "Frage",
+          "wert": "Unterstützt du uns bei der Bewerbung des Events?",
+          "lang": false
+         },
+         {
+          "typ": "text",
+          "id": "cb94",
+          "label": "Text",
+          "wert": "Ja, ich bewerbe euren Clubabend auf meinen Social Media Kanälen und unterstütze euch dabei, mehr Aufmerksamkeit für eure Veranstaltung zu gewinnen.",
+          "lang": true
+         }
+        ]
+       },
+       {
+        "id": "cb95",
+        "kinder": [
+         {
+          "typ": "text",
+          "id": "cb96",
+          "label": "Frage",
+          "wert": "Kann man dich regelmäßig als Resident DJ buchen?",
+          "lang": false
+         },
+         {
+          "typ": "text",
+          "id": "cb97",
+          "label": "Text",
+          "wert": "Grundsätzlich ja. Gerne besprechen wir die Möglichkeiten einer regelmäßigen Zusammenarbeit und vereinbaren passende Termine.",
+          "lang": true
+         }
+        ]
+       },
+       {
+        "id": "cb98",
+        "kinder": [
+         {
+          "typ": "text",
+          "id": "cb99",
+          "label": "Frage",
+          "wert": "Wie lange kannst du spielen?",
+          "lang": false
+         },
+         {
+          "typ": "text",
+          "id": "cb100",
+          "label": "Text",
+          "wert": "Von einzelnen Sets bis zur gesamten Clubnacht ist alles möglich. Die Spielzeit vereinbaren wir individuell.",
+          "lang": true
+         }
+        ]
+       },
+       {
+        "id": "cb101",
+        "kinder": [
+         {
+          "typ": "text",
+          "id": "cb102",
+          "label": "Frage",
+          "wert": "Was kostet eine Clubbuchung?",
+          "lang": false
+         },
+         {
+          "typ": "text",
+          "id": "cb103",
+          "label": "Text",
+          "wert": "Die Gage richtet sich nach Spielzeit, Veranstaltungsort, Termin und Aufwand. Nach eurer Anfrage erhaltet ihr ein individuelles Angebot.",
+          "lang": true
+         }
+        ]
+       },
+       {
+        "id": "cb104",
+        "kinder": [
+         {
+          "typ": "text",
+          "id": "cb105",
+          "label": "Frage",
+          "wert": "Spielst du auch außerhalb von Kärnten?",
+          "lang": false
+         },
+         {
+          "typ": "text",
+          "id": "cb106",
+          "label": "Text",
+          "wert": "Ja, ich bin österreichweit buchbar und komme gerne auch für einzelne Clubnächte oder regelmäßige Veranstaltungen zu euch.",
+          "lang": true
+         }
+        ]
+       },
+       {
+        "id": "cb107",
+        "kinder": [
+         {
+          "typ": "text",
+          "id": "cb108",
+          "label": "Frage",
+          "wert": "Wie kurzfristig können wir dich buchen?",
+          "lang": false
+         },
+         {
+          "typ": "text",
+          "id": "cb109",
+          "label": "Text",
+          "wert": "Auch kurzfristige Buchungen sind möglich, sofern der gewünschte Termin noch frei ist. Bei spontanen Anfragen erreicht ihr mich am schnellsten über WhatsApp.",
+          "lang": true
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "typ": "abschnitt",
+    "id": "cb5",
+    "label": "Ist euer Termin noch frei?",
+    "kinder": [
+     {
+      "typ": "text",
+      "id": "cb110",
+      "label": "Überschrift",
+      "wert": "Ist euer Termin noch frei?",
+      "lang": false
+     },
+     {
+      "typ": "text",
+      "id": "cb111",
+      "label": "Text",
+      "wert": "Beantwortet mir ein paar kurze Fragen. Ich melde mich innerhalb von 24 Stunden.",
+      "lang": true
+     },
+     {
+      "typ": "text",
+      "id": "cb112",
+      "label": "Knopf-Text",
+      "wert": "Termin anfragen",
+      "lang": false
+     },
+     {
+      "typ": "link",
+      "id": "cb113",
+      "label": "Linkadresse",
+      "wert": "https://wa.me/436605459207"
+     },
+     {
+      "typ": "text",
+      "id": "cb114",
+      "label": "Knopf-Text",
+      "wert": "Über WhatsApp anfragen",
+      "lang": false
+     }
+    ]
+   }
+  ]
+ },
+ "maturabaelle": {
+  "name": "Maturabälle",
+  "pfad": "/maturaball-dj-kaernten",
+  "bloecke": [
+   {
+    "typ": "kopf",
+    "label": "Kopfbereich",
+    "kinder": [
+     {
+      "typ": "text",
+      "id": "mb7",
+      "label": "Kleine Überschrift",
+      "wert": "DJ für Maturabälle",
+      "lang": false
+     },
+     {
+      "typ": "text",
+      "id": "mb8",
+      "label": "Große Überschrift",
+      "wert": "Euer Jahrgang. Eure Nacht.",
+      "lang": false
+     },
+     {
+      "typ": "text",
+      "id": "mb9",
+      "label": "Text",
+      "wert": "Ein Maturaball ist einmalig. Ich bringe die Energie auf die Tanzfläche, stimme mich mit eurem Ballkomitee ab und mache eure Mitternachtseinlage zum Höhepunkt.",
+      "lang": true
+     },
+     {
+      "typ": "text",
+      "id": "mb10",
+      "label": "Knopf-Text",
+      "wert": "Termin anfragen",
+      "lang": false
+     },
+     {
+      "typ": "text",
+      "id": "mb11",
+      "label": "Knopf-Text",
+      "wert": "Live ansehen",
+      "lang": false
+     },
+     {
+      "typ": "bild",
+      "id": "mb12",
+      "label": "Bild",
+      "wert": {
+       "bild": "/v3neu/img/matura.webp?v=2",
+       "alt": "Tänzerinnen in weißen Kleidern auf einer blau beleuchteten Bühne",
+       "breite": 1000,
+       "hoehe": 1250
+      }
+     },
+     {
+      "typ": "text",
+      "id": "mb13",
+      "label": "Bildhinweis",
+      "wert": "Symbolfoto",
+      "lang": false
+     }
+    ]
+   },
+   {
+    "typ": "abschnitt",
+    "id": "mb1",
+    "label": "Darauf könnt ihr euch verlassen",
+    "kinder": [
+     {
+      "typ": "text",
+      "id": "mb14",
+      "label": "Überschrift",
+      "wert": "Darauf könnt ihr euch verlassen",
+      "lang": false
+     },
+     {
+      "typ": "liste",
+      "id": "mb15",
+      "label": "Karten",
+      "eintraege": [
+       {
+        "id": "mb16",
+        "kinder": [
+         {
+          "typ": "text",
+          "id": "mb17",
+          "label": "Titel",
+          "wert": "Energie pur",
+          "lang": false
+         },
+         {
+          "typ": "text",
+          "id": "mb18",
+          "label": "Text",
+          "wert": "Aktuelle Hits, Mashups und Übergänge, die den Saal die ganze Nacht in Bewegung halten.",
+          "lang": true
+         }
+        ]
+       },
+       {
+        "id": "mb19",
+        "kinder": [
+         {
+          "typ": "text",
+          "id": "mb20",
+          "label": "Titel",
+          "wert": "Mit euch geplant",
+          "lang": false
+         },
+         {
+          "typ": "text",
+          "id": "mb21",
+          "label": "Text",
+          "wert": "Ich stimme Ablauf, Einlagen und Musik mit eurem Ballkomitee ab.",
+          "lang": true
+         }
+        ]
+       },
+       {
+        "id": "mb22",
+        "kinder": [
+         {
+          "typ": "text",
+          "id": "mb23",
+          "label": "Titel",
+          "wert": "Große Technik",
+          "lang": false
+         },
+         {
+          "typ": "text",
+          "id": "mb24",
+          "label": "Text",
+          "wert": "Für große Säle plane ich Sound, Licht und Showeffekte mit Dobesch Showtechnik.",
+          "lang": true
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "typ": "abschnitt",
+    "id": "mb2",
+    "label": "Abschnitt",
+    "kinder": [
+     {
+      "typ": "text",
+      "id": "mb25",
+      "label": "Text",
+      "wert": "Ihr möchtet wissen, wie sich eure Ballnacht anhören könnte? Hört euch gerne meine SoundCloud-Mixes an!",
+      "lang": true
+     },
+     {
+      "typ": "link",
+      "id": "mb26",
+      "label": "Linkadresse",
+      "wert": "https://soundcloud.com/raphael-taxer"
+     },
+     {
+      "typ": "text",
+      "id": "mb27",
+      "label": "Link-Text",
+      "wert": "SoundCloud-Mixes anhören",
+      "lang": false
+     }
+    ]
+   },
+   {
+    "typ": "abschnitt",
+    "id": "mb3",
+    "label": "So klingt euer Abend",
+    "kinder": [
+     {
+      "typ": "text",
+      "id": "mb28",
+      "label": "Überschrift",
+      "wert": "So klingt euer Abend",
+      "lang": false
+     },
+     {
+      "typ": "text",
+      "id": "mb29",
+      "label": "Text",
+      "wert": "Eure Wünsche plane ich vorab ein. Am Abend passe ich die Musik an die Stimmung an.",
+      "lang": true
+     },
+     {
+      "typ": "liste",
+      "id": "mb30",
+      "label": "Karten",
+      "eintraege": [
+       {
+        "id": "mb31",
+        "kinder": [
+         {
+          "typ": "text",
+          "id": "mb32",
+          "label": "Titel",
+          "wert": "Eröffnung",
+          "lang": false
+         },
+         {
+          "typ": "text",
+          "id": "mb33",
+          "label": "Text",
+          "wert": "Musik nach eurem Ablauf, für Einzug und Eröffnung.",
+          "lang": false
+         },
+         {
+          "typ": "text",
+          "id": "mb34",
+          "label": "Punkt",
+          "wert": "Nach Absprache",
+          "lang": false
+         }
+        ]
+       },
+       {
+        "id": "mb35",
+        "kinder": [
+         {
+          "typ": "text",
+          "id": "mb36",
+          "label": "Titel",
+          "wert": "Tanzfläche",
+          "lang": false
+         },
+         {
+          "typ": "text",
+          "id": "mb37",
+          "label": "Text",
+          "wert": "Von Anfang an Stimmung im Saal.",
+          "lang": false
+         },
+         {
+          "typ": "liste",
+          "id": "mb38",
+          "label": "Schlagwörter",
+          "eintraege": [
+           {
+            "id": "mb39",
+            "kinder": [
+             {
+              "typ": "text",
+              "id": "mb40",
+              "label": "Punkt",
+              "wert": "Charts",
+              "lang": false
+             }
+            ]
+           },
+           {
+            "id": "mb41",
+            "kinder": [
+             {
+              "typ": "text",
+              "id": "mb42",
+              "label": "Punkt",
+              "wert": "Party-Hits",
+              "lang": false
+             }
+            ]
+           },
+           {
+            "id": "mb43",
+            "kinder": [
+             {
+              "typ": "text",
+              "id": "mb44",
+              "label": "Punkt",
+              "wert": "Deutschrap",
+              "lang": false
+             }
+            ]
+           },
+           {
+            "id": "mb45",
+            "kinder": [
+             {
+              "typ": "text",
+              "id": "mb46",
+              "label": "Punkt",
+              "wert": "Throwbacks",
+              "lang": false
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "id": "mb47",
+        "kinder": [
+         {
+          "typ": "text",
+          "id": "mb48",
+          "label": "Titel",
+          "wert": "Aftershow",
+          "lang": false
+         },
+         {
+          "typ": "text",
+          "id": "mb49",
+          "label": "Text",
+          "wert": "Später wird es elektronischer.",
+          "lang": false
+         },
+         {
+          "typ": "liste",
+          "id": "mb50",
+          "label": "Schlagwörter",
+          "eintraege": [
+           {
+            "id": "mb51",
+            "kinder": [
+             {
+              "typ": "text",
+              "id": "mb52",
+              "label": "Punkt",
+              "wert": "EDM",
+              "lang": false
+             }
+            ]
+           },
+           {
+            "id": "mb53",
+            "kinder": [
+             {
+              "typ": "text",
+              "id": "mb54",
+              "label": "Punkt",
+              "wert": "House",
+              "lang": false
+             }
+            ]
+           },
+           {
+            "id": "mb55",
+            "kinder": [
+             {
+              "typ": "text",
+              "id": "mb56",
+              "label": "Punkt",
+              "wert": "Mashups",
+              "lang": false
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "typ": "abschnitt",
+    "id": "mb4",
+    "label": "Ein möglicher Ablauf",
+    "kinder": [
+     {
+      "typ": "text",
+      "id": "mb57",
+      "label": "Überschrift",
+      "wert": "Ein möglicher Ablauf",
+      "lang": false
+     },
+     {
+      "typ": "liste",
+      "id": "mb58",
+      "label": "Ablauf",
+      "eintraege": [
+       {
+        "id": "mb59",
+        "kinder": [
+         {
+          "typ": "text",
+          "id": "mb60",
+          "label": "Uhrzeit",
+          "wert": "20:00",
+          "lang": false
+         },
+         {
+          "typ": "text",
+          "id": "mb61",
+          "label": "Titel",
+          "wert": "Einzug und Eröffnung",
+          "lang": false
+         },
+         {
+          "typ": "text",
+          "id": "mb62",
+          "label": "Text",
+          "wert": "Musik genau nach eurem Ablauf.",
+          "lang": false
+         }
+        ]
+       },
+       {
+        "id": "mb63",
+        "kinder": [
+         {
+          "typ": "text",
+          "id": "mb64",
+          "label": "Uhrzeit",
+          "wert": "21:00",
+          "lang": false
+         },
+         {
+          "typ": "text",
+          "id": "mb65",
+          "label": "Titel",
+          "wert": "Tanzfläche",
+          "lang": false
+         },
+         {
+          "typ": "text",
+          "id": "mb66",
+          "label": "Text",
+          "wert": "Aktuelle Hits, damit sich der Saal schnell füllt.",
+          "lang": false
+         }
+        ]
+       },
+       {
+        "id": "mb67",
+        "kinder": [
+         {
+          "typ": "text",
+          "id": "mb68",
+          "label": "Uhrzeit",
+          "wert": "23:00",
+          "lang": false
+         },
+         {
+          "typ": "text",
+          "id": "mb69",
+          "label": "Titel",
+          "wert": "Steigerung",
+          "lang": false
+         },
+         {
+          "typ": "text",
+          "id": "mb70",
+          "label": "Text",
+          "wert": "Mehr Tempo, mehr Licht, mehr Energie.",
+          "lang": false
+         }
+        ]
+       },
+       {
+        "id": "mb71",
+        "kinder": [
+         {
+          "typ": "text",
+          "id": "mb72",
+          "label": "Uhrzeit",
+          "wert": "00:00",
+          "lang": false
+         },
+         {
+          "typ": "text",
+          "id": "mb73",
+          "label": "Titel",
+          "wert": "Mitternachtseinlage",
+          "lang": false
+         },
+         {
+          "typ": "text",
+          "id": "mb74",
+          "label": "Text",
+          "wert": "Eure Musik zum richtigen Zeitpunkt, mit passendem Licht.",
+          "lang": false
+         }
+        ]
+       },
+       {
+        "id": "mb75",
+        "kinder": [
+         {
+          "typ": "text",
+          "id": "mb76",
+          "label": "Uhrzeit",
+          "wert": "00:30",
+          "lang": false
+         },
+         {
+          "typ": "text",
+          "id": "mb77",
+          "label": "Titel",
+          "wert": "Partyblock",
+          "lang": false
+         },
+         {
+          "typ": "text",
+          "id": "mb78",
+          "label": "Text",
+          "wert": "Die größten Hits der Nacht.",
+          "lang": false
+         }
+        ]
+       },
+       {
+        "id": "mb79",
+        "kinder": [
+         {
+          "typ": "text",
+          "id": "mb80",
+          "label": "Uhrzeit",
+          "wert": "02:00",
+          "lang": false
+         },
+         {
+          "typ": "text",
+          "id": "mb81",
+          "label": "Titel",
+          "wert": "Aftershow",
+          "lang": false
+         },
+         {
+          "typ": "text",
+          "id": "mb82",
+          "label": "Text",
+          "wert": "Elektronischer, bis zum letzten Song.",
+          "lang": false
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "typ": "text",
+      "id": "mb83",
+      "label": "Überschrift",
+      "wert": "Das ist dabei",
+      "lang": false
+     },
+     {
+      "typ": "liste",
+      "id": "mb84",
+      "label": "Leistungen",
+      "eintraege": [
+       {
+        "id": "mb85",
+        "kinder": [
+         {
+          "typ": "text",
+          "id": "mb86",
+          "label": "Text",
+          "wert": "Große professionelle Soundanlage",
+          "lang": false
+         }
+        ]
+       },
+       {
+        "id": "mb87",
+        "kinder": [
+         {
+          "typ": "text",
+          "id": "mb88",
+          "label": "Text",
+          "wert": "Professionelle Lichttechnik",
+          "lang": false
+         }
+        ]
+       },
+       {
+        "id": "mb89",
+        "kinder": [
+         {
+          "typ": "text",
+          "id": "mb90",
+          "label": "Text",
+          "wert": "Funkmikrofone für Moderation und Einlagen",
+          "lang": false
+         }
+        ]
+       },
+       {
+        "id": "mb91",
+        "kinder": [
+         {
+          "typ": "text",
+          "id": "mb92",
+          "label": "Text",
+          "wert": "Nebelmaschine und Showeffekte",
+          "lang": false
+         }
+        ]
+       },
+       {
+        "id": "mb93",
+        "kinder": [
+         {
+          "typ": "text",
+          "id": "mb94",
+          "label": "Text",
+          "wert": "Bei großen Bällen gemeinsam mit Dobesch Showtechnik",
+          "lang": false
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "typ": "abschnitt",
+    "id": "mb5",
+    "label": "Häufige Fragen",
+    "kinder": [
+     {
+      "typ": "text",
+      "id": "mb95",
+      "label": "Überschrift",
+      "wert": "Häufige Fragen",
+      "lang": false
+     },
+     {
+      "typ": "liste",
+      "id": "mb96",
+      "label": "Fragen",
+      "eintraege": [
+       {
+        "id": "mb97",
+        "kinder": [
+         {
+          "typ": "text",
+          "id": "mb98",
+          "label": "Frage",
+          "wert": "Stimmst du dich mit unserem Ballkomitee ab?",
+          "lang": false
+         },
+         {
+          "typ": "text",
+          "id": "mb99",
+          "label": "Text",
+          "wert": "Ja. Wir gehen gemeinsam Ablauf, Einlagen und Musikwünsche durch, damit am Abend alles passt.",
+          "lang": true
+         }
+        ]
+       },
+       {
+        "id": "mb100",
+        "kinder": [
+         {
+          "typ": "text",
+          "id": "mb101",
+          "label": "Frage",
+          "wert": "Spielst du die Musik für unsere Mitternachtseinlage?",
+          "lang": false
+         },
+         {
+          "typ": "text",
+          "id": "mb102",
+          "label": "Text",
+          "wert": "Ja. Schickt mir eure Musik vorab, ich spiele sie zum richtigen Zeitpunkt ab.",
+          "lang": true
+         }
+        ]
+       },
+       {
+        "id": "mb103",
+        "kinder": [
+         {
+          "typ": "text",
+          "id": "mb104",
+          "label": "Frage",
+          "wert": "Reicht deine Technik für einen großen Saal?",
+          "lang": false
+         },
+         {
+          "typ": "text",
+          "id": "mb105",
+          "label": "Text",
+          "wert": "Für große Veranstaltungen gibt es das Paket Öffentliche Veranstaltung. Bei mehr als 150 Gästen plane ich die Technik gemeinsam mit Dobesch Showtechnik.",
+          "lang": true
+         }
+        ]
+       },
+       {
+        "id": "mb106",
+        "kinder": [
+         {
+          "typ": "text",
+          "id": "mb107",
+          "label": "Frage",
+          "wert": "Wie läuft eine Buchung ab?",
+          "lang": false
+         },
+         {
+          "typ": "text",
+          "id": "mb108",
+          "label": "Text",
+          "wert": "Anfrage, persönliches Kennenlerngespräch, Besichtigung der Location, Angebot, Setlist vorab und dann euer Ball.",
+          "lang": true
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "typ": "abschnitt",
+    "id": "mb6",
+    "label": "Ist euer Termin noch frei?",
+    "kinder": [
+     {
+      "typ": "text",
+      "id": "mb109",
+      "label": "Überschrift",
+      "wert": "Ist euer Termin noch frei?",
+      "lang": false
+     },
+     {
+      "typ": "text",
+      "id": "mb110",
+      "label": "Text",
+      "wert": "Beantwortet mir ein paar kurze Fragen. Ich melde mich innerhalb von 24 Stunden.",
+      "lang": true
+     },
+     {
+      "typ": "text",
+      "id": "mb111",
+      "label": "Knopf-Text",
+      "wert": "Termin anfragen",
+      "lang": false
+     },
+     {
+      "typ": "link",
+      "id": "mb112",
+      "label": "Linkadresse",
+      "wert": "https://wa.me/436605459207"
+     },
+     {
+      "typ": "text",
+      "id": "mb113",
+      "label": "Knopf-Text",
+      "wert": "Über WhatsApp anfragen",
+      "lang": false
+     }
+    ]
+   }
+  ]
+ },
+ "zeltfeste": {
+  "name": "Zelt- & Vereinsfeste",
+  "pfad": "/zeltfest-dj-kaernten",
+  "bloecke": [
+   {
+    "typ": "kopf",
+    "label": "Kopfbereich",
+    "kinder": [
+     {
+      "typ": "text",
+      "id": "zf7",
+      "label": "Kleine Überschrift",
+      "wert": "DJ für Zelt- & Vereinsfeste",
+      "lang": false
+     },
+     {
+      "typ": "text",
+      "id": "zf8",
+      "label": "Große Überschrift",
+      "wert": "Großes Zelt. Große Stimmung.",
+      "lang": false
+     },
+     {
+      "typ": "text",
+      "id": "zf9",
+      "label": "Text",
+      "wert": "Wenn das Zelt voll ist und alle mitsingen, bin ich in meinem Element. Ich bringe die Hits, die Kärnten feiert, und plane mit euch die Technik für die große Bühne.",
+      "lang": true
+     },
+     {
+      "typ": "text",
+      "id": "zf10",
+      "label": "Knopf-Text",
+      "wert": "Termin anfragen",
+      "lang": false
+     },
+     {
+      "typ": "text",
+      "id": "zf11",
+      "label": "Knopf-Text",
+      "wert": "Live beim Wiesenmarkt ansehen",
+      "lang": false
+     },
+     {
+      "typ": "bild",
+      "id": "zf12",
+      "label": "Bild",
+      "wert": {
+       "bild": "/v3neu/img/zelt.webp",
+       "alt": "DJ RAPHX auf der LED-Wand im vollen Festzelt beim St. Veiter Wiesenmarkt",
+       "breite": 800,
+       "hoehe": 1278
+      }
+     }
+    ]
+   },
+   {
+    "typ": "abschnitt",
+    "id": "zf1",
+    "label": "Darauf könnt ihr euch verlassen",
+    "kinder": [
+     {
+      "typ": "text",
+      "id": "zf13",
+      "label": "Überschrift",
+      "wert": "Darauf könnt ihr euch verlassen",
+      "lang": false
+     },
+     {
+      "typ": "liste",
+      "id": "zf14",
+      "label": "Karten",
+      "eintraege": [
+       {
+        "id": "zf15",
+        "kinder": [
+         {
+          "typ": "text",
+          "id": "zf16",
+          "label": "Titel",
+          "wert": "Volle Tanzfläche",
+          "lang": false
+         },
+         {
+          "typ": "text",
+          "id": "zf17",
+          "label": "Text",
+          "wert": "Schlager, Charts und Mitsing-Hits, die ein ganzes Zelt zum Feiern bringen.",
+          "lang": true
+         }
+        ]
+       },
+       {
+        "id": "zf18",
+        "kinder": [
+         {
+          "typ": "text",
+          "id": "zf19",
+          "label": "Titel",
+          "wert": "Bühnenerfahrung",
+          "lang": false
+         },
+         {
+          "typ": "text",
+          "id": "zf20",
+          "label": "Text",
+          "wert": "Ich habe beim St. Veiter Wiesenmarkt 2026 im vollen Festzelt aufgelegt.",
+          "lang": true
+         }
+        ]
+       },
+       {
+        "id": "zf21",
+        "kinder": [
+         {
+          "typ": "text",
+          "id": "zf22",
+          "label": "Titel",
+          "wert": "Showtechnik",
+          "lang": false
+         },
+         {
+          "typ": "text",
+          "id": "zf23",
+          "label": "Text",
+          "wert": "Sound, Licht und Effekte plane ich mit Dobesch Showtechnik passend zu eurem Zelt.",
+          "lang": true
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "typ": "abschnitt",
+    "id": "zf2",
+    "label": "Abschnitt",
+    "kinder": [
+     {
+      "typ": "text",
+      "id": "zf24",
+      "label": "Text",
+      "wert": "Ihr möchtet einen Vorgeschmack auf die Stimmung bekommen? Hört euch gerne meine SoundCloud-Mixes an oder schaut euch den Rückblick vom St. Veiter Wiesenmarkt an!",
+      "lang": true
+     },
+     {
+      "typ": "link",
+      "id": "zf25",
+      "label": "Linkadresse",
+      "wert": "https://soundcloud.com/raphael-taxer"
+     },
+     {
+      "typ": "text",
+      "id": "zf26",
+      "label": "Link-Text",
+      "wert": "SoundCloud-Mixes anhören",
+      "lang": false
+     },
+     {
+      "typ": "text",
+      "id": "zf27",
+      "label": "Knopf-Text",
+      "wert": "Wiesenmarkt-Rückblick ansehen",
+      "lang": false
+     }
+    ]
+   },
+   {
+    "typ": "abschnitt",
+    "id": "zf3",
+    "label": "So klingt euer Abend",
+    "kinder": [
+     {
+      "typ": "text",
+      "id": "zf28",
+      "label": "Überschrift",
+      "wert": "So klingt euer Abend",
+      "lang": false
+     },
+     {
+      "typ": "text",
+      "id": "zf29",
+      "label": "Text",
+      "wert": "Eure Wünsche plane ich vorab ein. Am Abend passe ich die Musik an die Stimmung an.",
+      "lang": true
+     },
+     {
+      "typ": "liste",
+      "id": "zf30",
+      "label": "Karten",
+      "eintraege": [
+       {
+        "id": "zf31",
+        "kinder": [
+         {
+          "typ": "text",
+          "id": "zf32",
+          "label": "Titel",
+          "wert": "Warm-up",
+          "lang": false
+         },
+         {
+          "typ": "text",
+          "id": "zf33",
+          "label": "Text",
+          "wert": "Das Zelt füllt sich, die Stimmung steigt.",
+          "lang": false
+         },
+         {
+          "typ": "liste",
+          "id": "zf34",
+          "label": "Schlagwörter",
+          "eintraege": [
+           {
+            "id": "zf35",
+            "kinder": [
+             {
+              "typ": "text",
+              "id": "zf36",
+              "label": "Punkt",
+              "wert": "Party-Klassiker",
+              "lang": false
+             }
+            ]
+           },
+           {
+            "id": "zf37",
+            "kinder": [
+             {
+              "typ": "text",
+              "id": "zf38",
+              "label": "Punkt",
+              "wert": "Charts",
+              "lang": false
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "id": "zf39",
+        "kinder": [
+         {
+          "typ": "text",
+          "id": "zf40",
+          "label": "Titel",
+          "wert": "Höhepunkt",
+          "lang": false
+         },
+         {
+          "typ": "text",
+          "id": "zf41",
+          "label": "Text",
+          "wert": "Alle Hände oben.",
+          "lang": false
+         },
+         {
+          "typ": "liste",
+          "id": "zf42",
+          "label": "Schlagwörter",
+          "eintraege": [
+           {
+            "id": "zf43",
+            "kinder": [
+             {
+              "typ": "text",
+              "id": "zf44",
+              "label": "Punkt",
+              "wert": "Schlager",
+              "lang": false
+             }
+            ]
+           },
+           {
+            "id": "zf45",
+            "kinder": [
+             {
+              "typ": "text",
+              "id": "zf46",
+              "label": "Punkt",
+              "wert": "Après-Ski-Hits",
+              "lang": false
+             }
+            ]
+           },
+           {
+            "id": "zf47",
+            "kinder": [
+             {
+              "typ": "text",
+              "id": "zf48",
+              "label": "Punkt",
+              "wert": "Mitsing-Hits",
+              "lang": false
+             }
+            ]
+           },
+           {
+            "id": "zf49",
+            "kinder": [
+             {
+              "typ": "text",
+              "id": "zf50",
+              "label": "Punkt",
+              "wert": "Partyschlager",
+              "lang": false
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "id": "zf51",
+        "kinder": [
+         {
+          "typ": "text",
+          "id": "zf52",
+          "label": "Titel",
+          "wert": "Später",
+          "lang": false
+         },
+         {
+          "typ": "text",
+          "id": "zf53",
+          "label": "Text",
+          "wert": "Für die, die noch nicht nach Hause wollen.",
+          "lang": false
+         },
+         {
+          "typ": "liste",
+          "id": "zf54",
+          "label": "Schlagwörter",
+          "eintraege": [
+           {
+            "id": "zf55",
+            "kinder": [
+             {
+              "typ": "text",
+              "id": "zf56",
+              "label": "Punkt",
+              "wert": "EDM",
+              "lang": false
+             }
+            ]
+           },
+           {
+            "id": "zf57",
+            "kinder": [
+             {
+              "typ": "text",
+              "id": "zf58",
+              "label": "Punkt",
+              "wert": "House",
+              "lang": false
+             }
+            ]
+           },
+           {
+            "id": "zf59",
+            "kinder": [
+             {
+              "typ": "text",
+              "id": "zf60",
+              "label": "Punkt",
+              "wert": "Mashups",
+              "lang": false
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "typ": "abschnitt",
+    "id": "zf4",
+    "label": "Ein möglicher Ablauf",
+    "kinder": [
+     {
+      "typ": "text",
+      "id": "zf61",
+      "label": "Überschrift",
+      "wert": "Ein möglicher Ablauf",
+      "lang": false
+     },
+     {
+      "typ": "liste",
+      "id": "zf62",
+      "label": "Ablauf",
+      "eintraege": [
+       {
+        "id": "zf63",
+        "kinder": [
+         {
+          "typ": "text",
+          "id": "zf64",
+          "label": "Uhrzeit",
+          "wert": "20:00",
+          "lang": false
+         },
+         {
+          "typ": "text",
+          "id": "zf65",
+          "label": "Titel",
+          "wert": "Einlass",
+          "lang": false
+         },
+         {
+          "typ": "text",
+          "id": "zf66",
+          "label": "Text",
+          "wert": "Warm-up mit Party-Klassikern, während sich das Zelt füllt.",
+          "lang": false
+         }
+        ]
+       },
+       {
+        "id": "zf67",
+        "kinder": [
+         {
+          "typ": "text",
+          "id": "zf68",
+          "label": "Uhrzeit",
+          "wert": "21:30",
+          "lang": false
+         },
+         {
+          "typ": "text",
+          "id": "zf69",
+          "label": "Titel",
+          "wert": "Stimmung",
+          "lang": false
+         },
+         {
+          "typ": "text",
+          "id": "zf70",
+          "label": "Text",
+          "wert": "Charts und Schlager, die ersten Mitsing-Momente.",
+          "lang": false
+         }
+        ]
+       },
+       {
+        "id": "zf71",
+        "kinder": [
+         {
+          "typ": "text",
+          "id": "zf72",
+          "label": "Uhrzeit",
+          "wert": "23:00",
+          "lang": false
+         },
+         {
+          "typ": "text",
+          "id": "zf73",
+          "label": "Titel",
+          "wert": "Höhepunkt",
+          "lang": false
+         },
+         {
+          "typ": "text",
+          "id": "zf74",
+          "label": "Text",
+          "wert": "Die größten Hits mit Licht und Showeffekten.",
+          "lang": false
+         }
+        ]
+       },
+       {
+        "id": "zf75",
+        "kinder": [
+         {
+          "typ": "text",
+          "id": "zf76",
+          "label": "Uhrzeit",
+          "wert": "00:30",
+          "lang": false
+         },
+         {
+          "typ": "text",
+          "id": "zf77",
+          "label": "Titel",
+          "wert": "Mitsing-Block",
+          "lang": false
+         },
+         {
+          "typ": "text",
+          "id": "zf78",
+          "label": "Text",
+          "wert": "Die Lieder, die jeder im Zelt kennt.",
+          "lang": false
+         }
+        ]
+       },
+       {
+        "id": "zf79",
+        "kinder": [
+         {
+          "typ": "text",
+          "id": "zf80",
+          "label": "Uhrzeit",
+          "wert": "02:00",
+          "lang": false
+         },
+         {
+          "typ": "text",
+          "id": "zf81",
+          "label": "Titel",
+          "wert": "Ausklang",
+          "lang": false
+         },
+         {
+          "typ": "text",
+          "id": "zf82",
+          "label": "Text",
+          "wert": "Elektronischer bis zum Schluss, ganz nach eurer Sperrstunde.",
+          "lang": false
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "typ": "text",
+      "id": "zf83",
+      "label": "Überschrift",
+      "wert": "Das ist dabei",
+      "lang": false
+     },
+     {
+      "typ": "liste",
+      "id": "zf84",
+      "label": "Leistungen",
+      "eintraege": [
+       {
+        "id": "zf85",
+        "kinder": [
+         {
+          "typ": "text",
+          "id": "zf86",
+          "label": "Text",
+          "wert": "Große professionelle Soundanlage",
+          "lang": false
+         }
+        ]
+       },
+       {
+        "id": "zf87",
+        "kinder": [
+         {
+          "typ": "text",
+          "id": "zf88",
+          "label": "Text",
+          "wert": "Professionelle Lichttechnik",
+          "lang": false
+         }
+        ]
+       },
+       {
+        "id": "zf89",
+        "kinder": [
+         {
+          "typ": "text",
+          "id": "zf90",
+          "label": "Text",
+          "wert": "Funkmikrofone für Ansagen",
+          "lang": false
+         }
+        ]
+       },
+       {
+        "id": "zf91",
+        "kinder": [
+         {
+          "typ": "text",
+          "id": "zf92",
+          "label": "Text",
+          "wert": "Nebelmaschine und Showeffekte",
+          "lang": false
+         }
+        ]
+       },
+       {
+        "id": "zf93",
+        "kinder": [
+         {
+          "typ": "text",
+          "id": "zf94",
+          "label": "Text",
+          "wert": "Planung gemeinsam mit Dobesch Showtechnik",
+          "lang": false
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "typ": "abschnitt",
+    "id": "zf5",
+    "label": "Häufige Fragen",
+    "kinder": [
+     {
+      "typ": "text",
+      "id": "zf95",
+      "label": "Überschrift",
+      "wert": "Häufige Fragen",
+      "lang": false
+     },
+     {
+      "typ": "liste",
+      "id": "zf96",
+      "label": "Fragen",
+      "eintraege": [
+       {
+        "id": "zf97",
+        "kinder": [
+         {
+          "typ": "text",
+          "id": "zf98",
+          "label": "Frage",
+          "wert": "Hast du Erfahrung mit großen Zelten?",
+          "lang": false
+         },
+         {
+          "typ": "text",
+          "id": "zf99",
+          "label": "Text",
+          "wert": "Ja, zum Beispiel beim St. Veiter Wiesenmarkt 2026 im vollen Festzelt. Ausschnitte davon seht ihr auf dieser Seite.",
+          "lang": true
+         }
+        ]
+       },
+       {
+        "id": "zf100",
+        "kinder": [
+         {
+          "typ": "text",
+          "id": "zf101",
+          "label": "Frage",
+          "wert": "Bringst du die Technik mit?",
+          "lang": false
+         },
+         {
+          "typ": "text",
+          "id": "zf102",
+          "label": "Text",
+          "wert": "Für große Veranstaltungen plane ich Sound, Licht und Effekte gemeinsam mit Dobesch Showtechnik, passend zu Zeltgröße und Besucherzahl.",
+          "lang": true
+         }
+        ]
+       },
+       {
+        "id": "zf103",
+        "kinder": [
+         {
+          "typ": "text",
+          "id": "zf104",
+          "label": "Frage",
+          "wert": "Spielst du auch Schlager?",
+          "lang": false
+         },
+         {
+          "typ": "text",
+          "id": "zf105",
+          "label": "Text",
+          "wert": "Ja. Schlager, Partyschlager und Mitsing-Hits gehören auf jedes Zeltfest, dazu Charts und Party-Klassiker.",
+          "lang": true
+         }
+        ]
+       },
+       {
+        "id": "zf106",
+        "kinder": [
+         {
+          "typ": "text",
+          "id": "zf107",
+          "label": "Frage",
+          "wert": "Kannst du auch Ansagen machen?",
+          "lang": false
+         },
+         {
+          "typ": "text",
+          "id": "zf108",
+          "label": "Text",
+          "wert": "Ja, mit Funkmikrofon für Ansagen, Verlosungen oder Programmpunkte.",
+          "lang": true
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "typ": "abschnitt",
+    "id": "zf6",
+    "label": "Ist euer Termin noch frei?",
+    "kinder": [
+     {
+      "typ": "text",
+      "id": "zf109",
+      "label": "Überschrift",
+      "wert": "Ist euer Termin noch frei?",
+      "lang": false
+     },
+     {
+      "typ": "text",
+      "id": "zf110",
+      "label": "Text",
+      "wert": "Beantwortet mir ein paar kurze Fragen. Ich melde mich innerhalb von 24 Stunden.",
+      "lang": true
+     },
+     {
+      "typ": "text",
+      "id": "zf111",
+      "label": "Knopf-Text",
+      "wert": "Termin anfragen",
+      "lang": false
+     },
+     {
+      "typ": "link",
+      "id": "zf112",
+      "label": "Linkadresse",
+      "wert": "https://wa.me/436605459207"
+     },
+     {
+      "typ": "text",
+      "id": "zf113",
+      "label": "Knopf-Text",
+      "wert": "Über WhatsApp anfragen",
+      "lang": false
+     }
+    ]
+   }
+  ]
+ },
+ "ueber-mich": {
+  "name": "Über mich",
+  "pfad": "/ueber-mich",
+  "bloecke": [
+   {
+    "typ": "kopf",
+    "label": "Kopfbereich",
+    "kinder": [
+     {
+      "typ": "text",
+      "id": "um12",
+      "label": "Kleine Überschrift",
+      "wert": "DJ RAPHX · Feffernitz, Kärnten",
+      "lang": false
+     },
+     {
+      "typ": "text",
+      "id": "um13",
+      "label": "Große Überschrift",
+      "wert": "Hi, ich bin",
+      "lang": false
+     },
+     {
+      "typ": "text",
+      "id": "um14",
+      "label": "Farbig hervorgehoben",
+      "wert": "Raphael,",
+      "lang": false
+     },
+     {
+      "typ": "text",
+      "id": "um15",
+      "label": "Große Überschrift",
+      "wert": "bekannt als DJ RAPHX.",
+      "lang": false
+     },
+     {
+      "typ": "text",
+      "id": "um16",
+      "label": "Text",
+      "wert": "Beim Feistritzer Faschingsrat stand ich hinter der Theke. Heute stehe ich als DJ RAPHX am Pult. Angefangen hat alles mit ein paar Playlists.",
+      "lang": true
+     },
+     {
+      "typ": "text",
+      "id": "um17",
+      "label": "Knopf-Text",
+      "wert": "Meine Geschichte",
+      "lang": false
+     },
+     {
+      "typ": "text",
+      "id": "um18",
+      "label": "Link-Text",
+      "wert": "Termin anfragen",
+      "lang": false
+     },
+     {
+      "typ": "bild",
+      "id": "um19",
+      "label": "Bild",
+      "wert": {
+       "bild": "/v3neu/img/raphael-seite.webp",
+       "alt": "Raphael mit Kopfhörern um den Hals und verschränkten Armen",
+       "breite": 930,
+       "hoehe": 1200
+      }
+     }
+    ]
+   },
+   {
+    "typ": "abschnitt",
+    "id": "um1",
+    "label": "Mein erster Auftritt im Stammlokal",
+    "kinder": [
+     {
+      "typ": "bild",
+      "id": "um20",
+      "label": "Bild",
+      "wert": {
+       "bild": "/v3neu/img/loc-senita.webp",
+       "alt": "Senita’s Treff in Feffernitz im Winter mit Weihnachtsbeleuchtung",
+       "breite": 900,
+       "hoehe": 675
+      }
+     },
+     {
+      "typ": "text",
+      "id": "um21",
+      "label": "Bildunterschrift",
+      "wert": "Senita’s Treff · Feffernitz · Foto von Senita’s Treff",
+      "lang": false
+     },
+     {
+      "typ": "text",
+      "id": "um22",
+      "label": "Kleine Überschrift",
+      "wert": "28. März 2026",
+      "lang": false
+     },
+     {
+      "typ": "text",
+      "id": "um23",
+      "label": "Überschrift",
+      "wert": "Mein erster Auftritt im Stammlokal",
+      "lang": false
+     },
+     {
+      "typ": "text",
+      "id": "um24",
+      "label": "Text",
+      "wert": "Auf privaten Feiern hatte ich schon öfter aufgelegt. Beim Faschingsrat stellte ich die Musik für unsere Gäste zusammen. Von der Theke aus konnte ich direkt sehen, welche Songs sie zum Tanzen brachten.",
+      "lang": true
+     },
+     {
+      "typ": "text",
+      "id": "um25",
+      "label": "Text",
+      "wert": "Anfang 2026 wollte ich wissen, wie sich das vor einem ganzen Lokal anfühlt. Also fragte ich in meinem Stammlokal in Feffernitz, ob ich einmal auflegen darf.",
+      "lang": true
+     },
+     {
+      "typ": "text",
+      "id": "um26",
+      "label": "Text",
+      "wert": "Am 28. März stand ich dann im Senita’s Treff am Pult. Ich war ziemlich nervös. Das Lokal war voll, die Leute tanzten und ich wusste, dass ich das öfter machen wollte.",
+      "lang": true
+     }
+    ]
+   },
+   {
+    "typ": "abschnitt",
+    "id": "um2",
+    "label": "Am liebsten das Original.",
+    "kinder": [
+     {
+      "typ": "text",
+      "id": "um27",
+      "label": "Kleine Überschrift",
+      "wert": "Meine Musik",
+      "lang": false
+     },
+     {
+      "typ": "text",
+      "id": "um28",
+      "label": "Überschrift",
+      "wert": "Am liebsten das Original.",
+      "lang": false
+     },
+     {
+      "typ": "text",
+      "id": "um29",
+      "label": "Text",
+      "wert": "Meine Eltern haben mich mit den Klassikern der 70er, 80er und 90er großgezogen. Als Teenager kamen die Hits der 2000er dazu. Bei vielen dieser Songs lege ich bis heute am liebsten das Original auf.",
+      "lang": true
+     },
+     {
+      "typ": "text",
+      "id": "um30",
+      "label": "Text",
+      "wert": "Klavierspielen habe ich mir als Kind selbst beigebracht, Gitarre später als Teenager. Und jetzt bin ich neugierig. **Bei welchem Song müsst ihr sofort auf die Tanzfläche?**",
+      "lang": true
+     },
+     {
+      "typ": "link",
+      "id": "um31",
+      "label": "Linkadresse",
+      "wert": "https://wa.me/436605459207?text=Hallo%20Raphael%2C%20bei%20diesem%20Song%20muss%20ich%20sofort%20auf%20die%20Tanzfl%C3%A4che%3A%20"
+     },
+     {
+      "typ": "text",
+      "id": "um32",
+      "label": "Link-Text",
+      "wert": "Verratet mir euren Song",
+      "lang": false
+     },
+     {
+      "typ": "bild",
+      "id": "um33",
+      "label": "Bild",
+      "wert": {
+       "bild": "/v3neu/img/wiesenmarkt-buehne.webp",
+       "alt": "DJ RAPHX auf der großen LED-Wand beim St. Veiter Wiesenmarkt",
+       "breite": 576,
+       "hoehe": 432
+      }
+     },
+     {
+      "typ": "text",
+      "id": "um34",
+      "label": "Bildunterschrift",
+      "wert": "St. Veiter Wiesenmarkt 2026",
+      "lang": false
+     }
+    ]
+   },
+   {
+    "typ": "abschnitt",
+    "id": "um3",
+    "label": "Die Technik kenne ich von klein auf.",
+    "kinder": [
+     {
+      "typ": "text",
+      "id": "um35",
+      "label": "Kleine Überschrift",
+      "wert": "Mein Weg in die Veranstaltungstechnik",
+      "lang": false
+     },
+     {
+      "typ": "text",
+      "id": "um36",
+      "label": "Überschrift",
+      "wert": "Die Technik kenne\nich",
+      "lang": false
+     },
+     {
+      "typ": "text",
+      "id": "um37",
+      "label": "Farbig hervorgehoben",
+      "wert": "von klein auf.",
+      "lang": false
+     },
+     {
+      "typ": "text",
+      "id": "um38",
+      "label": "Text",
+      "wert": "Durch den Elektrotechnikbetrieb meines Vaters war ich schon früh neugierig darauf, wie Technik funktioniert. Nach der Schule machte ich selbst eine Lehre in der Elektrotechnik.",
+      "lang": true
+     },
+     {
+      "typ": "text",
+      "id": "um39",
+      "label": "Text",
+      "wert": "Im Frühjahr 2026 fand ich in der Veranstaltungstechnik die Verbindung zur Musik. Heute plane ich mit euch, welche Songs ihr hören wollt und welche Tonanlage und Beleuchtung zu eurem Fest passen.",
+      "lang": true
+     },
+     {
+      "typ": "text",
+      "id": "um40",
+      "label": "Frage",
+      "wert": "Was ich abseits des DJ-Pults mache",
+      "lang": false
+     },
+     {
+      "typ": "text",
+      "id": "um41",
+      "label": "Text",
+      "wert": "Seit Mai 2026 arbeite ich auch bei Dein Finanzcoach und bin auf dem Weg zum Versicherungsagenten. Was mir an beiden Berufen gefällt, ist der persönliche Kontakt. Ich höre gerne zu und finde gemeinsam mit euch heraus, was zu euch passt.",
+      "lang": true
+     }
+    ]
+   },
+   {
+    "typ": "abschnitt",
+    "id": "um4",
+    "label": "Warum ihr DJ RAPHX buchen solltet.",
+    "kinder": [
+     {
+      "typ": "text",
+      "id": "um42",
+      "label": "Überschrift",
+      "wert": "Warum ihr",
+      "lang": false
+     },
+     {
+      "typ": "text",
+      "id": "um43",
+      "label": "Farbig hervorgehoben",
+      "wert": "DJ RAPHX",
+      "lang": false
+     },
+     {
+      "typ": "text",
+      "id": "um44",
+      "label": "Überschrift",
+      "wert": "buchen solltet.",
+      "lang": false
+     },
+     {
+      "typ": "liste",
+      "id": "um45",
+      "label": "Vorteile",
+      "eintraege": [
+       {
+        "id": "um46",
+        "kinder": [
+         {
+          "typ": "text",
+          "id": "um47",
+          "label": "Titel",
+          "wert": "Live-Mixing",
+          "lang": false
+         },
+         {
+          "typ": "text",
+          "id": "um48",
+          "label": "Text",
+          "wert": "Ich passe die Musik spontan an eure Tanzfläche an.",
+          "lang": false
+         }
+        ]
+       },
+       {
+        "id": "um49",
+        "kinder": [
+         {
+          "typ": "text",
+          "id": "um50",
+          "label": "Titel",
+          "wert": "Persönliche Betreuung",
+          "lang": false
+         },
+         {
+          "typ": "text",
+          "id": "um51",
+          "label": "Text",
+          "wert": "Vom ersten Gespräch bis zum letzten Song habt ihr einen direkten Ansprechpartner.",
+          "lang": true
+         }
+        ]
+       },
+       {
+        "id": "um52",
+        "kinder": [
+         {
+          "typ": "text",
+          "id": "um53",
+          "label": "Titel",
+          "wert": "Location-Check",
+          "lang": false
+         },
+         {
+          "typ": "text",
+          "id": "um54",
+          "label": "Text",
+          "wert": "Ich prüfe vorab die Gegebenheiten eurer Veranstaltung.",
+          "lang": false
+         }
+        ]
+       },
+       {
+        "id": "um55",
+        "kinder": [
+         {
+          "typ": "text",
+          "id": "um56",
+          "label": "Titel",
+          "wert": "Eure Musikwünsche",
+          "lang": false
+         },
+         {
+          "typ": "text",
+          "id": "um57",
+          "label": "Text",
+          "wert": "Lieblingssongs und No-Gos werden gemeinsam abgestimmt.",
+          "lang": false
+         }
+        ]
+       },
+       {
+        "id": "um58",
+        "kinder": [
+         {
+          "typ": "text",
+          "id": "um59",
+          "label": "Titel",
+          "wert": "Professionelle Technik",
+          "lang": false
+         },
+         {
+          "typ": "text",
+          "id": "um60",
+          "label": "Text",
+          "wert": "Sound und Licht passend zu eurer Veranstaltung.",
+          "lang": false
+         }
+        ]
+       },
+       {
+        "id": "um61",
+        "kinder": [
+         {
+          "typ": "text",
+          "id": "um62",
+          "label": "Titel",
+          "wert": "Schnelle Rückmeldung",
+          "lang": false
+         },
+         {
+          "typ": "text",
+          "id": "um63",
+          "label": "Text",
+          "wert": "Antwort innerhalb von 24 Stunden.",
+          "lang": false
+         }
+        ]
+       },
+       {
+        "id": "um64",
+        "kinder": [
+         {
+          "typ": "text",
+          "id": "um65",
+          "label": "Titel",
+          "wert": "Eigene Produktionen",
+          "lang": false
+         },
+         {
+          "typ": "text",
+          "id": "um66",
+          "label": "Text",
+          "wert": "Individuelle musikalische Handschrift und eigene Mashups.",
+          "lang": false
+         }
+        ]
+       },
+       {
+        "id": "um67",
+        "kinder": [
+         {
+          "typ": "text",
+          "id": "um68",
+          "label": "Titel",
+          "wert": "Transparente Planung",
+          "lang": false
+         },
+         {
+          "typ": "text",
+          "id": "um69",
+          "label": "Text",
+          "wert": "Ihr wisst vorab, welche Leistungen ihr bekommt.",
+          "lang": false
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "typ": "abschnitt",
+    "id": "um5",
+    "label": "Warum ein DJ für eure Veranstaltung in Kärnten?",
+    "kinder": [
+     {
+      "typ": "text",
+      "id": "um70",
+      "label": "Überschrift",
+      "wert": "Warum ein DJ für eure Veranstaltung in",
+      "lang": false
+     },
+     {
+      "typ": "text",
+      "id": "um71",
+      "label": "Farbig hervorgehoben",
+      "wert": "Kärnten?",
+      "lang": false
+     },
+     {
+      "typ": "text",
+      "id": "um72",
+      "label": "Text",
+      "wert": "Jede Veranstaltung ist anders. Ob romantische Hochzeit, ausgelassene Geburtstagsfeier, stilvolles Firmenevent oder ein volles Festzelt – die richtige Musik macht den Unterschied.",
+      "lang": true
+     },
+     {
+      "typ": "text",
+      "id": "um73",
+      "label": "Text",
+      "wert": "Doch wie schafft man es, unterschiedliche Generationen und Musikgeschmäcker auf einer Tanzfläche zu vereinen?",
+      "lang": true
+     },
+     {
+      "typ": "text",
+      "id": "um74",
+      "label": "Text",
+      "wert": "Genau hier komme ich ins Spiel. Gemeinsam besprechen wir eure Vorstellungen, eure Lieblingssongs und den Ablauf eurer Veranstaltung. Während der Feier habe ich die Tanzfläche immer im Blick, gehe auf spontane Musikwünsche ein und passe die Musik der Stimmung an.",
+      "lang": true
+     },
+     {
+      "typ": "text",
+      "id": "um75",
+      "label": "Text",
+      "wert": "Von der entspannten Hintergrundmusik beim Empfang bis zu den größten Partyhits in den frühen Morgenstunden begleite ich euch mit dem passenden Sound und professioneller Licht- und Tontechnik.",
+      "lang": true
+     }
+    ]
+   },
+   {
+    "typ": "abschnitt",
+    "id": "um6",
+    "label": "Ihr kümmert euch ums Feiern.Ich kümmere mich um die Musik und die Stimmung.",
+    "kinder": [
+     {
+      "typ": "text",
+      "id": "um76",
+      "label": "Kleine Überschrift",
+      "wert": "Kostenloses Kennenlerngespräch",
+      "lang": false
+     },
+     {
+      "typ": "text",
+      "id": "um77",
+      "label": "Überschrift",
+      "wert": "Ihr kümmert euch ums Feiern.",
+      "lang": false
+     },
+     {
+      "typ": "text",
+      "id": "um78",
+      "label": "Überschrift",
+      "wert": "Ich kümmere mich um die Musik und die Stimmung.",
+      "lang": false
+     },
+     {
+      "typ": "text",
+      "id": "um79",
+      "label": "Text",
+      "wert": "Lernen wir uns bei einem kostenlosen und unverbindlichen Videocall kennen. Erzählt mir von euren Plänen und gemeinsam finden wir heraus, wie wir eure Veranstaltung zu einem unvergesslichen Erlebnis machen.",
+      "lang": true
+     },
+     {
+      "typ": "text",
+      "id": "um80",
+      "label": "Knopf-Text",
+      "wert": "Kostenloses Kennenlerngespräch vereinbaren",
+      "lang": false
+     }
+    ]
+   },
+   {
+    "typ": "abschnitt",
+    "id": "um7",
+    "label": "So arbeite ich",
+    "kinder": [
+     {
+      "typ": "text",
+      "id": "um81",
+      "label": "Überschrift",
+      "wert": "So arbeite ich",
+      "lang": false
+     },
+     {
+      "typ": "liste",
+      "id": "um82",
+      "label": "Karten",
+      "eintraege": [
+       {
+        "id": "um83",
+        "kinder": [
+         {
+          "typ": "text",
+          "id": "um84",
+          "label": "Titel",
+          "wert": "Persönlich",
+          "lang": false
+         },
+         {
+          "typ": "text",
+          "id": "um85",
+          "label": "Text",
+          "wert": "Vor eurem Fest reden wir über Musik, Ablauf, Wünsche und No-Gos. Am Abend beobachte ich die Tanzfläche und gehe auf eure Gäste ein.",
+          "lang": true
+         }
+        ]
+       },
+       {
+        "id": "um86",
+        "kinder": [
+         {
+          "typ": "text",
+          "id": "um87",
+          "label": "Titel",
+          "wert": "Musik und Technik aus einer Hand",
+          "lang": false
+         },
+         {
+          "typ": "text",
+          "id": "um88",
+          "label": "Text",
+          "wert": "Durch meinen technischen Hintergrund bekommt ihr zuverlässigen Sound, Licht und einen sauberen Aufbau. Ihr habt nur einen Ansprechpartner.",
+          "lang": true
+         }
+        ]
+       },
+       {
+        "id": "um89",
+        "kinder": [
+         {
+          "typ": "text",
+          "id": "um90",
+          "label": "Titel",
+          "wert": "Entspannt für euch",
+          "lang": false
+         },
+         {
+          "typ": "text",
+          "id": "um91",
+          "label": "Text",
+          "wert": "Klare Absprachen und gute Vorbereitung. Ich behalte den Abend im Blick, damit ihr eure eigene Feier genießen könnt.",
+          "lang": true
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "typ": "abschnitt",
+    "id": "um8",
+    "label": "Hinter dem Pult",
+    "kinder": [
+     {
+      "typ": "text",
+      "id": "um92",
+      "label": "Überschrift",
+      "wert": "Hinter dem Pult",
+      "lang": false
+     },
+     {
+      "typ": "text",
+      "id": "um93",
+      "label": "Text",
+      "wert": "Ein paar ehrliche Einblicke: meine Hände am Controller, die Kopfhörer und das Pult, an dem eure Musik entsteht.",
+      "lang": true
+     },
+     {
+      "typ": "liste",
+      "id": "um94",
+      "label": "Fotos",
+      "eintraege": [
+       {
+        "id": "um95",
+        "kinder": [
+         {
+          "typ": "bild",
+          "id": "um96",
+          "label": "Bild",
+          "wert": {
+           "bild": "/v3neu/img/controller.webp",
+           "alt": "Raphael am Controller, eine Hand am Kopfhörer",
+           "breite": 800,
+           "hoehe": 1200
+          }
+         }
+        ]
+       },
+       {
+        "id": "um97",
+        "kinder": [
+         {
+          "typ": "bild",
+          "id": "um98",
+          "label": "Bild",
+          "wert": {
+           "bild": "/v3neu/img/controller-sw.webp",
+           "alt": "Schwarz-Weiß: Hände am Controller",
+           "breite": 1024,
+           "hoehe": 685
+          }
+         }
+        ]
+       },
+       {
+        "id": "um99",
+        "kinder": [
+         {
+          "typ": "bild",
+          "id": "um100",
+          "label": "Bild",
+          "wert": {
+           "bild": "/v3neu/img/pult.webp",
+           "alt": "Raphael in Hemd und Weste am DJ-Pult",
+           "breite": 900,
+           "hoehe": 1200
+          }
+         }
+        ]
+       },
+       {
+        "id": "um101",
+        "kinder": [
+         {
+          "typ": "bild",
+          "id": "um102",
+          "label": "Bild",
+          "wert": {
+           "bild": "/v3neu/img/kopfhoerer.webp",
+           "alt": "Raphael hält die Kopfhörer in beiden Händen",
+           "breite": 800,
+           "hoehe": 1200
+          }
+         }
+        ]
+       },
+       {
+        "id": "um103",
+        "kinder": [
+         {
+          "typ": "bild",
+          "id": "um104",
+          "label": "Bild",
+          "wert": {
+           "bild": "/v3neu/img/regler.webp",
+           "alt": "Hand an den Reglern",
+           "breite": 1024,
+           "hoehe": 1535
+          }
+         }
+        ]
+       },
+       {
+        "id": "um105",
+        "kinder": [
+         {
+          "typ": "bild",
+          "id": "um106",
+          "label": "Bild",
+          "wert": {
+           "bild": "/v3neu/img/smartphone.webp",
+           "alt": "Raphael zeigt ein Smartphone mit dem DJ-RAPHX-Logo",
+           "breite": 800,
+           "hoehe": 1200
+          }
+         }
+        ]
+       },
+       {
+        "id": "um107",
+        "kinder": [
+         {
+          "typ": "bild",
+          "id": "um108",
+          "label": "Bild",
+          "wert": {
+           "bild": "/v3neu/img/tattoo-sw.webp",
+           "alt": "Schwarz-Weiß: tätowierte Unterarme am Pult",
+           "breite": 800,
+           "hoehe": 1200
+          }
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "typ": "abschnitt",
+    "id": "um9",
+    "label": "Mein Social Media",
+    "kinder": [
+     {
+      "typ": "text",
+      "id": "um109",
+      "label": "Überschrift",
+      "wert": "Mein Social Media",
+      "lang": false
+     },
+     {
+      "typ": "text",
+      "id": "um110",
+      "label": "Text",
+      "wert": "Noch mehr Musik, aktuelle Auftritte und exklusive Einblicke hinter die Kulissen findet ihr auf meinen Social-Media-Kanälen.",
+      "lang": true
+     },
+     {
+      "typ": "liste",
+      "id": "um111",
+      "label": "Kanäle",
+      "eintraege": [
+       {
+        "id": "um112",
+        "kinder": [
+         {
+          "typ": "link",
+          "id": "um113",
+          "label": "Linkadresse",
+          "wert": "https://www.instagram.com/dj_raphx/"
+         },
+         {
+          "typ": "text",
+          "id": "um114",
+          "label": "Text",
+          "wert": "**Instagram**@dj_raphx",
+          "lang": false
+         }
+        ]
+       },
+       {
+        "id": "um115",
+        "kinder": [
+         {
+          "typ": "link",
+          "id": "um116",
+          "label": "Linkadresse",
+          "wert": "https://www.tiktok.com/@dj_raphx"
+         },
+         {
+          "typ": "text",
+          "id": "um117",
+          "label": "Text",
+          "wert": "**TikTok**@dj_raphx",
+          "lang": false
+         }
+        ]
+       },
+       {
+        "id": "um118",
+        "kinder": [
+         {
+          "typ": "link",
+          "id": "um119",
+          "label": "Linkadresse",
+          "wert": "https://soundcloud.com/raphael-taxer"
+         },
+         {
+          "typ": "text",
+          "id": "um120",
+          "label": "Text",
+          "wert": "**SoundCloud**raphael-taxer",
+          "lang": false
+         }
+        ]
+       },
+       {
+        "id": "um121",
+        "kinder": [
+         {
+          "typ": "link",
+          "id": "um122",
+          "label": "Linkadresse",
+          "wert": "https://www.facebook.com/raphael.taxer.7/"
+         },
+         {
+          "typ": "text",
+          "id": "um123",
+          "label": "Text",
+          "wert": "**Facebook**Raphael Taxer",
+          "lang": false
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "typ": "abschnitt",
+    "id": "um10",
+    "label": "Hört rein",
+    "kinder": [
+     {
+      "typ": "text",
+      "id": "um124",
+      "label": "Überschrift",
+      "wert": "Hört rein",
+      "lang": false
+     },
+     {
+      "typ": "text",
+      "id": "um125",
+      "label": "Text",
+      "wert": "Meine Party-Mixe auf SoundCloud. In FL Studio produziere ich auch eigene Party-Songs.",
+      "lang": true
+     },
+     {
+      "typ": "liste",
+      "id": "um126",
+      "label": "Einträge",
+      "eintraege": [
+       {
+        "id": "um127",
+        "kinder": [
+         {
+          "typ": "text",
+          "id": "um128",
+          "label": "Link-Text",
+          "wert": "Party Mix 3",
+          "lang": false
+         },
+         {
+          "typ": "text",
+          "id": "um129",
+          "label": "Text",
+          "wert": "SoundCloud",
+          "lang": false
+         }
+        ]
+       },
+       {
+        "id": "um130",
+        "kinder": [
+         {
+          "typ": "text",
+          "id": "um131",
+          "label": "Link-Text",
+          "wert": "Party Mix 2",
+          "lang": false
+         },
+         {
+          "typ": "text",
+          "id": "um132",
+          "label": "Text",
+          "wert": "SoundCloud",
+          "lang": false
+         }
+        ]
+       },
+       {
+        "id": "um133",
+        "kinder": [
+         {
+          "typ": "text",
+          "id": "um134",
+          "label": "Link-Text",
+          "wert": "Party Mix 1",
+          "lang": false
+         },
+         {
+          "typ": "text",
+          "id": "um135",
+          "label": "Text",
+          "wert": "SoundCloud",
+          "lang": false
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "typ": "abschnitt",
+    "id": "um11",
+    "label": "Ist euer Termin noch frei?",
+    "kinder": [
+     {
+      "typ": "text",
+      "id": "um136",
+      "label": "Überschrift",
+      "wert": "Ist euer Termin noch frei?",
+      "lang": false
+     },
+     {
+      "typ": "text",
+      "id": "um137",
+      "label": "Text",
+      "wert": "Beantwortet mir ein paar kurze Fragen. Ich melde mich innerhalb von 24 Stunden.",
+      "lang": true
+     },
+     {
+      "typ": "text",
+      "id": "um138",
+      "label": "Knopf-Text",
+      "wert": "Termin anfragen",
+      "lang": false
+     },
+     {
+      "typ": "link",
+      "id": "um139",
+      "label": "Linkadresse",
+      "wert": "https://wa.me/436605459207"
+     },
+     {
+      "typ": "text",
+      "id": "um140",
+      "label": "Knopf-Text",
+      "wert": "Über WhatsApp anfragen",
+      "lang": false
+     }
+    ]
+   }
+  ]
+ },
+ "partner": {
+  "name": "Partner",
+  "pfad": "/partner",
+  "bloecke": [
+   {
+    "typ": "kopf",
+    "label": "Kopfbereich",
+    "kinder": [
+     {
+      "typ": "text",
+      "id": "pt1",
+      "label": "Große Überschrift",
+      "wert": "Meine Partner",
+      "lang": false
+     },
+     {
+      "typ": "text",
+      "id": "pt2",
+      "label": "Text",
+      "wert": "Partner, auf die ich mich verlasse.",
+      "lang": false
+     }
+    ]
+   },
+   {
+    "typ": "kopf",
+    "label": "Inhalt",
+    "kinder": [
+     {
+      "typ": "liste",
+      "id": "pt3",
+      "label": "Partner",
+      "eintraege": [
+       {
+        "id": "pt4",
+        "kinder": [
+         {
+          "typ": "link",
+          "id": "pt5",
+          "label": "Linkadresse",
+          "wert": "https://www.melaniemaurerfotografie.at"
+         },
+         {
+          "typ": "bild",
+          "id": "pt6",
+          "label": "Bild",
+          "wert": {
+           "bild": "/v3neu/img/p-melanie-maurer.webp",
+           "alt": "Logo Melanie Maurer",
+           "breite": 480,
+           "hoehe": 360
+          }
+         },
+         {
+          "typ": "text",
+          "id": "pt7",
+          "label": "Name",
+          "wert": "Melanie Maurer",
+          "lang": false
+         },
+         {
+          "typ": "text",
+          "id": "pt8",
+          "label": "Beschreibung",
+          "wert": "Business- und Familienfotografin",
+          "lang": false
+         }
+        ]
+       },
+       {
+        "id": "pt9",
+        "kinder": [
+         {
+          "typ": "text",
+          "id": "pt10",
+          "label": "Text",
+          "wert": "Matthias Taxer",
+          "lang": false
+         },
+         {
+          "typ": "text",
+          "id": "pt11",
+          "label": "Text",
+          "wert": "Fotografie",
+          "lang": false
+         },
+         {
+          "typ": "text",
+          "id": "pt12",
+          "label": "Name",
+          "wert": "Matthias Taxer Fotografie",
+          "lang": false
+         },
+         {
+          "typ": "text",
+          "id": "pt13",
+          "label": "Beschreibung",
+          "wert": "Fotograf",
+          "lang": false
+         }
+        ]
+       },
+       {
+        "id": "pt14",
+        "kinder": [
+         {
+          "typ": "link",
+          "id": "pt15",
+          "label": "Linkadresse",
+          "wert": "https://www.dobesch.at"
+         },
+         {
+          "typ": "bild",
+          "id": "pt16",
+          "label": "Bild",
+          "wert": {
+           "bild": "/v3neu/img/p-dobesch.png",
+           "alt": "Logo Dobesch Showtechnik",
+           "breite": 414,
+           "hoehe": 189
+          }
+         },
+         {
+          "typ": "text",
+          "id": "pt17",
+          "label": "Name",
+          "wert": "Dobesch Showtechnik",
+          "lang": false
+         },
+         {
+          "typ": "text",
+          "id": "pt18",
+          "label": "Beschreibung",
+          "wert": "Veranstaltungstechnik und Eventplanung",
+          "lang": false
+         }
+        ]
+       },
+       {
+        "id": "pt19",
+        "kinder": [
+         {
+          "typ": "link",
+          "id": "pt20",
+          "label": "Linkadresse",
+          "wert": "https://www.dein-finanzcoach.at"
+         },
+         {
+          "typ": "bild",
+          "id": "pt21",
+          "label": "Bild",
+          "wert": {
+           "bild": "/v3neu/img/p-finanzcoach.png",
+           "alt": "Logo Dein Finanzcoach",
+           "breite": 480,
+           "hoehe": 171
+          }
+         },
+         {
+          "typ": "text",
+          "id": "pt22",
+          "label": "Name",
+          "wert": "Dein Finanzcoach",
+          "lang": false
+         },
+         {
+          "typ": "text",
+          "id": "pt23",
+          "label": "Beschreibung",
+          "wert": "Versicherungspartner",
+          "lang": false
+         }
+        ]
+       },
+       {
+        "id": "pt24",
+        "kinder": [
+         {
+          "typ": "link",
+          "id": "pt25",
+          "label": "Linkadresse",
+          "wert": "https://www.app-tax.at"
+         },
+         {
+          "typ": "bild",
+          "id": "pt26",
+          "label": "Bild",
+          "wert": {
+           "bild": "/v3neu/img/p-app-steuerberatung.webp",
+           "alt": "Logo APP Steuerberatung",
+           "breite": 605,
+           "hoehe": 160
+          }
+         },
+         {
+          "typ": "text",
+          "id": "pt27",
+          "label": "Name",
+          "wert": "APP Steuerberatung",
+          "lang": false
+         },
+         {
+          "typ": "text",
+          "id": "pt28",
+          "label": "Beschreibung",
+          "wert": "Steuerberatung",
+          "lang": false
+         }
+        ]
+       },
+       {
+        "id": "pt29",
+        "kinder": [
+         {
+          "typ": "link",
+          "id": "pt30",
+          "label": "Linkadresse",
+          "wert": "https://elektro-taxer.at"
+         },
+         {
+          "typ": "bild",
+          "id": "pt31",
+          "label": "Bild",
+          "wert": {
+           "bild": "/v3neu/img/p-elektro-taxer.jpg",
+           "alt": "Logo Elektro Taxer GmbH",
+           "breite": 447,
+           "hoehe": 447
+          }
+         },
+         {
+          "typ": "text",
+          "id": "pt32",
+          "label": "Name",
+          "wert": "Elektro Taxer GmbH",
+          "lang": false
+         },
+         {
+          "typ": "text",
+          "id": "pt33",
+          "label": "Beschreibung",
+          "wert": "Elektrotechnik",
+          "lang": false
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "impressum": {
+  "name": "Impressum",
+  "pfad": "/impressum",
+  "bloecke": [
+   {
+    "typ": "kopf",
+    "label": "Kopfbereich",
+    "kinder": [
+     {
+      "typ": "text",
+      "id": "im1",
+      "label": "Große Überschrift",
+      "wert": "Impressum",
+      "lang": false
+     },
+     {
+      "typ": "text",
+      "id": "im2",
+      "label": "Text",
+      "wert": "Angaben gemäß § 5 ECG und Offenlegung gemäß § 25 Mediengesetz.",
+      "lang": true
+     }
+    ]
+   },
+   {
+    "typ": "kopf",
+    "label": "Inhalt",
+    "kinder": [
+     {
+      "typ": "liste",
+      "id": "im3",
+      "label": "Karten",
+      "eintraege": [
+       {
+        "id": "im4",
+        "kinder": [
+         {
+          "typ": "text",
+          "id": "im5",
+          "label": "Überschrift",
+          "wert": "Angaben gemäß § 5 ECG",
+          "lang": false
+         },
+         {
+          "typ": "text",
+          "id": "im6",
+          "label": "Text",
+          "wert": "DJ RAPHX\nRaphael Taxer\nLina-Domenig Straße 118\n9710 Feffernitz, Österreich",
+          "lang": true
+         }
+        ]
+       },
+       {
+        "id": "im7",
+        "kinder": [
+         {
+          "typ": "text",
+          "id": "im8",
+          "label": "Überschrift",
+          "wert": "Kontakt",
+          "lang": false
+         },
+         {
+          "typ": "text",
+          "id": "im9",
+          "label": "Text",
+          "wert": "E-Mail: [dj.raphx@icloud.com](mailto:dj.raphx@icloud.com)\nTel: [+43 660 5459207](tel:+436605459207)",
+          "lang": true
+         }
+        ]
+       },
+       {
+        "id": "im10",
+        "kinder": [
+         {
+          "typ": "text",
+          "id": "im11",
+          "label": "Überschrift",
+          "wert": "Unternehmensgegenstand",
+          "lang": false
+         },
+         {
+          "typ": "text",
+          "id": "im12",
+          "label": "Text",
+          "wert": "DJ-Dienstleistungen für Veranstaltungen aller Art.",
+          "lang": false
+         }
+        ]
+       },
+       {
+        "id": "im13",
+        "kinder": [
+         {
+          "typ": "text",
+          "id": "im14",
+          "label": "Überschrift",
+          "wert": "Offenlegung gemäß § 25 Mediengesetz",
+          "lang": false
+         },
+         {
+          "typ": "text",
+          "id": "im15",
+          "label": "Text",
+          "wert": "Medieninhaber: Raphael Taxer, Feffernitz\nGrundlegende Richtung: Information über die DJ-Dienstleistungen von DJ RAPHX.",
+          "lang": true
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "typ": "text",
+      "id": "im16",
+      "label": "Text",
+      "wert": "[Allgemeine Geschäftsbedingungen ansehen](/agb)",
+      "lang": false
+     }
+    ]
+   }
+  ]
+ },
+ "datenschutz": {
+  "name": "Datenschutz",
+  "pfad": "/datenschutz",
+  "bloecke": [
+   {
+    "typ": "kopf",
+    "label": "Kopfbereich",
+    "kinder": [
+     {
+      "typ": "text",
+      "id": "ds1",
+      "label": "Große Überschrift",
+      "wert": "Datenschutz",
+      "lang": false
+     },
+     {
+      "typ": "text",
+      "id": "ds2",
+      "label": "Text",
+      "wert": "Wie ich mit euren Daten umgehe.",
+      "lang": false
+     }
+    ]
+   },
+   {
+    "typ": "kopf",
+    "label": "Inhalt",
+    "kinder": [
+     {
+      "typ": "dok",
+      "id": "ds3",
+      "label": "Text",
+      "wert": "## Datenschutzrichtlinie\n\nRaphael Taxer ist der Betreiber dieser Webseite und verantwortlich für die Verarbeitung Ihrer personenbezogenen Daten.\n\n## Erfasste Daten\n\nBeim Besuch werden automatisch erfasst: Browsertyp, IP-Adresse, Zeitzone sowie Informationen über besuchte Seiten.\n\n## Ihre Rechte (DSGVO)\n\n- Recht auf Auskunft\n- Recht auf Berichtigung\n- Recht auf Löschung\n- Recht auf Einschränkung der Verarbeitung\n- Recht auf Datenübertragbarkeit\n- Recht auf Widerspruch\n- Recht auf Beschwerde bei der Österreichischen Datenschutzbehörde ([dsb.gv.at](https://www.dsb.gv.at))\n\n## Welche Dienste diese Webseite nutzt\n\n- **Hosting:** Die Webseite wird bei Vercel Inc. gehostet.\n- **Anfrageformular:** Name, E-Mail, Telefon, Datum, Anlass und eure Nachricht werden gespeichert, damit ich eure Anfrage bearbeiten kann.\n- **Keine Cookies und keine Analyse-Tools:** Diese Webseite setzt keine Cookies, speichert nichts in eurem Browser und verwendet kein Tracking.\n- **Keine eingebetteten Drittanbieter:** Schriften, Bilder und Videos liegen auf meinem eigenen Server. Instagram, TikTok, Facebook, SoundCloud, WhatsApp und Google Maps sind nur verlinkt. Erst wenn ihr einen solchen Link anklickt, öffnet sich die Seite des Anbieters.\n\n## Kontakt\n\nMail: [dj.raphx@icloud.com](mailto:dj.raphx@icloud.com) · Tel: [+43 660 5459207](tel:+436605459207)"
+     }
+    ]
+   }
+  ]
+ }
+}

@@ -5,10 +5,11 @@ import { useRouter } from 'next/navigation';
 import AdminBookings from './AdminBookings';
 import AdminCalendar from './AdminCalendar';
 import AdminStartseite from './AdminStartseite';
+import AdminSeiten, { StartseitenReihenfolge } from './AdminSeiten';
 
 // Die Tabs „Bewertungen“, „Galerie“, „Pakete“ und „Inhalte“ gehörten zur alten Website und sind
 // ausgeblendet. Die neue Startseite wird im Tab „Startseite“ bearbeitet (inkl. Bewertungen und Pakete).
-type Tab = 'bookings' | 'calendar' | 'startseite';
+type Tab = 'bookings' | 'calendar' | 'startseite' | 'anlaesse' | 'ueber' | 'partner' | 'recht';
 
 const IconBookings = () => (
   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
@@ -83,9 +84,15 @@ const tabs: { id: Tab; label: string; Icon: React.FC }[] = [
   { id: 'bookings',   label: 'Buchungen',  Icon: IconBookings },
   { id: 'calendar',   label: 'Kalender',   Icon: IconCalendar },
   { id: 'startseite', label: 'Startseite', Icon: IconCMS },
+  { id: 'anlaesse',   label: 'Anlässe',    Icon: IconPackages },
+  { id: 'ueber',      label: 'Über mich',  Icon: IconReviews },
+  { id: 'partner',    label: 'Partner',    Icon: IconGallery },
+  { id: 'recht',      label: 'Rechtliches', Icon: IconCMS },
 ];
-// Noch nicht verwendete Symbole der alten Tabs (für spätere Bereiche)
-void IconReviews; void IconGallery; void IconPackages;
+const ANLASS_SEITEN = [
+  { id: 'hochzeiten', name: 'Hochzeiten' }, { id: 'firmenfeiern', name: 'Firmenfeiern' }, { id: 'geburtstage', name: 'Geburtstage' },
+  { id: 'club-bar', name: 'Club & Bar' }, { id: 'maturabaelle', name: 'Maturabälle' }, { id: 'zeltfeste', name: 'Zelt- & Vereinsfeste' },
+];
 
 export default function AdminDashboard() {
   const [tab, setTab] = useState<Tab>('bookings');
@@ -185,7 +192,19 @@ export default function AdminDashboard() {
       <main style={{ maxWidth: '1200px', margin: '0 auto', padding: '36px 24px' }}>
         {tab === 'bookings' && <AdminBookings />}
         {tab === 'calendar' && <AdminCalendar />}
-        {tab === 'startseite' && <AdminStartseite />}
+        {tab === 'startseite' && (<>
+          <details style={{ border: '1px solid var(--border)', borderRadius: '14px', padding: '14px 18px', marginBottom: '24px', background: 'rgba(255,255,255,.015)' }}>
+            <summary style={{ cursor: 'pointer', fontWeight: 600, fontSize: '15px' }}>Reihenfolge der Bereiche auf der Startseite
+              <span style={{ display: 'block', fontWeight: 400, fontSize: '12px', color: 'var(--muted)', marginTop: '3px' }}>Zum Beispiel die Karte „Zuhause in Kärnten“ mit den Bewertungen tauschen. Das Startbild bleibt immer oben.</span>
+            </summary>
+            <div style={{ marginTop: '14px' }}><StartseitenReihenfolge /></div>
+          </details>
+          <AdminStartseite />
+        </>)}
+        {tab === 'anlaesse' && <AdminSeiten titel="Anlässe" beschreibung="Anlass auswählen, dann Texte, Bilder, Listen und die Reihenfolge der Abschnitte ändern und speichern." seiten={ANLASS_SEITEN} />}
+        {tab === 'ueber' && <AdminSeiten titel="Über mich" beschreibung="Texte, Bilder, Listen und die Reihenfolge der Abschnitte der Seite „Über mich“." seiten={[{ id: 'ueber-mich', name: 'Über mich' }]} />}
+        {tab === 'partner' && <AdminSeiten titel="Partner" beschreibung="Partner hinzufügen, entfernen und umsortieren, Logos, Namen, Beschreibungen und Links ändern." seiten={[{ id: 'partner', name: 'Partner' }]} />}
+        {tab === 'recht' && <AdminSeiten titel="Rechtliches" beschreibung="Impressum und Datenschutzerklärung. Bitte nur geprüfte Angaben eintragen." seiten={[{ id: 'impressum', name: 'Impressum' }, { id: 'datenschutz', name: 'Datenschutz' }]} />}
       </main>
     </div>
   );

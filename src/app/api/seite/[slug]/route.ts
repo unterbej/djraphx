@@ -4,9 +4,10 @@ import path from 'path';
 import { getDb } from '@/lib/db';
 import { renderStartseite, STARTSEITE_SEITEN } from '@/lib/startseite';
 import standard from '@/lib/startseite-standard.json';
+import { renderSeiten } from '@/lib/seiten';
 
 // Liefert die Seiten der Website (public/v3neu) aus und setzt dabei die im Admin-Bereich
-// gespeicherten Inhalte der Startseite ein (cms_content, Schlüssel "startseite").
+// gespeicherten Inhalte ein (cms_content: "startseite" und "seite:<name>" für die Unterseiten).
 // Jede Seite enthält die Startseite als eigene Ansicht, deshalb gilt das für alle Seiten.
 // Fehlt ein gespeicherter Stand oder klappt etwas nicht, kommt die Datei unverändert.
 export const dynamic = 'force-dynamic';
@@ -27,15 +28,30 @@ async function datei(req: NextRequest, rel: string): Promise<string | null> {
   }
 }
 
-async function gespeichert(): Promise<unknown | null> {
+async function gespeichert(): Promise<{ startseite: unknown | null; seiten: Record<string, unknown> }> {
+  const leer = { startseite: null, seiten: {} };
   try {
     // Direkt lesen (ohne die Tabellen-Einrichtung von ensureInit), damit die Seite schnell bleibt
-    const r = await getDb().execute({ sql: `SELECT value FROM cms_content WHERE key = ?`, args: ['startseite'] });
-    const v = r.rows[0]?.[0];
-    return typeof v === 'string' && v.trim() ? JSON.parse(v) : null;
+    const r = await getDb().execute({
+      sql: `SELECT key, value FROM cms_content WHERE key = 'startseite' OR key LIKE 'seite:%'`,
+      args: [],
+    });
+    const out: { startseite: unknown | null; seiten: Record<string, unknown> } = { startseite: null, seiten: {} };
+    for (const row of r.rows) {
+      const k = String(row[0]);
+      const v = row[1];
+      if (typeof v !== 'string' || !v.trim()) continue;
+      try {
+        if (k === 'startseite') out.startseite = JSON.parse(v);
+        else out.seiten[k.slice(6)] = JSON.parse(v);
+      } catch {
+        console.error('Seite: gespeicherte Inhalte nicht lesbar', k);
+      }
+    }
+    return out;
   } catch (err) {
-    console.error('Startseite: gespeicherte Inhalte nicht lesbar', err);
-    return null;
+    console.error('Seite: gespeicherte Inhalte nicht lesbar', err);
+    return leer;
   }
 }
 
@@ -48,9 +64,17 @@ export async function GET(req: NextRequest, ctx: { params: Promise<{ slug: strin
   if (html === null) return new Response('Seite nicht gefunden', { status: 404 });
 
   const daten = await gespeichert();
-  if (daten) {
+  // zuerst Unterseiten und Reihenfolge der Abschnitte, dann die Inhalte der Startseite
+  if (Object.keys(daten.seiten).length) {
     try {
-      html = renderStartseite(html, standard, daten);
+      html = renderSeiten(html, daten.seiten);
+    } catch (err) {
+      console.error('Seiten: Inhalte konnten nicht eingesetzt werden', err);
+    }
+  }
+  if (daten.startseite) {
+    try {
+      html = renderStartseite(html, standard, daten.startseite);
     } catch (err) {
       console.error('Startseite: Inhalte konnten nicht eingesetzt werden', err);
     }

@@ -8,7 +8,7 @@ import { STARTSEITE_SEITEN } from '@/lib/startseite';
 // das /api/seite/[slug] beim Ausliefern der Seite einsetzt. Bilder und Videos gehen direkt
 // vom Browser in Vercel Blob (/api/admin/blob).
 
-interface Bild { bild: string; alt: string; breite?: number; hoehe?: number }
+export interface Bild { bild: string; alt: string; breite?: number; hoehe?: number }
 interface Karte extends Bild { titel: string; text: string; pos: string; hinweis: string; tags: string[]; link: string; linktext: string }
 interface Gruppe { titel: string; karten: Karte[] }
 interface Kachel { typ: 'video' | 'bild'; id?: string; video?: string; poster?: string; bild?: string; alt: string; titel: string; untertitel: string; knopf?: string; oben?: boolean }
@@ -121,16 +121,16 @@ async function posterAus(file: File): Promise<Blob | null> {
 
 // ---------- kleine Bausteine ----------
 
-const inputStil: CSSProperties = {
+export const inputStil: CSSProperties = {
   width: '100%', padding: '10px 12px', borderRadius: '10px', border: '1px solid var(--border)', background: 'rgba(255,255,255,.03)',
   color: 'var(--text)', fontFamily: 'inherit', fontSize: '14px', lineHeight: 1.5,
 };
-const knopfStil: CSSProperties = {
+export const knopfStil: CSSProperties = {
   display: 'inline-flex', alignItems: 'center', gap: '6px', padding: '6px 12px', borderRadius: '8px', border: '1px solid var(--border)',
   color: 'var(--dim)', fontSize: '12px', cursor: 'pointer', background: 'transparent', fontFamily: 'inherit',
 };
 
-function Feld({ label, hilfe, children }: { label: string; hilfe?: string; children: ReactNode }) {
+export function Feld({ label, hilfe, children }: { label: string; hilfe?: string; children: ReactNode }) {
   return (
     <label style={{ display: 'block', marginTop: '14px' }}>
       <span style={{ display: 'block', fontSize: '12px', fontWeight: 600, color: 'var(--dim)', marginBottom: '6px', letterSpacing: '.02em' }}>{label}</span>
@@ -150,7 +150,7 @@ function Text({ label, wert, aendern, hilfe, zeilen }: { label: string; wert: st
   );
 }
 
-function Bereich({ titel, beschreibung, children }: { titel: string; beschreibung?: string; children: ReactNode }) {
+export function Bereich({ titel, beschreibung, children }: { titel: string; beschreibung?: string; children: ReactNode }) {
   return (
     <details style={{ border: '1px solid var(--border)', borderRadius: '14px', background: 'linear-gradient(180deg,rgba(255,255,255,.025),rgba(255,255,255,.005))', marginBottom: '12px' }}>
       <summary style={{ cursor: 'pointer', padding: '16px 20px', fontWeight: 600, fontSize: '15px', listStyle: 'revert' }}>
@@ -194,7 +194,7 @@ function Liste<T>({ eintraege, aendern, neu, titel, render, neuText }: {
   );
 }
 
-function BildWahl({ label, wert, aendern, hilfe, transparent, hoch }: { label: string; wert: Bild; aendern: (b: Bild) => void; hilfe?: string; transparent?: boolean; hoch?: boolean }) {
+export function BildWahl({ label, wert, aendern, hilfe, transparent, hoch }: { label: string; wert: Bild; aendern: (b: Bild) => void; hilfe?: string; transparent?: boolean; hoch?: boolean }) {
   const [status, setStatus] = useState('');
   const waehlen = async (file?: File) => {
     if (!file) return;
