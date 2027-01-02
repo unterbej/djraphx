@@ -1,8 +1,8 @@
-// DJ RaphX Buchhaltung – Briefpapier-PDFs: Angebot, Rechnung, Gutschrift
+// DJ RaphX Buchhaltung – Briefpapier-PDFs: Angebot, Rechnung, Gutschrift (Design wie die Skill-Vorlagen)
 import {
   addDays, angebotGueltig, artenListe, direkt, fmtD, fmtNum, fotoText, gigCalc, rechnungDaten, stornoBed, stornoText, todayISO, ustSatz, ustTeil
 } from './core.js';
-import { BRIEF_FONTS, BRIEF_LOGO, BRIEF_LOGO_SIZE } from './assets.js';
+import { BRIEF_FONTS } from './assets.js';
 import { b64 } from './store.js';
 import { dataUrlBytes, empfaenger, kundeVon, pdfLib, pt } from './docs.js';
 import { epcText, qrMatrix } from './qr.js';
@@ -44,204 +44,271 @@ function steuerZeilen(S, was, datum, total) {
 }
 const kuZeile = (S, was) => !S.kuHinweis ? '' : S.kuHinweis.trim() === KU_STANDARD ? `Der ${was} enthält gem. § 6 Abs. 1 Z 27 UStG 1994 keine Umsatzsteuer` : S.kuHinweis;
 
-// Open Sans als TrueType (WinAnsi) einbetten – gemeinsam für Briefpapier und Monatsberichte
-function brFontCtx(L, doc) {
-  const fonts = {}, keys = new Map();
-  for (const k of ['reg', 'bold']) {
-    const ff = BRIEF_FONTS[k], bytes = b64.dec(ff.b64);
+// TrueType-Schriften (WinAnsi) einbetten. brFontCtx: Open Sans für die Monatsberichte; fontCtx: beliebiger Satz (neuer Briefbogen)
+function brFontCtx(L, doc) { const F = fontCtx(L, doc, BRIEF_FONTS); return { ...F, w: (s, size = 9, bold) => F.w(s, size, bold ? 'bold' : 'reg'), t: (page, s, x, top, o = {}) => F.t(page, s, x, top + 0.708 * (o.size || 9), { ...o, cut: o.bold ? 'bold' : 'reg' }), kuerzen: (s, size, bold, maxW) => F.kuerzen(s, size, bold ? 'bold' : 'reg', maxW) }; }
+function fontCtx(L, doc, SATZ) {
+  const fonts = {}, keys = new Map(), m = {};
+  for (const k of Object.keys(SATZ)) {
+    const ff = SATZ[k], bytes = b64.dec(ff.b64); m[k] = { asc: ff.asc, desc: ff.desc };
     const file = doc.context.register(doc.context.flateStream(bytes, { Length1: bytes.length }));
-    const desc = doc.context.register(doc.context.obj({ Type: 'FontDescriptor', FontName: ff.name, Flags: 32, FontBBox: ff.bbox, ItalicAngle: 0, Ascent: ff.asc, Descent: ff.desc, CapHeight: ff.cap, StemV: k === 'bold' ? 140 : 80, FontFile2: file }));
-    fonts[k] = { ref: doc.context.register(doc.context.obj({ Type: 'Font', Subtype: 'TrueType', BaseFont: ff.name, FirstChar: 32, LastChar: 255, Widths: ff.w, Encoding: 'WinAnsiEncoding', FontDescriptor: desc })), w: ff.w, tag: k === 'bold' ? 'OSB' : 'OSR' };
+    const desc = doc.context.register(doc.context.obj({ Type: 'FontDescriptor', FontName: ff.name, Flags: 32, FontBBox: ff.bbox, ItalicAngle: 0, Ascent: ff.asc, Descent: ff.desc, CapHeight: ff.cap, StemV: /bold|head/.test(k) ? 140 : 80, FontFile2: file }));
+    fonts[k] = { ref: doc.context.register(doc.context.obj({ Type: 'Font', Subtype: 'TrueType', BaseFont: ff.name, FirstChar: 32, LastChar: 255, Widths: ff.w, Encoding: 'WinAnsiEncoding', FontDescriptor: desc })), w: ff.w, tag: 'F' + k };
   }
   const fontKey = (page, fo) => { const id = page.ref.toString() + fo.tag; if (!keys.has(id)) keys.set(id, page.node.newFontDictionary(fo.tag, fo.ref)); return keys.get(id); };
-  const w = (s, size = 9, bold) => { const fo = fonts[bold ? 'bold' : 'reg']; return brCodes(s).reduce((t, c) => t + (fo.w[c - 32] || 0), 0) * size / 1000; };
-  const t = (page, s, x, top, o = {}) => {
-    const size = o.size || 9, fo = fonts[o.bold ? 'bold' : 'reg'], codes = brCodes(s); if (!codes.length) return;
-    let xx = x; if (o.align === 'right') xx = x - w(s, size, o.bold); if (o.align === 'center') xx = x - w(s, size, o.bold) / 2;
+  const w = (s, size = 9, cut = 'reg') => { const fo = fonts[cut]; return brCodes(s).reduce((t, c) => t + (fo.w[c - 32] || 0), 0) * size / 1000; };
+  // top = Abstand der Grundlinie von oben
+  const t = (page, s, x, base, o = {}) => {
+    const size = o.size || 9, cut = o.cut || 'reg', fo = fonts[cut], codes = brCodes(s); if (!codes.length) return;
+    let xx = x; if (o.align === 'right') xx = x - w(s, size, cut); if (o.align === 'center') xx = x - w(s, size, cut) / 2;
     const c = o.color || L.rgb(0, 0, 0), hex = codes.map(n => n.toString(16).padStart(2, '0')).join('');
-    page.pushOperators(L.pushGraphicsState(), L.beginText(), L.setFillingRgbColor(c.red, c.green, c.blue), L.setFontAndSize(fontKey(page, fo), size), L.moveText(xx, page.getHeight() - top - 0.708 * size), L.showText(L.PDFHexString.of(hex)), L.endText(), L.popGraphicsState());
+    page.pushOperators(L.pushGraphicsState(), L.beginText(), L.setFillingRgbColor(c.red, c.green, c.blue), L.setFontAndSize(fontKey(page, fo), size), L.moveText(xx, page.getHeight() - base), L.showText(L.PDFHexString.of(hex)), L.endText(), L.popGraphicsState());
   };
-  const kuerzen = (s, size, bold, maxW) => { s = pt(s); if (w(s, size, bold) <= maxW) return s; while (s.length > 1 && w(s + '…', size, bold) > maxW) s = s.slice(0, -1); return s.trimEnd() + '…'; };
-  return { fonts, w, t, kuerzen };
+  const kuerzen = (s, size, cut, maxW) => { s = pt(s); if (w(s, size, cut) <= maxW) return s; while (s.length > 1 && w(s + '…', size, cut) > maxW) s = s.slice(0, -1); return s.trimEnd() + '…'; };
+  return { fonts, w, t, kuerzen, m };
 }
+// ===== Briefbogen im neuen DJ-RAPHX-Design (wie die Vorlagen der Skills „Angebot“ und „Rechnung“) =====
+// Weißes A4, Logo und Kontakt oben, blaue Linien, Montserrat für Überschriften, Source Sans 3 für Text.
+// Koordinaten als „top“ (Abstand von oben) in pt; die Vorlage misst in px (794 px = 595,28 pt, Faktor 0,75).
+const BV = { W: 595.28, H: 841.89, XL: 39, XR: 556.28, lh: 14.25, gap: 9.75, size: 11 };
+BV.B = BV.XR - BV.XL;
+const SP = [0.06, 0.195, 0.39, 0.108, 0.132, 0.115]; // Spaltenbreiten der Positionstabelle wie in der Vorlage
+const INSTAGRAM = '@dj_raphx';
+const brEUR2 = c => fmtNum(c).replace('−', '-') + ' €';
+let _schriften = null;
+const briefSchriften = () => (_schriften = _schriften || Promise.all([
+  fetch('/brief/schriften.json').then(r => { if (!r.ok) throw new Error('Schriften für den Briefbogen nicht ladbar'); return r.json(); }),
+  fetch('/brief/logo.png').then(r => { if (!r.ok) throw new Error('Logo für den Briefbogen nicht ladbar'); return r.arrayBuffer(); })
+]).catch(e => { _schriften = null; throw e; }));
+
 async function neuerBrief(D) {
   const L = await pdfLib(); const doc = await L.PDFDocument.create();
-  const { W, H } = BR, S = D.settings, f = S.firma;
-  const logo = await doc.embedPng(b64.dec(BRIEF_LOGO));
-  const rgbHex = h => L.rgb(parseInt(h.slice(1, 3), 16) / 255, parseInt(h.slice(3, 5), 16) / 255, parseInt(h.slice(5, 7), 16) / 255);
-  const K = { ink: rgbHex('#000000'), band: rgbHex('#ebebeb'), blau: rgbHex('#1d65b3'), mut: rgbHex('#5f6368'), hair: rgbHex('#e6e6e6'), marke: rgbHex('#333333') };
-  const ctx = { L, doc, D, K, pages: [], y: 0, page: null, keys: new Map() };
-  const F = brFontCtx(L, doc);
-  ctx.w = F.w; ctx.t = (s, x, top, o = {}) => F.t(ctx.page, s, x, top, o);
-  ctx.wrap = (s, size, bold, maxW) => {
+  const [FS, logoBytes] = await briefSchriften();
+  const { W, H, XL, XR } = BV, S = D.settings, f = S.firma;
+  const logo = await doc.embedPng(new Uint8Array(logoBytes));
+  const hex = h => L.rgb(parseInt(h.slice(1, 3), 16) / 255, parseInt(h.slice(3, 5), 16) / 255, parseInt(h.slice(5, 7), 16) / 255);
+  const K = { ink: hex('#171b2e'), blau: hex('#2841d6'), blau2: hex('#2337b8'), tint: hex('#eaf4fd'), fuss: hex('#3a4160'), weiss: hex('#ffffff'), mut: hex('#5a6080') };
+  const ctx = { L, doc, D, K, pages: [], y: 0, page: null };
+  const F = fontCtx(L, doc, FS);
+  // Schnitt: reg | semi | bold | head (Montserrat Bold). o.lh = Zeilenhöhe, Text sitzt wie im Browser mittig darin.
+  ctx.w = (s, size = BV.size, cut = 'reg') => F.w(s, size, cut);
+  ctx.t = (s, x, top, o = {}) => { const size = o.size || BV.size, cut = o.cut || 'reg', lh = o.lh || size * 1.3, m = F.m[cut]; F.t(ctx.page, s, x, top + lh / 2 + (m.asc + m.desc) / 2000 * size, { size, cut, align: o.align, color: o.color || K.ink }); };
+  ctx.wrap = (s, size, cut, maxW) => {
     const out = [];
-    for (const para of pt(s).split('\n')) { let line = ''; for (const wd of para.split(' ')) { const t = line ? line + ' ' + wd : wd; if (ctx.w(t, size, bold) > maxW && line) { out.push(line); line = wd; } else line = t; } out.push(line); }
+    for (const para of pt(s).split('\n')) { let line = ''; for (const wd of para.split(' ')) { const t = line ? line + ' ' + wd : wd; if (ctx.w(t, size, cut) > maxW && line) { out.push(line); line = wd; } else line = t; } out.push(line); }
     return out;
   };
   ctx.rect = (x, top, w, h, color) => ctx.page.drawRectangle({ x, y: H - top - h, width: w, height: h, color });
-  ctx.hl = (top, x1, x2, color = K.ink, th = 0.75) => ctx.page.drawLine({ start: { x: x1, y: H - top }, end: { x: x2, y: H - top }, thickness: th, color });
+  ctx.hl = (top, x1, x2, color = K.blau, th = 1.5) => ctx.rect(x1, top, x2 - x1, th, color);
   ctx.img = (im, x, top, w, h) => ctx.page.drawImage(im, { x, y: H - top - h, width: w, height: h });
+  // Band mit abgerundeten Ecken unten (letzte Summenzeile)
+  ctx.bandUnten = (x, top, w, h, r, color) => ctx.page.drawSvgPath(`M0 0 H${w} V${h - r} Q${w} ${h} ${w - r} ${h} H${r} Q0 ${h} 0 ${h - r} Z`, { x, y: H - top, color, borderWidth: 0 });
+  // Kopf und Fuß auf jeder Seite
+  const kontakt = [f.inhaber, [f.strasse, `${f.plz || ''} ${f.ort || ''}`.trim()].filter(Boolean).join(', '), f.email, f.telefon, f.web].filter(Boolean);
+  const fuss = [
+    ['Inhaber', f.inhaber, [f.strasse, `${f.plz || ''} ${f.ort || ''}`.trim()].filter(Boolean).join(', '), f.uid && `UID: ${f.uid}`],
+    [f.email && `Mail: ${f.email}`, f.web && `Web: ${f.web}`, `Instagram: ${f.instagram || INSTAGRAM}`, f.steuernr && `Steuer-Nr.: ${f.steuernr}`],
+    [f.bank, f.iban && `IBAN: ${f.iban}`, f.bic && `BIC: ${f.bic}`]
+  ].map(c => c.filter(Boolean));
+  const fz = Math.max(...fuss.map(c => c.length)), fussTop = H - 16.5 - fz * 12, fussLinie = fussTop - 6 - 1.5;
+  ctx.unten = fussLinie - 8;
   ctx.newPage = () => {
     const p = doc.addPage([W, H]); ctx.page = p; ctx.pages.push(p);
-    const lw = 201.9, lh = lw * BRIEF_LOGO_SIZE[1] / BRIEF_LOGO_SIZE[0]; ctx.img(logo, 341.8, 37.7, lw, lh);
-    for (const [t, l] of [[302.9, 11.3], [425.9, 19.8], [600.4, 11.3]]) ctx.hl(t, 0, l, K.marke, 0.5); // Falz- und Lochmarken
-    ctx.y = BR.folgeStart; if (ctx.onPage && ctx.pages.length > 1) ctx.onPage();
+    const lw = 222, lh = lw * logo.height / logo.width; ctx.img(logo, XL, 21, lw, lh);
+    const kt = 21 + (lh - kontakt.length * 13.125) / 2;
+    kontakt.forEach((z, i) => ctx.t(z, XR, kt + i * 13.125, { size: 10, lh: 13.125, cut: i ? 'reg' : 'bold', align: 'right' }));
+    const linie = 21 + lh + 10.5; ctx.hl(linie, XL, XR);
+    ctx.y = linie + 1.5 + 10.5; if (ctx.onPage && ctx.pages.length > 1) ctx.onPage();
   };
-  ctx.ensure = h => { if (ctx.y + h > BR.unten) ctx.newPage(); };
-  ctx.labelPara = (label, text) => { // fetter Vorspann, Text läuft in derselben Zeile weiter
-    const lw = ctx.w(label + ' ', 9, true), maxW = BR.XR - BR.TX, lines = []; let line = '', first = true;
-    for (const wd of pt(text).split(' ')) { const t = line ? line + ' ' + wd : wd; if (ctx.w(t, 9) > maxW - (first ? lw : 0) && line) { lines.push(line); line = wd; first = false; } else line = t; } lines.push(line);
-    ctx.ensure(lines.length * 10.8); ctx.t(label, BR.TX, ctx.y, { bold: true });
-    lines.forEach((l, i) => { ctx.t(l, BR.TX + (i ? 0 : lw), ctx.y); ctx.y += 10.8; });
+  ctx.ensure = h => { if (ctx.y + h > ctx.unten) ctx.newPage(); };
+  ctx.para = (s, o = {}) => { const size = o.size || BV.size, lh = o.lh || BV.lh, x = o.x || XL; for (const l of ctx.wrap(s, size, o.cut || 'reg', o.maxW || (XR - x))) { ctx.ensure(lh); ctx.t(l, x, ctx.y, { size, lh, cut: o.cut, color: o.color }); ctx.y += lh; } };
+  // Hinweisblock: blaue fette Bezeichnung links, Text rechts daneben (Zahlung, Skonto, Stornierung …)
+  ctx.hinweise = rows => {
+    rows = rows.filter(r => r && r[1]); if (!rows.length) return;
+    const lw = Math.max(66, ...rows.map(r => ctx.w(r[0], BV.size, 'bold'))) + 9, maxW = BV.B - lw;
+    rows.forEach(([label, text], i) => {
+      const lines = ctx.wrap(text, BV.size, 'reg', maxW); ctx.ensure(lines.length * BV.lh);
+      ctx.t(label, XL, ctx.y, { cut: 'bold', color: K.blau2, lh: BV.lh });
+      lines.forEach(l => { ctx.t(l, XL + lw, ctx.y, { lh: BV.lh }); ctx.y += BV.lh; });
+      if (i < rows.length - 1) ctx.y += 2.25;
+    });
+    ctx.y += BV.gap;
   };
-  ctx.para = (s, o = {}) => { const size = o.size || 9, lh = o.lh || 10.8, x = o.x || BR.TX; for (const l of ctx.wrap(s, size, o.bold, o.maxW || (BR.XR - x))) { ctx.ensure(lh); ctx.t(l, x, ctx.y, { size, bold: o.bold, color: o.color }); ctx.y += lh; } };
   ctx.finish = () => {
-    const n = ctx.pages.length, name = String(f.name || '').toUpperCase();
-    const cols = [
-      [[name, f.strasse, `${f.plz || ''} ${f.ort || ''}`.trim(), f.land], 56.7, 777.4, 10],
-      [[f.telefon && `Tel. ${f.telefon}`, f.email && `E-Mail ${f.email}`, f.web && `Web ${f.web}`], 178.6, 778.1, 11.5],
-      [[f.steuernr && `Steuer-Nr. ${f.steuernr}`, f.inhaber && `Inhaber/-in ${f.inhaber}`, f.uid && `UID ${f.uid}`], 300.5, 778.1, 11.5],
-      [[f.bank && `Bank ${f.bank}`, f.iban && `IBAN ${f.iban}`, f.bic && `BIC ${f.bic}`], 422.4, 778.1, 11.5]
-    ];
+    const n = ctx.pages.length, xs = [[XL, 'left'], [XL + BV.B * 0.4, 'left'], [XR, 'right']];
     ctx.pages.forEach((p, i) => {
-      ctx.page = p; ctx.t(`${i + 1}/${n}`, 552.8, 752.4, { size: 7, align: 'right' });
-      for (const [zeilen, x, top, lh] of cols) zeilen.filter(Boolean).forEach((z, j) => ctx.t(z, x, top + j * lh, { size: 7, color: K.blau }));
+      ctx.page = p; ctx.hl(fussLinie, XL, XR);
+      fuss.forEach((c, j) => c.forEach((z, k) => ctx.t(z, xs[j][0], fussTop + k * 12, { size: 9, lh: 12, color: K.fuss, align: xs[j][1] })));
+      if (n > 1) ctx.t(`Seite ${i + 1} von ${n}`, XR, fussLinie - 14, { size: 8, lh: 10, color: K.mut, align: 'right' });
     });
   };
   ctx.newPage();
   return ctx;
 }
 
-// Kopf: Absenderzeile, Empfänger, Infoblock, Titel, Anrede + Einleitung
-function briefKopf(ctx, D, g, info, titel, einleitung) {
-  const f = D.settings.firma, k = kundeVon(D, g);
-  ctx.t(`${String(f.name || '').toUpperCase()}  -  ${f.strasse}  -  ${f.plz} ${f.ort}`, BR.adr, 138, { size: 6 });
-  const emp = empfaenger(D, g).filter(Boolean), abw = g.reAbweichend && g.re && g.re.name, q = abw ? g.re : k;
-  const land = q.land || (q.strasse || q.plz ? 'Österreich' : ''); if (land) { const i = emp.findIndex(z => /^UID /.test(z)); emp.splice(i >= 0 ? i : emp.length, 0, land); }
-  emp.slice(0, 7).forEach((z, i) => ctx.t(z, BR.adr, 172.6 + i * 10.8, { size: 9 }));
-  const [h, ...rest] = info.rows;
-  ctx.t(h[0], BR.info.l, 154.5, { size: 11 }); ctx.t(h[1], BR.info.r, 154.5, { size: 11, align: 'right' });
-  let y = 168.8; for (const [a, b] of rest) { ctx.t(a, BR.info.l, y, { size: 7 }); ctx.t(b, BR.info.r, y, { size: 7, align: 'right' }); y += 10.7; }
-  if (info.kunde) { y += 8.5; ctx.t('Ihre Kundennummer', BR.info.l, y, { size: 7 }); ctx.t(String(info.kunde), BR.info.r, y, { size: 7, align: 'right' }); }
-  ctx.y = Math.max(267.3, 172.6 + emp.length * 10.8 + 30, y + 40);
-  for (const l of ctx.wrap(titel, 12, true, BR.XR - BR.TX)) { ctx.t(l, BR.TX, ctx.y, { size: 12, bold: true }); ctx.y += 16; }
-  ctx.y += 18.9; ctx.t(anredeZeile(k), BR.TX, ctx.y); ctx.y += 19.8;
-  ctx.para(einleitung); ctx.y += 9.4;
+// Kopf: Empfänger links, Dokumentdaten rechts, Überschrift, Anrede + Einleitung
+function briefKopf(ctx, D, g, rows, titel, einleitung) {
+  const { XL, XR, lh, gap } = BV, k = kundeVon(D, g), abw = g.reAbweichend && g.re && g.re.name, q = abw ? g.re : k;
+  const emp = empfaenger(D, g).filter(Boolean); const land = q.land && q.land !== 'Österreich' ? q.land : '';
+  if (land) { const i = emp.findIndex(z => /^UID /.test(z)); emp.splice(i >= 0 ? i : emp.length, 0, land); }
+  const top = ctx.y; let yl = top;
+  emp.slice(0, 7).forEach((z, i) => { const s = i ? BV.size : 12, l = i ? lh : 16.5; ctx.t(z, XL, yl, { size: s, lh: l, cut: i ? 'reg' : 'bold' }); yl += l; });
+  const bx = XR - 189; let yr = top;
+  for (const [a, b] of rows) { ctx.t(a, bx, yr, { lh }); ctx.t(F2kurz(ctx, b, 189 - ctx.w(a) - 12), XR, yr, { lh, cut: 'semi', align: 'right' }); yr += lh; }
+  ctx.y = Math.max(yl, yr) + gap;
+  for (const l of ctx.wrap(titel, 15, 'head', BV.B)) { ctx.t(l, XL, ctx.y, { size: 15, lh: 19.5, cut: 'head', color: ctx.K.blau }); ctx.y += 19.5; }
+  ctx.y += gap;
+  ctx.t(anredeZeile(k), XL, ctx.y, { cut: 'bold', lh }); ctx.y += lh;
+  ctx.para(einleitung); ctx.y += gap;
 }
-// Positionstabelle im Vorlagen-Stil
+const F2kurz = (ctx, s, maxW) => { s = pt(String(s == null ? '' : s)); if (ctx.w(s, BV.size, 'semi') <= maxW) return s; while (s.length > 1 && ctx.w(s + '…', BV.size, 'semi') > maxW) s = s.slice(0, -1); return s.trimEnd() + '…'; };
+
+// Positionstabelle: blaue Kopfzeile mit Linie, Zeilen abwechselnd hellblau
 function briefTabelle(ctx, pos) {
-  const c = BR.col;
-  const kopf = () => { ctx.rect(BR.XL, ctx.y, BR.XR - BR.XL, 16, ctx.K.band); const y = ctx.y + 5; ctx.t('Pos.', c.pos, y, { bold: true }); ctx.t('Beschreibung', c.desc, y, { bold: true }); ctx.t('Menge', c.menge, y, { bold: true, align: 'right' }); ctx.t('Einzelpreis', c.einzel, y, { bold: true, align: 'right' }); ctx.t('Gesamtpreis', c.gesamt, y, { bold: true, align: 'right' }); ctx.y += 22; };
-  ctx.ensure(60); kopf(); ctx.onPage = kopf;
+  const { XL, lh } = BV, K = ctx.K, xs = []; let x = XL; for (const s of SP) { xs.push(x); x += BV.B * s; } xs.push(BV.XR);
+  const cell = (i, pad = 6) => ({ l: xs[i] + pad, r: xs[i + 1] - pad, w: xs[i + 1] - xs[i] - 2 * pad });
+  const kopf = () => {
+    const y = ctx.y, o = { size: 9.75, lh: 13.5, cut: 'head', color: K.blau2 };
+    ['Pos.', 'Leistung', 'Beschreibung'].forEach((t, i) => ctx.t(t, cell(i).l, y + 5.25, o));
+    ['Menge', 'Einzelpreis', 'Gesamt'].forEach((t, i) => ctx.t(t, cell(i + 3).r, y + 5.25, { ...o, align: 'right' }));
+    ctx.hl(y + 24, XL, BV.XR); ctx.y = y + 25.5;
+  };
+  ctx.ensure(70); kopf(); ctx.onPage = kopf;
   pos.forEach((p, i) => {
-    const tit = ctx.wrap(p.text, 9, true, BR.descW), det = p.detail ? ctx.wrap(p.detail, 9, false, BR.descW) : [];
-    ctx.ensure(tit.length * 11 + det.length * 14.4 + 8);
-    ctx.t(`${i + 1}.`, c.pos, ctx.y); ctx.t(brMenge(p), c.menge, ctx.y, { align: 'right' }); ctx.t(brEUR(p.preis), c.einzel, ctx.y, { align: 'right' }); ctx.t(brEUR(p.betrag), c.gesamt, ctx.y, { align: 'right' });
-    tit.forEach((l, j) => ctx.t(l, c.desc, ctx.y + j * 11, { bold: true }));
-    let y = ctx.y + (tit.length - 1) * 11; if (det.length) { y += 15.7; det.forEach((l, j) => ctx.t(l, c.desc, y + j * 14.4)); y += (det.length - 1) * 14.4; }
-    ctx.y = y + 21.4;
+    const le = ctx.wrap(p.text, BV.size, 'semi', cell(1).w), be = p.detail ? ctx.wrap(p.detail, BV.size, 'reg', cell(2).w) : [];
+    const h = Math.max(le.length, be.length, 1) * lh + 9; ctx.ensure(h);
+    if (i % 2 === 0) ctx.rect(XL, ctx.y, BV.B, h, K.tint);
+    const y = ctx.y + 4.5;
+    ctx.t(`${i + 1}`, cell(0).l, y, { lh, cut: 'semi', color: K.blau2 });
+    le.forEach((l, j) => ctx.t(l, cell(1).l, y + j * lh, { lh, cut: 'semi' }));
+    be.forEach((l, j) => ctx.t(l, cell(2).l, y + j * lh, { lh }));
+    ctx.t(brMenge(p), cell(3).r, y, { lh, align: 'right' }); ctx.t(brEUR2(p.preis), cell(4).r, y, { lh, align: 'right' }); ctx.t(brEUR2(p.betrag), cell(5).r, y, { lh, cut: 'semi', align: 'right' });
+    ctx.y += h;
   });
-  ctx.onPage = null; ctx.y -= 5.7; ctx.hl(ctx.y, BR.XL, BR.XR, ctx.K.hair, 0.6); ctx.y += 3;
+  ctx.onPage = null;
 }
-// Summenblock: Zeilen mit abwechselnd grauem Band, letzte Zeile fett mit Linie
-function briefSummen(ctx, zeilen) {
-  zeilen.forEach((z, i) => {
-    ctx.ensure(17);
-    const grau = z.grau != null ? z.grau : i % 2 === 0;
-    if (grau) ctx.rect(BR.XL, ctx.y, BR.XR - BR.XL, 17, ctx.K.band);
-    if (z.linie) ctx.hl(ctx.y, BR.XL, BR.XR, ctx.K.ink, 0.9);
-    const ty = ctx.y + (z.bold ? 5.8 : 5);
-    ctx.t(z.label, BR.col.desc, ty, { bold: z.bold }); if (z.wert != null && z.wert !== '') ctx.t(z.wert, BR.col.gesamt, ty, { bold: z.bold, align: 'right' });
-    ctx.y += 17;
+// Summen unter der Tabelle: erste Zeile „Gesamtsumme“ (blau, Linie), dazwischen Abzüge, letzte Zeile als blaues Band.
+// Zeilen ohne Betrag (Kleinunternehmer-Hinweis) kommen als Absatz unter die Tabelle.
+function briefSummen(ctx, zeilen, o = {}) {
+  const { XL, XR } = BV, K = ctx.K, lx = XL + BV.B * SP[0] + 6, rx = XR - 6;
+  const mit = zeilen.filter(z => z.wert != null && z.wert !== ''), ohne = zeilen.filter(z => !(z.wert != null && z.wert !== ''));
+  mit.forEach((z, i) => {
+    const letzte = i === mit.length - 1, erste = i === 0 && o.kopf !== false && !letzte;
+    if (letzte) {
+      ctx.ensure(28.5); const y = ctx.y; ctx.bandUnten(XL, y, BV.B, 28.5, 4.5, K.blau);
+      const s = { size: 12.75, lh: 16.5, cut: 'head', color: K.weiss }; ctx.t(z.label, lx, y + 6, s); ctx.t(z.wert, rx, y + 6, { ...s, align: 'right' }); ctx.y += 28.5;
+    } else if (erste) {
+      ctx.ensure(28.5 + 28.5); const y = ctx.y; ctx.hl(y, XL, XR);
+      const s = { size: 11.25, lh: 15, cut: 'head', color: K.blau2 }; ctx.t(z.label, lx, y + 6.75 + 1.5, s); ctx.t(z.wert, rx, y + 6.75 + 1.5, { ...s, align: 'right' }); ctx.y += 30;
+    } else {
+      ctx.ensure(21.75 + 28.5); const y = ctx.y + 1.5;
+      ctx.t(z.label, lx, y, { lh: BV.lh, cut: z.bold ? 'semi' : 'reg' }); ctx.t(z.wert, rx, y, { lh: BV.lh, cut: 'semi', align: 'right' }); ctx.y += 21.75;
+    }
   });
+  ctx.y += BV.gap;
+  for (const z of ohne) { ctx.para(z.label); ctx.y += BV.gap; }
 }
-function briefGruss(ctx, D) {
-  const f = D.settings.firma; ctx.ensure(30);
-  ctx.t('Mit freundlichen Grüßen', BR.TX, ctx.y); ctx.t(`${f.inhaber} - ${String(f.name || '').toUpperCase()}`, BR.TX, ctx.y + 10.8); ctx.y += 22;
+async function briefUnterschrift(ctx, D, x, bild) {
+  const f = D.settings.firma, K = ctx.K, T = ctx.y;
+  ctx.t('Mit freundlichen Grüßen', x, T, { cut: 'bold', lh: BV.lh });
+  const linie = T + BV.lh + 34.5;
+  if (bild) { const im = await ctx.doc.embedPng(bild); const h = 28.5, w = Math.min(133.5, im.width * h / im.height); ctx.img(im, x, linie - h - 1.5, w, h); }
+  ctx.hl(linie, x, x + 169.5, K.ink, 0.75);
+  ctx.t(`${f.inhaber}, ${String(f.name || '').toUpperCase()}`, x, linie + 2.25, { size: 10, lh: 13.125 });
+  return linie + 2.25 + 13.125;
+}
+async function briefGruss(ctx, D) {
+  const S = D.settings; ctx.ensure(BV.lh + 34.5 + 16);
+  ctx.y = await briefUnterschrift(ctx, D, BV.XL, S.unterschrift ? dataUrlBytes(S.unterschrift) : null);
 }
 
 // Zahlungs-QR-Code (EPC/GiroCode) links, Erklärung rechts daneben – nur wenn IBAN und Kontoinhaber gültig sind
 function briefZahlQr(ctx, D, betrag, zweck) {
   const text = epcText(D.settings, betrag, zweck); if (!text) return;
-  const M = qrMatrix(text), n = M.length, size = 78, m = size / n, x = BR.TX;
-  ctx.ensure(size + 24); ctx.y += 12; const top = ctx.y;
+  const M = qrMatrix(text), n = M.length, size = 78, m = size / n, x = BV.XL;
+  ctx.ensure(size + 12); const top = ctx.y;
   M.forEach((row, yy) => row.forEach((on, xx) => { if (on) ctx.rect(x + xx * m, top + yy * m, m + 0.04, m + 0.04, ctx.K.ink); }));
-  const tx = x + size + 16, maxW = BR.XR - tx; let y = top + 8;
-  ctx.t('Bequem mit der Banking-App bezahlen', tx, y, { bold: true }); y += 13;
-  for (const l of ctx.wrap(`QR-Code scannen (z. B. „Scan & Pay“ oder „QR-Code“ in Ihrer Banking-App) – Empfänger, IBAN, Betrag von ${brEUR(betrag)} und Verwendungszweck „${zweck}“ sind bereits ausgefüllt.`, 9, false, maxW)) { ctx.t(l, tx, y); y += 10.8; }
-  ctx.y = top + size + 12;
+  const tx = x + size + 16, maxW = BV.XR - tx; let y = top + 6;
+  ctx.t('Bequem mit der Banking-App bezahlen', tx, y, { cut: 'bold', color: ctx.K.blau2, lh: BV.lh }); y += BV.lh;
+  for (const l of ctx.wrap(`QR-Code scannen (z. B. „Scan & Pay“ oder „QR-Code“ in Ihrer Banking-App) – Empfänger, IBAN, Betrag von ${brEUR2(betrag)} und Verwendungszweck „${zweck}“ sind bereits ausgefüllt.`, BV.size, 'reg', maxW)) { ctx.t(l, tx, y, { lh: BV.lh }); y += BV.lh; }
+  ctx.y = Math.max(top + size, y) + BV.gap;
 }
 
 // --- Rechnung ---
 async function briefRechnung(D, g, snap) {
   const S = D.settings, r = snap || rechnungDaten(g, D), re = g.rechnung || {}, k = kundeVon(D, g), nr = re.nummer || 'Entwurf';
   const ctx = await neuerBrief(D);
-  const rows = [['Rechnungs-Nr.', nr], ['Rechnungsdatum', fmtD(re.datum || todayISO())]];
-  if (g.angebot && g.angebot.nummer && !direkt(g)) rows.push(['Referenz', 'Angebot ' + g.angebot.nummer]);
+  const rows = [['Rechnungsnummer', nr], ['Rechnungsdatum', fmtD(re.datum || todayISO())]];
   const st = re.storno;
   if (st) rows.push(['Veranstaltungsdatum', fmtD(g.datum)], ['Absage am', fmtD(st.datum)]); else rows.push(['Leistungsdatum', fmtD(g.datum)]);
-  if (st) briefKopf(ctx, D, g, { rows, kunde: k.nr }, `Stornorechnung zum Auflegen bei ${anlassText(g)} am ${fmtD(g.datum)}`, `wie vereinbart stelle ich Ihnen für die Absage vom ${fmtD(st.datum)} – ${st.tage} Tage vor der Veranstaltung – gemäß den Stornobedingungen${g.angebot && g.angebot.nummer ? ' meines Angebots ' + g.angebot.nummer : ''} folgende Stornogebühr in Rechnung:`);
-  else briefKopf(ctx, D, g, { rows, kunde: k.nr }, `Rechnung für das Auflegen bei ${anlassText(g)} am ${fmtD(g.datum)}`, 'vielen Dank für Ihren Auftrag und das damit verbundene Vertrauen!\nHiermit stelle ich Ihnen die folgenden Leistungen in Rechnung:');
+  if (g.angebot && g.angebot.nummer && !direkt(g)) rows.push(['Angebotsnummer', g.angebot.nummer]);
+  if (k.nr) rows.push(['Kundennummer', String(k.nr)]);
+  if (st) briefKopf(ctx, D, g, rows, `Stornorechnung zur DJ-Dienstleistung bei ${anlassText(g)} am ${fmtD(g.datum)}`, `wie vereinbart stelle ich Ihnen für die Absage vom ${fmtD(st.datum)} – ${st.tage} Tage vor der Veranstaltung – gemäß den Stornobedingungen${g.angebot && g.angebot.nummer ? ' meines Angebots ' + g.angebot.nummer : ''} folgende Stornogebühr in Rechnung:`);
+  else briefKopf(ctx, D, g, rows, `Rechnung für die DJ-Dienstleistung bei ${anlassText(g)} am ${fmtD(g.datum)}`, `vielen Dank, dass ich bei ${anlassText(g)} auflegen durfte. Ich verrechne Ihnen hiermit folgende Leistungen:`);
   briefTabelle(ctx, r.pos);
-  const Z = [{ label: 'Summe Positionen', wert: brEUR(r.brutto) }];
-  if (r.skonto) Z.push({ label: `Skonto ${String(S.skonto).replace('.', ',')} % für Vorauszahlung (auf ${brEUR(r.skontoBasis)})`, wert: brEUR(-r.skonto) });
-  Z.push(...steuerZeilen(S, 'Rechnungsbetrag', g.datum || re.datum || todayISO(), r.total), { label: 'Gesamtbetrag brutto', wert: brEUR(r.total), bold: true, linie: true, grau: true });
-  const barVoll = re.barText && r.offen <= 0;
-  if (r.zahlungen.length && !barVoll && r.offen !== 0) {
-    for (const z of r.zahlungen) Z.push({ label: `${z.betrag < 0 ? 'Rückzahlung' : z.art === 'bar' ? 'Erhaltene Barzahlung' : 'Erhaltene Zahlung'} vom ${fmtD(z.datum)}`, wert: brEUR(-z.betrag), grau: false });
-    Z.push(r.offen > 0 ? { label: 'Offener Betrag', wert: brEUR(r.offen), bold: true, linie: true, grau: true } : { label: 'Guthaben zu Ihren Gunsten', wert: brEUR(-r.offen), bold: true, linie: true, grau: true });
+  const Z = [{ label: 'Gesamtsumme', wert: brEUR2(r.brutto) }];
+  if (r.skonto) Z.push({ label: `Skonto ${String(S.skonto).replace('.', ',')} % für Vorauszahlung (auf ${brEUR2(r.skontoBasis)})`, wert: brEUR2(-r.skonto) });
+  Z.push(...steuerZeilen(S, 'Rechnungsbetrag', g.datum || re.datum || todayISO(), r.total).map(z => ({ ...z, wert: z.wert && z.wert.replace(/ EUR$/, ' €') })));
+  const barVoll = re.barText && r.offen <= 0, mitZahlung = r.zahlungen.length && !barVoll && r.offen !== 0;
+  Z.push({ label: 'Gesamtbetrag brutto', wert: brEUR2(r.total), bold: true });
+  if (mitZahlung) {
+    for (const z of r.zahlungen) Z.push({ label: `${z.betrag < 0 ? 'Rückzahlung' : z.art === 'bar' ? 'Erhaltene Barzahlung' : 'Erhaltene Zahlung'} vom ${fmtD(z.datum)}`, wert: brEUR2(-z.betrag) });
+    Z.push(r.offen > 0 ? { label: 'Offener Betrag', wert: brEUR2(r.offen) } : { label: 'Guthaben zu Ihren Gunsten', wert: brEUR2(-r.offen) });
   }
   briefSummen(ctx, Z);
-  ctx.y += 25.4;
-  if (barVoll) ctx.para(re.barText);
-  else if (r.offen > 0) { ctx.para(`Bitte überweisen Sie den ${r.zahlungen.length ? 'offenen ' : ''}Betrag von ${brEUR(r.offen)} umgehend unter Angabe der Rechnungsnummer ${nr} auf das unten angeführte Konto.`); briefZahlQr(ctx, D, r.offen, re.nummer ? `Rechnung ${re.nummer}` : `DJ ${fmtD(g.datum)}`); }
-  else if (r.offen === 0) ctx.para(r.zahlungen.length ? 'Der Rechnungsbetrag wurde bereits vollständig bezahlt. Vielen Dank!' : 'Vielen Dank!');
-  else ctx.para(`Den zu viel bezahlten Betrag von ${brEUR(-r.offen)} überweise ich Ihnen zurück.`);
-  if (r.skonto) { ctx.y += 4; ctx.para(`Für die vollständige Vorauszahlung bis ${fmtD(addDays(g.datum, -S.fristTage))} wurde Skonto auf die ursprünglich gebuchten Leistungen gewährt. Eine Verlängerung wird zum vollen Tarif verrechnet.`); }
-  ctx.y += 9; briefGruss(ctx, D);
+  const H = [];
+  if (barVoll) H.push(['Zahlung', re.barText]);
+  else if (r.offen > 0) H.push(['Zahlung', `Bitte überweisen Sie den ${r.zahlungen.length ? 'offenen ' : ''}Betrag von ${brEUR2(r.offen)} umgehend unter Angabe der Rechnungsnummer ${nr} auf das unten angeführte Konto.`]);
+  else if (r.offen === 0) H.push(['Zahlung', r.zahlungen.length ? 'Der Rechnungsbetrag wurde bereits vollständig bezahlt. Vielen Dank!' : 'Vielen Dank!']);
+  else H.push(['Guthaben', `Den zu viel bezahlten Betrag von ${brEUR2(-r.offen)} überweise ich Ihnen zurück.`]);
+  if (r.skonto) H.push(['Skonto', `Für die vollständige Vorauszahlung bis ${fmtD(addDays(g.datum, -S.fristTage))} wurde Skonto auf die ursprünglich gebuchten Leistungen gewährt. Eine Verlängerung wird zum vollen Tarif verrechnet.`]);
+  ctx.hinweise(H);
+  if (!barVoll && r.offen > 0) briefZahlQr(ctx, D, r.offen, re.nummer ? `Rechnung ${re.nummer}` : `DJ ${fmtD(g.datum)}`);
+  ctx.para('Vielen Dank für Ihr Vertrauen. Bei Fragen zur Rechnung erreichen Sie mich jederzeit.'); ctx.y += BV.gap;
+  await briefGruss(ctx, D);
   ctx.finish(); return ctx.doc.save();
 }
 
 // --- Angebot (mit Unterschriftsfeldern) ---
 async function briefAngebot(D, g, sig) {
   const S = D.settings, c = gigCalc(g, S), v = c.v, a = g.angebot || {}, k = kundeVon(D, g), nr = a.nummer || 'Entwurf';
-  const ctx = await neuerBrief(D); const { K } = ctx;
-  const gueltig = fmtD(angebotGueltig(a));
-  const rows = [['Angebots-Nr.', nr], ['Angebotsdatum', fmtD(a.datum || todayISO())]];
+  const ctx = await neuerBrief(D); const { K } = ctx, { XL, lh } = BV;
+  const rows = [['Angebotsnummer', nr], ['Angebotsdatum', fmtD(a.datum || todayISO())]];
   if (a.version > 1) rows.push(['Version', String(a.version)]);
-  rows.push(['Gültig bis', gueltig], ['Veranstaltungsdatum', fmtD(g.datum)]);
+  rows.push(['Gültig bis', fmtD(angebotGueltig(a))], ['Veranstaltungsdatum', fmtD(g.datum)]);
   if (g.beginn && g.ende) rows.push(['Spielzeit', `${g.beginn} – ${g.ende} Uhr`]);
-  const loc = g.location.name || g.location.adresse; if (loc) { let v = String(loc); while (v.length > 4 && ctx.w(v, 7) > 135) v = v.slice(0, -2).trim() + '…'; rows.push(['Location', v.replace(/…+$/, '…')]); }
-  briefKopf(ctx, D, g, { rows, kunde: k.nr }, `Angebot für das Auflegen bei ${anlassText(g)} am ${fmtD(g.datum)}`,
-    'vielen Dank für Ihre Anfrage und das damit verbundene Vertrauen!\nGerne biete ich Ihnen die folgenden Leistungen an:');
+  const loc = g.location.name || g.location.adresse; if (loc) rows.push(['Location', String(loc)]);
+  if (k.nr) rows.push(['Kundennummer', String(k.nr)]);
+  briefKopf(ctx, D, g, rows, `Angebot für die DJ-Dienstleistung bei ${anlassText(g)} am ${fmtD(g.datum)}`,
+    'vielen Dank für Ihre Anfrage. Ich unterbreite Ihnen hiermit folgendes Angebot:');
   briefTabelle(ctx, v.pos);
-  const Z = [{ label: 'Summe Positionen', wert: brEUR(v.summe) }]; Z.push(...steuerZeilen(S, 'Angebotsbetrag', g.datum || a.datum || todayISO(), v.summe), { label: 'Gesamtbetrag brutto', wert: brEUR(v.summe), bold: true, linie: true, grau: true });
+  const Z = [{ label: 'Gesamtsumme', wert: brEUR2(v.summe) }];
+  Z.push(...steuerZeilen(S, 'Angebotsbetrag', g.datum || a.datum || todayISO(), v.summe).map(z => ({ ...z, wert: z.wert && z.wert.replace(/ EUR$/, ' €') })), { label: 'Gesamtbetrag brutto', wert: brEUR2(v.summe) });
   briefSummen(ctx, Z);
-  ctx.y += 25.4;
-  ctx.labelPara('Verlängerung:', `je angefangene Stunde ${brEUR(v.tarif.verl)} (1–60 Minuten = 1 Stunde). Wird nach der Veranstaltung abgerechnet und ist im Angebotsbetrag nicht enthalten.`); ctx.y += 5;
-  ctx.labelPara('Zahlung:', `50 % (${brEUR(c.anz)}) bis ${fmtD(c.frist)}, die restlichen 50 % (${brEUR(c.rest)}) am Veranstaltungstag – oder Vorauszahlung des Gesamtbetrags bis ${fmtD(c.frist)} mit ${String(S.skonto).replace('.', ',')} % Skonto: dann nur ${brEUR(c.voraus)}. Verwendungszweck: ${nr}.`); ctx.y += 5;
-  const sb = stornoBed(g, S); if (sb) { ctx.labelPara('Stornierung:', stornoText(sb)); ctx.y += 5; }
-  const ausf = !a.status || a.status === 'entwurf' ? (S.notfall && S.notfall.imAngebot && S.notfall.klausel) || '' : a.ausfall || ''; if (ausf) { ctx.labelPara('Ausfall:', ausf); ctx.y += 5; }
-  ctx.labelPara('Fotos & Videos:', fotoText(a.status && a.status !== 'entwurf' && a.foto ? a.foto : g.foto)); ctx.y += 5;
-  if (sig) ctx.para(`Elektronisch unterschrieben am ${fmtD(sig.datum)}${sig.zeit ? ' um ' + sig.zeit + ' Uhr' : ''} (${sig.art}) – damit verbindlicher Auftrag. Unveränderliche Fassung, spätere Zusatzleistungen werden gesondert verrechnet.`, { size: 7, lh: 9, color: K.mut });
-  else ctx.para('Mit Ihrer Unterschrift wird das Angebot zum verbindlichen Auftrag.');
-  // Unterschriften: links „Angebot angenommen“ (Kunde), rechts Gruß + Unterschrift DJ
-  if (ctx.y + 16 + 68 > 764) ctx.newPage(); ctx.y += 16; const T = ctx.y, LY = T + 54;
+  const sb = stornoBed(g, S), ausf = !a.status || a.status === 'entwurf' ? (S.notfall && S.notfall.imAngebot && S.notfall.klausel) || '' : a.ausfall || '';
+  ctx.hinweise([
+    ['Verlängerung', `je angefangene Stunde ${brEUR2(v.tarif.verl)} (1–60 Minuten = 1 Stunde). Wird nach der Veranstaltung abgerechnet und ist im Angebotsbetrag nicht enthalten.`],
+    ['Zahlung', `50 % (${brEUR2(c.anz)}) bis ${fmtD(c.frist)}, die restlichen 50 % (${brEUR2(c.rest)}) am Veranstaltungstag – oder Vorauszahlung des Gesamtbetrags bis ${fmtD(c.frist)} mit ${String(S.skonto).replace('.', ',')} % Skonto: dann nur ${brEUR2(c.voraus)}. Verwendungszweck: ${nr}.`],
+    sb && ['Stornierung', stornoText(sb)],
+    ausf && ['Ausfall', ausf],
+    ['Fotos & Videos', fotoText(a.status && a.status !== 'entwurf' && a.foto ? a.foto : g.foto)]
+  ]);
+  if (sig) ctx.para(`Elektronisch unterschrieben am ${fmtD(sig.datum)}${sig.zeit ? ' um ' + sig.zeit + ' Uhr' : ''} (${sig.art}) – damit verbindlicher Auftrag. Unveränderliche Fassung, spätere Zusatzleistungen werden gesondert verrechnet.`, { size: 8.5, lh: 11, color: K.mut });
+  else ctx.para('Mit Ihrer Unterschrift wird das Angebot zum verbindlichen Auftrag. Ich freue mich auf Ihre Rückmeldung und stehe für Rückfragen jederzeit zur Verfügung.');
+  ctx.y += BV.gap;
+  // Unterschriften: links Gruß + Unterschrift DJ, rechts „Angebot angenommen“ mit Ort/Datum und Unterschrift Kunde
+  ctx.ensure(lh + 34.5 + 16 + 14); const T = ctx.y, LY = T + lh + 34.5;
   const djSig = sig ? sig.dj : (S.unterschrift ? dataUrlBytes(S.unterschrift) : null);
-  ctx.t('Angebot angenommen:', BR.TX, T, { bold: true });
-  const o1 = [BR.TX, BR.TX + 104], o2 = [BR.TX + 118, 312];
-  ctx.hl(LY, o1[0], o1[1], K.ink, 0.6); ctx.hl(LY, o2[0], o2[1], K.ink, 0.6);
-  ctx.t('Ort, Datum', o1[0], LY + 4, { size: 7 }); ctx.t('Unterschrift / Firmenstempel', o2[0], LY + 4, { size: 7 });
+  const ende = await briefUnterschrift(ctx, D, XL, djSig);
+  const o1 = [XL + 199.5, XL + 199.5 + 120], o2 = [o1[1] + 18, BV.XR];
+  ctx.t('Angebot angenommen:', o1[0], T, { cut: 'bold', lh });
+  ctx.hl(LY, o1[0], o1[1], K.ink, 0.75); ctx.hl(LY, o2[0], o2[1], K.ink, 0.75);
+  ctx.t('Ort, Datum', o1[0], LY + 2.25, { size: 10, lh: 13.125 }); ctx.t('Unterschrift / Firmenstempel', o2[0], LY + 2.25, { size: 10, lh: 13.125 });
   if (sig) {
-    ctx.t(`${sig.ort || k.ort || S.firma.ort}, ${fmtD(sig.datum)}`, o1[0], LY - 13);
-    if (sig.kunde) { const im = await ctx.doc.embedPng(sig.kunde); const h = 40, w = Math.min(o2[1] - o2[0], im.width * h / im.height); ctx.img(im, o2[0], LY - h - 2, w, h); }
-    if (sig.kundeName) ctx.t(sig.kundeName, o2[0], LY + 13, { size: 7, color: K.mut });
+    ctx.t(`${sig.ort || k.ort || S.firma.ort}, ${fmtD(sig.datum)}`, o1[0], LY - lh - 2, { lh });
+    if (sig.kunde) { const im = await ctx.doc.embedPng(sig.kunde); const h = 34, w = Math.min(o2[1] - o2[0], im.width * h / im.height); ctx.img(im, o2[0], LY - h - 1.5, w, h); }
+    if (sig.kundeName) ctx.t(sig.kundeName, o2[0], LY + 15.5, { size: 8.5, lh: 11, color: K.mut });
   }
-  const RX = 352;
-  ctx.t('Mit freundlichen Grüßen', RX, T);
-  if (djSig) { const im = await ctx.doc.embedPng(djSig); const h = 38, w = Math.min(170, im.width * h / im.height); ctx.img(im, RX, LY - h - 1, w, h); }
-  ctx.t(`${S.firma.inhaber} - ${String(S.firma.name || '').toUpperCase()}`, RX, LY + 2.5);
-  ctx.y = LY + 26;
+  ctx.y = ende + 12;
   ctx.finish(); return ctx.doc.save();
 }
 
@@ -249,22 +316,23 @@ async function briefAngebot(D, g, sig) {
 async function briefGutschrift(D, g, gu) {
   const S = D.settings, re = g.rechnung, k = kundeVon(D, g), rd = re.snap, nr = gu.nummer || 'Entwurf';
   const ctx = await neuerBrief(D);
-  briefKopf(ctx, D, g, { rows: [['Gutschrift-Nr.', nr], ['Gutschriftdatum', fmtD(gu.datum)], ['Zu Rechnung', re.nummer], ['Rechnungsdatum', fmtD(re.datum)], ['Leistungsdatum', fmtD(g.datum)]], kunde: k.nr },
+  const rows = [['Gutschriftnummer', nr], ['Gutschriftdatum', fmtD(gu.datum)], ['Zu Rechnung', re.nummer], ['Rechnungsdatum', fmtD(re.datum)], ['Leistungsdatum', fmtD(g.datum)]];
+  if (k.nr) rows.push(['Kundennummer', String(k.nr)]);
+  briefKopf(ctx, D, g, rows,
     `${gu.art === 'storno' ? 'Stornogutschrift' : 'Gutschrift'} zu Rechnung ${re.nummer} vom ${fmtD(re.datum)}`,
     `${gu.art === 'storno' ? `hiermit storniere ich die Rechnung ${re.nummer} vom ${fmtD(re.datum)} vollständig.` : `zur Rechnung ${re.nummer} vom ${fmtD(re.datum)} schreibe ich Ihnen folgenden Betrag gut.`}${gu.grund ? ' Grund: ' + gu.grund + '.' : ''}`);
   briefTabelle(ctx, gu.pos.map(p => ({ text: p.text, detail: '', menge: 1, einheit: 'pausch.', preis: p.betrag, betrag: p.betrag })));
-  const gst = steuerZeilen(S, 'Gutschriftbetrag', g.datum || re.datum, gu.total).filter(z => !/^Gesamtbetrag netto$/.test(z.label) || ustSatz(S, g.datum || re.datum));
-  briefSummen(ctx, [{ label: 'Summe Positionen', wert: brEUR(gu.total) }, ...gst, { label: 'Gutschriftbetrag brutto', wert: brEUR(gu.total), bold: true, linie: true, grau: true }]);
+  const gst = steuerZeilen(S, 'Gutschriftbetrag', g.datum || re.datum, gu.total).filter(z => !/^Gesamtbetrag netto$/.test(z.label) || ustSatz(S, g.datum || re.datum)).map(z => ({ ...z, wert: z.wert && z.wert.replace(/ EUR$/, ' €') }));
+  briefSummen(ctx, [{ label: 'Gesamtsumme', wert: brEUR2(gu.total) }, ...gst, { label: 'Gutschriftbetrag brutto', wert: brEUR2(gu.total) }]);
   const vorher = (g.gutschriften || []).filter(x => x.id !== gu.id && x.datum <= gu.datum).reduce((s, x) => s + x.total, 0);
   const neu = rd.total - vorher - gu.total, bez = g.zahlungen.filter(z => z.datum <= gu.datum).reduce((s, z) => s + z.betrag, 0), saldo = neu - bez;
-  ctx.y += 20; ctx.ensure(110); ctx.t(`Abrechnung zur Rechnung ${re.nummer}`, BR.TX, ctx.y, { bold: true }); ctx.y += 16;
-  briefSummen(ctx, [{ label: `Rechnungsbetrag ${re.nummer}`, wert: brEUR(rd.total) }, ...(vorher ? [{ label: 'Bisherige Gutschriften', wert: brEUR(-vorher) }] : []), { label: 'Diese Gutschrift', wert: brEUR(-gu.total) }, { label: 'Neuer Rechnungsbetrag', wert: brEUR(neu) }, { label: 'Bereits bezahlt', wert: brEUR(-bez) },
-    saldo < 0 ? { label: 'Rückzahlung an Sie', wert: brEUR(-saldo), bold: true, linie: true, grau: true } : saldo > 0 ? { label: 'Noch offen', wert: brEUR(saldo), bold: true, linie: true, grau: true } : { label: 'Ausgeglichen', wert: brEUR(0), bold: true, linie: true, grau: true }]);
-  ctx.y += 25.4;
-  if (saldo < 0) ctx.para(`Den Betrag von ${brEUR(-saldo)} überweise ich Ihnen zurück. Bitte teilen Sie mir dafür Ihre Bankverbindung (IBAN) mit, falls ich sie noch nicht habe.`);
-  else if (saldo > 0) ctx.para(`Bitte überweisen Sie den offenen Betrag von ${brEUR(saldo)} unter Angabe der Rechnungsnummer ${re.nummer} auf das unten angeführte Konto.`);
-  else ctx.para('Damit ist die Rechnung vollständig ausgeglichen.');
-  ctx.y += 9; briefGruss(ctx, D);
+  ctx.ensure(150); ctx.t(`Abrechnung zur Rechnung ${re.nummer}`, BV.XL, ctx.y, { size: 11.25, lh: 15, cut: 'head', color: ctx.K.blau2 }); ctx.y += 19;
+  briefSummen(ctx, [{ label: `Rechnungsbetrag ${re.nummer}`, wert: brEUR2(rd.total) }, ...(vorher ? [{ label: 'Bisherige Gutschriften', wert: brEUR2(-vorher) }] : []), { label: 'Diese Gutschrift', wert: brEUR2(-gu.total) }, { label: 'Neuer Rechnungsbetrag', wert: brEUR2(neu) }, { label: 'Bereits bezahlt', wert: brEUR2(-bez) },
+    saldo < 0 ? { label: 'Rückzahlung an Sie', wert: brEUR2(-saldo) } : saldo > 0 ? { label: 'Noch offen', wert: brEUR2(saldo) } : { label: 'Ausgeglichen', wert: brEUR2(0) }], { kopf: false });
+  if (saldo < 0) ctx.hinweise([['Rückzahlung', `Den Betrag von ${brEUR2(-saldo)} überweise ich Ihnen zurück. Bitte teilen Sie mir dafür Ihre Bankverbindung (IBAN) mit, falls ich sie noch nicht habe.`]]);
+  else if (saldo > 0) ctx.hinweise([['Zahlung', `Bitte überweisen Sie den offenen Betrag von ${brEUR2(saldo)} unter Angabe der Rechnungsnummer ${re.nummer} auf das unten angeführte Konto.`]]);
+  else ctx.hinweise([['Zahlung', 'Damit ist die Rechnung vollständig ausgeglichen.']]);
+  await briefGruss(ctx, D);
   ctx.finish(); return ctx.doc.save();
 }
 
