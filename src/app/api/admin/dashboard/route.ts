@@ -6,7 +6,7 @@ import { isAdminAuthenticated } from '@/lib/auth';
 import { dbAll, dbRun } from '@/lib/db';
 
 const KEY = 'dashboard:einstellungen';
-const FELDER = ['reihe', 'aus', 'zu', 'aufgaben', 'ziele', 'gelesen'] as const;
+const FELDER = ['reihe', 'aus', 'zu', 'aufgaben', 'ziele', 'gelesen', 'reihe2', 'aus2', 'groesse'] as const;
 const MAX = 200_000;
 const noStore = { 'Cache-Control': 'no-store' };
 
@@ -34,7 +34,7 @@ export async function PUT(req: NextRequest) {
   for (const f of FELDER) {
     if (!(f in neu)) continue;
     const v = neu[f];
-    const ok = f === 'ziele' ? v && typeof v === 'object' && !Array.isArray(v) : Array.isArray(v);
+    const ok = f === 'ziele' || f === 'groesse' ? v && typeof v === 'object' && !Array.isArray(v) : Array.isArray(v);
     if (!ok) return NextResponse.json({ error: `Ungültiges Feld: ${f}` }, { status: 400 });
     alt[f] = f === 'gelesen' ? (v as unknown[]).filter(x => typeof x === 'string').slice(-600) : v;
   }

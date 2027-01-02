@@ -81,7 +81,7 @@ export default function AdminCalendar() {
   const pubBox: React.CSSProperties = { width: '18px', height: '18px', accentColor: '#2563eb', cursor: 'pointer' };
 
   const card = { background: 'var(--card)', border: '1px solid var(--ln)', borderRadius: '16px' };
-  const iconBtn = (color = '#fff', borderColor = 'rgba(255,255,255,.22)'): React.CSSProperties => ({
+  const iconBtn = (color = 'var(--text)', borderColor = 'var(--border2)'): React.CSSProperties => ({
     display: 'flex', alignItems: 'center', gap: '6px',
     minHeight: '38px', padding: '0 16px', borderRadius: '99px', border: `1px solid ${borderColor}`,
     color, fontSize: '14px', fontWeight: 500, cursor: 'pointer', background: 'transparent',
@@ -163,7 +163,7 @@ export default function AdminCalendar() {
                   </>
                 ) : (
                   <>
-                    <span style={{ fontFamily: 'var(--d)', fontWeight: 700, fontSize: '16px', color: '#fff', minWidth: '120px' }}>
+                    <span style={{ fontFamily: 'var(--d)', fontWeight: 700, fontSize: '16px', color: 'var(--text)', minWidth: '120px' }}>
                       {new Date(ev.date + 'T12:00:00').toLocaleDateString('de-AT', { day: '2-digit', month: '2-digit', year: 'numeric' })}
                       {zeitText(ev.zeit, ev.zeit_bis) && <span style={{ display: 'block', fontFamily: 'var(--font-b)', fontWeight: 400, fontSize: '13px', color: 'var(--dim)' }}>{zeitText(ev.zeit, ev.zeit_bis)}</span>}
                     </span>

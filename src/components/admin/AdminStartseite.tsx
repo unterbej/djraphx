@@ -122,7 +122,7 @@ async function posterAus(file: File): Promise<Blob | null> {
 // ---------- kleine Bausteine ----------
 
 export const inputStil: CSSProperties = {
-  width: '100%', padding: '11px 14px', borderRadius: '12px', border: '1px solid #343a48', background: '#0a0b0f',
+  width: '100%', padding: '11px 14px', borderRadius: '12px', border: '1px solid var(--s-line2)', background: 'var(--s-input)',
   color: 'var(--text)', fontFamily: 'inherit', fontSize: '14px', lineHeight: 1.5,
 };
 export const knopfStil: CSSProperties = {
@@ -486,7 +486,7 @@ export default function AdminStartseite() {
         />
       </Bereich>
 
-      <div style={{ position: 'fixed', left: 0, right: 0, bottom: 0, zIndex: 40, background: 'rgba(0,0,0,.9)', borderTop: '1px solid rgba(255,255,255,.08)', backdropFilter: 'blur(16px)' }}>
+      <div className="st-speicherleiste" style={{ position: 'fixed', left: 0, right: 0, bottom: 0, zIndex: 40, background: 'var(--s-bar)', borderTop: '1px solid var(--s-line)', backdropFilter: 'blur(16px)' }}>
         <div style={{ maxWidth: '1240px', margin: '0 auto', padding: '14px 24px', display: 'flex', gap: '12px', alignItems: 'center', flexWrap: 'wrap' }}>
           <button type="button" className="btn btn-primary btn-sm" onClick={speichern} disabled={!dirty || speichert} style={{ fontFamily: 'inherit', opacity: !dirty || speichert ? 0.5 : 1 }}>
             {speichert ? 'Speichert …' : 'Speichern'}

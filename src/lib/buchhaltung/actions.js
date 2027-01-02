@@ -369,6 +369,9 @@ const AKTIONEN = {
   kommend: () => { UI.gigFilter = 'kommend'; go('gigs'); },
   vergangen: () => { UI.gigFilter = 'vergangen'; go('gigs'); },
   alle: () => { UI.gigFilter = 'alle'; go('gigs'); },
+  suche: () => { if (!$('#suchFeld')) ACT.suche(); },
+  assistent: () => ACT.assistent && ACT.assistent(),
+  beleg: () => { go('belege'); ACT.belegUpload({ dataset: {} }); },
   einnahmen: () => { const n = new Date(); go('auswertung'); drill('mon-ein', String(n.getFullYear()), String(n.getMonth() + 1)); },
 };
 function fuehreAktion(a) { if (AKTIONEN[a]) setTimeout(AKTIONEN[a], 0); }

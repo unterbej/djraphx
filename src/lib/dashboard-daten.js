@@ -367,3 +367,18 @@ export function benachrichtigungen(D, B, einst, heute, jetzt = Date.now()) {
 export const zielWert = (k, v) => { const n = parseFloat(String(v ?? '').replace(/\./g, '').replace(',', '.')); if (!isFinite(n) || n <= 0) return 0; return k === 'umsatz' || k === 'gewinn' ? Math.round(n * 100) : n; };
 
 export { vormerkungAktiv };
+
+// ----- Vorbereitung eines Auftritts (nur Punkte, die aus den Daten eindeutig ablesbar sind) -----
+// → { punkte: [{ l, ok }], fertig, gesamt, prozent } oder null, wenn der Gig nicht gefunden wird
+export function vorbereitung(D, id) {
+  const g = D && (D.gigs || []).find(x => x.id === id);
+  if (!g) return null;
+  const c = gigCalc(g, D.settings), a = g.ablauf || {}, f = c.f && c.f[0];
+  const P = [{ l: 'Angebot angenommen', ok: beauftragt(g) }];
+  if (g.angebot && !direkt(g)) P.push({ l: 'Angebot unterschrieben', ok: !!g.angebot.signiert });
+  if (f) P.push({ l: /vorauszahlung/i.test(f.label || '') ? 'Vorauszahlung erhalten' : 'Anzahlung erhalten', ok: f.offen <= 0 });
+  P.push({ l: 'Ablauf abgestimmt', ok: !!a.basis });
+  P.push({ l: 'Musikwünsche erhalten', ok: !!(String(a.wuensche || '').trim() || String(a.playlist || '').trim() || String(a.playlistLink || '').trim()) });
+  const fertig = P.filter(p => p.ok).length;
+  return { punkte: P, fertig, gesamt: P.length, prozent: Math.round(fertig / P.length * 100) };
+}

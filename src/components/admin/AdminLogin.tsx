@@ -1,6 +1,7 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+import { StudioLogo } from './studio-icons';
 import { useRouter } from 'next/navigation';
 
 export default function AdminLogin() {
@@ -8,6 +9,8 @@ export default function AdminLogin() {
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
   const router = useRouter();
+  const [thema, setThema] = useState('dunkel');
+  useEffect(() => { try { const t = localStorage.getItem('studio-thema'); if (t === 'hell' || (!t && matchMedia('(prefers-color-scheme: light)').matches)) setThema('hell'); } catch { /* egal */ } }, []);
 
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -29,16 +32,13 @@ export default function AdminLogin() {
   };
 
   return (
-    <div className="adm">
+    <div className="adm" data-theme={thema}>
       <main className="adm-login">
         <div className="adm-login-box">
-          <div style={{ textAlign: 'center', marginBottom: '32px' }}>
-            <span className="adm-logo" style={{ fontSize: '34px' }}>DJ RAPHX</span>
-            <p style={{ color: 'var(--dim)', fontSize: '15px', marginTop: '10px' }}>Admin-Bereich</p>
-          </div>
+          <div className="adm-login-marke"><StudioLogo /></div>
           <div className="adm-card" style={{ padding: 'clamp(24px,5vw,36px)' }}>
             <h1 style={{ marginBottom: '6px' }}>Anmelden</h1>
-            <p style={{ color: 'var(--dim)', fontSize: '15px', marginBottom: '24px' }}>Mit deinem Admin-Passwort.</p>
+            <p style={{ color: 'var(--dim)', fontSize: '14.5px', marginBottom: '22px' }}>Willkommen in DJ RAPHX Studio. Melde dich mit deinem Passwort an.</p>
             <form onSubmit={handleLogin}>
               <div className="field" style={{ marginBottom: '20px' }}>
                 <label htmlFor="pw">Passwort</label>
@@ -47,13 +47,13 @@ export default function AdminLogin() {
                   id="pw"
                   value={pw}
                   onChange={e => setPw(e.target.value)}
-                  placeholder="Admin-Passwort"
+                  placeholder="Passwort"
                   autoComplete="current-password"
                   autoFocus
                 />
               </div>
               {error && <p role="alert" style={{ color: '#f87171', fontSize: '14px', marginBottom: '16px' }}>{error}</p>}
-              <button type="submit" className="btn btn-primary" style={{ width: '100%', minHeight: '52px', fontSize: '16px' }} disabled={loading}>
+              <button type="submit" className="btn btn-primary" style={{ width: '100%', minHeight: '46px', fontSize: '15px' }} disabled={loading}>
                 {loading ? 'Anmelden …' : 'Anmelden'}
               </button>
             </form>

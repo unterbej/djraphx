@@ -255,7 +255,7 @@ function SeitenEditor({ seite, nurReihe, onDirty }: { seite: string; nurReihe?: 
         );
       })}
 
-      <div style={{ position: nurReihe ? 'static' : 'fixed', left: 0, right: 0, bottom: 0, zIndex: 40, marginTop: nurReihe ? '12px' : 0, background: nurReihe ? 'transparent' : 'rgba(0,0,0,.9)', borderTop: nurReihe ? 'none' : '1px solid rgba(255,255,255,.08)', backdropFilter: nurReihe ? undefined : 'blur(16px)' }}>
+      <div className={nurReihe ? undefined : 'st-speicherleiste'} style={{ position: nurReihe ? 'static' : 'fixed', left: 0, right: 0, bottom: 0, zIndex: 40, marginTop: nurReihe ? '12px' : 0, background: nurReihe ? 'transparent' : 'var(--s-bar)', borderTop: nurReihe ? 'none' : '1px solid var(--s-line)', backdropFilter: nurReihe ? undefined : 'blur(16px)' }}>
         <div style={{ maxWidth: '1240px', margin: '0 auto', padding: nurReihe ? 0 : '14px 24px', display: 'flex', gap: '12px', alignItems: 'center', flexWrap: 'wrap' }}>
           <button type="button" className="btn btn-primary btn-sm" onClick={speichern} disabled={!dirty || speichert} style={{ fontFamily: 'inherit', opacity: !dirty || speichert ? 0.5 : 1 }}>
             {speichert ? 'Speichert …' : nurReihe ? 'Reihenfolge speichern' : 'Speichern'}
@@ -290,7 +290,7 @@ export default function AdminSeiten({ titel, beschreibung, seiten }: { titel: st
         <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap', marginBottom: '18px' }}>
           {seiten.map((s) => (
             <button key={s.id} type="button" onClick={() => wechsel(s.id)}
-              style={{ ...knopfStil, fontSize: '13px', padding: '8px 14px', color: s.id === seite ? '#fff' : 'var(--dim)', background: s.id === seite ? 'rgba(37,99,235,.16)' : 'transparent', borderColor: s.id === seite ? 'rgba(59,130,246,.6)' : 'rgba(255,255,255,.14)' }}>
+              style={{ ...knopfStil, fontSize: '13px', padding: '8px 14px', color: s.id === seite ? 'var(--text)' : 'var(--dim)', background: s.id === seite ? 'rgba(37,99,235,.16)' : 'transparent', borderColor: s.id === seite ? 'rgba(59,130,246,.6)' : 'rgba(255,255,255,.14)' }}>
               {s.name}
             </button>
           ))}

@@ -146,7 +146,7 @@ export default function AdminBookings({ oeffneId, startFilter }: { oeffneId?: nu
                 {b.quelle && <div style={{fontSize:'13px',color:'var(--cyan)',marginTop:'4px'}}>Woher: {b.quelle}{b.formular ? ` · ${b.formular}` : ''}</div>}
               </div>
               <div style={{minWidth:'130px'}}>
-                <div style={{fontSize:'15px',color:'#fff',fontWeight:600}}>{b.event_date ? new Date(b.event_date).toLocaleDateString('de-AT', {day:'2-digit',month:'2-digit',year:'numeric'}) : 'Datum offen'}</div>
+                <div style={{fontSize:'15px',color:'var(--text)',fontWeight:600}}>{b.event_date ? new Date(b.event_date).toLocaleDateString('de-AT', {day:'2-digit',month:'2-digit',year:'numeric'}) : 'Datum offen'}</div>
                 <div style={{fontSize:'13px',color:'var(--dim)',marginTop:'2px'}}>{b.event_type}</div>
               </div>
               <div style={{minWidth:'110px',textAlign:'right'}}>

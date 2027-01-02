@@ -10,26 +10,23 @@ const DD: any = DDraw;
 // ===== Typen =====
 export type Ziel = { tab?: string; id?: number; filter?: string; buchhaltung?: string; aufgabe?: string; bereich?: string };
 export type Aufgabe = { id: string; titel: string; faellig: string; erledigt: boolean; erstellt: string };
-export type Einst = { reihe: string[]; aus: string[]; zu: string[]; aufgaben: Aufgabe[]; ziele: Record<string, Record<string, string>>; gelesen: string[] };
+export type Groesse = 'klein' | 'gross' | 'breit';
+export type Einst = { reihe: string[]; aus: string[]; zu: string[]; reihe2: string[]; aus2: string[]; groesse: Record<string, Groesse>; aufgaben: Aufgabe[]; ziele: Record<string, Record<string, string>>; gelesen: string[] };
 
-export const ABSCHNITTE: Record<string, { titel: string; breit: boolean }> = {
-  kennzahlen: { titel: 'Kennzahlen', breit: true },
-  heute: { titel: 'Heute', breit: true },
-  naechster: { titel: 'Nächster Auftritt', breit: false },
-  aufgaben: { titel: 'Offene Aufgaben & Erinnerungen', breit: false },
-  bhuebersicht: { titel: 'Buchhaltung · Als Nächstes', breit: true },
-  umsatz: { titel: 'Umsatzentwicklung', breit: true },
-  veranstaltungen: { titel: 'Nächste Veranstaltungen', breit: false },
-  anfragen: { titel: 'Neue Buchungsanfragen', breit: false },
-  kalender: { titel: 'Kalender', breit: false },
-  schnell: { titel: 'Schnellaktionen', breit: false },
-  ziele: { titel: 'Jahresziele', breit: true },
-  herkunft: { titel: 'Kundenherkunft', breit: true },
-  quote: { titel: 'Buchungsquote', breit: false },
-  arten: { titel: 'Veranstaltungsarten', breit: false },
+// Bausteine des Dashboards (Statistiken wie Herkunft, Quote, Arten und Ziele stehen im Bereich „Statistiken“)
+export const ABSCHNITTE: Record<string, { titel: string; gr: Groesse }> = {
+  kennzahlen: { titel: 'Kennzahlen', gr: 'breit' },
+  heute: { titel: 'Heute', gr: 'breit' },
+  aufgaben: { titel: 'Zu erledigen', gr: 'gross' },
+  naechster: { titel: 'Nächster Auftritt', gr: 'klein' },
+  umsatz: { titel: 'Umsatz', gr: 'gross' },
+  kalender: { titel: 'Kalender', gr: 'klein' },
+  veranstaltungen: { titel: 'Nächste Veranstaltungen', gr: 'gross' },
+  schnell: { titel: 'Schnellaktionen', gr: 'klein' },
+  bhuebersicht: { titel: 'Buchhaltung · Als Nächstes', gr: 'breit' },
 };
-const STANDARD: Pick<Einst, 'reihe' | 'aus' | 'zu'> = { reihe: Object.keys(ABSCHNITTE), aus: [], zu: ['herkunft', 'quote', 'arten'] };
-const leer: Einst = { ...STANDARD, aufgaben: [], ziele: {}, gelesen: [] };
+const STANDARD: Pick<Einst, 'reihe2' | 'aus2' | 'groesse'> = { reihe2: Object.keys(ABSCHNITTE), aus2: ['bhuebersicht'], groesse: {} };
+const leer: Einst = { reihe: [], aus: [], zu: [], ...STANDARD, aufgaben: [], ziele: {}, gelesen: [] };
 
 // ===== Daten laden =====
 export function useDashboard() {
@@ -53,7 +50,7 @@ export function useDashboard() {
       const vorb = h.value && h.value.daten ? DD.buchhaltungVorbereiten(h.value.daten) : null;
       setD(vorb); setBuchHinweis(vorb ? '' : 'In der Buchhaltung sind noch keine Daten gespeichert.');
     } else setBuchHinweis(`Buchhaltung nicht erreichbar: ${(h.reason as Error)?.message || 'unbekannter Fehler'}. Zahlen zu Umsatz, Ausgaben und Veranstaltungen fehlen deshalb.`);
-    if (s.status === 'fulfilled') { const x = s.value.einstellungen || {}; setEinst({ ...leer, ...x, reihe: mischReihe(x.reihe) }); }
+    if (s.status === 'fulfilled') { const x = s.value.einstellungen || {}; setEinst({ ...leer, ...x, reihe2: mischReihe(x.reihe2), aus2: Array.isArray(x.aus2) ? x.aus2 : STANDARD.aus2, groesse: x.groesse && typeof x.groesse === 'object' && !Array.isArray(x.groesse) ? x.groesse : {}, zu: Array.isArray(x.zu) ? x.zu : [] }); }
     setStand(Date.now()); setLaedt(false);
   }, []);
   useEffect(() => { lade(); const t = setInterval(lade, 5 * 60_000); return () => clearInterval(t); }, [lade]);
@@ -101,6 +98,8 @@ const I = {
   doku: <><path d="M14 3H6v18h12V7z" /><path d="M14 3v4h4M9 13h6M9 17h6" /></>,
   route: <><circle cx="6" cy="18" r="2.5" /><circle cx="18" cy="6" r="2.5" /><path d="M8.5 18H15a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h6.5" /></>,
   neu: <><path d="M12 3v3M12 18v3M3 12h3M18 12h3" /><circle cx="12" cy="12" r="4" /></>,
+  anfrage: <><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" /><path d="M8 9h8M8 13h5" /></>,
+  breite: <><rect x="3" y="5" width="18" height="14" rx="2" /><path d="M7 12h10M7 12l2-2M7 12l2 2M17 12l-2-2M17 12l-2 2" /></>,
 };
 export const Ico = ({ n, s = 18 }: { n: keyof typeof I; s?: number }) => (
   <svg width={s} height={s} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{I[n]}</svg>
@@ -112,23 +111,21 @@ const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 
 // ===== Dashboard =====
 type Props = { dash: ReturnType<typeof useDashboard>; gehe: (z: Ziel) => void };
 
-export default function AdminUebersicht({ dash, gehe }: Props) {
-  const { bookings, events, D, einst, laedt, fehler, buchHinweis, speichern, lade, stand } = dash;
+// Zeitraum, Jahr und alle Berechnungen – gemeinsam für Dashboard und Statistiken (gleiche Zahlen überall)
+function useAuswertung(dash: Props['dash']) {
+  const { bookings, D, stand } = dash;
   const [jetzt, setJetzt] = useState(() => Date.now());
   useEffect(() => { const t = setInterval(() => setJetzt(Date.now()), 10_000); return () => clearInterval(t); }, []);
   const W = DD.jetztWien(new Date(jetzt)); const heute: string = W.iso;
   const [jahr, setJahr] = useState(() => +heute.slice(0, 4));
   const [art, setArt] = useState('jahr');
-  const [anpassen, setAnpassen] = useState(false);
   const Z = useMemo(() => DD.zeitraum(jahr, art, heute), [jahr, art, heute]);
-
   const jahre = useMemo(() => {
     const ys = new Set<number>([+heute.slice(0, 4), +heute.slice(0, 4) + 1]);
     for (const b of bookings) { const y = +String(b.created_at || '').slice(0, 4); if (y > 2000) ys.add(y); }
     if (D) for (const g of D.gigs) { const y = +String(g.datum || '').slice(0, 4); if (y > 2000) ys.add(y); }
     return [...ys].sort((a, b) => b - a);
   }, [bookings, D, heute]);
-
   const R = useMemo(() => {
     const B = bookings;
     return {
@@ -140,47 +137,78 @@ export default function AdminUebersicht({ dash, gehe }: Props) {
       quote: DD.buchungsquote(D, B, Z.von, Z.bis),
       arten: DD.veranstaltungsarten(D, Z.von, Z.bis, heute),
     };
-    // jetzt ändert sich alle 30 s – Berechnung dafür nur einmal pro Minute genügt
+    // jetzt ändert sich alle 10 s – Berechnung dafür nur einmal pro Minute genügt
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [bookings, D, Z, heute, Math.floor(jetzt / 60_000), stand]);
+  const filter = (
+    <div className="db-filter">
+      <label><span>Jahr</span>
+        <select value={jahr} onChange={e => setJahr(+e.target.value)}>{jahre.map(y => <option key={y} value={y}>{y}</option>)}</select>
+      </label>
+      <label><span>Zeitraum</span>
+        <select value={art} onChange={e => setArt(e.target.value)}>
+          <option value="jahr">Ganzes Jahr</option>
+          {[1, 2, 3, 4].map(q => <option key={q} value={`q${q}`}>{q}. Quartal</option>)}
+          {DD.MONATE.map((m: string, i: number) => <option key={m} value={`m${i + 1}`}>{m}</option>)}
+        </select>
+      </label>
+    </div>
+  );
+  return { jetzt, W, heute, jahr, Z, R, filter };
+}
+
+const Hinweise = ({ dash }: { dash: Props['dash'] }) => (<>
+  {dash.fehler && <div className="db-hinweis rot" role="alert">{dash.fehler} <button type="button" onClick={dash.lade}>Neu laden</button></div>}
+  {dash.buchHinweis && <div className="db-hinweis">{dash.buchHinweis}</div>}
+</>);
+const Skelett = () => (
+  <div className="db" role="status" aria-label="Dashboard wird geladen">
+    <div className="st-skel kopf"><i /><i /></div>
+    <div className="db-kpis">{[0, 1, 2, 3].map(i => <div key={i} className="st-skel karte"><i /><i /><i /></div>)}</div>
+    <div className="db-raster"><div className="st-skel box gross"><i /><i /><i /><i /></div><div className="st-skel box klein"><i /><i /><i /></div></div>
+  </div>
+);
+
+export default function AdminUebersicht({ dash, gehe }: Props) {
+  const { bookings, events, D, einst, laedt, speichern } = dash;
+  const { jetzt, W, heute, jahr, Z, R, filter } = useAuswertung(dash);
+  const [anpassen, setAnpassen] = useState(false);
 
   const eigeneOffen = einst.aufgaben.filter(a => !a.erledigt);
   const gruss: string = DD.begruessung(W.stunde);
   const zusammenfassung = (() => {
     const t: string[] = [];
-    const na = R.anfragen.length, hoch = R.auto.filter((a: any) => a.prio === 'hoch').length, faellig = eigeneOffen.filter(a => a.faellig && a.faellig <= heute).length;
-    if (na) t.push(`${na} ${na === 1 ? 'neue Anfrage wartet' : 'neue Anfragen warten'} auf Antwort`);
-    if (R.kz.offeneRechnungen.ueberfaellig) t.push(`${R.kz.offeneRechnungen.ueberfaellig} ${R.kz.offeneRechnungen.ueberfaellig === 1 ? 'Rechnung ist' : 'Rechnungen sind'} überfällig`);
+    const na = R.anfragen.length, faellig = eigeneOffen.filter(a => a.faellig && a.faellig <= heute).length;
+    if (na) t.push(`${na} ${na === 1 ? 'Anfrage wartet' : 'Anfragen warten'} auf Antwort`);
+    if (R.kz.offeneRechnungen.ueberfaellig) t.push(`${R.kz.offeneRechnungen.ueberfaellig} ${R.kz.offeneRechnungen.ueberfaellig === 1 ? 'Zahlung ist' : 'Zahlungen sind'} überfällig`);
     if (faellig) t.push(`${faellig} eigene ${faellig === 1 ? 'Aufgabe ist' : 'Aufgaben sind'} fällig`);
     if (R.kommend[0]) t.push(R.kommend[0].tage === 0 ? 'heute hast du einen Auftritt' : `nächster Auftritt in ${R.kommend[0].tage} ${R.kommend[0].tage === 1 ? 'Tag' : 'Tagen'}`);
-    if (!t.length) return hoch ? `${hoch} wichtige Punkte in deinen Aufgaben.` : 'Alles erledigt, keine dringenden Aufgaben.';
+    if (!t.length) return 'Alles erledigt, keine dringenden Aufgaben.';
     const s = t.join(', ') + '.'; return s[0].toUpperCase() + s.slice(1);
   })();
 
-  const schalte = (liste: 'aus' | 'zu', id: string) => { const l = einst[liste]; const neu = l.includes(id) ? l.filter(x => x !== id) : [...l, id]; speichern(liste === 'aus' ? { aus: neu } : { zu: neu }); };
-  const verschiebe = (id: string, nach: number) => { const r = einst.reihe.filter(x => x !== id); r.splice(Math.max(0, Math.min(r.length, nach)), 0, id); speichern({ reihe: r }); };
+  const reihe = einst.reihe2, aus = einst.aus2;
+  const gr = (id: string): Groesse => einst.groesse[id] || ABSCHNITTE[id].gr;
+  const schalteAus = (id: string) => speichern({ aus2: aus.includes(id) ? aus.filter(x => x !== id) : [...aus, id] });
+  const schalteZu = (id: string) => speichern({ zu: einst.zu.includes(id) ? einst.zu.filter(x => x !== id) : [...einst.zu, id] });
+  const groesser = (id: string) => { const f: Groesse[] = ['klein', 'gross', 'breit']; speichern({ groesse: { ...einst.groesse, [id]: f[(f.indexOf(gr(id)) + 1) % 3] } }); };
+  const verschiebe = (id: string, nach: number) => { const r = reihe.filter(x => x !== id); r.splice(Math.max(0, Math.min(r.length, nach)), 0, id); speichern({ reihe2: r }); };
   const ziehId = useRef<string | null>(null);
+  const heuteGig = R.kommend[0] && R.kommend[0].tage === 0;
 
   const inhalt: Record<string, () => ReactNode> = {
-    kennzahlen: () => <Kennzahlen kz={R.kz} Z={Z} gehe={gehe} hatBuch={!!D} />,
-    naechster: () => <NaechsterAuftritt v={R.kommend[0]} jetzt={jetzt} hatBuch={!!D} />,
-    aufgaben: () => <Aufgaben auto={R.auto} einst={einst} speichern={speichern} gehe={gehe} heute={heute} />,
+    kennzahlen: () => <KpiLeiste R={R} Z={Z} gehe={gehe} hatBuch={!!D} />,
+    heute: () => <BhAnsicht name="heute" />,
+    naechster: () => <NaechsterAuftritt v={R.kommend[0]} jetzt={jetzt} hatBuch={!!D} D={D} />,
+    aufgaben: () => <Aufgaben auto={R.auto} einst={einst} speichern={speichern} gehe={gehe} heute={heute} kompakt />,
     umsatz: () => <Umsatz D={D} jahr={jahr} heute={heute} />,
     veranstaltungen: () => <Veranstaltungen liste={R.kommend.slice(0, 5)} hatBuch={!!D} gehe={gehe} />,
-    anfragen: () => <Anfragen liste={R.anfragen} gehe={gehe} />,
     kalender: () => <Kalender D={D} B={bookings} E={events} heute={heute} gehe={gehe} />,
     schnell: () => <Schnell gehe={gehe} />,
-    ziele: () => <Ziele D={D} B={bookings} einst={einst} speichern={speichern} jahr={jahr} heute={heute} />,
-    herkunft: () => <Herkunft h={R.herkunft} Z={Z} />,
-    quote: () => <Quote q={R.quote} />,
-    arten: () => <Arten a={R.arten} hatBuch={!!D} />,
-    heute: () => <BhAnsicht name="heute" />,
     bhuebersicht: () => <BhAnsicht name="start" />,
   };
 
-  if (laedt) return (
-    <div className="db-laden" role="status" aria-live="polite"><span className="db-spinner" />Dashboard wird geladen …</div>
-  );
+  if (laedt) return <Skelett />;
 
   return (
     <div className="db">
@@ -190,68 +218,124 @@ export default function AdminUebersicht({ dash, gehe }: Props) {
           <p className="db-datum">{DD.datumLang(heute)}</p>
           <p className="db-summe">{zusammenfassung}</p>
         </div>
-        <div className="db-filter">
-          <label><span>Jahr</span>
-            <select value={jahr} onChange={e => setJahr(+e.target.value)}>{jahre.map(y => <option key={y} value={y}>{y}</option>)}</select>
-          </label>
-          <label><span>Zeitraum</span>
-            <select value={art} onChange={e => setArt(e.target.value)}>
-              <option value="jahr">Ganzes Jahr</option>
-              {[1, 2, 3, 4].map(q => <option key={q} value={`q${q}`}>{q}. Quartal</option>)}
-              {DD.MONATE.map((m: string, i: number) => <option key={m} value={`m${i + 1}`}>{m}</option>)}
-            </select>
-          </label>
-          <button type="button" className={`btn ${anpassen ? 'btn-primary' : 'btn-ghost'} db-anp`} onClick={() => setAnpassen(!anpassen)} aria-pressed={anpassen}>{anpassen ? 'Fertig' : 'Anpassen'}</button>
+        <div className="db-kopf-r">
+          {filter}
+          <button type="button" className={`btn ${anpassen ? 'btn-primary' : 'btn-ghost'} db-anp`} onClick={() => setAnpassen(!anpassen)} aria-pressed={anpassen}>{anpassen ? 'Fertig' : 'Dashboard anpassen'}</button>
         </div>
       </section>
 
-      {fehler && <div className="db-hinweis rot" role="alert">{fehler} <button type="button" onClick={lade}>Neu laden</button></div>}
-      {buchHinweis && <div className="db-hinweis">{buchHinweis}</div>}
+      <Hinweise dash={dash} />
       {anpassen && (
         <div className="db-hinweis blau">
-          Bereiche am Griff ziehen oder mit den Pfeilen verschieben, mit dem Auge ein- und ausblenden. Alles wird sofort gespeichert.
-          <button type="button" onClick={() => speichern({ ...STANDARD })}>Standardansicht wiederherstellen</button>
+          Bausteine ziehen oder mit den Pfeilen verschieben, mit dem Auge ein- und ausblenden, mit dem Rahmen-Symbol die Breite ändern. Alles wird sofort gespeichert.
+          <button type="button" onClick={() => speichern({ ...STANDARD })}>Auf Standard zurücksetzen</button>
         </div>
       )}
 
       <div className="db-raster">
-        {einst.reihe.map((id, i) => {
+        {reihe.map((id, i) => {
           const a = ABSCHNITTE[id]; if (!a) return null;
-          const aus = einst.aus.includes(id);
-          if (aus && !anpassen) return null;
+          const weg = aus.includes(id);
+          if (weg && !anpassen) return null;
+          if (id === 'heute' && !heuteGig && !anpassen) return null; // „Heute“ nur an Tagen mit Auftritt
           const zu = einst.zu.includes(id) && !anpassen;
+          const ohneRahmen = id === 'kennzahlen' && !anpassen;
           return (
-            <section key={id} id={`db-${id}`} className={`db-box${a.breit ? ' breit' : ''}${aus ? ' aus' : ''}${anpassen ? ' anp' : ''}`}
+            <section key={id} id={`db-${id}`} className={`db-box g-${gr(id)}${weg ? ' aus' : ''}${anpassen ? ' anp' : ''}${ohneRahmen ? ' nackt' : ''}`}
               draggable={anpassen} onDragStart={e => { ziehId.current = id; e.dataTransfer.effectAllowed = 'move'; }}
               onDragOver={e => { if (anpassen) e.preventDefault(); }}
-              onDrop={e => { e.preventDefault(); if (ziehId.current && ziehId.current !== id) verschiebe(ziehId.current, einst.reihe.filter(x => x !== ziehId.current).indexOf(id)); ziehId.current = null; }}>
-              <header className="db-box-kopf">
+              onDrop={e => { e.preventDefault(); if (ziehId.current && ziehId.current !== id) verschiebe(ziehId.current, reihe.filter(x => x !== ziehId.current).indexOf(id)); ziehId.current = null; }}>
+              {!ohneRahmen && <header className="db-box-kopf">
                 {anpassen && <span className="db-griff" title="Ziehen zum Verschieben"><Ico n="griff" /></span>}
-                <h2>{id === 'kennzahlen' ? `Kennzahlen · ${Z.name}` : id === 'ziele' ? `Jahresziele ${jahr}` : a.titel}</h2>
+                <h2>{id === 'kennzahlen' ? `Kennzahlen · ${Z.name}` : id === 'umsatz' ? `Umsatz ${jahr}` : a.titel}{id === 'heute' && !heuteGig ? ' (nur an Tagen mit Auftritt)' : ''}</h2>
                 {anpassen ? (
                   <div className="db-werkz">
-                    <button type="button" onClick={() => verschiebe(id, i - 1)} disabled={i === 0} aria-label={`${a.titel} nach oben`}><Ico n="hoch" s={16} /></button>
-                    <button type="button" onClick={() => verschiebe(id, i + 1)} disabled={i === einst.reihe.length - 1} aria-label={`${a.titel} nach unten`}><Ico n="runter" s={16} /></button>
-                    <button type="button" onClick={() => schalte('aus', id)} aria-label={aus ? `${a.titel} einblenden` : `${a.titel} ausblenden`}><Ico n={aus ? 'augeZu' : 'auge'} s={16} /></button>
+                    <button type="button" onClick={() => verschiebe(id, i - 1)} disabled={i === 0} aria-label={`${a.titel} nach vorne`}><Ico n="hoch" s={16} /></button>
+                    <button type="button" onClick={() => verschiebe(id, i + 1)} disabled={i === reihe.length - 1} aria-label={`${a.titel} nach hinten`}><Ico n="runter" s={16} /></button>
+                    <button type="button" onClick={() => groesser(id)} aria-label={`Breite von ${a.titel} ändern (jetzt ${gr(id) === 'breit' ? 'ganze Breite' : gr(id) === 'gross' ? 'breit' : 'schmal'})`} title="Breite ändern"><Ico n="breite" s={16} /></button>
+                    <button type="button" onClick={() => schalteAus(id)} aria-label={weg ? `${a.titel} einblenden` : `${a.titel} ausblenden`}><Ico n={weg ? 'augeZu' : 'auge'} s={16} /></button>
                   </div>
                 ) : (
-                  <button type="button" className="db-zu" onClick={() => schalte('zu', id)} aria-expanded={!zu} aria-label={zu ? `${a.titel} aufklappen` : `${a.titel} zuklappen`}><Ico n={zu ? 'runter' : 'hoch'} s={16} /></button>
+                  <button type="button" className="db-zu" onClick={() => schalteZu(id)} aria-expanded={!zu} aria-label={zu ? `${a.titel} aufklappen` : `${a.titel} zuklappen`}><Ico n={zu ? 'runter' : 'hoch'} s={16} /></button>
                 )}
-              </header>
-              {!zu && !aus && <div className="db-box-inhalt">{inhalt[id]()}</div>}
-              {aus && <p className="db-leer">Ausgeblendet</p>}
+              </header>}
+              {!zu && !weg && <div className="db-box-inhalt">{inhalt[id]()}</div>}
+              {weg && <p className="db-leer">Ausgeblendet</p>}
             </section>
           );
         })}
       </div>
-      <p className="db-fuss">Alle Zahlen werden aus den Buchungsanfragen, der Buchhaltung und dem Kalender berechnet und alle 5 Minuten aktualisiert. Zeitzone Europe/Vienna.</p>
+      <p className="db-fuss">Alle Zahlen kommen aus den Anfragen, der Buchhaltung und dem Kalender und werden alle 5 Minuten aktualisiert. Ausführliche Auswertungen findest du unter Statistiken.</p>
+    </div>
+  );
+}
+
+// ===== Eigene Seite „Aufgaben und Erinnerungen“ =====
+export function AufgabenSeite({ dash, gehe }: Props) {
+  const { heute, R } = useAuswertung(dash);
+  if (dash.laedt) return <Skelett />;
+  return (
+    <div className="db st-seite">
+      <section className="db-kopf"><div><h1>Aufgaben und Erinnerungen</h1><p className="db-summe">Automatisch erkannte Aufgaben aus Anfragen und Buchhaltung, dazu deine eigenen Aufgaben.</p></div></section>
+      <Hinweise dash={dash} />
+      <section className="db-box"><Aufgaben auto={R.auto} einst={dash.einst} speichern={dash.speichern} gehe={gehe} heute={heute} /></section>
+    </div>
+  );
+}
+
+// ===== Eigene Seite „Statistiken“ (ausführliche Auswertungen, vom Dashboard hierher verschoben) =====
+export function StatistikSeite({ dash, gehe }: Props) {
+  const { D, bookings, einst, speichern } = dash;
+  const { heute, jahr, Z, R, filter } = useAuswertung(dash);
+  if (dash.laedt) return <Skelett />;
+  const Box = ({ id, titel, children }: { id: string; titel: string; children: ReactNode }) => (
+    <section className="db-box g-breit" id={id}><header className="db-box-kopf"><h2>{titel}</h2></header>{children}</section>
+  );
+  return (
+    <div className="db st-seite">
+      <section className="db-kopf">
+        <div><h1>Statistiken</h1><p className="db-summe">{Z.name} · alle Werte aus den echten Daten, nach derselben Rechnung wie im Dashboard.</p></div>
+        <div className="db-kopf-r">{filter}</div>
+      </section>
+      <Hinweise dash={dash} />
+      <div className="db-raster">
+        <Box id="st-kennzahlen" titel={`Kennzahlen · ${Z.name}`}><Kennzahlen kz={R.kz} Z={Z} gehe={gehe} hatBuch={!!D} /></Box>
+        <Box id="st-umsatz" titel={`Umsatz, Einnahmen und Gewinn ${jahr}`}><Umsatz D={D} jahr={jahr} heute={heute} /></Box>
+        <section className="db-box g-gross" id="st-quote"><header className="db-box-kopf"><h2>Buchungsquote</h2></header><Quote q={R.quote} /></section>
+        <section className="db-box g-klein" id="st-arten"><header className="db-box-kopf"><h2>Veranstaltungsarten</h2></header><Arten a={R.arten} hatBuch={!!D} /></section>
+        <Box id="st-herkunft" titel="Kundenherkunft"><Herkunft h={R.herkunft} Z={Z} /></Box>
+        <Box id="st-ziele" titel={`Jahresziele ${jahr}`}><Ziele D={D} B={bookings} einst={einst} speichern={speichern} jahr={jahr} heute={heute} /></Box>
+      </div>
+    </div>
+  );
+}
+
+// ===== Dashboard: vier zentrale Kennzahlen =====
+function KpiLeiste({ R, Z, gehe, hatBuch }: { R: any; Z: any; gehe: (z: Ziel) => void; hatBuch: boolean }) {
+  const a = R.kz.akt, v = R.kz.veraenderung, o = R.kz.offeneRechnungen, nb = !hatBuch;
+  const K: { l: string; n: keyof typeof I; w: string; sub: string; p?: number | null; ziel: Ziel; fehlt?: boolean; ton?: string }[] = [
+    { l: 'Offene Anfragen', n: 'anfrage', w: String(R.anfragen.length), sub: R.anfragen.length === 1 ? 'wartet auf deine Antwort' : 'warten auf deine Antwort', ziel: { tab: 'bookings', filter: 'new' }, ton: R.anfragen.some((x: any) => x.stunden > 24) ? 'warn' : '' },
+    { l: 'Bestätigte Veranstaltungen', n: 'kal', w: String(a.bestaetigt), sub: `gebucht · ${Z.name}`, p: v.bestaetigt, ziel: { buchhaltung: '?aktion=kommend' }, fehlt: nb },
+    { l: 'Umsatz', n: 'euro', w: DD.euro(a.umsatz), sub: `vereinbart · ${DD.euro(a.erhalten)} erhalten`, p: v.umsatz, ziel: { tab: 'statistik' }, fehlt: nb },
+    { l: 'Offene Forderungen', n: 'beleg', w: DD.euro(o.summe), sub: o.ueberfaellig ? `${DD.euro(o.ueberSumme)} überfällig · ${o.anzahl} offen` : `${o.anzahl} ${o.anzahl === 1 ? 'Rechnung' : 'Rechnungen'} offen · nichts überfällig`, ziel: { buchhaltung: '?aktion=offen' }, fehlt: nb, ton: o.ueberfaellig ? 'rot' : '' },
+  ];
+  return (
+    <div className="db-kpis">
+      {K.map(k => (
+        <button type="button" key={k.l} className={`db-kpi ${k.ton || ''}`} onClick={() => gehe(k.ziel)}>
+          <span className="db-kpi-k"><span className="db-kpi-ic"><Ico n={k.n} s={17} /></span>{k.l}</span>
+          <b>{k.fehlt ? '–' : k.w}</b>
+          <small>{k.fehlt ? 'Buchhaltung nicht verfügbar' : k.sub}</small>
+          {!k.fehlt && k.p != null && <Veraenderung p={k.p} />}
+        </button>
+      ))}
     </div>
   );
 }
 
 // ===== 2. Kennzahlen =====
 function Veraenderung({ p, gutWennHoeher = true }: { p: number | null; gutWennHoeher?: boolean }) {
-  if (p === null || p === undefined) return <small className="db-vj neutral">kein Vorjahreswert</small>;
+  if (p === null || p === undefined) return null;
   const gut = p === 0 ? null : (p > 0) === gutWennHoeher;
   return <small className={`db-vj ${gut === null ? 'neutral' : gut ? 'gut' : 'schlecht'}`}>{p > 0 ? '▲' : p < 0 ? '▼' : '■'} {Math.abs(p)} % zum Vorjahr</small>;
 }
@@ -285,7 +369,7 @@ function Kennzahlen({ kz, Z, gehe, hatBuch }: { kz: any; Z: any; gehe: (z: Ziel)
 }
 
 // ===== 3. Nächster Auftritt =====
-function NaechsterAuftritt({ v, jetzt, hatBuch }: { v: any; jetzt: number; hatBuch: boolean }) {
+function NaechsterAuftritt({ v, jetzt, hatBuch, D }: { v: any; jetzt: number; hatBuch: boolean; D: any }) {
   if (!hatBuch) return <Leer>Ohne Buchhaltungsdaten gibt es keine bestätigten Veranstaltungen.</Leer>;
   if (!v) return <Leer>Keine bestätigte Veranstaltung geplant.</Leer>;
   const ms = Math.max(0, v.start - jetzt), laeuft = v.start <= jetzt;
@@ -308,8 +392,9 @@ function NaechsterAuftritt({ v, jetzt, hatBuch }: { v: any; jetzt: number; hatBu
         <div><dt>Anzahlung</dt><dd><Ton ton={v.anzahlung.ton}>{v.anzahlung.text}</Ton></dd></div>
         <div><dt>Zahlung</dt><dd><Ton ton={v.zahlung.ton}>{v.zahlung.text}</Ton></dd></div>
       </dl>
+      <Vorbereitung D={D} id={v.id} />
       <div className="db-knoepfe">
-        <a className="btn btn-primary" href={`#gig-${v.id}`}>Details anzeigen</a>
+        <a className="btn btn-primary" href={`#gig-${v.id}`}>Gig-Mappe öffnen</a>
         {v.adresse ? <a className="btn btn-ghost" href={`https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(v.adresse)}`} target="_blank" rel="noopener"><Ico n="route" s={16} />Route öffnen</a>
           : <span className="btn btn-ghost db-aus" title="Kein Ort eingetragen"><Ico n="route" s={16} />Route öffnen</span>}
         {tel || v.email ? (
@@ -323,6 +408,19 @@ function NaechsterAuftritt({ v, jetzt, hatBuch }: { v: any; jetzt: number; hatBu
           </details>
         ) : <span className="btn btn-ghost db-aus" title="Keine Kontaktdaten eingetragen"><Ico n="tel" s={16} />Kunden kontaktieren</span>}
       </div>
+    </div>
+  );
+}
+
+// Vorbereitungsstand: nur Punkte, die in der Buchhaltung eindeutig erfasst sind
+function Vorbereitung({ D, id }: { D: any; id: string }) {
+  const v = DD.vorbereitung(D, id);
+  if (!v) return null;
+  return (
+    <div className="db-vorb">
+      <div className="db-vorb-k"><b>Vorbereitung</b><span>{v.prozent} %</span></div>
+      <div className="db-bar" role="progressbar" aria-valuenow={v.prozent} aria-valuemin={0} aria-valuemax={100} aria-label="Vorbereitung"><i style={{ width: `${v.prozent}%` }} /></div>
+      <ul>{v.punkte.map((p: any) => <li key={p.l} className={p.ok ? 'ok' : ''}><Ico n={p.ok ? 'check' : 'x'} s={14} />{p.l}</li>)}</ul>
     </div>
   );
 }
@@ -426,34 +524,8 @@ function Veranstaltungen({ liste, hatBuch, gehe }: { liste: any[]; hatBuch: bool
   );
 }
 
-// ===== 6. Neue Buchungsanfragen =====
-function Anfragen({ liste, gehe }: { liste: any[]; gehe: (z: Ziel) => void }) {
-  const [alle, setAlle] = useState(false);
-  const L = alle ? liste : liste.slice(0, 5);
-  return (
-    <>
-      {L.length ? <ul className="db-liste">
-        {L.map(a => (
-          <li key={a.schluessel} className={a.stunden > 24 ? 'alt' : ''}>
-            <div className="db-anf">
-              <span className="db-li-t">
-                <b>{a.name}</b>
-                <small>{a.art}{a.datum ? ` · ${DD.datum(a.datum)}` : ' · Datum offen'}{a.ort ? ` · ${a.ort}` : ''}</small>
-                <small>Eingang {isFinite(a.eingang) ? new Intl.DateTimeFormat('de-AT', { timeZone: 'Europe/Vienna', day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' }).format(new Date(a.eingang)) : '–'} · {a.herkunft} · vor {DD.dauer(a.stunden)}</small>
-              </span>
-              <button type="button" className="btn btn-ghost db-klein-btn" onClick={() => gehe(a.bookingId ? { tab: 'bookings', id: a.bookingId } : { buchhaltung: 'gig-' + a.gigId })}><Ico n="stift" s={15} />Bearbeiten</button>
-            </div>
-          </li>
-        ))}
-      </ul> : <Leer>Keine unbeantworteten Anfragen.</Leer>}
-      {liste.length > 5 && <button type="button" className="btn btn-ghost db-mehr" onClick={() => setAlle(!alle)}>{alle ? 'Weniger anzeigen' : `Alle ${liste.length} anzeigen`}</button>}
-      {liste.some(a => a.stunden > 24) && <p className="db-klein">Hervorgehoben: seit über 24 Stunden unbeantwortet.</p>}
-    </>
-  );
-}
-
 // ===== 7. Aufgaben =====
-function Aufgaben({ auto, einst, speichern, gehe, heute }: { auto: any[]; einst: Einst; speichern: (t: Partial<Einst>) => Promise<boolean>; gehe: (z: Ziel) => void; heute: string }) {
+function Aufgaben({ auto, einst, speichern, gehe, heute, kompakt = false }: { auto: any[]; einst: Einst; speichern: (t: Partial<Einst>) => Promise<boolean>; gehe: (z: Ziel) => void; heute: string; kompakt?: boolean }) {
   const [titel, setTitel] = useState(''); const [faellig, setFaellig] = useState('');
   const [edit, setEdit] = useState<string | null>(null); const [et, setEt] = useState(''); const [ef, setEf] = useState('');
   const [alleAuto, setAlleAuto] = useState(false); const [erledigteZeigen, setErledigteZeigen] = useState(false);
@@ -462,12 +534,12 @@ function Aufgaben({ auto, einst, speichern, gehe, heute }: { auto: any[]; einst:
   const neu = (e: FormEvent) => { e.preventDefault(); const t = titel.trim(); if (!t) return; setze([...A, { id: uid(), titel: t.slice(0, 200), faellig, erledigt: false, erstellt: heute }]); setTitel(''); setFaellig(''); };
   const offen = A.filter(a => !a.erledigt).sort((a, b) => (a.faellig || '9999').localeCompare(b.faellig || '9999'));
   const fertig = A.filter(a => a.erledigt);
-  const zeige = alleAuto ? auto : auto.slice(0, 6);
+  const zeige = alleAuto ? auto : auto.slice(0, kompakt ? 5 : 8);
   const gruppen: Record<string, number> = {};
   for (const a of auto) gruppen[a.gruppe] = (gruppen[a.gruppe] || 0) + 1;
   return (
     <div id="db-aufgabenliste">
-      {Object.keys(gruppen).length > 0 && <div className="db-chips">{Object.entries(gruppen).map(([g, n]) => <span key={g} className="db-chip">{g} <b>{n}</b></span>)}</div>}
+      {!kompakt && Object.keys(gruppen).length > 0 && <div className="db-chips">{Object.entries(gruppen).map(([g, n]) => <span key={g} className="db-chip">{g} <b>{n}</b></span>)}</div>}
       {zeige.length ? <ul className="db-liste">
         {zeige.map((a: any, i: number) => (
           <li key={i}><button type="button" className="db-zeile-link" onClick={() => gehe(a.ziel)}>
@@ -477,7 +549,8 @@ function Aufgaben({ auto, einst, speichern, gehe, heute }: { auto: any[]; einst:
           </button></li>
         ))}
       </ul> : <Leer>Keine automatisch erkannten Aufgaben.</Leer>}
-      {auto.length > 6 && <button type="button" className="btn btn-ghost db-mehr" onClick={() => setAlleAuto(!alleAuto)}>{alleAuto ? 'Weniger anzeigen' : `Alle ${auto.length} anzeigen`}</button>}
+      {auto.length > zeige.length && !alleAuto && <button type="button" className="db-link" onClick={() => setAlleAuto(true)}>Alle {auto.length} anzeigen</button>}
+      {alleAuto && <button type="button" className="db-link" onClick={() => setAlleAuto(false)}>Weniger anzeigen</button>}
 
       <h3 className="db-h3">Eigene Aufgaben</h3>
       <form className="db-neu" onSubmit={neu}>
