@@ -27,6 +27,10 @@ export async function PATCH(req: NextRequest) {
   }
   const { id, status, notes } = await req.json();
   await dbRun(`UPDATE bookings SET status = ?, notes = ? WHERE id = ?`, [status, notes, id]);
+  // Antwortzeit fürs Dashboard: Zeitpunkt, an dem eine neue Anfrage zum ersten Mal bearbeitet wurde
+  if (status && status !== 'new') {
+    await dbRun(`UPDATE bookings SET beantwortet_at = datetime('now') WHERE id = ? AND COALESCE(beantwortet_at, '') = ''`, [id]).catch(() => {});
+  }
   return NextResponse.json({ success: true });
 }
 

@@ -150,9 +150,9 @@ function Text({ label, wert, aendern, hilfe, zeilen }: { label: string; wert: st
   );
 }
 
-export function Bereich({ titel, beschreibung, children }: { titel: string; beschreibung?: string; children: ReactNode }) {
+export function Bereich({ titel, beschreibung, children, id }: { titel: string; beschreibung?: string; children: ReactNode; id?: string }) {
   return (
-    <details style={{ border: '1px solid var(--ln)', borderRadius: '16px', background: 'var(--card)', marginBottom: '12px' }}>
+    <details id={id} style={{ border: '1px solid var(--ln)', borderRadius: '16px', background: 'var(--card)', marginBottom: '12px' }}>
       <summary style={{ cursor: 'pointer', padding: '16px 20px', fontWeight: 600, fontSize: '15px', listStyle: 'revert' }}>
         {titel}
         {beschreibung && <span style={{ display: 'block', fontWeight: 400, fontSize: '12px', color: 'var(--muted)', marginTop: '3px' }}>{beschreibung}</span>}
@@ -413,7 +413,7 @@ export default function AdminStartseite() {
         />
       </Bereich>
 
-      <Bereich titel={`Bewertungen (${bw.length}, Schnitt ${schnitt})`} beschreibung="Anzahl und Sterne-Schnitt werden automatisch berechnet">
+      <Bereich id="bereich-bewertungen" titel={`Bewertungen (${bw.length}, Schnitt ${schnitt})`} beschreibung="Anzahl und Sterne-Schnitt werden automatisch berechnet">
         <Liste<Bewertung>
           eintraege={d.bewertungen} neuText="Bewertung hinzufügen" aendern={(l) => set('bewertungen', l)}
           neu={() => ({ kurz: '', name: '', anlass: '', quelle: 'g', text: '', sterne: 5, bild: '' })}
@@ -439,7 +439,7 @@ export default function AdminStartseite() {
         />
       </Bereich>
 
-      <Bereich titel="DJ-Pakete" beschreibung="Überschrift, Beschreibung und die Pakete">
+      <Bereich id="bereich-pakete" titel="DJ-Pakete" beschreibung="Überschrift, Beschreibung und die Pakete">
         <Text label="Überschrift" wert={d.pakete.titel} aendern={(v) => set('pakete', { ...d.pakete, titel: v })} />
         <Text label="Beschreibung" wert={d.pakete.text} zeilen={3} aendern={(v) => set('pakete', { ...d.pakete, text: v })} />
         <Liste<Paket>

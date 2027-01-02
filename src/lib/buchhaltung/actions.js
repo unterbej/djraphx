@@ -356,7 +356,23 @@ async function datenLaden() {
       : `<h1>Daten nicht erreichbar</h1><p>${esc(e.message)}</p><div class="row"><button class="btn grad" data-act="neuLaden">Erneut versuchen</button></div>`);
   }
   setzeD(migrate(d || defaultData())); if (!d) await save(true);
-  setSave('ok'); document.body.classList.add('ready'); render();
+  setSave('ok'); document.body.classList.add('ready'); render(); aktionAusLink();
+}
+// Schnellaktionen aus dem Admin-Dashboard: /admin/buchhaltung?aktion=… (nur diese festen Aktionen)
+function aktionAusLink() {
+  const a = new URLSearchParams(location.search).get('aktion'); if (!a) return;
+  history.replaceState(null, '', location.pathname + location.hash);
+  const AKT = {
+    neueAnfrage: () => ACT.neueAnfrage({ dataset: {} }),
+    kundeNeu: () => ACT.kundeNeu(),
+    nurRechnung: () => ACT.nurRechnungNeu(),
+    ausgabe: () => { go('belege'); ACT.belegManuell(); },
+    sperre: () => ACT.terminNeu && ACT.terminNeu({ dataset: { typ: 'sperre', d: todayISO() } }),
+    offen: () => { UI.gigFilter = 'offen'; go('gigs'); },
+    kommend: () => { UI.gigFilter = 'kommend'; go('gigs'); },
+    vergangen: () => { UI.gigFilter = 'vergangen'; go('gigs'); },
+  };
+  if (AKT[a]) setTimeout(AKT[a], 0);
 }
 ACT.neuLaden = () => start();
 async function start() {

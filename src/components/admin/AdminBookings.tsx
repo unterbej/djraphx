@@ -36,14 +36,14 @@ const STATUS_LABELS: Record<string, string> = {
   done: 'Erledigt',
 };
 
-export default function AdminBookings() {
+export default function AdminBookings({ oeffneId, startFilter }: { oeffneId?: number | null; startFilter?: string } = {}) {
   const [bookings, setBookings] = useState<Booking[]>([]);
   const [loading, setLoading] = useState(true);
   const [selected, setSelected] = useState<Booking | null>(null);
   const [editNotes, setEditNotes] = useState('');
   const [editStatus, setEditStatus] = useState('');
   const [saving, setSaving] = useState(false);
-  const [filter, setFilter] = useState('all');
+  const [filter, setFilter] = useState(startFilter || 'all');
 
   const load = async () => {
     setLoading(true);
@@ -51,9 +51,17 @@ export default function AdminBookings() {
     const data = await res.json();
     setBookings(data);
     setLoading(false);
+    return data as Booking[];
   };
 
-  useEffect(() => { load(); }, []);
+  useEffect(() => {
+    load().then(list => {
+      // aus dem Dashboard: bestimmte Anfrage gleich öffnen
+      const b = oeffneId ? list.find(x => x.id === oeffneId) : null;
+      if (b) { setSelected(b); setEditNotes(b.notes || ''); setEditStatus(b.status); }
+    });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [oeffneId]);
 
   const openBooking = (b: Booking) => {
     setSelected(b);

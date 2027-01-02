@@ -40,7 +40,7 @@ export async function ensureInit(): Promise<void> {
   )`);
 
   // Migration: Herkunft der Anfrage (Quelle, Formular, Details)
-  for (const col of ['quelle', 'formular', 'herkunft']) {
+  for (const col of ['quelle', 'formular', 'herkunft', 'beantwortet_at']) {
     try {
       await db.execute(`ALTER TABLE bookings ADD COLUMN ${col} TEXT DEFAULT ''`);
     } catch {
