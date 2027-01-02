@@ -788,3 +788,44 @@ body:has(.bh){font-size:15px}
 .bh .epcWrap svg{border-radius:10px;flex:none;max-width:100%;height:auto}
 .bh .epcInfo{display:flex;flex-direction:column;gap:4px;min-width:0}.bh .epcInfo b{font-size:28px}.bh .epcInfo .mono{font-family:ui-monospace,Menlo,monospace;font-size:13px;overflow-wrap:anywhere}
 @media(max-width:600px){.bh .epcWrap{justify-content:center;text-align:center}.bh .epcInfo{align-items:center}}
+
+/* ===== Design wie die öffentliche Webseite (DJ RAPHX, public/v3neu) =====
+   Steht am Ende, damit diese Regeln die älteren überschreiben. */
+@font-face{font-family:"Plus Jakarta Sans";src:url(/v3neu/fonts/plus-jakarta-sans.woff2) format("woff2");font-weight:200 800;font-display:swap}
+@font-face{font-family:"DM Sans";src:url(/v3neu/fonts/dm-sans.woff2) format("woff2");font-weight:100 1000;font-display:swap}
+:root:has(.bh){--bg:#000;--bg1:#111318;--bg2:#0a0b0f;--bg3:#181b22;--text:#fff;--dim:#b4bdcc;--muted:#838b9c;--blue:#2563eb;--violet:#7857ff;--cyan:#22d3ee;--green:#22c55e;--red:#f87171;--border:#222631;--border2:rgba(255,255,255,.22);--grad:linear-gradient(90deg,#22d3ee,#2563eb);--grad-s:rgba(37,99,235,.16);--r:14px;--rl:16px;--fd:"Plus Jakarta Sans",system-ui,"Segoe UI",sans-serif;--fb:"DM Sans",system-ui,-apple-system,sans-serif}
+body:has(.bh){background:#000}
+body:has(.bh)::before{display:none}
+.bh h1,.bh h2{font-family:var(--fd);font-weight:800;text-transform:none;letter-spacing:-.025em;line-height:1.12}
+.bh h3,.bh h4{font-family:var(--fd);font-weight:700;letter-spacing:-.01em}
+.bh .jmk b{font-family:var(--fd);font-weight:700;text-transform:none;letter-spacing:-.01em}
+/* keine durchgehend großgeschriebenen Beschriftungen */
+.bh .brand .bsub,.bh .tabs a,.bh .btn,.bh .dtile span,.bh .todoRow .act,.bh .kwt span,.bh .kwk span,.bh .pgroup h4,.bh .diff .dh,.bh .vprev span,.bh tr.sub td,.bh .brBlock h3{text-transform:none;letter-spacing:0}
+/* Kopfzeile wie die Navigation der Webseite */
+.bh .top{background:rgba(0,0,0,.86);border-bottom:1px solid rgba(255,255,255,.07)}
+.bh .tabs{gap:6px}
+.bh .tabs a{font-size:14.5px;font-weight:500;color:#d5dae4;padding:8px 14px}
+.bh .tabs a:hover{color:#3b82f6;background:transparent}
+.bh .tabs a.on{color:#fff;background:rgba(37,99,235,.16);box-shadow:inset 0 0 0 1px rgba(59,130,246,.6)}
+/* Karten */
+.bh .card{background:#111318;border:1px solid #222631;border-radius:16px}
+.bh .card.flash{box-shadow:0 0 0 2px #2563eb}
+.bh .kpi{background:#0f1015;border:1px solid rgba(255,255,255,.07);border-radius:16px}
+.bh .kpi:hover{border-color:rgba(37,99,235,.55)}
+/* Buttons */
+.bh .btn{font-size:14px;font-weight:600;border-color:rgba(255,255,255,.22);transition:background .25s,border-color .25s,transform .2s}
+.bh .btn:hover{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.4)}
+.bh .btn.grad{background:linear-gradient(90deg,#22d3ee,#2563eb);box-shadow:0 10px 30px -12px rgba(37,99,235,.4)}
+.bh .btn.grad:hover{background:linear-gradient(90deg,#45dcf1,#3b82f6);box-shadow:0 10px 30px -12px rgba(37,99,235,.5)}
+.bh .btn.ghost{background:transparent;border-color:rgba(255,255,255,.22)}
+.bh .btn.sm{font-size:13px}
+.bh .btn.big{font-size:16px}
+.bh .btn.danger{color:#f87171;border-color:rgba(239,68,68,.4)}
+/* Eingabefelder */
+.bh input:not([type=checkbox]),.bh select,.bh textarea{border:1px solid #343a48;background:#0a0b0f}
+.bh input:focus,.bh select:focus,.bh textarea:focus{outline:0;border-color:#2563eb;box-shadow:0 0 0 3px rgba(37,99,235,.3)}
+.bh input[type=checkbox],.bh input[type=radio]{accent-color:#2563eb}
+/* ohne Leuchteffekte */
+.bh .bar i,.bh .katrow i,.bh .bcol .in{box-shadow:none}
+.bh .modal{background:#111318;border-color:#222631}
+.bh .modal{box-shadow:0 30px 80px rgba(0,0,0,.6)}

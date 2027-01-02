@@ -105,95 +105,33 @@ export default function AdminDashboard() {
   };
 
   return (
-    <div style={{ minHeight: '100vh', background: 'var(--bg)', fontFamily: 'var(--font-b)', color: 'var(--text)' }}>
-      <nav style={{
-        background: 'rgba(8,10,20,.97)', borderBottom: '1px solid rgba(255,255,255,.07)',
-        padding: '0', position: 'sticky', top: 0, zIndex: 50, backdropFilter: 'blur(20px)',
-      }}>
-        <div style={{ maxWidth: '1200px', margin: '0 auto', padding: '0 24px 0 8px', display: 'flex', alignItems: 'stretch', justifyContent: 'space-between', gap: '8px', height: '56px' }}>
+    <div className="adm">
+      <header className="adm-hd">
+        <div className="adm-hd-in">
+          <a className="adm-logo" href="/admin" aria-label="DJ RAPHX Admin, Startseite des Admin-Bereichs">DJ RAPHX<small>Admin</small></a>
 
-          {/* Tabs */}
-          <div style={{ display: 'flex', alignItems: 'stretch', gap: '2px', overflowX: 'auto', minWidth: 0 }}>
-            {tabs.map(({ id, label, Icon }) => {
-              const active = tab === id;
-              return (
-                <button
-                  key={id}
-                  onClick={() => setTab(id)}
-                  style={{
-                    display: 'flex', alignItems: 'center', gap: '7px',
-                    padding: '0 16px', height: '100%',
-                    background: 'transparent',
-                    border: 'none',
-                    borderBottom: active ? '2px solid var(--cyan)' : '2px solid transparent',
-                    color: active ? 'var(--cyan)' : 'rgba(255,255,255,.4)',
-                    fontSize: '12px', fontWeight: active ? 600 : 400,
-                    letterSpacing: '.08em', textTransform: 'uppercase',
-                    cursor: 'pointer', fontFamily: 'inherit',
-                    transition: 'color .15s, border-color .15s',
-                    whiteSpace: 'nowrap',
-                  }}
-                  onMouseEnter={e => { if (!active) e.currentTarget.style.color = 'rgba(255,255,255,.7)'; }}
-                  onMouseLeave={e => { if (!active) e.currentTarget.style.color = 'rgba(255,255,255,.4)'; }}
-                >
-                  <Icon />
-                  {label}
-                </button>
-              );
-            })}
-          </div>
+          <nav className="adm-nav" aria-label="Admin-Menü">
+            {tabs.map(({ id, label, Icon }) => (
+              <button key={id} type="button" onClick={() => setTab(id)} aria-current={tab === id ? 'page' : undefined}>
+                <Icon />
+                {label}
+              </button>
+            ))}
+          </nav>
 
-          {/* Right side */}
-          <div style={{ display: 'flex', alignItems: 'center', gap: '6px', flexShrink: 0 }}>
-            <span style={{ fontFamily: 'var(--font-d)', fontSize: '15px', letterSpacing: '.12em', whiteSpace: 'nowrap', marginRight: '8px' }}>
-              DJ RAPH<span style={{ color: 'var(--cyan)' }}>X</span>
-              <span style={{ color: 'rgba(255,255,255,.25)', fontSize: '10px', fontFamily: 'var(--font-b)', letterSpacing: '.25em', textTransform: 'uppercase', marginLeft: '8px', fontWeight: 500 }}>Admin</span>
-            </span>
-            <a
-              href="/admin/buchhaltung"
-              style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '11px', color: 'var(--cyan)', letterSpacing: '.08em', textTransform: 'uppercase', textDecoration: 'none', padding: '7px 14px', borderRadius: '8px', border: '1px solid rgba(0,212,255,.3)', background: 'rgba(0,212,255,.06)', fontWeight: 600, whiteSpace: 'nowrap', transition: 'background .15s' }}
-              onMouseEnter={e => e.currentTarget.style.background = 'rgba(0,212,255,.14)'}
-              onMouseLeave={e => e.currentTarget.style.background = 'rgba(0,212,255,.06)'}
-            >
-              <IconBuchhaltung />
-              Buchhaltung
-            </a>
-            <a
-              href="/"
-              target="_blank"
-              style={{ display: 'flex', alignItems: 'center', gap: '5px', fontSize: '11px', color: 'rgba(255,255,255,.3)', letterSpacing: '.1em', textTransform: 'uppercase', textDecoration: 'none', padding: '6px 10px', borderRadius: '6px', transition: 'color .15s' }}
-              onMouseEnter={e => e.currentTarget.style.color = 'rgba(255,255,255,.6)'}
-              onMouseLeave={e => e.currentTarget.style.color = 'rgba(255,255,255,.3)'}
-            >
-              Webseite <IconExternal />
-            </a>
-            <button
-              onClick={logout}
-              style={{
-                display: 'flex', alignItems: 'center', gap: '6px',
-                padding: '7px 14px', borderRadius: '8px',
-                border: '1px solid rgba(255,85,119,.2)',
-                background: 'rgba(255,85,119,.06)',
-                color: 'rgba(255,120,140,.8)',
-                fontSize: '11px', letterSpacing: '.08em', textTransform: 'uppercase',
-                cursor: 'pointer', fontFamily: 'inherit',
-                transition: 'background .15s, border-color .15s',
-              }}
-              onMouseEnter={e => { e.currentTarget.style.background = 'rgba(255,85,119,.12)'; e.currentTarget.style.borderColor = 'rgba(255,85,119,.4)'; }}
-              onMouseLeave={e => { e.currentTarget.style.background = 'rgba(255,85,119,.06)'; e.currentTarget.style.borderColor = 'rgba(255,85,119,.2)'; }}
-            >
-              <IconLogout />
-              Abmelden
-            </button>
+          <div className="adm-act">
+            <a className="haupt" href="/admin/buchhaltung"><IconBuchhaltung /><span className="txt">Buchhaltung</span></a>
+            <a className="neben" href="/" target="_blank" rel="noopener"><span className="txt">Webseite</span> <IconExternal /></a>
+            <button type="button" className="leise" onClick={logout} aria-label="Abmelden"><IconLogout /><span className="txt">Abmelden</span></button>
           </div>
         </div>
-      </nav>
+      </header>
 
-      <main style={{ maxWidth: '1200px', margin: '0 auto', padding: '36px 24px' }}>
+      <main className="adm-main">
         {tab === 'bookings' && <AdminBookings />}
         {tab === 'calendar' && <AdminCalendar />}
         {tab === 'startseite' && (<>
-          <details style={{ border: '1px solid var(--border)', borderRadius: '14px', padding: '14px 18px', marginBottom: '24px', background: 'rgba(255,255,255,.015)' }}>
+          <details className="adm-card" style={{ padding: '16px 20px', marginBottom: '28px' }}>
             <summary style={{ cursor: 'pointer', fontWeight: 600, fontSize: '15px' }}>Reihenfolge der Bereiche auf der Startseite
               <span style={{ display: 'block', fontWeight: 400, fontSize: '12px', color: 'var(--muted)', marginTop: '3px' }}>Zum Beispiel die Karte „Zuhause in Kärnten“ mit den Bewertungen tauschen. Das Startbild bleibt immer oben.</span>
             </summary>

@@ -122,18 +122,18 @@ async function posterAus(file: File): Promise<Blob | null> {
 // ---------- kleine Bausteine ----------
 
 export const inputStil: CSSProperties = {
-  width: '100%', padding: '10px 12px', borderRadius: '10px', border: '1px solid var(--border)', background: 'rgba(255,255,255,.03)',
+  width: '100%', padding: '11px 14px', borderRadius: '12px', border: '1px solid #343a48', background: '#0a0b0f',
   color: 'var(--text)', fontFamily: 'inherit', fontSize: '14px', lineHeight: 1.5,
 };
 export const knopfStil: CSSProperties = {
-  display: 'inline-flex', alignItems: 'center', gap: '6px', padding: '6px 12px', borderRadius: '8px', border: '1px solid var(--border)',
+  display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: '6px', minHeight: '36px', padding: '0 14px', borderRadius: '99px', border: '1px solid rgba(255,255,255,.2)',
   color: 'var(--dim)', fontSize: '12px', cursor: 'pointer', background: 'transparent', fontFamily: 'inherit',
 };
 
 export function Feld({ label, hilfe, children }: { label: string; hilfe?: string; children: ReactNode }) {
   return (
     <label style={{ display: 'block', marginTop: '14px' }}>
-      <span style={{ display: 'block', fontSize: '12px', fontWeight: 600, color: 'var(--dim)', marginBottom: '6px', letterSpacing: '.02em' }}>{label}</span>
+      <span style={{ display: 'block', fontSize: '13px', fontWeight: 500, color: 'var(--dim)', marginBottom: '7px' }}>{label}</span>
       {children}
       {hilfe && <span style={{ display: 'block', fontSize: '12px', color: 'var(--muted)', marginTop: '5px' }}>{hilfe}</span>}
     </label>
@@ -152,7 +152,7 @@ function Text({ label, wert, aendern, hilfe, zeilen }: { label: string; wert: st
 
 export function Bereich({ titel, beschreibung, children }: { titel: string; beschreibung?: string; children: ReactNode }) {
   return (
-    <details style={{ border: '1px solid var(--border)', borderRadius: '14px', background: 'linear-gradient(180deg,rgba(255,255,255,.025),rgba(255,255,255,.005))', marginBottom: '12px' }}>
+    <details style={{ border: '1px solid var(--ln)', borderRadius: '16px', background: 'var(--card)', marginBottom: '12px' }}>
       <summary style={{ cursor: 'pointer', padding: '16px 20px', fontWeight: 600, fontSize: '15px', listStyle: 'revert' }}>
         {titel}
         {beschreibung && <span style={{ display: 'block', fontWeight: 400, fontSize: '12px', color: 'var(--muted)', marginTop: '3px' }}>{beschreibung}</span>}
@@ -176,13 +176,13 @@ function Liste<T>({ eintraege, aendern, neu, titel, render, neuText }: {
   return (
     <div style={{ marginTop: '14px', display: 'grid', gap: '10px' }}>
       {eintraege.map((e, i) => (
-        <details key={i} style={{ border: '1px solid var(--border)', borderRadius: '12px', background: 'rgba(255,255,255,.015)' }}>
+        <details key={i} style={{ border: '1px solid var(--ln)', borderRadius: '14px', background: '#0c0d11' }}>
           <summary style={{ cursor: 'pointer', padding: '12px 14px', display: 'flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap' }}>
             <span style={{ flex: 1, minWidth: '160px', fontSize: '14px' }}>{titel(e, i) || `Eintrag ${i + 1}`}</span>
             <span style={{ display: 'flex', gap: '6px' }} onClick={(ev) => ev.preventDefault()}>
               <button type="button" style={knopfStil} onClick={() => schiebe(i, -1)} disabled={i === 0} aria-label="Nach oben">↑</button>
               <button type="button" style={knopfStil} onClick={() => schiebe(i, 1)} disabled={i === eintraege.length - 1} aria-label="Nach unten">↓</button>
-              <button type="button" style={{ ...knopfStil, color: '#ff7a93', borderColor: 'rgba(255,85,119,.25)' }}
+              <button type="button" style={{ ...knopfStil, color: '#f87171', borderColor: 'rgba(239,68,68,.4)' }}
                 onClick={() => { if (confirm('Diesen Eintrag löschen?')) aendern(eintraege.filter((_, j) => j !== i)); }}>Löschen</button>
             </span>
           </summary>
@@ -216,7 +216,7 @@ export function BildWahl({ label, wert, aendern, hilfe, transparent, hoch }: { l
           : <div style={{ width: '140px', height: '100px', borderRadius: '10px', border: '1px dashed var(--border2)', display: 'grid', placeItems: 'center', fontSize: '12px', color: 'var(--muted)' }}>Kein Bild</div>}
         <div style={{ flex: 1, minWidth: '200px' }}>
           <input type="file" accept="image/jpeg,image/png,image/webp" onChange={(e) => waehlen(e.target.files?.[0])} style={{ fontSize: '13px', color: 'var(--dim)' }} />
-          {status && <p style={{ fontSize: '12px', color: status.startsWith('Fehler') ? '#ff7a93' : 'var(--cyan)', marginTop: '6px' }}>{status}</p>}
+          {status && <p style={{ fontSize: '12px', color: status.startsWith('Fehler') ? '#f87171' : '#4ade80', marginTop: '6px' }}>{status}</p>}
           <input value={wert.alt} placeholder="Bildbeschreibung für Google und Screenreader" onChange={(e) => aendern({ ...wert, alt: e.target.value })} style={{ ...inputStil, marginTop: '8px' }} />
         </div>
       </div>
@@ -250,7 +250,7 @@ function VideoWahl({ wert, aendern }: { wert: Kachel; aendern: (k: Kachel) => vo
           : <div style={{ width: '120px', height: '200px', borderRadius: '10px', border: '1px dashed var(--border2)', display: 'grid', placeItems: 'center', fontSize: '12px', color: 'var(--muted)' }}>Kein Video</div>}
         <div style={{ flex: 1, minWidth: '200px' }}>
           <input type="file" accept="video/mp4,video/webm" onChange={(e) => waehlen(e.target.files?.[0])} style={{ fontSize: '13px', color: 'var(--dim)' }} />
-          {status && <p style={{ fontSize: '12px', color: status.startsWith('Fehler') ? '#ff7a93' : 'var(--cyan)', marginTop: '6px' }}>{status}</p>}
+          {status && <p style={{ fontSize: '12px', color: status.startsWith('Fehler') ? '#f87171' : '#4ade80', marginTop: '6px' }}>{status}</p>}
         </div>
       </div>
     </Feld>
@@ -312,8 +312,8 @@ export default function AdminStartseite() {
   return (
     <div style={{ paddingBottom: '96px' }}>
       <div style={{ marginBottom: '24px' }}>
-        <h1 style={{ fontFamily: 'var(--font-d)', fontSize: '36px', letterSpacing: '.04em', textTransform: 'uppercase' }}>Startseite</h1>
-        <p style={{ color: 'var(--dim)', fontSize: '13px', marginTop: '4px', maxWidth: '60em' }}>
+        <h1>Startseite</h1>
+        <p style={{ color: 'var(--dim)', fontSize: '15px', marginTop: '6px', maxWidth: '60em' }}>
           Bereich aufklappen, Texte ändern, dann unten auf „Speichern“. Eine Leerzeile im Text beginnt einen neuen Absatz.
           {geaendert ? ` Zuletzt gespeichert: ${new Date(geaendert.replace(' ', 'T') + (geaendert.includes('T') ? '' : 'Z')).toLocaleString('de-AT')}.` : ' Noch nichts geändert, die Seite zeigt den ursprünglichen Stand.'}
           {' '}Termine trägst du wie bisher im Tab „Kalender“ ein.
@@ -486,13 +486,13 @@ export default function AdminStartseite() {
         />
       </Bereich>
 
-      <div style={{ position: 'fixed', left: 0, right: 0, bottom: 0, zIndex: 40, background: 'rgba(8,10,20,.96)', borderTop: '1px solid rgba(255,255,255,.08)', backdropFilter: 'blur(16px)' }}>
-        <div style={{ maxWidth: '1200px', margin: '0 auto', padding: '14px 24px', display: 'flex', gap: '12px', alignItems: 'center', flexWrap: 'wrap' }}>
+      <div style={{ position: 'fixed', left: 0, right: 0, bottom: 0, zIndex: 40, background: 'rgba(0,0,0,.9)', borderTop: '1px solid rgba(255,255,255,.08)', backdropFilter: 'blur(16px)' }}>
+        <div style={{ maxWidth: '1240px', margin: '0 auto', padding: '14px 24px', display: 'flex', gap: '12px', alignItems: 'center', flexWrap: 'wrap' }}>
           <button type="button" className="btn btn-primary btn-sm" onClick={speichern} disabled={!dirty || speichert} style={{ fontFamily: 'inherit', opacity: !dirty || speichert ? 0.5 : 1 }}>
             {speichert ? 'Speichert …' : 'Speichern'}
           </button>
           <a href="/" target="_blank" rel="noopener" style={{ ...knopfStil, textDecoration: 'none' }}>Startseite ansehen</a>
-          <span style={{ flex: 1, fontSize: '13px', color: meldung.includes('fehl') ? '#ff7a93' : 'var(--cyan)' }}>{meldung || (dirty ? 'Ungespeicherte Änderungen' : '')}</span>
+          <span style={{ flex: 1, fontSize: '13px', color: meldung.includes('fehl') ? '#f87171' : '#4ade80' }}>{meldung || (dirty ? 'Ungespeicherte Änderungen' : '')}</span>
           <button type="button" style={{ ...knopfStil, color: 'var(--muted)' }} onClick={zuruecksetzen}>Ursprünglichen Stand wiederherstellen</button>
         </div>
       </div>

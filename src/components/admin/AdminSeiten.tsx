@@ -126,13 +126,13 @@ function Liste({ k, scope, m, onScope, vorlagen }: { k: ListenKnoten } & Omit<Kn
       <div style={{ fontSize: '12px', fontWeight: 600, color: 'var(--dim)', marginBottom: '8px' }}>{k.label} ({items.length})</div>
       <div style={{ display: 'grid', gap: '8px' }}>
         {items.map((it, i) => (
-          <details key={i + ':' + it.von} style={{ border: '1px solid var(--border)', borderRadius: '12px', background: 'rgba(255,255,255,.015)' }}>
+          <details key={i + ':' + it.von} style={{ border: '1px solid var(--ln)', borderRadius: '14px', background: '#0c0d11' }}>
             <summary style={{ cursor: 'pointer', padding: '10px 14px', display: 'flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap' }}>
               <span style={{ flex: 1, minWidth: '160px', fontSize: '14px' }}>{namen[i].slice(0, 90)}</span>
               <span style={{ display: 'flex', gap: '6px' }} onClick={(ev) => ev.preventDefault()}>
                 <button type="button" style={knopfStil} onClick={() => schiebe(i, -1)} disabled={i === 0} aria-label="Nach oben">↑</button>
                 <button type="button" style={knopfStil} onClick={() => schiebe(i, 1)} disabled={i === items.length - 1} aria-label="Nach unten">↓</button>
-                <button type="button" style={{ ...knopfStil, color: '#ff7a93', borderColor: 'rgba(255,85,119,.25)' }} disabled={items.length <= 1}
+                <button type="button" style={{ ...knopfStil, color: '#f87171', borderColor: 'rgba(239,68,68,.4)' }} disabled={items.length <= 1}
                   onClick={() => { if (confirm(`„${namen[i].slice(0, 60)}“ entfernen?`)) setItems(items.filter((_, j) => j !== i)); }}>Entfernen</button>
               </span>
             </summary>
@@ -160,7 +160,7 @@ function Liste({ k, scope, m, onScope, vorlagen }: { k: ListenKnoten } & Omit<Kn
 
 function Rahmen({ titel, rechts, children, offen }: { titel: string; rechts?: ReactNode; children?: ReactNode; offen?: boolean }) {
   return (
-    <details open={offen} style={{ border: '1px solid var(--border)', borderRadius: '14px', background: 'linear-gradient(180deg,rgba(255,255,255,.025),rgba(255,255,255,.005))', marginBottom: '10px' }}>
+    <details open={offen} style={{ border: '1px solid var(--ln)', borderRadius: '16px', background: 'var(--card)', marginBottom: '10px' }}>
       <summary style={{ cursor: children ? 'pointer' : 'default', padding: '14px 18px', display: 'flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap', listStyle: children ? 'revert' : 'none' }}>
         <span style={{ flex: 1, minWidth: '180px', fontWeight: 600, fontSize: '15px' }}>{titel}</span>
         {rechts && <span style={{ display: 'flex', gap: '6px' }} onClick={(e) => e.preventDefault()}>{rechts}</span>}
@@ -255,13 +255,13 @@ function SeitenEditor({ seite, nurReihe, onDirty }: { seite: string; nurReihe?: 
         );
       })}
 
-      <div style={{ position: nurReihe ? 'static' : 'fixed', left: 0, right: 0, bottom: 0, zIndex: 40, marginTop: nurReihe ? '12px' : 0, background: nurReihe ? 'transparent' : 'rgba(8,10,20,.96)', borderTop: nurReihe ? 'none' : '1px solid rgba(255,255,255,.08)', backdropFilter: nurReihe ? undefined : 'blur(16px)' }}>
-        <div style={{ maxWidth: '1200px', margin: '0 auto', padding: nurReihe ? 0 : '14px 24px', display: 'flex', gap: '12px', alignItems: 'center', flexWrap: 'wrap' }}>
+      <div style={{ position: nurReihe ? 'static' : 'fixed', left: 0, right: 0, bottom: 0, zIndex: 40, marginTop: nurReihe ? '12px' : 0, background: nurReihe ? 'transparent' : 'rgba(0,0,0,.9)', borderTop: nurReihe ? 'none' : '1px solid rgba(255,255,255,.08)', backdropFilter: nurReihe ? undefined : 'blur(16px)' }}>
+        <div style={{ maxWidth: '1240px', margin: '0 auto', padding: nurReihe ? 0 : '14px 24px', display: 'flex', gap: '12px', alignItems: 'center', flexWrap: 'wrap' }}>
           <button type="button" className="btn btn-primary btn-sm" onClick={speichern} disabled={!dirty || speichert} style={{ fontFamily: 'inherit', opacity: !dirty || speichert ? 0.5 : 1 }}>
             {speichert ? 'Speichert …' : nurReihe ? 'Reihenfolge speichern' : 'Speichern'}
           </button>
           <a href={schema.pfad} target="_blank" rel="noopener" style={{ ...knopfStil, textDecoration: 'none' }}>Seite ansehen</a>
-          <span style={{ flex: 1, fontSize: '13px', color: meldung.includes('fehl') ? '#ff7a93' : 'var(--cyan)' }}>{meldung || (dirty ? 'Ungespeicherte Änderungen' : '')}</span>
+          <span style={{ flex: 1, fontSize: '13px', color: meldung.includes('fehl') ? '#f87171' : '#4ade80' }}>{meldung || (dirty ? 'Ungespeicherte Änderungen' : '')}</span>
           <button type="button" style={{ ...knopfStil, color: 'var(--muted)' }} onClick={zuruecksetzen}>{nurReihe ? 'Ursprüngliche Reihenfolge' : 'Ursprünglichen Stand wiederherstellen'}</button>
         </div>
       </div>
@@ -283,14 +283,14 @@ export default function AdminSeiten({ titel, beschreibung, seiten }: { titel: st
   return (
     <div style={{ paddingBottom: '96px' }}>
       <div style={{ marginBottom: '20px' }}>
-        <h1 style={{ fontFamily: 'var(--font-d)', fontSize: '36px', letterSpacing: '.04em', textTransform: 'uppercase' }}>{titel}</h1>
-        <p style={{ color: 'var(--dim)', fontSize: '13px', marginTop: '4px', maxWidth: '60em' }}>{beschreibung}</p>
+        <h1>{titel}</h1>
+        <p style={{ color: 'var(--dim)', fontSize: '15px', marginTop: '6px', maxWidth: '60em' }}>{beschreibung}</p>
       </div>
       {seiten.length > 1 && (
         <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap', marginBottom: '18px' }}>
           {seiten.map((s) => (
             <button key={s.id} type="button" onClick={() => wechsel(s.id)}
-              style={{ ...knopfStil, fontSize: '13px', padding: '8px 14px', color: s.id === seite ? '#fff' : 'var(--dim)', background: s.id === seite ? 'rgba(34,211,238,.12)' : 'transparent', borderColor: s.id === seite ? 'rgba(34,211,238,.5)' : 'var(--border)' }}>
+              style={{ ...knopfStil, fontSize: '13px', padding: '8px 14px', color: s.id === seite ? '#fff' : 'var(--dim)', background: s.id === seite ? 'rgba(37,99,235,.16)' : 'transparent', borderColor: s.id === seite ? 'rgba(59,130,246,.6)' : 'rgba(255,255,255,.14)' }}>
               {s.name}
             </button>
           ))}

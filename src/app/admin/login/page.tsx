@@ -1,5 +1,6 @@
 import { isAdminAuthenticated } from '@/lib/auth';
 import { redirect } from 'next/navigation';
+import '../admin.css';
 import AdminLogin from '@/components/admin/AdminLogin';
 
 export const dynamic = 'force-dynamic';
