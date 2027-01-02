@@ -148,7 +148,7 @@ export default function AdminUebersicht({ dash, gehe }: Props) {
     const s = t.join(', ') + '.'; return s[0].toUpperCase() + s.slice(1);
   })();
 
-  const schalte = (liste: 'aus' | 'zu', id: string) => { const l = einst[liste]; speichern({ [liste]: l.includes(id) ? l.filter(x => x !== id) : [...l, id] } as Partial<Einst>); };
+  const schalte = (liste: 'aus' | 'zu', id: string) => { const l = einst[liste]; const neu = l.includes(id) ? l.filter(x => x !== id) : [...l, id]; speichern(liste === 'aus' ? { aus: neu } : { zu: neu }); };
   const verschiebe = (id: string, nach: number) => { const r = einst.reihe.filter(x => x !== id); r.splice(Math.max(0, Math.min(r.length, nach)), 0, id); speichern({ reihe: r }); };
   const ziehId = useRef<string | null>(null);
 
@@ -452,10 +452,11 @@ function Aufgaben({ auto, einst, speichern, gehe, heute }: { auto: any[]; einst:
   const offen = A.filter(a => !a.erledigt).sort((a, b) => (a.faellig || '9999').localeCompare(b.faellig || '9999'));
   const fertig = A.filter(a => a.erledigt);
   const zeige = alleAuto ? auto : auto.slice(0, 6);
-  const gruppen = auto.reduce((m: Record<string, number>, a: any) => { m[a.gruppe] = (m[a.gruppe] || 0) + 1; return m; }, {});
+  const gruppen: Record<string, number> = {};
+  for (const a of auto) gruppen[a.gruppe] = (gruppen[a.gruppe] || 0) + 1;
   return (
     <div id="db-aufgabenliste">
-      {Object.keys(gruppen).length > 0 && <div className="db-chips">{Object.entries(gruppen).map(([g, n]) => <span key={g} className="db-chip">{g} <b>{n as number}</b></span>)}</div>}
+      {Object.keys(gruppen).length > 0 && <div className="db-chips">{Object.entries(gruppen).map(([g, n]) => <span key={g} className="db-chip">{g} <b>{n}</b></span>)}</div>}
       {zeige.length ? <ul className="db-liste">
         {zeige.map((a: any, i: number) => (
           <li key={i}><button type="button" className="db-zeile-link" onClick={() => gehe(a.ziel)}>
