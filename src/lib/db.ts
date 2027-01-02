@@ -2,7 +2,11 @@ import { createClient, type Client } from '@libsql/client';
 import path from 'path';
 
 let client: Client | null = null;
-let initialized = false;
+let initPromise: Promise<void> | null = null;
+
+// Stand des Datenbank-Schemas. Nach einer Änderung an initDatenbank (neue Tabelle/Spalte/Vorgabe) hochzählen,
+// damit die Einrichtung einmal neu läuft. Sonst prüft jeder Kaltstart nur diesen Eintrag (1 Abfrage statt ~50).
+const SCHEMA_STAND = 'schema:2027-01-02';
 
 export function getDb(): Client {
   if (!client) {
@@ -21,10 +25,24 @@ export function getDb(): Client {
   return client;
 }
 
-export async function ensureInit(): Promise<void> {
-  if (initialized) return;
-  initialized = true;
+export function ensureInit(): Promise<void> {
+  if (!initPromise) initPromise = initSchnell().catch(e => { initPromise = null; throw e; });
+  return initPromise;
+}
+
+async function initSchnell(): Promise<void> {
   const db = getDb();
+  try {
+    const r = await db.execute({ sql: `SELECT 1 FROM seed_flags WHERE key = ?`, args: [SCHEMA_STAND] });
+    if (r.rows.length > 0) return;
+  } catch {
+    // seed_flags gibt es noch nicht: volle Einrichtung
+  }
+  await initDatenbank(db);
+  await db.execute({ sql: `INSERT OR IGNORE INTO seed_flags (key) VALUES (?)`, args: [SCHEMA_STAND] });
+}
+
+async function initDatenbank(db: Client): Promise<void> {
 
   await db.execute(`CREATE TABLE IF NOT EXISTS bookings (
     id INTEGER PRIMARY KEY AUTOINCREMENT,

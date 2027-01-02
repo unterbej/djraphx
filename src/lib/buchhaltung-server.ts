@@ -13,27 +13,29 @@ export function ensureBuchhaltungTables(): Promise<void> {
   if (!tabellen) {
     tabellen = (async () => {
       const db = getDb();
-      await db.execute(`CREATE TABLE IF NOT EXISTS buchhaltung_daten (
+      // alle Tabellen in einem Aufruf (eine Netzwerk-Runde statt fünf)
+      await db.batch([
+        `CREATE TABLE IF NOT EXISTS buchhaltung_daten (
         id INTEGER PRIMARY KEY CHECK (id = 1),
         json TEXT NOT NULL,
         version INTEGER NOT NULL DEFAULT 1,
         geaendert TEXT DEFAULT (datetime('now'))
-      )`);
-      await db.execute(`CREATE TABLE IF NOT EXISTS buchhaltung_sicherungen (
+      )`,
+        `CREATE TABLE IF NOT EXISTS buchhaltung_sicherungen (
         tag TEXT PRIMARY KEY,
         version INTEGER NOT NULL,
         json TEXT NOT NULL,
         erstellt TEXT DEFAULT (datetime('now'))
-      )`);
-      await db.execute(`CREATE TABLE IF NOT EXISTS buchhaltung_dateien (
+      )`,
+        `CREATE TABLE IF NOT EXISTS buchhaltung_dateien (
         pfad TEXT PRIMARY KEY,
         typ TEXT NOT NULL,
         groesse INTEGER NOT NULL,
         sha256 TEXT NOT NULL,
         data BLOB NOT NULL,
         erstellt TEXT DEFAULT (datetime('now'))
-      )`);
-      await db.execute(`CREATE TABLE IF NOT EXISTS buchhaltung_fragebogen (
+      )`,
+        `CREATE TABLE IF NOT EXISTS buchhaltung_fragebogen (
         token TEXT PRIMARY KEY,
         gig_id TEXT NOT NULL UNIQUE,
         vorlage TEXT NOT NULL,
@@ -41,12 +43,13 @@ export function ensureBuchhaltungTables(): Promise<void> {
         eingereicht TEXT,
         anzahl INTEGER NOT NULL DEFAULT 0,
         erstellt TEXT DEFAULT (datetime('now'))
-      )`);
-      await db.execute(`CREATE TABLE IF NOT EXISTS buchhaltung_kalender (
+      )`,
+        `CREATE TABLE IF NOT EXISTS buchhaltung_kalender (
         id INTEGER PRIMARY KEY CHECK (id = 1),
         token TEXT NOT NULL,
         erstellt TEXT DEFAULT (datetime('now'))
-      )`);
+      )`,
+      ], 'write');
     })().catch(e => { tabellen = null; throw e; });
   }
   return tabellen;

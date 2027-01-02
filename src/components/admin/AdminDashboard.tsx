@@ -3,9 +3,14 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import AdminBookings from './AdminBookings';
-import AdminCalendar from './AdminCalendar';
-import AdminStartseite from './AdminStartseite';
-import AdminSeiten, { StartseitenReihenfolge } from './AdminSeiten';
+import dynamic from 'next/dynamic';
+
+// Seltener genutzte Bereiche erst laden, wenn man sie öffnet (schnellerer Start des Dashboards)
+const laedt = () => <p className="adm-laedt" style={{ padding: 24, color: '#8a93a8' }}>Lädt …</p>;
+const AdminCalendar = dynamic(() => import('./AdminCalendar'), { loading: laedt });
+const AdminStartseite = dynamic(() => import('./AdminStartseite'), { loading: laedt });
+const AdminSeiten = dynamic(() => import('./AdminSeiten'), { loading: laedt });
+const StartseitenReihenfolge = dynamic(() => import('./AdminSeiten').then(m => m.StartseitenReihenfolge), { loading: laedt });
 import AdminUebersicht, { Glocke, useDashboard, type Ziel } from './AdminUebersicht';
 
 // Die Tabs „Bewertungen“, „Galerie“, „Pakete“ und „Inhalte“ gehörten zur alten Website und sind
