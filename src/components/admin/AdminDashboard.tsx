@@ -118,10 +118,16 @@ function Dropdown({ label, Icon, eintraege, aktiv, waehle }: { label: string; Ic
     const esc = (e: KeyboardEvent) => { if (e.key === 'Escape') { setOffen(false); btn.current?.focus(); } };
     const weg = () => setOffen(false);
     document.addEventListener('mousedown', zu); document.addEventListener('keydown', esc); window.addEventListener('resize', weg);
-    document.querySelector('.adm-nav')?.addEventListener('scroll', weg);
-    return () => { document.removeEventListener('mousedown', zu); document.removeEventListener('keydown', esc); window.removeEventListener('resize', weg); document.querySelector('.adm-nav')?.removeEventListener('scroll', weg); };
+    document.querySelector('.adm-nav')?.addEventListener('scroll', weg); document.querySelector('.adm-hd-in')?.addEventListener('scroll', weg);
+    return () => { document.removeEventListener('mousedown', zu); document.removeEventListener('keydown', esc); window.removeEventListener('resize', weg); document.querySelector('.adm-nav')?.removeEventListener('scroll', weg); document.querySelector('.adm-hd-in')?.removeEventListener('scroll', weg); };
   }, [offen]);
-  const auf = () => { const r = btn.current!.getBoundingClientRect(); setPos({ left: Math.min(r.left, window.innerWidth - 230), top: r.bottom + 6 }); setOffen(!offen); };
+  const auf = () => {
+    const r = btn.current!.getBoundingClientRect();
+    // Seitenleiste (breite Bildschirme): Menü rechts neben dem Punkt, sonst darunter
+    if (window.matchMedia('(min-width: 1024px)').matches) setPos({ left: r.right + 10, top: Math.max(8, Math.min(r.top, window.innerHeight - (eintraege.length * 42 + 20))) });
+    else setPos({ left: Math.min(r.left, window.innerWidth - 230), top: r.bottom + 6 });
+    setOffen(!offen);
+  };
   return (
     <>
       <button ref={btn} type="button" onClick={auf} aria-expanded={offen} aria-haspopup="true" aria-current={aktiv ? 'page' : undefined}><Icon />{label}<Pfeil /></button>
