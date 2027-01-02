@@ -153,6 +153,9 @@ a.adm-card:hover, .adm-card.klick:hover { border-color: rgba(37, 99, 235, .55); 
   .adm-main { padding: 28px 16px 56px; }
 }
 
+.adm-uhr { display: flex; justify-content: flex-end; min-height: 22px; margin: -14px 0 14px; color: #b4bdcc; font: 500 15px "DM Sans", system-ui, sans-serif; font-variant-numeric: tabular-nums; letter-spacing: .01em; }
+@media (max-width: 1023px) { .adm-uhr { margin: -10px 0 12px; font-size: 14px; } }
+
 /* Breite Bildschirme: Navigation als feste Leiste am linken Rand */
 @media (min-width: 1024px) {
   .adm { padding-left: 250px; }

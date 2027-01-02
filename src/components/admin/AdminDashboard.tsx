@@ -11,7 +11,7 @@ const AdminCalendar = dynamic(() => import('./AdminCalendar'), { loading: laedt 
 const AdminStartseite = dynamic(() => import('./AdminStartseite'), { loading: laedt });
 const AdminSeiten = dynamic(() => import('./AdminSeiten'), { loading: laedt });
 const StartseitenReihenfolge = dynamic(() => import('./AdminSeiten').then(m => m.StartseitenReihenfolge), { loading: laedt });
-import AdminUebersicht, { Glocke, useDashboard, type Ziel } from './AdminUebersicht';
+import AdminUebersicht, { Glocke, Uhr, useDashboard, type Ziel } from './AdminUebersicht';
 
 // Die Tabs „Bewertungen“, „Galerie“, „Pakete“ und „Inhalte“ gehörten zur alten Website und sind
 // ausgeblendet. Die neue Startseite wird im Tab „Startseite“ bearbeitet (inkl. Bewertungen und Pakete).
@@ -213,6 +213,7 @@ export default function AdminDashboard() {
       </header>
 
       <main className="adm-main" id="adm-inhalt">
+        <Uhr />
         {tab === 'dashboard' && <AdminUebersicht dash={dash} gehe={gehe} />}
         {tab === 'bookings' && <AdminBookings key={oeffne.n} oeffneId={oeffne.id ?? null} startFilter={oeffne.filter} />}
         {tab === 'calendar' && <AdminCalendar />}

@@ -14,6 +14,18 @@ export function jetztWien(t = new Date()) {
   const p = teile(t, { year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' });
   return { iso: `${p.year}-${p.month}-${p.day}`, stunde: +p.hour % 24, minute: +p.minute };
 }
+// Kopfzeile: „Sa. 2. Jän. 04:01“ (Wiener Zeit)
+const WT_K = ['So.', 'Mo.', 'Di.', 'Mi.', 'Do.', 'Fr.', 'Sa.'];
+const MON_UHR = ['Jän.', 'Feb.', 'März', 'Apr.', 'Mai', 'Juni', 'Juli', 'Aug.', 'Sep.', 'Okt.', 'Nov.', 'Dez.'];
+export function uhrText(t = new Date()) {
+  const p = teile(t, { year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' });
+  const wt = new Date(Date.UTC(+p.year, +p.month - 1, +p.day)).getUTCDay();
+  return `${WT_K[wt]} ${+p.day}. ${MON_UHR[+p.month - 1]} ${String(+p.hour % 24).padStart(2, '0')}:${p.minute}`;
+}
+// Begrüßung nach Uhrzeit: 0–5 Hallo, 5–11 Guten Morgen, 11–14 Schönen Mittag, 14–18 Guten Tag, 18–24 Guten Abend
+export function begruessung(stunde) {
+  return stunde < 5 ? 'Hallo' : stunde < 11 ? 'Guten Morgen' : stunde < 14 ? 'Schönen Mittag' : stunde < 18 ? 'Guten Tag' : 'Guten Abend';
+}
 // Wandzeit in Wien → Zeitpunkt (ms)
 export function wienZeit(iso, hhmm = '00:00') {
   const [y, m, d] = iso.split('-').map(Number), [h, mi] = (hhmm || '00:00').split(':').map(Number);

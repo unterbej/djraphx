@@ -106,7 +106,7 @@ type Props = { dash: ReturnType<typeof useDashboard>; gehe: (z: Ziel) => void };
 export default function AdminUebersicht({ dash, gehe }: Props) {
   const { bookings, events, D, einst, laedt, fehler, buchHinweis, speichern, lade, stand } = dash;
   const [jetzt, setJetzt] = useState(() => Date.now());
-  useEffect(() => { const t = setInterval(() => setJetzt(Date.now()), 30_000); return () => clearInterval(t); }, []);
+  useEffect(() => { const t = setInterval(() => setJetzt(Date.now()), 10_000); return () => clearInterval(t); }, []);
   const W = DD.jetztWien(new Date(jetzt)); const heute: string = W.iso;
   const [jahr, setJahr] = useState(() => +heute.slice(0, 4));
   const [art, setArt] = useState('jahr');
@@ -136,7 +136,7 @@ export default function AdminUebersicht({ dash, gehe }: Props) {
   }, [bookings, D, Z, heute, Math.floor(jetzt / 60_000), stand]);
 
   const eigeneOffen = einst.aufgaben.filter(a => !a.erledigt);
-  const gruss = W.stunde < 11 ? 'Guten Morgen' : W.stunde < 18 ? 'Guten Tag' : 'Guten Abend';
+  const gruss: string = DD.begruessung(W.stunde);
   const zusammenfassung = (() => {
     const t: string[] = [];
     const na = R.anfragen.length, hoch = R.auto.filter((a: any) => a.prio === 'hoch').length, faellig = eigeneOffen.filter(a => a.faellig && a.faellig <= heute).length;
@@ -743,4 +743,11 @@ export function Glocke({ dash, gehe }: Props) {
       )}
     </div>
   );
+}
+
+// Datum und Uhrzeit oben rechts, läuft in Echtzeit mit (erst im Browser, damit Server- und Browserzeit nicht kollidieren)
+export function Uhr() {
+  const [text, setText] = useState('');
+  useEffect(() => { const tick = () => setText(DD.uhrText(new Date())); tick(); const t = setInterval(tick, 1000); return () => clearInterval(t); }, []);
+  return <div className="adm-uhr" aria-live="off"><time>{text}</time></div>;
 }
