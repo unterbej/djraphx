@@ -29,6 +29,7 @@ let saveLauf = null, saveNochmal = false, saveOffen = false;
 const speichertNoch = () => saveOffen;
 function save(now) {
   clearTimeout(saveT); saveT = null; saveOffen = true; setSave('busy');
+  if (EINGEBETTET) setTimeout(() => window.dispatchEvent(new Event('bh-geaendert')), 0);
   if (now) return speichernJetzt();
   saveT = setTimeout(() => { saveT = null; speichernJetzt(); }, 300);
 }
@@ -165,7 +166,7 @@ let EINGEBETTET = null;
 function setzeEingebettet(fremd) { EINGEBETTET = fremd ? new Set(fremd) : null; }
 function render() {
   if (!D) return;
-  if (EINGEBETTET && (!location.hash.slice(1) || EINGEBETTET.has(location.hash.slice(1).split('-')[0]))) return;
+  if (EINGEBETTET && (!location.hash.slice(1) || EINGEBETTET.has(location.hash.slice(1).split('-')[0]))) { const m0 = $('#main'); if (m0) m0.innerHTML = ''; return; }
   const h = location.hash.slice(1) || 'start'; const base = h.split('-')[0];
   if (UI.entsperrt && h !== 'gig-' + UI.entsperrt) UI.entsperrt = null;
   const act = { gig: 'gigs', kunde: 'kunden', verm: 'technik', location: 'technik', kundenwert: 'kunden', fahrten: 'kassa', steuer: 'auswertung', kennzahlen: 'auswertung', versicherungen: 'einstellungen', notfall: 'einstellungen' }[base] || base;
@@ -178,6 +179,14 @@ function render() {
   if (EXT.nachRender) EXT.nachRender(base);
   window.scrollTo(0, 0); renderBanner();
 }
+
+// Eine Ansicht (Übersicht, Heute) als HTML für das Admin-Dashboard; null, solange die Daten noch laden
+function ansichtHtml(name) {
+  if (!D || !VIEWS[name]) return null;
+  CX = { s: D.settings, a: CX.a, an: CX.an, z: CX.z, kd: CX.kd };
+  return VIEWS[name]();
+}
+function ansichtNachher(name) { if (D && AFTER[name]) AFTER[name](); }
 
 // --- Übersicht ---
 const VIEWS = {}, AFTER = {};
@@ -798,5 +807,5 @@ export {
   kundeModal, log, modal, money, neueAusgabe, neuerKunde, onBind, pName, pdfAktLinks, preisModal, privatRow,
   reModal, render, renderAnlageLive, renderBelegForm, renderGig, renderGigLive, renderGuForm, renderReExtra,
   renderRePos, renderReSumme, rerenderCurrent, save, saveT, scrollSec, sessionStorage_set, setPath, setSave,
-  speichertNoch, syncAnlage, setzeEingebettet
+  speichertNoch, syncAnlage, setzeEingebettet, ansichtHtml, ansichtNachher
 };

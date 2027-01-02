@@ -109,8 +109,6 @@ const GRUPPEN: Gruppe[] = [
     { label: 'Webseiten-Kalender', tab: 'calendar' },
   ] },
   { id: 'buchhaltung', label: 'Buchhaltung', Icon: IconEuro, eintraege: [
-    { label: 'Übersicht', bh: 'start' },
-    { label: 'Heute', bh: 'heute' },
     { label: 'Angebote', bh: 'gigs', aktion: 'kommend' },
     { label: 'Rechnungen', bh: 'gigs', aktion: 'offen' },
     { label: 'Einnahmen', bh: 'auswertung', aktion: 'einnahmen' },
@@ -135,7 +133,7 @@ const GRUPPEN: Gruppe[] = [
   ] },
 ];
 // Unterseiten der Buchhaltung, die zu einem Menüpunkt gehören (wie in der Buchhaltung selbst)
-const BH_PUNKT: Record<string, string> = { gig: 'gigs', kunde: 'kunden', kundenwert: 'kunden', verm: 'technik', location: 'technik', fahrten: 'kassa', steuer: 'auswertung', versicherungen: 'einstellungen', notfall: 'einstellungen', mehr: 'start' };
+const BH_PUNKT: Record<string, string> = { gig: 'gigs', kunde: 'kunden', kundenwert: 'kunden', verm: 'technik', location: 'technik', fahrten: 'kassa', steuer: 'auswertung', versicherungen: 'einstellungen', notfall: 'einstellungen', mehr: 'gigs' };
 // Aktion aus dem Dashboard → passende Buchhaltungs-Seite, auf der das Fenster aufgeht
 const AKTION_SEITE: Record<string, string> = { ausgabe: 'belege', sperre: 'kalender', kundeNeu: 'kunden', offen: 'gigs', kommend: 'gigs', vergangen: 'gigs', alle: 'gigs', einnahmen: 'auswertung' };
 
@@ -156,13 +154,15 @@ export default function AdminDashboard({ buchhaltungAn = true }: { buchhaltungAn
   useEffect(() => {
     // alte Links /admin?aktion=… ohne Seite: in der Buchhaltung öffnen
     const a = new URLSearchParams(location.search).get('aktion');
-    if (a && !location.hash) history.replaceState(null, '', location.pathname + location.search + '#' + (AKTION_SEITE[a] || 'start'));
-    const lies = () => setRoute(location.hash.slice(1));
+    if (a && !location.hash && AKTION_SEITE[a]) history.replaceState(null, '', location.pathname + location.search + '#' + AKTION_SEITE[a]);
+    // die Übersicht der Buchhaltung steckt jetzt im Dashboard
+    const lies = () => { if (location.hash === '#start') history.replaceState(null, '', location.pathname + location.search); setRoute(location.hash.slice(1)); };
     lies(); window.addEventListener('hashchange', lies); window.addEventListener('popstate', lies);
     try { setOffen(JSON.parse(localStorage.getItem('adm-menue') || '[]')); } catch { /* egal */ }
     return () => { window.removeEventListener('hashchange', lies); window.removeEventListener('popstate', lies); };
   }, []);
-  useEffect(() => { if (tab === 'bh') setBhAn(true); }, [tab]);
+  // Buchhaltung gleich laden: Übersicht und „Heute“ stehen auch im Dashboard
+  useEffect(() => { if (buchhaltungAn) setBhAn(true); }, [buchhaltungAn]);
 
   const aktiv = (e: Eintrag) => !e.aktion && !e.bereich && (e.tab ? e.tab === tab : e.bh === bhPunkt);
   // Gruppe mit der aktuellen Seite automatisch aufklappen
@@ -181,11 +181,12 @@ export default function AdminDashboard({ buchhaltungAn = true }: { buchhaltungAn
   }, [dash]);
 
   // Buchhaltungs-Seite zeigen (die Buchhaltung reagiert selbst auf die Adresse)
-  const zeigeBh = useCallback((h: string, aktion?: string) => {
+  const zeigeBh = useCallback((h: string | null, aktion?: string) => {
     if (aktion) {
       if (document.querySelector('.adm-bh .bh #main')) window.dispatchEvent(new CustomEvent('bh-aktion', { detail: aktion }));
       else history.replaceState(null, '', location.pathname + '?aktion=' + encodeURIComponent(aktion) + location.hash);
     }
+    if (h == null) return; // Fenster (z. B. neue Anfrage) geht direkt auf der aktuellen Seite auf
     if (location.hash.slice(1) === h) window.dispatchEvent(new HashChangeEvent('hashchange'));
     else location.hash = h;
   }, []);
@@ -194,7 +195,7 @@ export default function AdminDashboard({ buchhaltungAn = true }: { buchhaltungAn
 
   const gehe = useCallback((z: Ziel) => {
     if (z.buchhaltung) {
-      if (z.buchhaltung.startsWith('?aktion=')) { const a = z.buchhaltung.slice(8); zeigeBh(AKTION_SEITE[a] || 'start', a); }
+      if (z.buchhaltung.startsWith('?aktion=')) { const a = z.buchhaltung.slice(8); zeigeBh(AKTION_SEITE[a] ?? null, a); }
       else zeigeBh(z.buchhaltung.replace(/^#/, ''));
       return;
     }
@@ -277,14 +278,14 @@ export default function AdminDashboard({ buchhaltungAn = true }: { buchhaltungAn
         {tab === 'ueber' && <AdminSeiten titel="Über mich" beschreibung="Texte, Bilder, Listen und die Reihenfolge der Abschnitte der Seite „Über mich“." seiten={[{ id: 'ueber-mich', name: 'Über mich' }]} />}
         {tab === 'partner' && <AdminSeiten titel="Partner" beschreibung="Partner hinzufügen, entfernen und umsortieren, Logos, Namen, Beschreibungen und Links ändern." seiten={[{ id: 'partner', name: 'Partner' }]} />}
         {tab === 'recht' && <AdminSeiten titel="Rechtliches" beschreibung="Impressum und Datenschutzerklärung. Bitte nur geprüfte Angaben eintragen." seiten={[{ id: 'impressum', name: 'Impressum' }, { id: 'datenschutz', name: 'Datenschutz' }]} />}
-        {/* Buchhaltung bleibt nach dem ersten Öffnen geladen (nur ausgeblendet), damit nichts neu geladen werden muss */}
+        {/* Buchhaltung bleibt geladen (auf anderen Seiten nur ausgeblendet; Fenster und Meldungen bleiben sichtbar) */}
         {tab === 'bh' && !buchhaltungAn && (
           <section className="adm-card" style={{ padding: 24 }}>
             <h1 style={{ marginTop: 0 }}>Buchhaltung gesperrt</h1>
             <p>Auf dem Server ist noch kein eigenes Admin-Passwort gesetzt. Bitte in Vercel die Umgebungsvariable ADMIN_PASSWORD_HASH setzen.</p>
           </section>
         )}
-        {bhAn && buchhaltungAn && <div className="adm-bh" hidden={tab !== 'bh'}><Buchhaltung fremdeRouten={TABS} /></div>}
+        {bhAn && buchhaltungAn && <div className={'adm-bh' + (tab !== 'bh' ? ' adm-bh-aus' : '')}><Buchhaltung fremdeRouten={TABS} /></div>}
       </main>
     </div>
   );

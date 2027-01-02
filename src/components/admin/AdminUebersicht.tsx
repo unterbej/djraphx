@@ -14,8 +14,10 @@ export type Einst = { reihe: string[]; aus: string[]; zu: string[]; aufgaben: Au
 
 export const ABSCHNITTE: Record<string, { titel: string; breit: boolean }> = {
   kennzahlen: { titel: 'Kennzahlen', breit: true },
+  heute: { titel: 'Heute', breit: true },
   naechster: { titel: 'Nächster Auftritt', breit: false },
   aufgaben: { titel: 'Offene Aufgaben & Erinnerungen', breit: false },
+  bhuebersicht: { titel: 'Buchhaltung · Als Nächstes', breit: true },
   umsatz: { titel: 'Umsatzentwicklung', breit: true },
   veranstaltungen: { titel: 'Nächste Veranstaltungen', breit: false },
   anfragen: { titel: 'Neue Buchungsanfragen', breit: false },
@@ -64,7 +66,14 @@ export function useDashboard() {
   }, []);
   return { bookings, events, D, buchHinweis, einst, laedt, fehler, stand, lade, speichern };
 }
-const mischReihe = (r: unknown) => { const a = Array.isArray(r) ? (r as string[]).filter(x => ABSCHNITTE[x]) : []; return [...a, ...Object.keys(ABSCHNITTE).filter(x => !a.includes(x))]; };
+// gespeicherte Reihenfolge behalten; neue Bereiche an ihrer Standardstelle einfügen
+const mischReihe = (r: unknown) => {
+  const a = Array.isArray(r) ? (r as string[]).filter(x => ABSCHNITTE[x]) : [];
+  if (!a.length) return Object.keys(ABSCHNITTE);
+  const std = Object.keys(ABSCHNITTE);
+  for (const id of std) if (!a.includes(id)) { const vor = std.slice(0, std.indexOf(id)).reverse().find(x => a.includes(x)); a.splice(vor ? a.indexOf(vor) + 1 : 0, 0, id); }
+  return a;
+};
 
 // ===== Kleine Bausteine =====
 const I = {
@@ -165,6 +174,8 @@ export default function AdminUebersicht({ dash, gehe }: Props) {
     herkunft: () => <Herkunft h={R.herkunft} Z={Z} />,
     quote: () => <Quote q={R.quote} />,
     arten: () => <Arten a={R.arten} hatBuch={!!D} />,
+    heute: () => <BhAnsicht name="heute" />,
+    bhuebersicht: () => <BhAnsicht name="start" />,
   };
 
   if (laedt) return (
@@ -750,4 +761,31 @@ export function Uhr() {
   const [text, setText] = useState('');
   useEffect(() => { const tick = () => setText(DD.uhrText(new Date())); tick(); const t = setInterval(tick, 1000); return () => clearInterval(t); }, []);
   return <div className="adm-uhr" aria-live="off"><time>{text}</time></div>;
+}
+
+// Übersicht bzw. „Heute“ aus der Buchhaltung, direkt im Dashboard (Knöpfe und Links funktionieren wie in der Buchhaltung)
+function BhAnsicht({ name }: { name: 'start' | 'heute' }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const [bereit, setBereit] = useState(false);
+  useEffect(() => {
+    let weg = false, t: ReturnType<typeof setTimeout> | undefined;
+    let app: { ansichtHtml: (n: string) => string | null; ansichtNachher: (n: string) => void } | null = null;
+    const zeichne = () => {
+      const el = ref.current; if (!app || !el || weg) return false;
+      // nicht neu zeichnen, während hier etwas eingegeben wird oder ein Fenster offen ist
+      if (el.contains(document.activeElement) || document.querySelector('#modalRoot > *')) { t = setTimeout(zeichne, 1500); return true; }
+      const html = app.ansichtHtml(name); if (html == null) return false;
+      el.innerHTML = html; app.ansichtNachher(name); setBereit(true); return true;
+    };
+    const neu = () => { clearTimeout(t); t = setTimeout(zeichne, 150); };
+    import('@/lib/buchhaltung/index').then(m => { app = m as any; if (!zeichne()) t = setTimeout(function nochmal() { if (!zeichne() && !weg) t = setTimeout(nochmal, 400); }, 400); });
+    window.addEventListener('bh-geaendert', neu); window.addEventListener('bh-geladen', neu);
+    return () => { weg = true; clearTimeout(t); window.removeEventListener('bh-geaendert', neu); window.removeEventListener('bh-geladen', neu); };
+  }, [name]);
+  return (
+    <div className="bh bh-dash">
+      {!bereit && <p className="db-leer">Buchhaltung wird geladen …</p>}
+      <div ref={ref} />
+    </div>
+  );
 }

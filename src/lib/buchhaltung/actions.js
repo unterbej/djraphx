@@ -356,7 +356,7 @@ async function datenLaden() {
       : `<h1>Daten nicht erreichbar</h1><p>${esc(e.message)}</p><div class="row"><button class="btn grad" data-act="neuLaden">Erneut versuchen</button></div>`);
   }
   setzeD(migrate(d || defaultData())); if (!d) await save(true);
-  setSave('ok'); document.body.classList.add('ready'); render(); aktionAusLink();
+  setSave('ok'); document.body.classList.add('ready'); render(); aktionAusLink(); window.dispatchEvent(new Event('bh-geladen'));
 }
 // Schnellaktionen aus dem Admin: /admin?aktion=… oder Ereignis „bh-aktion“ (nur diese festen Aktionen)
 const AKTIONEN = {
@@ -824,14 +824,14 @@ ACT.abschlussPruefen = () => {
 let laufend = null;
 // Ein anderes Gerät hat inzwischen gespeichert: dessen Stand laden, damit nichts überschrieben wird.
 async function konfliktLaden() {
-  try { const d = await Store.load(); if (d) { setzeD(migrate(d)); closeModal(); render(); } setSave('ok'); }
+  try { const d = await Store.load(); if (d) { setzeD(migrate(d)); closeModal(); render(); window.dispatchEvent(new Event('bh-geladen')); } setSave('ok'); }
   catch (e) { setSave('err', e.message); }
   toast('Auf einem anderen Gerät wurde inzwischen gespeichert – der neue Stand ist geladen. Bitte die letzte Eingabe prüfen.', 'err');
 }
 // Beim Zurückkehren in den Tab: neueren Stand vom Server holen (z. B. nach Eingaben am iPhone).
 async function aktualisieren() {
   if (!D || speichertNoch() || $('#modalRoot').children.length) return;
-  try { const v = await Store.version(); if (v > P.version && !speichertNoch()) { const d = await Store.load(); if (d) { setzeD(migrate(d)); render(); toast('Neuer Stand vom anderen Gerät geladen.'); } } } catch (e) {}
+  try { const v = await Store.version(); if (v > P.version && !speichertNoch()) { const d = await Store.load(); if (d) { setzeD(migrate(d)); render(); window.dispatchEvent(new Event('bh-geladen')); toast('Neuer Stand vom anderen Gerät geladen.'); } } } catch (e) {}
 }
 /**
  * Baut die Buchhaltung in `root` auf und lädt den Datenstand vom Server.
@@ -842,8 +842,14 @@ function starteBuchhaltung(root, opts = {}) {
   if (laufend) stoppeBuchhaltung();
   const ac = new AbortController();
   // Eingebettet im Admin: Tastenkürzel, Datei-Ablegen und Klicks nur, solange die Buchhaltung sichtbar ist
-  const sichtbar = () => !opts.fremdeRouten || root.offsetParent !== null;
-  const on = (t, typ, fn, o) => t.addEventListener(typ, opts.fremdeRouten && t === document && typ !== 'visibilitychange' ? (e => { if (sichtbar()) fn(e); }) : fn, { ...(o || {}), signal: ac.signal });
+  // (Teile der Buchhaltung können auch im Dashboard stehen: alles innerhalb eines .bh-Elements zählt)
+  const hauptSichtbar = () => { const m = root.querySelector('#main'); return !!m && m.offsetParent !== null; };
+  const inBh = e => e.target instanceof Element && !!e.target.closest('.bh');
+  const darf = (typ, e) => typ === 'visibilitychange' ? true
+    : typ === 'keydown' ? hauptSichtbar() || !!document.querySelector('.bh-dash') || !!root.querySelector('#modalRoot > *')
+    : typ.startsWith('drag') || typ === 'drop' ? hauptSichtbar() || inBh(e)
+    : inBh(e);
+  const on = (t, typ, fn, o) => t.addEventListener(typ, opts.fremdeRouten && t === document ? (e => { if (darf(typ, e)) fn(e); }) : fn, { ...(o || {}), signal: ac.signal });
   setzeEingebettet(opts.fremdeRouten || null);
   root.innerHTML = SHELL_HTML;
   $$('[data-ico]', root).forEach(i => { i.outerHTML = ico(i.dataset.ico); });
