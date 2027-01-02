@@ -836,7 +836,7 @@ async function aktualisieren() {
 /**
  * Baut die Buchhaltung in `root` auf und lädt den Datenstand vom Server.
  * @param {HTMLElement} root
- * @param {{ debug?: boolean, api?: string, download?: (f: { filename: string, data: Blob }) => Promise<void> }} [opts]
+ * @param {{ debug?: boolean, api?: string, download?: (f: { filename: string, data: Blob }) => Promise<void>, fremdeRouten?: string[] }} [opts]
  */
 function starteBuchhaltung(root, opts = {}) {
   if (laufend) stoppeBuchhaltung();
