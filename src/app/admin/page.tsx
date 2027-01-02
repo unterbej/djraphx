@@ -1,6 +1,8 @@
 import { isAdminAuthenticated } from '@/lib/auth';
 import { redirect } from 'next/navigation';
+import './buchhaltung/buchhaltung.css';
 import './admin.css';
+import { passwortGesetzt } from '@/lib/buchhaltung-server';
 import AdminDashboard from '@/components/admin/AdminDashboard';
 
 export const dynamic = 'force-dynamic';
@@ -8,5 +10,5 @@ export const dynamic = 'force-dynamic';
 export default async function AdminPage() {
   const authed = await isAdminAuthenticated();
   if (!authed) redirect('/admin/login');
-  return <AdminDashboard />;
+  return <AdminDashboard buchhaltungAn={passwortGesetzt()} />;
 }

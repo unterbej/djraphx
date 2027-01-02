@@ -157,7 +157,7 @@ export default function AdminUebersicht({ dash, gehe }: Props) {
     naechster: () => <NaechsterAuftritt v={R.kommend[0]} jetzt={jetzt} hatBuch={!!D} />,
     aufgaben: () => <Aufgaben auto={R.auto} einst={einst} speichern={speichern} gehe={gehe} heute={heute} />,
     umsatz: () => <Umsatz D={D} jahr={jahr} heute={heute} />,
-    veranstaltungen: () => <Veranstaltungen liste={R.kommend.slice(0, 5)} hatBuch={!!D} />,
+    veranstaltungen: () => <Veranstaltungen liste={R.kommend.slice(0, 5)} hatBuch={!!D} gehe={gehe} />,
     anfragen: () => <Anfragen liste={R.anfragen} gehe={gehe} />,
     kalender: () => <Kalender D={D} B={bookings} E={events} heute={heute} gehe={gehe} />,
     schnell: () => <Schnell gehe={gehe} />,
@@ -298,7 +298,7 @@ function NaechsterAuftritt({ v, jetzt, hatBuch }: { v: any; jetzt: number; hatBu
         <div><dt>Zahlung</dt><dd><Ton ton={v.zahlung.ton}>{v.zahlung.text}</Ton></dd></div>
       </dl>
       <div className="db-knoepfe">
-        <a className="btn btn-primary" href={`/admin/buchhaltung#gig-${v.id}`}>Details anzeigen</a>
+        <a className="btn btn-primary" href={`#gig-${v.id}`}>Details anzeigen</a>
         {v.adresse ? <a className="btn btn-ghost" href={`https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(v.adresse)}`} target="_blank" rel="noopener"><Ico n="route" s={16} />Route öffnen</a>
           : <span className="btn btn-ghost db-aus" title="Kein Ort eingetragen"><Ico n="route" s={16} />Route öffnen</span>}
         {tel || v.email ? (
@@ -397,20 +397,20 @@ function Umsatz({ D, jahr, heute }: { D: any; jahr: number; heute: string }) {
 }
 
 // ===== 5. Nächste Veranstaltungen =====
-function Veranstaltungen({ liste, hatBuch }: { liste: any[]; hatBuch: boolean }) {
+function Veranstaltungen({ liste, hatBuch, gehe }: { liste: any[]; hatBuch: boolean; gehe: (z: Ziel) => void }) {
   if (!hatBuch) return <Leer>Ohne Buchhaltungsdaten gibt es keine bestätigten Veranstaltungen.</Leer>;
   return (
     <>
       {liste.length ? <ul className="db-liste">
         {liste.map(v => (
-          <li key={v.id}><a href={`/admin/buchhaltung#gig-${v.id}`} className="db-zeile-link">
+          <li key={v.id}><a href={`#gig-${v.id}`} className="db-zeile-link">
             <span className="db-dt"><b>{v.datum.slice(8, 10)}</b>{DD.MON_K[+v.datum.slice(5, 7) - 1]}</span>
             <span className="db-li-t"><b>{v.art} · {v.kunde}</b><small>{v.ort || 'Ort offen'} · {DD.euro(v.gage)}</small><Ton ton={v.zahlung.ton}>{v.zahlung.text}</Ton></span>
             <span className="db-tage">{v.tage === 0 ? 'heute' : v.tage === 1 ? 'morgen' : `in ${v.tage} Tagen`}</span>
           </a></li>
         ))}
       </ul> : <Leer>Keine bestätigten Veranstaltungen geplant.</Leer>}
-      <a className="btn btn-ghost db-mehr" href="/admin/buchhaltung?aktion=kommend">Alle Veranstaltungen anzeigen <Ico n="pfeil" s={16} /></a>
+      <a className="btn btn-ghost db-mehr" href="#gigs" onClick={e => { e.preventDefault(); gehe({ buchhaltung: '?aktion=kommend' }); }}>Alle Veranstaltungen anzeigen <Ico n="pfeil" s={16} /></a>
     </>
   );
 }
@@ -679,7 +679,7 @@ function Kalender({ D, B, E, heute, gehe }: { D: any; B: any[]; E: any[]; heute:
         </div>
       )}
       <div className="db-knoepfe">
-        <a className="btn btn-ghost" href="/admin/buchhaltung#kalender">Vollständiger Kalender <Ico n="pfeil" s={16} /></a>
+        <a className="btn btn-ghost" href="#kalender">Vollständiger Kalender <Ico n="pfeil" s={16} /></a>
         <button type="button" className="btn btn-ghost" onClick={() => gehe({ tab: 'calendar' })}>Webseiten-Kalender</button>
       </div>
     </div>

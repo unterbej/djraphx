@@ -1,6 +1,6 @@
 'use client';
 
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import AdminBookings from './AdminBookings';
 import dynamic from 'next/dynamic';
@@ -12,6 +12,8 @@ const AdminStartseite = dynamic(() => import('./AdminStartseite'), { loading: la
 const AdminSeiten = dynamic(() => import('./AdminSeiten'), { loading: laedt });
 const StartseitenReihenfolge = dynamic(() => import('./AdminSeiten').then(m => m.StartseitenReihenfolge), { loading: laedt });
 import AdminUebersicht, { Glocke, Uhr, useDashboard, type Ziel } from './AdminUebersicht';
+// Buchhaltung (eigene App aus src/lib/buchhaltung), eingebettet in den Admin
+const Buchhaltung = dynamic(() => import('./buchhaltung/Buchhaltung'), { ssr: false, loading: laedt });
 
 // Die Tabs „Bewertungen“, „Galerie“, „Pakete“ und „Inhalte“ gehörten zur alten Website und sind
 // ausgeblendet. Die neue Startseite wird im Tab „Startseite“ bearbeitet (inkl. Bewertungen und Pakete).
@@ -59,12 +61,6 @@ const IconExternal = () => (
   </svg>
 );
 
-const IconBuchhaltung = () => (
-  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-    <path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>
-  </svg>
-);
-
 const ANLASS_SEITEN = [
   { id: 'hochzeiten', name: 'Hochzeiten' }, { id: 'firmenfeiern', name: 'Firmenfeiern' }, { id: 'geburtstage', name: 'Geburtstage' },
   { id: 'club-bar', name: 'Club & Bar' }, { id: 'maturabaelle', name: 'Maturabälle' }, { id: 'zeltfeste', name: 'Zelt- & Vereinsfeste' },
@@ -88,82 +84,120 @@ const IconZahnrad = () => (
 );
 const Pfeil = () => <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>;
 
-type MenuEintrag = { label: string; tab?: Tab; bereich?: string; href?: string };
-const BUCHHALTUNG: MenuEintrag[] = [
-  { label: 'Übersicht', href: '/admin/buchhaltung#start' },
-  { label: 'Angebote', href: '/admin/buchhaltung?aktion=kommend' },
-  { label: 'Rechnungen', href: '/admin/buchhaltung?aktion=offen' },
-  { label: 'Einnahmen', href: '/admin/buchhaltung#auswertung' },
-  { label: 'Ausgaben', href: '/admin/buchhaltung#belege' },
-  { label: 'Statistiken', href: '/admin/buchhaltung#kennzahlen' },
-];
-const WEBSEITE: MenuEintrag[] = [
-  { label: 'Startseite', tab: 'startseite' },
-  { label: 'Anlässe', tab: 'anlaesse' },
-  { label: 'Pakete', tab: 'startseite', bereich: 'bereich-pakete' },
-  { label: 'Über mich', tab: 'ueber' },
-  { label: 'Partner', tab: 'partner' },
-  { label: 'Bewertungen', tab: 'startseite', bereich: 'bereich-bewertungen' },
-  { label: 'Rechtliches', tab: 'recht' },
-];
+type Eintrag = { label: string; tab?: Tab; bereich?: string; bh?: string; aktion?: string };
+type Gruppe = { id: string; label: string; Icon: React.FC; eintraege: Eintrag[] };
 
-// Aufklappmenü; die Liste liegt „fixed“, damit sie in der waagrecht scrollbaren Handy-Navigation nicht abgeschnitten wird
-function Dropdown({ label, Icon, eintraege, aktiv, waehle }: { label: string; Icon: React.FC; eintraege: MenuEintrag[]; aktiv: boolean; waehle: (e: MenuEintrag) => void }) {
-  const [offen, setOffen] = useState(false);
-  const [pos, setPos] = useState({ left: 0, top: 0 });
-  const btn = useRef<HTMLButtonElement>(null), liste = useRef<HTMLDivElement>(null);
-  useEffect(() => {
-    if (!offen) return;
-    const zu = (e: Event) => { const t = e.target as Node; if (!btn.current?.contains(t) && !liste.current?.contains(t)) setOffen(false); };
-    const esc = (e: KeyboardEvent) => { if (e.key === 'Escape') { setOffen(false); btn.current?.focus(); } };
-    const weg = () => setOffen(false);
-    document.addEventListener('mousedown', zu); document.addEventListener('keydown', esc); window.addEventListener('resize', weg);
-    document.querySelector('.adm-nav')?.addEventListener('scroll', weg); document.querySelector('.adm-hd-in')?.addEventListener('scroll', weg);
-    return () => { document.removeEventListener('mousedown', zu); document.removeEventListener('keydown', esc); window.removeEventListener('resize', weg); document.querySelector('.adm-nav')?.removeEventListener('scroll', weg); document.querySelector('.adm-hd-in')?.removeEventListener('scroll', weg); };
-  }, [offen]);
-  const auf = () => {
-    const r = btn.current!.getBoundingClientRect();
-    // Seitenleiste (breite Bildschirme): Menü rechts neben dem Punkt, sonst darunter
-    if (window.matchMedia('(min-width: 1024px)').matches) setPos({ left: r.right + 10, top: Math.max(8, Math.min(r.top, window.innerHeight - (eintraege.length * 42 + 20))) });
-    else setPos({ left: Math.min(r.left, window.innerWidth - 230), top: r.bottom + 6 });
-    setOffen(!offen);
-  };
-  return (
-    <>
-      <button ref={btn} type="button" onClick={auf} aria-expanded={offen} aria-haspopup="true" aria-current={aktiv ? 'page' : undefined}><Icon />{label}<Pfeil /></button>
-      {offen && (
-        <div ref={liste} className="adm-drop" style={{ left: pos.left, top: pos.top }} role="menu">
-          {eintraege.map(e => e.href
-            ? <a key={e.label} role="menuitem" href={e.href}>{e.label}</a>
-            : <button key={e.label} role="menuitem" type="button" onClick={() => { setOffen(false); waehle(e); }}>{e.label}</button>)}
-        </div>
-      )}
-    </>
-  );
-}
+const IconEuro = () => (
+  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+    <path d="M18 7a7 7 0 1 0 0 10M4 10h10M4 14h10"/>
+  </svg>
+);
+const IconMenue = () => (
+  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+);
+const IconZu = () => (
+  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+);
 
-export default function AdminDashboard() {
-  const [tab, setTabState] = useState<Tab>('dashboard');
+const GRUPPEN: Gruppe[] = [
+  { id: 'buchungen', label: 'Buchungen', Icon: IconBookings, eintraege: [
+    { label: 'Anfragen', tab: 'bookings' },
+    { label: 'Gigs', bh: 'gigs' },
+  ] },
+  { id: 'kalender', label: 'Kalender', Icon: IconCalendar, eintraege: [
+    { label: 'Terminkalender', bh: 'kalender' },
+    { label: 'Webseiten-Kalender', tab: 'calendar' },
+  ] },
+  { id: 'buchhaltung', label: 'Buchhaltung', Icon: IconEuro, eintraege: [
+    { label: 'Übersicht', bh: 'start' },
+    { label: 'Heute', bh: 'heute' },
+    { label: 'Angebote', bh: 'gigs', aktion: 'kommend' },
+    { label: 'Rechnungen', bh: 'gigs', aktion: 'offen' },
+    { label: 'Einnahmen', bh: 'auswertung', aktion: 'einnahmen' },
+    { label: 'Ausgaben', bh: 'belege' },
+    { label: 'Statistiken', bh: 'kennzahlen' },
+    { label: 'Kassa', bh: 'kassa' },
+    { label: 'Privat', bh: 'privat' },
+    { label: 'Anlagen', bh: 'anlagen' },
+    { label: 'Technik', bh: 'technik' },
+    { label: 'Musik', bh: 'musik' },
+    { label: 'Sparen', bh: 'sparen' },
+    { label: 'Auswertung', bh: 'auswertung' },
+  ] },
+  { id: 'webseite', label: 'Webseite', Icon: IconCMS, eintraege: [
+    { label: 'Startseite', tab: 'startseite' },
+    { label: 'Anlässe', tab: 'anlaesse' },
+    { label: 'Pakete', tab: 'startseite', bereich: 'bereich-pakete' },
+    { label: 'Über mich', tab: 'ueber' },
+    { label: 'Partner', tab: 'partner' },
+    { label: 'Bewertungen', tab: 'startseite', bereich: 'bereich-bewertungen' },
+    { label: 'Rechtliches', tab: 'recht' },
+  ] },
+];
+// Unterseiten der Buchhaltung, die zu einem Menüpunkt gehören (wie in der Buchhaltung selbst)
+const BH_PUNKT: Record<string, string> = { gig: 'gigs', kunde: 'kunden', kundenwert: 'kunden', verm: 'technik', location: 'technik', fahrten: 'kassa', steuer: 'auswertung', versicherungen: 'einstellungen', notfall: 'einstellungen', mehr: 'start' };
+// Aktion aus dem Dashboard → passende Buchhaltungs-Seite, auf der das Fenster aufgeht
+const AKTION_SEITE: Record<string, string> = { ausgabe: 'belege', sperre: 'kalender', kundeNeu: 'kunden', offen: 'gigs', kommend: 'gigs', vergangen: 'gigs', alle: 'gigs', einnahmen: 'auswertung' };
+
+export default function AdminDashboard({ buchhaltungAn = true }: { buchhaltungAn?: boolean }) {
+  const [route, setRoute] = useState('');
   const [oeffne, setOeffne] = useState<{ id?: number; filter?: string; n: number }>({ n: 0 });
+  const [bhAn, setBhAn] = useState(false);
+  const [menue, setMenue] = useState(false);
+  const [offen, setOffen] = useState<string[]>([]);
   const router = useRouter();
   const dash = useDashboard();
 
-  // Tab in der Adresse (#buchungen …), damit Zurück-Taste und Lesezeichen funktionieren
+  const base = route.split('-')[0];
+  const tab: Tab | 'bh' = route === '' ? 'dashboard' : TABS.includes(route as Tab) ? route as Tab : 'bh';
+  const bhPunkt = tab === 'bh' ? (BH_PUNKT[base] || base) : '';
+
+  // Seite in der Adresse (#bookings, #gigs …), damit Zurück-Taste und Lesezeichen funktionieren
   useEffect(() => {
-    const lies = () => { const h = location.hash.slice(1) as Tab; if (TABS.includes(h)) setTabState(h); else if (!h) setTabState('dashboard'); };
-    lies(); window.addEventListener('hashchange', lies); return () => window.removeEventListener('hashchange', lies);
+    // alte Links /admin?aktion=… ohne Seite: in der Buchhaltung öffnen
+    const a = new URLSearchParams(location.search).get('aktion');
+    if (a && !location.hash) history.replaceState(null, '', location.pathname + location.search + '#' + (AKTION_SEITE[a] || 'start'));
+    const lies = () => setRoute(location.hash.slice(1));
+    lies(); window.addEventListener('hashchange', lies); window.addEventListener('popstate', lies);
+    try { setOffen(JSON.parse(localStorage.getItem('adm-menue') || '[]')); } catch { /* egal */ }
+    return () => { window.removeEventListener('hashchange', lies); window.removeEventListener('popstate', lies); };
   }, []);
+  useEffect(() => { if (tab === 'bh') setBhAn(true); }, [tab]);
+
+  const aktiv = (e: Eintrag) => !e.aktion && !e.bereich && (e.tab ? e.tab === tab : e.bh === bhPunkt);
+  // Gruppe mit der aktuellen Seite automatisch aufklappen
+  useEffect(() => {
+    const g = GRUPPEN.find(g => g.eintraege.some(aktiv));
+    if (g) setOffen(o => o.includes(g.id) ? o : [...o, g.id]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [route]);
+  const klappe = (id: string) => setOffen(o => { const n = o.includes(id) ? o.filter(x => x !== id) : [...o, id]; try { localStorage.setItem('adm-menue', JSON.stringify(n)); } catch { /* egal */ } return n; });
+
   const setTab = useCallback((t: Tab) => {
-    setTabState(t);
-    if (location.hash.slice(1) !== t) history.pushState(null, '', t === 'dashboard' ? location.pathname : `#${t}`);
+    setRoute(t === 'dashboard' ? '' : t);
+    if (location.hash.slice(1) !== (t === 'dashboard' ? '' : t)) history.pushState(null, '', t === 'dashboard' ? location.pathname : `#${t}`);
     window.scrollTo(0, 0);
     if (t === 'dashboard') dash.lade();
   }, [dash]);
 
+  // Buchhaltungs-Seite zeigen (die Buchhaltung reagiert selbst auf die Adresse)
+  const zeigeBh = useCallback((h: string, aktion?: string) => {
+    if (aktion) {
+      if (document.querySelector('.adm-bh .bh #main')) window.dispatchEvent(new CustomEvent('bh-aktion', { detail: aktion }));
+      else history.replaceState(null, '', location.pathname + '?aktion=' + encodeURIComponent(aktion) + location.hash);
+    }
+    if (location.hash.slice(1) === h) window.dispatchEvent(new HashChangeEvent('hashchange'));
+    else location.hash = h;
+  }, []);
+
   const zuBereich = (id: string) => { let n = 0; const t = setInterval(() => { const el = document.getElementById(id) as HTMLDetailsElement | null; if (el || ++n > 100) { clearInterval(t); if (el) { if ('open' in el) el.open = true; el.scrollIntoView({ behavior: 'smooth', block: 'start' }); } } }, 100); };
 
   const gehe = useCallback((z: Ziel) => {
-    if (z.buchhaltung) { location.href = '/admin/buchhaltung' + (z.buchhaltung.startsWith('?') ? z.buchhaltung : '#' + z.buchhaltung); return; }
+    if (z.buchhaltung) {
+      if (z.buchhaltung.startsWith('?aktion=')) { const a = z.buchhaltung.slice(8); zeigeBh(AKTION_SEITE[a] || 'start', a); }
+      else zeigeBh(z.buchhaltung.replace(/^#/, ''));
+      return;
+    }
     if (z.aufgabe) {
       const { einst, speichern } = dash;
       if (einst.aus.includes('aufgaben') || einst.zu.includes('aufgaben')) speichern({ aus: einst.aus.filter(x => x !== 'aufgaben'), zu: einst.zu.filter(x => x !== 'aufgaben') });
@@ -173,9 +207,13 @@ export default function AdminDashboard() {
     }
     if (z.bereich) { setTab('dashboard'); zuBereich('db-' + z.bereich); return; }
     if (z.tab && TABS.includes(z.tab as Tab)) { setOeffne(o => ({ id: z.id, filter: z.filter, n: o.n + 1 })); setTab(z.tab as Tab); }
-  }, [dash, setTab]);
+  }, [dash, setTab, zeigeBh]);
 
-  const waehle = (e: MenuEintrag) => { if (e.tab) { setTab(e.tab); if (e.bereich) zuBereich(e.bereich); } };
+  const waehle = (e: Eintrag) => {
+    setMenue(false);
+    if (e.tab) { setTab(e.tab); if (e.bereich) zuBereich(e.bereich); }
+    else if (e.bh) zeigeBh(e.bh, e.aktion);
+  };
 
   const logout = async () => {
     await fetch('/api/admin/logout', { method: 'POST' });
@@ -183,8 +221,16 @@ export default function AdminDashboard() {
     router.refresh();
   };
 
-  const einfach = (id: Tab, label: string, Icon: React.FC) => (
-    <button type="button" onClick={() => setTab(id)} aria-current={tab === id ? 'page' : undefined}><Icon />{label}</button>
+  // Menü am Handy: mit Escape schließen, Seite dahinter nicht scrollen
+  useEffect(() => {
+    if (!menue) return;
+    const esc = (e: KeyboardEvent) => { if (e.key === 'Escape') setMenue(false); };
+    document.addEventListener('keydown', esc); document.body.classList.add('adm-menue-offen');
+    return () => { document.removeEventListener('keydown', esc); document.body.classList.remove('adm-menue-offen'); };
+  }, [menue]);
+
+  const punkt = (e: Eintrag, Icon?: React.FC) => (
+    <button key={e.label} type="button" onClick={() => waehle(e)} aria-current={aktiv(e) ? 'page' : undefined}>{Icon && <Icon />}{e.label}</button>
   );
 
   return (
@@ -192,21 +238,22 @@ export default function AdminDashboard() {
       <a className="adm-skip" href="#adm-inhalt">Zum Inhalt springen</a>
       <header className="adm-hd">
         <div className="adm-hd-in">
-          <a className="adm-logo" href="/admin" onClick={e => { e.preventDefault(); setTab('dashboard'); }} aria-label="DJ RAPHX Admin, zum Dashboard">DJ RAPHX<small>Admin</small></a>
+          <a className="adm-logo" href="/admin" onClick={e => { e.preventDefault(); setMenue(false); setTab('dashboard'); }} aria-label="DJ RAPHX Admin, zum Dashboard">DJ RAPHX<small>Admin</small></a>
 
-          <nav className="adm-nav" aria-label="Admin-Menü">
-            {einfach('dashboard', 'Dashboard', IconDashboard)}
-            {einfach('bookings', 'Buchungen', IconBookings)}
-            {einfach('calendar', 'Kalender', IconCalendar)}
-            <a href="/admin/buchhaltung#kunden"><IconKunden />Kunden</a>
-            <Dropdown label="Buchhaltung" Icon={IconBuchhaltung} eintraege={BUCHHALTUNG} aktiv={false} waehle={waehle} />
-            <Dropdown label="Webseite" Icon={IconCMS} eintraege={WEBSEITE} aktiv={['startseite', 'anlaesse', 'ueber', 'partner', 'recht'].includes(tab)} waehle={waehle} />
-            <a href="/admin/buchhaltung#einstellungen"><IconZahnrad />Einstellungen</a>
+          <button type="button" className="adm-menue-knopf" onClick={() => setMenue(!menue)} aria-expanded={menue} aria-controls="adm-nav" aria-label={menue ? 'Menü schließen' : 'Menü öffnen'}>{menue ? <IconZu /> : <IconMenue />}</button>
+
+          <nav id="adm-nav" className={'adm-nav' + (menue ? ' offen' : '')} aria-label="Admin-Menü">
+            {punkt({ label: 'Dashboard', tab: 'dashboard' }, IconDashboard)}
+            {GRUPPEN.slice(0, 2).map(g => <MenueGruppe key={g.id} g={g} offen={offen.includes(g.id)} klappe={klappe} aktiv={aktiv} punkt={punkt} />)}
+            {punkt({ label: 'Kunden', bh: 'kunden' }, IconKunden)}
+            {GRUPPEN.slice(2).map(g => <MenueGruppe key={g.id} g={g} offen={offen.includes(g.id)} klappe={klappe} aktiv={aktiv} punkt={punkt} />)}
+            {punkt({ label: 'Einstellungen', bh: 'einstellungen' }, IconZahnrad)}
+            <a className="adm-extern" href="/" target="_blank" rel="noopener" onClick={() => setMenue(false)}><IconExternal />Webseite öffnen</a>
           </nav>
+          {menue && <div className="adm-nav-bg" onClick={() => setMenue(false)} aria-hidden="true" />}
 
           <div className="adm-act">
             <Glocke dash={dash} gehe={gehe} />
-            <a className="neben" href="/" target="_blank" rel="noopener" aria-label="Webseite in neuem Tab öffnen"><span className="txt">Webseite öffnen</span> <IconExternal /></a>
             <button type="button" className="leise" onClick={logout} aria-label="Abmelden"><IconLogout /><span className="txt">Abmelden</span></button>
           </div>
         </div>
@@ -230,7 +277,25 @@ export default function AdminDashboard() {
         {tab === 'ueber' && <AdminSeiten titel="Über mich" beschreibung="Texte, Bilder, Listen und die Reihenfolge der Abschnitte der Seite „Über mich“." seiten={[{ id: 'ueber-mich', name: 'Über mich' }]} />}
         {tab === 'partner' && <AdminSeiten titel="Partner" beschreibung="Partner hinzufügen, entfernen und umsortieren, Logos, Namen, Beschreibungen und Links ändern." seiten={[{ id: 'partner', name: 'Partner' }]} />}
         {tab === 'recht' && <AdminSeiten titel="Rechtliches" beschreibung="Impressum und Datenschutzerklärung. Bitte nur geprüfte Angaben eintragen." seiten={[{ id: 'impressum', name: 'Impressum' }, { id: 'datenschutz', name: 'Datenschutz' }]} />}
+        {/* Buchhaltung bleibt nach dem ersten Öffnen geladen (nur ausgeblendet), damit nichts neu geladen werden muss */}
+        {tab === 'bh' && !buchhaltungAn && (
+          <section className="adm-card" style={{ padding: 24 }}>
+            <h1 style={{ marginTop: 0 }}>Buchhaltung gesperrt</h1>
+            <p>Auf dem Server ist noch kein eigenes Admin-Passwort gesetzt. Bitte in Vercel die Umgebungsvariable ADMIN_PASSWORD_HASH setzen.</p>
+          </section>
+        )}
+        {bhAn && buchhaltungAn && <div className="adm-bh" hidden={tab !== 'bh'}><Buchhaltung fremdeRouten={TABS} /></div>}
       </main>
+    </div>
+  );
+}
+
+function MenueGruppe({ g, offen, klappe, aktiv, punkt }: { g: Gruppe; offen: boolean; klappe: (id: string) => void; aktiv: (e: Eintrag) => boolean; punkt: (e: Eintrag) => React.ReactNode }) {
+  const drin = g.eintraege.some(aktiv);
+  return (
+    <div className={'adm-gruppe' + (offen ? ' offen' : '')}>
+      <button type="button" className={'adm-gruppe-kopf' + (drin ? ' drin' : '')} onClick={() => klappe(g.id)} aria-expanded={offen} aria-controls={'adm-g-' + g.id}><g.Icon />{g.label}<Pfeil /></button>
+      <div className="adm-sub" id={'adm-g-' + g.id} hidden={!offen}>{g.eintraege.map(e => punkt(e))}</div>
     </div>
   );
 }

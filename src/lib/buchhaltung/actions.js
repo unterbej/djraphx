@@ -20,7 +20,7 @@ import {
   gigById, gigGesperrt, gigHead, gigTitel, go, guModal, guTotal, ico, katKarte, katNeuModal, kundeModal, log,
   modal, money, neueAusgabe, neuerKunde, onBind, pdfAktLinks, preisModal, reModal, render, renderAnlageLive,
   renderBelegForm, renderGig, renderGigLive, renderGuForm, renderReExtra, renderRePos, renderReSumme,
-  rerenderCurrent, save, saveT, scrollSec, sessionStorage_set, setPath, setSave, speichertNoch, syncAnlage
+  rerenderCurrent, save, saveT, scrollSec, sessionStorage_set, setPath, setSave, speichertNoch, syncAnlage, setzeEingebettet
 } from './ui.js';
 import { privatBelegSpeichern } from './privat.js';
 import { kassaCsv, pdfKassabuch } from './kassa.js';
@@ -358,21 +358,24 @@ async function datenLaden() {
   setzeD(migrate(d || defaultData())); if (!d) await save(true);
   setSave('ok'); document.body.classList.add('ready'); render(); aktionAusLink();
 }
-// Schnellaktionen aus dem Admin-Dashboard: /admin/buchhaltung?aktion=… (nur diese festen Aktionen)
+// Schnellaktionen aus dem Admin: /admin?aktion=… oder Ereignis „bh-aktion“ (nur diese festen Aktionen)
+const AKTIONEN = {
+  neueAnfrage: () => ACT.neueAnfrage({ dataset: {} }),
+  kundeNeu: () => ACT.kundeNeu(),
+  nurRechnung: () => ACT.nurRechnungNeu(),
+  ausgabe: () => { go('belege'); ACT.belegManuell(); },
+  sperre: () => ACT.terminNeu && ACT.terminNeu({ dataset: { typ: 'sperre', d: todayISO() } }),
+  offen: () => { UI.gigFilter = 'offen'; go('gigs'); },
+  kommend: () => { UI.gigFilter = 'kommend'; go('gigs'); },
+  vergangen: () => { UI.gigFilter = 'vergangen'; go('gigs'); },
+  alle: () => { UI.gigFilter = 'alle'; go('gigs'); },
+  einnahmen: () => { const n = new Date(); go('auswertung'); drill('mon-ein', String(n.getFullYear()), String(n.getMonth() + 1)); },
+};
+function fuehreAktion(a) { if (AKTIONEN[a]) setTimeout(AKTIONEN[a], 0); }
 function aktionAusLink() {
   const a = new URLSearchParams(location.search).get('aktion'); if (!a) return;
   history.replaceState(null, '', location.pathname + location.hash);
-  const AKT = {
-    neueAnfrage: () => ACT.neueAnfrage({ dataset: {} }),
-    kundeNeu: () => ACT.kundeNeu(),
-    nurRechnung: () => ACT.nurRechnungNeu(),
-    ausgabe: () => { go('belege'); ACT.belegManuell(); },
-    sperre: () => ACT.terminNeu && ACT.terminNeu({ dataset: { typ: 'sperre', d: todayISO() } }),
-    offen: () => { UI.gigFilter = 'offen'; go('gigs'); },
-    kommend: () => { UI.gigFilter = 'kommend'; go('gigs'); },
-    vergangen: () => { UI.gigFilter = 'vergangen'; go('gigs'); },
-  };
-  if (AKT[a]) setTimeout(AKT[a], 0);
+  fuehreAktion(a);
 }
 ACT.neuLaden = () => start();
 async function start() {
@@ -837,7 +840,11 @@ async function aktualisieren() {
  */
 function starteBuchhaltung(root, opts = {}) {
   if (laufend) stoppeBuchhaltung();
-  const ac = new AbortController(); const on = (t, typ, fn, o) => t.addEventListener(typ, fn, { ...(o || {}), signal: ac.signal });
+  const ac = new AbortController();
+  // Eingebettet im Admin: Tastenkürzel, Datei-Ablegen und Klicks nur, solange die Buchhaltung sichtbar ist
+  const sichtbar = () => !opts.fremdeRouten || root.offsetParent !== null;
+  const on = (t, typ, fn, o) => t.addEventListener(typ, opts.fremdeRouten && t === document && typ !== 'visibilitychange' ? (e => { if (sichtbar()) fn(e); }) : fn, { ...(o || {}), signal: ac.signal });
+  setzeEingebettet(opts.fremdeRouten || null);
   root.innerHTML = SHELL_HTML;
   $$('[data-ico]', root).forEach(i => { i.outerHTML = ico(i.dataset.ico); });
   Store.init(opts); Store.onKonflikt = konfliktLaden; Store.onLogin = () => { location.href = '/admin/login'; };
@@ -845,6 +852,7 @@ function starteBuchhaltung(root, opts = {}) {
   const mo = new MutationObserver(() => { for (const c of root.querySelectorAll('.stack td:not([data-l])')) { let i = 0, p = c; while ((p = p.previousElementSibling)) i += p.colSpan; const t = c.closest('table'); const h = t.tHead && t.tHead.rows[0]; c.dataset.l = h && h.cells[i] ? h.cells[i].textContent : ''; } });
   mo.observe(root, { childList: true, subtree: true });
   on(window, 'hashchange', render);
+  on(window, 'bh-aktion', e => { const a = e.detail; if (D) fuehreAktion(a); else history.replaceState(null, '', location.pathname + '?aktion=' + encodeURIComponent(a) + location.hash); });
   on(window, 'beforeunload', e => { if (speichertNoch()) { e.preventDefault(); e.returnValue = ''; } });
   on(document, 'visibilitychange', () => { if (document.visibilityState === 'hidden') { if (saveT) save(true); } else aktualisieren(); });
   on(document, 'click', e => {
@@ -876,6 +884,7 @@ function stoppeBuchhaltung() {
   if (saveT) save(true);
   laufend.ac.abort(); laufend.mo.disconnect(); laufend = null;
   document.body.classList.remove('ready', 'noscroll');
+  setzeEingebettet(null);
 }
 
 export {

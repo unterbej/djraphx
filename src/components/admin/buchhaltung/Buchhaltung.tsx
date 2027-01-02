@@ -1,10 +1,10 @@
 'use client';
 
 // DJ RaphX Buchhaltung – lädt die App-Module (src/lib/buchhaltung) erst im Browser
-// und baut sie in das <div class="bh"> ein. Daten kommen über /api/admin/buchhaltung.
+// und baut sie in das <div class="bh"> ein (auch eingebettet im Admin, dann mit fremdeRouten = Admin-Seiten). Daten kommen über /api/admin/buchhaltung.
 import { useEffect, useRef } from 'react';
 
-export default function Buchhaltung() {
+export default function Buchhaltung({ fremdeRouten }: { fremdeRouten?: string[] } = {}) {
   const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -12,7 +12,7 @@ export default function Buchhaltung() {
     let stoppe: (() => void) | null = null;
     import('@/lib/buchhaltung/index').then(app => {
       if (vorbei || !ref.current) return;
-      app.starteBuchhaltung(ref.current, { debug: process.env.NODE_ENV !== 'production' });
+      app.starteBuchhaltung(ref.current, { debug: process.env.NODE_ENV !== 'production', fremdeRouten });
       stoppe = app.stoppeBuchhaltung;
     });
     return () => {

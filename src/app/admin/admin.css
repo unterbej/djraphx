@@ -118,64 +118,73 @@ a.adm-card:hover, .adm-card.klick:hover { border-color: rgba(37, 99, 235, .55); 
 .adm-pill[aria-pressed=true] { color: #fff; background: rgba(37, 99, 235, .16); border-color: rgba(59, 130, 246, .6); }
 .adm-pill small { font-size: 12px; padding: 1px 8px; border-radius: 99px; background: rgba(255, 255, 255, .08); color: inherit; }
 
-/* Navigation wie auf der Webseite */
-.adm-hd { position: sticky; top: 0; z-index: 50; background: rgba(0, 0, 0, .86); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border-bottom: 1px solid rgba(255, 255, 255, .07); }
-.adm-hd-in { max-width: 1240px; margin: 0 auto; padding: 0 24px; height: 68px; display: flex; align-items: center; gap: 28px; }
+/* Navigation: feste Leiste am linken Rand (breite Bildschirme), am Handy oben mit Menü zum Ausklappen */
+/* ohne backdrop-filter: sonst wäre das ausklappbare Menü (position: fixed) in der Kopfleiste eingesperrt */
+.adm-hd { position: sticky; top: 0; z-index: 50; background: #000; border-bottom: 1px solid rgba(255, 255, 255, .07); }
+.adm-hd-in { height: 60px; padding: 0 12px 0 16px; display: flex; align-items: center; gap: 10px; }
 .adm-logo { flex-shrink: 0; font: 800 20px/1 var(--d); letter-spacing: -.01em; text-decoration: none; background: linear-gradient(90deg, #00d4ff 0%, #007aff 50%, #7857ff 100%); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; white-space: nowrap; }
 .adm-logo small { font: 500 12px/1 "DM Sans", system-ui, sans-serif; letter-spacing: .02em; color: #838b9c; -webkit-text-fill-color: #838b9c; margin-left: 8px; }
-.adm-nav { display: flex; align-items: center; gap: 20px; overflow-x: auto; scrollbar-width: none; flex: 1; min-width: 0; height: 100%; }
-.adm-nav::-webkit-scrollbar { display: none; }
-.adm-nav button, .adm-nav a { display: inline-flex; align-items: center; gap: 7px; height: 100%; padding: 0; border: 0; background: none; color: #d5dae4; font: 500 15px "DM Sans", system-ui, sans-serif; cursor: pointer; white-space: nowrap; box-shadow: inset 0 -2px transparent; transition: color .2s, box-shadow .2s; }
-.adm-nav button svg, .adm-nav a svg { opacity: .7; }
-.adm-nav button:hover, .adm-nav a:hover { color: #3b82f6; }
-.adm-nav a { text-decoration: none; }
-.adm-nav button[aria-current=page] { color: #fff; box-shadow: inset 0 -2px #2563eb; }
-.adm-nav button[aria-current=page] svg { opacity: 1; color: #22d3ee; }
-.adm-act { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+.adm-menue-knopf { order: 3; display: grid; place-items: center; width: 44px; height: 44px; border: 0; border-radius: 12px; background: none; color: #fff; cursor: pointer; }
+.adm-menue-knopf:hover { background: rgba(255, 255, 255, .06); }
+.adm-act { order: 2; margin-left: auto; display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
 .adm-act a, .adm-act button { display: inline-flex; align-items: center; gap: 7px; min-height: 40px; padding: 0 16px; border-radius: 99px; font: 500 14px "DM Sans", system-ui, sans-serif; text-decoration: none; cursor: pointer; white-space: nowrap; transition: background .25s, border-color .25s, color .2s; }
-.adm-act .haupt { color: #fff; background: linear-gradient(90deg, #22d3ee, #2563eb); border: 0; box-shadow: 0 10px 30px -12px rgba(37, 99, 235, .4); }
-.adm-act .haupt:hover { background: linear-gradient(90deg, #45dcf1, #3b82f6); }
-.adm-act .neben { color: #fff; background: transparent; border: 1px solid rgba(255, 255, 255, .22); }
-.adm-act .neben:hover { background: rgba(255, 255, 255, .06); border-color: rgba(255, 255, 255, .4); }
-.adm-act .leise { color: #b4bdcc; background: none; border: 0; padding: 0 10px; }
+.adm-act .leise { color: #b4bdcc; background: none; border: 0; width: 40px; padding: 0; justify-content: center; }
 .adm-act .leise:hover { color: #fff; }
-.adm-main { max-width: 1240px; margin: 0 auto; padding: 40px 24px 64px; }
-@media (max-width: 1480px) {
-  .adm-act .txt { display: none; }
-  .adm-act .neben, .adm-act .leise { width: 40px; padding: 0; justify-content: center; }
-}
-@media (max-width: 1280px) {
-  .adm-hd-in { height: auto; flex-wrap: wrap; padding: 12px 16px 0; gap: 10px 16px; }
-  .adm-logo { order: 1; }
-  .adm-act { order: 2; margin-left: auto; }
-  .adm-nav { order: 3; flex-basis: 100%; height: 50px; gap: 20px; }
-  .adm-act .txt { display: none; }
-  .adm-main { padding: 28px 16px 56px; }
-}
+.adm-act .txt { display: none; }
 
-.adm-uhr { display: flex; justify-content: flex-end; min-height: 22px; margin: -14px 0 14px; color: #b4bdcc; font: 500 15px "DM Sans", system-ui, sans-serif; font-variant-numeric: tabular-nums; letter-spacing: .01em; }
-@media (max-width: 1023px) { .adm-uhr { margin: -10px 0 12px; font-size: 14px; } }
+.adm-nav { position: fixed; z-index: 60; top: 60px; left: 0; bottom: 0; width: min(300px, 86vw); padding: 14px 12px 28px; overflow-y: auto; overscroll-behavior: contain; background: #050608; border-right: 1px solid rgba(255, 255, 255, .07); display: flex; flex-direction: column; gap: 2px; transform: translateX(-105%); visibility: hidden; transition: transform .25s ease, visibility .25s; }
+.adm-nav.offen { transform: none; visibility: visible; }
+.adm-nav-bg { position: fixed; z-index: 55; inset: 60px 0 0; background: rgba(0, 0, 0, .6); }
+body.adm-menue-offen { overflow: hidden; }
+.adm-nav button, .adm-nav a { display: flex; align-items: center; gap: 11px; width: 100%; min-height: 44px; padding: 0 12px; border: 0; border-radius: 10px; background: none; color: #d5dae4; font: 500 15px "DM Sans", system-ui, sans-serif; text-align: left; text-decoration: none; cursor: pointer; white-space: nowrap; transition: color .2s, background .2s; }
+.adm-nav button svg, .adm-nav a svg { flex-shrink: 0; opacity: .7; }
+.adm-nav button:hover, .adm-nav a:hover { color: #fff; background: rgba(255, 255, 255, .05); }
+.adm-nav button[aria-current=page] { color: #fff; background: rgba(37, 99, 235, .16); box-shadow: inset 3px 0 #2563eb; }
+.adm-nav button[aria-current=page] svg { opacity: 1; color: #22d3ee; }
+.adm-gruppe-kopf > svg:last-child { margin-left: auto; transition: transform .2s; transform: rotate(-90deg); }
+.adm-gruppe.offen .adm-gruppe-kopf > svg:last-child { transform: none; }
+.adm-gruppe-kopf.drin { color: #fff; }
+.adm-gruppe-kopf.drin > svg:first-child { opacity: 1; color: #22d3ee; }
+.adm-sub { display: flex; flex-direction: column; gap: 1px; margin: 2px 0 6px 20px; padding-left: 12px; border-left: 1px solid rgba(255, 255, 255, .08); }
+.adm-sub[hidden] { display: none; }
+.adm-nav .adm-sub button { min-height: 38px; font-size: 14.5px; color: #b4bdcc; }
+.adm-nav .adm-sub button[aria-current=page] { color: #fff; }
+.adm-nav .adm-extern { margin-top: auto; color: #b4bdcc; }
+.adm-main { max-width: 1240px; margin: 0 auto; padding: 28px 16px 56px; }
 
-/* Breite Bildschirme: Navigation als feste Leiste am linken Rand */
+.adm-uhr { display: flex; justify-content: flex-end; min-height: 22px; margin: -10px 0 12px; color: #b4bdcc; font: 500 14px "DM Sans", system-ui, sans-serif; font-variant-numeric: tabular-nums; letter-spacing: .01em; }
+
 @media (min-width: 1024px) {
   .adm { padding-left: 250px; }
   .adm-hd { position: fixed; top: 0; left: 0; bottom: 0; width: 250px; border-bottom: 0; border-right: 1px solid rgba(255, 255, 255, .07); background: #050608; backdrop-filter: none; -webkit-backdrop-filter: none; }
-  .adm-hd-in { max-width: none; margin: 0; height: 100%; padding: 28px 14px 18px; flex-direction: column; flex-wrap: nowrap; align-items: stretch; gap: 26px; overflow-y: auto; scrollbar-width: thin; }
-  .adm-logo, .adm-act, .adm-nav { order: 0; }
+  .adm-hd-in { height: 100%; padding: 28px 14px 18px; flex-direction: column; align-items: stretch; gap: 24px; }
   .adm-logo { display: flex; flex-direction: column; align-items: flex-start; gap: 7px; padding: 0 12px; font-size: 22px; }
   .adm-logo small { margin-left: 0; }
-  .adm-nav { flex: 1 0 auto; flex-basis: auto; flex-direction: column; align-items: stretch; height: auto; gap: 2px; overflow: visible; }
-  .adm-nav button, .adm-nav a { width: 100%; height: auto; min-height: 44px; padding: 0 12px; gap: 11px; border-radius: 10px; box-shadow: none; text-align: left; }
-  .adm-nav button:hover, .adm-nav a:hover { color: #fff; background: rgba(255, 255, 255, .05); }
-  .adm-nav button[aria-current=page] { color: #fff; background: rgba(37, 99, 235, .16); box-shadow: inset 3px 0 #2563eb; }
-  .adm-nav button > svg:last-child:not(:first-child) { margin-left: auto; transform: rotate(-90deg); }
-  .adm-act { margin-left: 0; gap: 8px; padding: 16px 0 0; border-top: 1px solid rgba(255, 255, 255, .07); }
-  .adm-act .neben { flex: 1; width: auto; padding: 0 14px; justify-content: center; }
-  .adm-act .neben .txt { display: inline; }
-  .adm-act .leise { width: 40px; padding: 0; justify-content: center; }
+  .adm-menue-knopf, .adm-nav-bg { display: none; }
+  .adm-nav { order: 1; position: static; width: auto; flex: 1; min-height: 0; padding: 0; margin: 0 -4px; padding: 0 4px; background: none; border: 0; transform: none; visibility: visible; transition: none; scrollbar-width: thin; }
+  .adm-act { order: 2; margin-left: 0; gap: 8px; padding-top: 16px; border-top: 1px solid rgba(255, 255, 255, .07); }
+  .adm-act .leise { width: auto; padding: 0 12px; }
+  .adm-act .txt { display: inline; }
   .adm-main { padding: 40px 32px 64px; }
+  .adm-uhr { margin: -14px 0 14px; font-size: 15px; }
   .adm .db-glocke-panel { top: auto; bottom: 18px; left: 262px; right: auto; }
 }
+
+/* Buchhaltung eingebettet im Admin: eigene Kopfleiste und Handy-Leiste aus, Werkzeuge (Speicherstand, Suche, + Anfrage) bleiben */
+.adm-bh[hidden] { display: none; }
+.adm .bh { min-height: 0;
+  --bg: #000; --bg1: #111318; --bg2: #0a0b0f; --bg3: #181b22; --text: #fff; --dim: #b4bdcc; --muted: #838b9c; --blue: #2563eb; --violet: #7857ff; --cyan: #22d3ee; --green: #22c55e; --amber: #f5b942; --red: #f87171;
+  --border: #222631; --border2: rgba(255, 255, 255, .22); --grad: linear-gradient(90deg, #22d3ee, #2563eb); --grad-s: rgba(37, 99, 235, .16); --r: 14px; --rl: 16px;
+  --fd: "Plus Jakarta Sans", system-ui, "Segoe UI", sans-serif; --fb: "DM Sans", system-ui, -apple-system, sans-serif;
+  font: 15.5px/1.5 var(--fb); color: var(--text); }
+.adm .bh .top { position: static; padding: 0 0 6px; background: none; border: 0; backdrop-filter: none; -webkit-backdrop-filter: none; justify-content: flex-end; }
+.adm .bh .top .brand, .adm .bh .top .tabs, .adm .bh .bnav { display: none !important; }
+.adm .bh main { max-width: none; padding: 8px 0 24px; }
+.adm .bh .secnav { top: 60px; }
+@media (min-width: 1024px) { .adm .bh .secnav { top: 0; } }
+/* Werte des Admins behalten, auch wenn die Buchhaltung geladen ist */
+:root:has(.adm):has(.bh) { --bg1: #0a0b0f; --bg2: #0f1015; --border: rgba(255, 255, 255, .08); --border2: rgba(255, 255, 255, .18); --grad-s: rgba(37, 99, 235, .12); --rl: 20px; }
+body:has(.adm):has(.bh) { font: 400 15px/1.6 "DM Sans", system-ui, sans-serif; }
 
 /* Pop-ups */
 .adm-modal-bg { position: fixed; inset: 0; z-index: 200; background: rgba(0, 0, 0, .78); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); display: flex; align-items: flex-start; justify-content: center; overflow-y: auto; padding: 40px 16px; }
@@ -191,9 +200,6 @@ a.adm-card:hover, .adm-card.klick:hover { border-color: rgba(37, 99, 235, .55); 
 
 
 /* Aufklappmenüs der Navigation, Sprunglink */
-.adm-drop { position: fixed; z-index: 120; min-width: 210px; padding: 6px; background: #111318; border: 1px solid #222631; border-radius: 14px; box-shadow: 0 24px 60px rgba(0, 0, 0, .6); display: grid; animation: admAuf .16s ease-out; }
-.adm-drop a, .adm-drop button { display: block; text-align: left; padding: 10px 14px; border-radius: 10px; border: 0; background: none; color: #d5dae4; font: 500 14.5px "DM Sans", system-ui, sans-serif; text-decoration: none; cursor: pointer; }
-.adm-drop a:hover, .adm-drop button:hover, .adm-drop a:focus-visible, .adm-drop button:focus-visible { background: rgba(37, 99, 235, .14); color: #fff; outline: 0; }
 @keyframes admAuf { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
 .adm-skip { position: absolute; left: 12px; top: -60px; z-index: 300; padding: 10px 16px; border-radius: 99px; background: #2563eb; color: #fff; text-decoration: none; }
 .adm-skip:focus { top: 12px; }

@@ -160,8 +160,12 @@ function frage(titel, text, ja, o = {}) {
 // --- Routing ---
 const NAV = [['start', 'Übersicht', 'home'], ['gigs', 'Gigs', 'gigs'], ['kunden', 'Kunden', 'user'], ['belege', 'Ausgaben', 'beleg'], ['anlagen', 'Anlagen', 'box'], ['auswertung', 'Auswertung', 'chart'], ['einstellungen', 'Einstellungen', 'gear']];
 function go(h) { if (location.hash.slice(1) === h) render(); else location.hash = h; }
+// Eingebettet in den Website-Admin: dessen eigene Seiten (z. B. #bookings) und die leere Adresse (Dashboard) nicht anfassen
+let EINGEBETTET = null;
+function setzeEingebettet(fremd) { EINGEBETTET = fremd ? new Set(fremd) : null; }
 function render() {
   if (!D) return;
+  if (EINGEBETTET && (!location.hash.slice(1) || EINGEBETTET.has(location.hash.slice(1).split('-')[0]))) return;
   const h = location.hash.slice(1) || 'start'; const base = h.split('-')[0];
   if (UI.entsperrt && h !== 'gig-' + UI.entsperrt) UI.entsperrt = null;
   const act = { gig: 'gigs', kunde: 'kunden', verm: 'technik', location: 'technik', kundenwert: 'kunden', fahrten: 'kassa', steuer: 'auswertung', kennzahlen: 'auswertung', versicherungen: 'einstellungen', notfall: 'einstellungen' }[base] || base;
@@ -794,5 +798,5 @@ export {
   kundeModal, log, modal, money, neueAusgabe, neuerKunde, onBind, pName, pdfAktLinks, preisModal, privatRow,
   reModal, render, renderAnlageLive, renderBelegForm, renderGig, renderGigLive, renderGuForm, renderReExtra,
   renderRePos, renderReSumme, rerenderCurrent, save, saveT, scrollSec, sessionStorage_set, setPath, setSave,
-  speichertNoch, syncAnlage
+  speichertNoch, syncAnlage, setzeEingebettet
 };

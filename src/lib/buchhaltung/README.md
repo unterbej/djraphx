@@ -1,4 +1,8 @@
-# DJ RaphX Buchhaltung (`/admin/buchhaltung`)
+# DJ RaphX Buchhaltung (im Admin unter `/admin#start`, `#gigs` …)
+
+Seit Jänner 2027 im Website-Admin eingebettet (Seitenleiste links). `/admin/buchhaltung` leitet dorthin weiter.
+Eingebettet: `starteBuchhaltung(root, { fremdeRouten })` – Admin-Seiten (z. B. `#bookings`) rendert die Buchhaltung nicht;
+Schnellaktionen per `window.dispatchEvent(new CustomEvent('bh-aktion', { detail: 'kommend' }))` oder `/admin?aktion=…`.
 
 Aufträge, Angebote, Rechnungen, Gutschriften, Belege, Raten, Kassabuch, Privat, Anlagen (GWG/AfA),
 Buchungsjournal, E/A-Rechnung und Jahresabschluss – als Teil der Website, nur mit Admin-Login.
@@ -7,8 +11,8 @@ Buchungsjournal, E/A-Rechnung und Jahresabschluss – als Teil der Website, nur 
 
 | Datei | Inhalt |
 |---|---|
-| `src/app/admin/buchhaltung/page.tsx` | Seite (Login-Prüfung, Metadaten) |
-| `src/app/admin/buchhaltung/buchhaltung.css` | Design der App, nur auf dieser Seite wirksam (`.bh`) |
+| `src/app/admin/buchhaltung/page.tsx` | Weiterleitung auf `/admin` (alte Links) |
+| `src/app/admin/buchhaltung/buchhaltung.css` | Design der App (`.bh`), wird von `src/app/admin/page.tsx` geladen |
 | `src/components/admin/buchhaltung/Buchhaltung.tsx` | Client-Komponente, startet die App |
 | `src/lib/buchhaltung/*.js` | App-Logik und Oberfläche (ES-Module, Einstieg `index.js`) |
 | `src/lib/buchhaltung-server.ts` | Tabellen, Login-/Herkunftsprüfung, Pfadprüfung |
